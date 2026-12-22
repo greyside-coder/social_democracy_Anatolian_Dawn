@@ -1,0 +1,115 @@
+/* Türkiye 1989 derleyicisi
+   hikaye/*.txt → source/scenes/*.scene.dry → Dendry → cikti/index.html
+   Kullanım: node turkiye1989/derle.js   (önce depo kökünde: npm install) */
+'use strict';
+const fs = require('fs'), path = require('path');
+const K = __dirname, oku = f => fs.readFileSync(path.join(K, f), 'utf8');
+const T = require('./motor/sim.js'); require('./hikaye/partiler.js');
+const PARTI = T.SIRA, hata = [];
+
+/* ---- 1. Metinleri oku ---- */
+function ayikla(dosya) {
+  const L = []; let o = null, s = null;
+  oku('hikaye/' + dosya).split('\n').forEach((ln, i) => {
+    const x = ln.trim(), yer = dosya + ':' + (i + 1);
+    if (x.startsWith('//')) return;
+    if (x.startsWith('## ')) { const p = x.slice(3).split('|').map(y => y.trim()); o = { id: p[0], p, m: [], s: [], k: '', g: '', yer }; s = null; L.push(o); return; }
+    if (!x || !o) return;
+    if (x[0] === '?') { o.k = x.slice(1).trim(); return; }
+    if (x[0] === '%') { o.g = x.slice(1).trim(); return; }
+    if (x[0] === '>') {
+      const th = x[1] === '*', p = x.slice(th ? 2 : 1).split(' | ').map(y => y.trim());
+      if (p.length < 3) hata.push(yer + ' seçenekte başlık | açıklama | etki eksik');
+      s = { ad: p[0], alt: p[1], e: p[2] || '', k: p.slice(3).join(' | '), th, m: [] }; o.s.push(s);
+      try { dene(s.e); } catch (e) { hata.push(yer + ' ' + e.message); } return;
+    }
+    (s ? s.m : o.m).push(x);
+  });
+  return L;
+}
+const deneQ = {}; T.yeni(deneQ, 'shp89', 0);
+function dene(e) { const q = JSON.parse(JSON.stringify(deneQ)); T.e(q, e); }
+
+const ortak = ayikla('00-ortak.txt'), kartlar = [];
+const dosyalar = { shp: '10-shp.txt', dsp: '20-dsp.txt', dyp: '30-dyp.txt', rp: '40-rp.txt', anap: '50-anap.txt', hep: '60-hep.txt' };
+const ACIK = PARTI.filter(p => fs.existsSync(path.join(K, 'hikaye', dosyalar[p])));
+
+/* ---- 2. Sahneleri yaz ---- */
+const META = {}, OLAY = [], kac = t => t.replace(/([*_])/g, '\\$1');
+const js = s => JSON.stringify(s);
+const tarih = t => { const [y, a] = t.split('-').map(Number); return { n: y * 12 + a, y, a }; };
+const met = (arr) => arr.map(p => { const m = /^\{(.+?)\}\s+(.*)$/.exec(p); return m ? `[? if {! return ${m[1]}; !} : ${kac(m[2])} ?]` : kac(p); }).join('\n\n');
+function sahne(id, baslik, govde, sec, olay, geri, ek) {
+  let o = `@${id}\ntitle: ${kac(baslik)}\nnew-page: true\n${ek || ''}\n= ${kac(baslik)}\n\n${met(govde)}\n\n`;
+  if (!sec.length) o += `- ${geri}: Devam\n`;
+  sec.forEach((s, i) => { o += `- @${id}_${i + 1}\n`; });
+  if (ek) o += '- @oyun.gundem: Vazgeç\n';
+  o += '\n';
+  sec.forEach((s, i) => {
+    const para = /(?:^| )kasa-([\d.]+)/.exec(s.e), gizli = /icinde\(/.test(s.k);
+    o += `@${id}_${i + 1}\ntitle: ${kac(s.ad)}\nsubtitle: ${kac(s.alt)}\nnew-page: true\n`;
+    if (s.k && gizli) o += `view-if: {! return ${s.k}; !}\n`;
+    const ko = []; if (s.k && !gizli) ko.push('(' + s.k + ')'); if (para) ko.push(`Q.kasa >= ${para[1]}`);
+    if (ko.length) o += `choose-if: {! return ${ko.join(' && ')}; !}\nunavailable-subtitle: ${s.k && !gizli ? 'Önceki kararların ya da ilişkilerin buna izin vermiyor' : 'Kasada yeterli para yok'}\n`;
+    const kapa = geri === '@oyun.gundem' ? ' Q.kulis = 3;' : ek ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek};` : '';
+    o += `on-arrival: {! T.karar(Q, ${js(olay.id || '')}, ${js(olay.ad + ': ' + s.ad)}, ${js(s.e)}, ${s.th ? 1 : 0});${kapa} !}\n\n= ${kac(s.ad)}\n\n${met(s.m)}\n\n- ${ek && geri !== '@oyun.gundem' ? '@oyun.sonraki_tur' : geri}: ${ek && geri !== '@oyun.gundem' ? 'İki ay sonra' : 'Devam'}\n\n`;
+  });
+  return o;
+}
+const yaz = (ad, govde) => fs.writeFileSync(path.join(K, 'source/scenes', ad + '.scene.dry'), `# Bu dosya hikaye/ klasöründen derle.js ile üretilir. Elle değiştirmeyin.\ntitle: ${ad}\n\n${govde}`);
+const O = {}; ortak.forEach((o, i) => { O[o.id] = o; o.sira = i; META[o.id] = { b: o.p[2], ad: o.p[3], t: o.p[1], u: o.p[4], g: o.g }; });
+let og = '';
+ortak.forEach(o => { og += sahne('h_' + o.id, o.p[2], o.m, [], { id: o.id, ad: o.p[3] }, '@oyun.tur'); });
+yaz('ortak', og);
+ACIK.forEach(p => {
+  const L = ayikla(dosyalar[p]); let g = '', var_ = {};
+  L.forEach((o, i) => {
+    if (o.id.startsWith('kart:') || o.id.startsWith('kulis:')) { o.parti = [p]; kartlar.push(o); return; }
+    const b = O[o.id], t = tarih(b ? b.p[1] : o.p[1] || hata.push(o.yer + ' tarih yok') && '1989-1');
+    if (!b) META[p + '_' + o.id] = { b: o.p[2], ad: o.p[3], t: o.p[1], u: o.p[4], g: o.g };
+    const id = b ? o.id : p + '_' + o.id, m = META[id];
+    if (!o.s.length) hata.push(o.yer + ' seçenek yok: ' + o.id);
+    if (!o.s.some(s => s.th)) hata.push(o.yer + ' tarihsel seçenek (>*) yok: ' + o.id);
+    var_[o.id] = o.k || '1';
+    g += sahne(o.id, m.b, (b ? b.m : []).concat(o.m), o.s, { id, ad: m.ad }, '@oyun.tur');
+    const k = [b && b.k, o.k].filter(Boolean).map(x => `(${x})`).join(' && ');
+    OLAY.push(`{id:${js(id)},n:${t.n},s:${b ? b.sira : 100 + i},p:${js(p)},sahne:${js(p + '.' + o.id)}${k ? `,k:function(Q){return ${k}}` : ''}}`);
+  });
+  ortak.forEach(o => { if (!var_[o.id]) OLAY.push(`{id:${js(o.id)},n:${tarih(o.p[1]).n},s:${o.sira},p:${js(p)},sahne:${js('ortak.h_' + o.id)}${o.k ? `,k:function(Q){return ${o.k}}` : ''}}`); });
+  yaz(p, g);
+});
+[['secim91', 1991, 10], ['secim94', 1994, 3], ['secim95', 1995, 12], ['secim99', 1999, 4]].forEach(x => OLAY.push(`{id:'${x[0]}',n:${x[1] * 12 + x[2]},s:900,sahne:'oyun.secim'}`));
+kartlar.push(...ayikla('90-kartlar.txt'));
+let kg = ''; const KART = [];
+kartlar.forEach(k => {
+  const kul = k.id.startsWith('kulis:'), id = (k.parti ? k.parti[0] + '_' : '') + k.id.split(':')[1];
+  if (kul) { kg += sahne('ku_' + id, k.p[1], k.m.length ? k.m : ['Ne istiyorsunuz?'], k.s, { ad: k.p[1], bek: 3 }, '@oyun.gundem', `subtitle: ${k.p[2]}\ntags: kulis\n${k.parti ? `view-if: p = "${k.parti[0]}"\n` : ''}`); return; }
+  KART.push(`{id:${js(id)},tur:${js(k.p[3])}${k.parti ? `,p:${js(k.parti)}` : ''}${k.k ? `,k:function(Q){return ${k.k}}` : ''}}`);
+  kg += sahne(id, k.p[1], k.m, k.s, { ad: k.p[1], bek: +k.p[4] || 3 }, '@oyun.sonraki_tur', `subtitle: ${kac(k.p[2])}\ntags: kart\nview-if: {! return T.elde(Q, ${js(id)}); !}\n`);
+  META['k_' + id] = { tur: k.p[3] };
+});
+yaz('kartlar', kg);
+if (hata.length) { console.error('HATALAR:\n' + hata.join('\n')); process.exit(1); }
+const veri = `/* derle.js üretir */\n(function(){var T=(typeof window!=='undefined'?window:globalThis).T;\nT.ACIK=${js(ACIK)};\nT.META=${JSON.stringify(META)};\nT.OLAY=[${OLAY.join(',\n')}];\nT.KART=[${KART.join(',\n')}];\n})();\n`;
+
+/* ---- 3. Dendry ile derle ---- */
+const kok = [path.join(K, '..'), process.env.DENDRY_KOK].filter(Boolean).find(d => fs.existsSync(path.join(d, 'node_modules/dendrynexus')));
+if (!kok) { console.error('dendrynexus bulunamadı: depo kökünde "npm install" çalıştırın'); process.exit(1); }
+const cmd = require(path.join(kok, 'node_modules/dendrynexus/lib/cli/cmd/compile')).cmd;
+fs.rmSync(path.join(K, 'out'), { recursive: true, force: true });
+cmd.run({ project: K, force: true }, (e) => {
+  if (e) { console.error(String(e.message || e)); process.exit(1); }
+  /* Fonksiyonları düz JavaScript olarak yaz: sayfa eval kullanmaz (güvenlik kuralları engeller). */
+  const oyun = JSON.parse(fs.readFileSync(path.join(K, 'out/game.json'), 'utf8'));
+  const cik = v => v && v.$code !== undefined ? `function(state,Q){${v.$code}\n}` : Array.isArray(v) ? '[' + v.map(cik).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).map(k => js(k) + ':' + cik(v[k])).join(',') + '}' : js(v);
+  const sahneler = 'window.OYUN=' + cik(oyun) + ';';
+  const motor = 'window.Dendry=(function(){var module={exports:{}},exports=module.exports;\n' + oku('motor/dendry-engine.js') + '\nreturn module.exports;})();';
+  fs.mkdirSync(path.join(K, 'cikti'), { recursive: true });
+  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('hikaye/partiler.js'), veri, sahneler].join('\n');
+  fs.writeFileSync(path.join(K, 'cikti/oyun.js'), js_);
+  /* Tek dosya: stil ve kod sayfanın içinde, telefon tarayıcısında doğrudan açılır. */
+  const kapa = x => x.replace(/<\/script/gi, '<\\/script');
+  const html = oku('ekran/index.html').replace('/*STIL*/', () => oku('ekran/stil.css')).replace('/*OYUN*/', () => kapa(js_)).replace('/*EKRAN*/', () => kapa(oku('ekran/ekran.js')));
+  fs.writeFileSync(path.join(K, 'cikti/index.html'), html);
+  console.log(`Tamam: ${OLAY.length} olay kaydı, ${KART.length} kart, partiler: ${ACIK.join(', ')}. cikti/oyun.js ${(js_.length / 1024).toFixed(0)} KB`);
+});

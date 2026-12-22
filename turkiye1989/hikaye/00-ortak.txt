@@ -1,0 +1,118 @@
+// Bütün partilerin yaşadığı tarihsel olaylar.
+// ## kimlik | yıl-ay | manşet | kısa ad | kaynak
+// ? koşul (JavaScript, Q üstünden)      % Gerçekte ne oldu notu
+// Partilerin kendi yorumu ve seçenekleri kendi dosyalarındadır.
+
+## bahar | 1989-5 | İşçi sokakta: Bahar Eylemleri büyüyor | Bahar Eylemleri | https://bianet.org/yazi/isci-sinifinin-ayaga-kalktigi-yillar-161305
+12 Eylül'ün sessizliği fabrikalarda bozuldu. Kamu işçileri toplu sözleşme için iş yavaşlatıyor, yemek boykotu yapıyor, yalınayak yürüyor. Türk-İş tabanın gerisinde kalmamaya çalışıyor, hükümet ise yüzde kırk diyor.
+
+Yıllardır ilk kez kaldırımdan alkış geliyor.
+% Yaklaşık 600 bin kamu işçisi Mart-Mayıs 1989'da eylem yaptı. 18 Mayıs'taki anlaşmayla ücretler ilk yıl ortalama yüzde 140 dolayında arttı.
+
+## cumhur89 | 1989-10 | Özal Çankaya'ya çıkıyor | 1989 cumhurbaşkanlığı seçimi | https://en.wikipedia.org/wiki/1989_Turkish_presidential_election
+Yerel seçimde yüzde 22'ye düşen ANAP, Meclis'te hâlâ çoğunlukta. Turgut Özal bu çoğunlukla cumhurbaşkanı seçilmek istiyor. Muhalefet, halk desteğini yitirmiş bir Meclis'in Çankaya'ya kimseyi gönderemeyeceğini söylüyor.
+
+Üçüncü turda salt çoğunluk yetecek. Genel Kurul'da kaç sıranın boş kalacağı belli değil.
+% Özal 31 Ekim 1989'da üçüncü turda 263 oyla seçildi. SHP ve DYP oylamaya katılmadı.
+
+## korfez | 1990-12 | Körfez'de savaş kapıda, Genelkurmay Başkanı istifa etti | Körfez krizi | https://en.wikipedia.org/wiki/1990_in_Turkey
+Irak'ın Kuveyt'i işgalinin üzerinden dört ay geçti. Özal, Türkiye'nin savaşta etkin rol almasını istiyor. Genelkurmay Başkanı Necip Torumtay görevinden ayrıldı, Ankara'da herkes bunun nedenini konuşuyor.
+
+İncirlik, Musul, petrol boru hattı ve sınırdaki on binlerce asker aynı cümlede geçiyor.
+% Torumtay 3 Aralık 1990'da istifa etti. Türkiye asker göndermedi, İncirlik'i kullandırdı ve boru hattını kapattı.
+
+## zonguldak | 1991-1 | Yüz bin kişi Ankara'ya yürüyor | Büyük Madenci Yürüyüşü | https://bianet.org/haber/zonguldak-maden-grevi-ve-yuruyusu-28310
+Zonguldak'ta 30 Kasım'dan beri grevde olan madenciler, eşleri ve çocuklarıyla yola düştü. Başlarında Genel Maden-İş Başkanı Şemsi Denizer var. Kar yağıyor. Yolu kesen barikatlar Mengen'e kadar kurulmuş.
+
+Yürüyüş, iktidarın geleceği üzerine bir oylamaya dönüştü.
+% Yürüyüş Mengen'deki barikatta durdu, grev sözleşmeyle bitti. ANAP'ın iktidarı aynı yıl sona erdi.
+
+## tmk | 1991-4 | 141, 142 ve 163 tarih oldu, yerine Terörle Mücadele Kanunu geldi | Terörle Mücadele Kanunu | https://en.wikipedia.org/wiki/Anti-Terror_Law_of_Turkey
+Komünizm ve şeriat propagandasını suç sayan maddeler Ceza Kanunu'ndan çıkıyor. Kürtçe üzerindeki yayın yasağı kalkıyor. Aynı pakette, sınırları geniş çizilmiş yeni bir Terörle Mücadele Kanunu var.
+
+Bir kapı açılırken yanındaki kilitleniyor.
+% 3713 sayılı kanun Nisan 1991'de yürürlüğe girdi. Sekizinci maddesi uzun yıllar gazeteci ve siyasetçileri yargılamakta kullanıldı.
+
+## nevruz92 | 1992-3 | Nevruz kana bulandı | 1992 Nevruz olayları | https://dergipark.org.tr/tr/download/article-file/2221210
+Cizre, Şırnak ve Nusaybin'de kutlamalar silah seslerine karıştı. Onlarca insan öldü. Devlet örgütü suçluyor, bölgeden gelenler panzerleri anlatıyor.
+
+Altı ay önce "Kürt realitesini tanıyoruz" denilen bir ülkede sözün ağırlığı azalıyor.
+% Olaylarda 50'den fazla insan yaşamını yitirdi. HEP kökenli milletvekillerinin çoğu ardından SHP'den ayrıldı.
+
+## chpacilis | 1992-9 | CHP on bir yıl sonra kapısını açtı | CHP'nin yeniden açılması | https://en.wikipedia.org/wiki/Deniz_Baykal
+12 Eylül'ün kapattığı partilere dönüş yolu açıldı. 9 Eylül kurultayında altı ok yeniden duvara asıldı ve genel başkanlığa Deniz Baykal seçildi. SHP'den ayrılan milletvekilleri yeni gruba geçiyor.
+
+Solda artık üç adres var ve üçü de aynı mahalleden oy istiyor.
+% CHP 9 Eylül 1992'de Baykal'ın liderliğinde açıldı. SHP ile ancak 1995'te birleşti.
+
+## mumcu | 1993-1 | Uğur Mumcu öldürüldü | Uğur Mumcu suikastı | https://en.wikipedia.org/wiki/1993_in_Turkey
+24 Ocak, karlı bir Ankara pazarı. Gazeteci Uğur Mumcu, arabasına konan bombayla evinin önünde öldürüldü. Cenazede yüz binler yürüdü. Kalabalık tek bir şeyi soruyor: Kim koruyor bu katilleri?
+% Cinayet bütün yönleriyle aydınlatılamadı. Mumcu'nun cenazesi laiklik yanlısı en büyük gösterilerden birine dönüştü.
+
+## ozalolum | 1993-4 | Özal öldü, Çankaya boş | Özal'ın ölümü | https://en.wikipedia.org/wiki/1993_in_Turkey
+Cumhurbaşkanı Turgut Özal 17 Nisan'da öldü. PKK'nin tek taraflı ateşkesi sürüyordu ve kulislerde yeni bir yol konuşuluyordu. Şimdi Süleyman Demirel'in Çankaya'ya çıkmasına kesin gözüyle bakılıyor.
+
+Bir ölüm, bütün partilerin satranç tahtasını devirdi.
+% Demirel 16 Mayıs 1993'te cumhurbaşkanı seçildi. 24 Mayıs'ta Bingöl yolunda 33 silahsız asker öldürüldü ve ateşkes çöktü.
+
+## sivas | 1993-7 | Sivas'ta oteli yaktılar | Sivas Katliamı | https://bianet.org/haber/2-temmuz-1993-te-ne-oldu-297000
+2 Temmuz. Pir Sultan Abdal Şenlikleri için Sivas'a gelen yazarlar, ozanlar ve gençler Madımak Oteli'nde kuşatıldı. Kalabalık saatlerce bağırdı, takviye gelmedi, otel ateşe verildi. Şenlik için gelen 33 insan ve iki otel çalışanı öldü.
+
+Ülke, canlı yayında izlenmiş bir katliamın sabahına uyandı.
+% Şenlikçilerden 33 kişi, iki otel çalışanı ve saldırgan gruptan iki kişi öldü. Kamu görevlileri yargılanmadı.
+
+## dep | 1994-3 | Meclis kapısında gözaltı | DEP'lilerin dokunulmazlığı | https://en.wikipedia.org/wiki/Democracy_Party_(Turkey)
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+% Dokunulmazlıklar kaldırıldı. Parti 16 Haziran'da kapatıldı, dört milletvekili Aralık 1994'te 15'er yıl hapis cezası aldı.
+
+## kriz | 1994-4 | 5 Nisan: Zam yağmuru | 1994 ekonomik krizi | https://dergipark.org.tr/en/download/article-file/289265
+Dolar birkaç ayda ikiye katlandı, bankalar batıyor, gecelik faiz akıl almaz yerlere çıktı. Hükümet 5 Nisan'da paketi açıkladı: KİT ürünlerine ağır zamlar, ücretlere fren, kapatılacak fabrikalar.
+
+Pazarda file boş dönüyor.
+% Tüketici enflasyonu yılı yüzde 106 ile kapattı, ekonomi yüzde 6,1 küçüldü.
+
+## gazi | 1995-3 | Gazi Mahallesi yanıyor | Gazi Mahallesi olayları | https://en.wikipedia.org/wiki/1995_in_Turkey
+12 Mart gecesi İstanbul'da Alevilerin gittiği kahveler tarandı. Mahalleli sokağa çıktı, polis ateş açtı. Olaylar Ümraniye'ye sıçradı. Sivas'ın üzerinden iki yıl bile geçmedi.
+% Olaylarda 20'den fazla insan öldü. Yargılanan polislerin çok azı ceza aldı.
+
+## gumruk | 1995-12 | Avrupa kapısı aralandı: Gümrük Birliği | Gümrük Birliği | https://en.wikipedia.org/wiki/1995_in_Turkey
+13 Aralık'ta Avrupa Parlamentosu, Türkiye ile gümrük birliğine onay verdi. Sanayici umutlu, küçük üretici tedirgin. Hükümet bunu "Avrupa'ya giriyoruz" diye satıyor, seçime on gün var.
+% Gümrük Birliği 1 Ocak 1996'da başladı. Tam üyelik adaylığı 1999'da, müzakereler 2005'te geldi.
+
+## kardak | 1996-1 | Kardak'ta iki bayrak | Kardak krizi | https://en.wikipedia.org/wiki/1996_in_Turkey
+Ege'de üzerinde keçiden başka canlı yaşamayan iki kaya parçası, Türkiye ile Yunanistan'ı savaşın eşiğine getirdi. Televizyonlar canlı yayında, komandolar botlarda. Washington bütün gece telefonda.
+% Kriz 31 Ocak sabahı ABD'nin araya girmesiyle, iki tarafın çekilmesiyle bitti.
+
+## susurluk | 1996-11 | Bir Mercedes, bir kamyon ve devletin sırrı | Susurluk kazası | https://bianet.org/haber/faksla-yayilan-cagri-surekli-aydinlik-icin-bir-dakika-karanlik-160561
+3 Kasım, Balıkesir Susurluk. Kaza yapan arabadan bir emniyet müdürü, aranan bir ülkücü tetikçi ve iktidar partisinden bir milletvekili çıktı. Bagajda silahlar ve susturucular vardı.
+
+Yurttaşlar her gece saat dokuzda bir dakikalığına ışıklarını söndürmeye hazırlanıyor.
+% "Sürekli aydınlık için bir dakika karanlık" eylemi 1 Şubat 1997'de başladı ve milyonlara yayıldı.
+
+## subat28 | 1997-2 | MGK dokuz saat sürdü | 28 Şubat kararları | https://en.wikipedia.org/wiki/1997_Turkish_military_memorandum
+? T.icinde(Q,'rp')
+Şubat başında Sincan'dan tanklar geçti. 28 Şubat'ta toplanan Millî Güvenlik Kurulu hükümetin önüne uzun bir liste koydu: sekiz yıllık kesintisiz eğitim, Kuran kurslarına denetim, tarikatlara yasak, kıyafet kurallarının uygulanması.
+
+Kimse darbe demiyor. Herkes darbeyi konuşuyor.
+% Erbakan kararları 13 Mart'ta imzaladı, 18 Haziran'da istifa etti. Süreç sonradan "postmodern darbe" diye anıldı.
+
+## laiklik97 | 1997-2 | Ordu brifing veriyor | Ordu ve siyaset | https://en.wikipedia.org/wiki/1997_Turkish_military_memorandum
+? !T.icinde(Q,'rp')
+Refah Partisi bu zaman çizgisinde hükümette değil, ama belediyelerde güçlü. Genelkurmay gazetecilere ve yargıçlara "irtica" brifingleri vermeye hazırlanıyor. Sivil siyasetin buna ne diyeceği merak ediliyor.
+% Alternatif tarih: Gerçekte Şubat 1997'de Refahyol iktidardaydı ve 28 Şubat kararları hükümete dayatıldı.
+
+## egitim8 | 1997-8 | Sekiz yıllık eğitim Meclis'te | Sekiz yıllık kesintisiz eğitim | https://en.wikipedia.org/wiki/1997_in_Turkey
+Zorunlu eğitimi beş yıldan sekiz yıla çıkaran tasarı oylanıyor. İmam hatiplerin orta kısmı kapanacak. Bir yanda daha uzun okuyacak kız çocukları, öbür yanda cuma çıkışı protestoları var.
+% Yasa 16 Ağustos 1997'de kabul edildi.
+
+## rpkapat | 1998-1 | Refah Partisi kapatıldı | Refah Partisi'nin kapatılması | https://en.wikipedia.org/wiki/Welfare_Party
+Anayasa Mahkemesi, Meclis'in en büyük partisini laikliğe aykırı eylemlerin odağı saydı ve kapattı. Necmettin Erbakan'a beş yıl siyaset yasağı geldi. Milletvekilleri çoktan kurulmuş olan Fazilet Partisi'ne geçiyor.
+% Karar 16 Ocak 1998'de açıklandı. Fazilet Partisi de 2001'de kapatıldı.
+
+## turkbank | 1998-11 | Türkbank kasetleri hükümeti sallıyor | Türkbank skandalı | https://en.wikipedia.org/wiki/55th_government_of_Turkey
+Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi. Seçim tarihi konuşuluyor: 18 Nisan 1999.
+% Yılmaz hükümeti 25 Kasım 1998'de gensoruyla düştü. Ecevit ocakta azınlık hükümeti kurdu ve ülkeyi seçime götürdü.
+
+## ocalan | 1999-2 | Öcalan yakalandı | Öcalan'ın yakalanması | https://en.wikipedia.org/wiki/1999_in_Turkey
+PKK lideri Abdullah Öcalan Kenya'da yakalanıp uçakla Türkiye'ye getirildi. Haber sabaha karşı televizyondan verildi. Meydanlarda bayraklar, cezaevlerinde ve Avrupa'da protestolar var. Seçime iki ay kaldı.
+% Yakalanma 15-16 Şubat 1999'daydı. Milliyetçi dalga nisan seçiminde DSP ve MHP'yi ilk iki sıraya taşıdı.

@@ -1,0 +1,243 @@
+title: Oyun
+new-page: true
+go-to: acilis
+
+@acilis
+title: Açılış
+new-page: true
+
+= [+ acilis_ad +]
+
+[+ acilis_1 +]
+
+[+ acilis_2 +]
+
+[+ acilis_3 +]
+
+- @tur: Göreve başla
+
+@tur
+title: Devam
+new-page: true
+on-arrival: {! Q.siradaki = 'oyun.gundem'; var s = T.sonraki(Q); Q.siradaki = s.indexOf('.') < 0 ? 'oyun.' + s : s; T.adlar(Q); !}
+go-to-ref: siradaki
+
+@gundem
+title: Gündeme dön
+new-page: true
+
+= Bu iki ayda ne yapacaksınız?
+
+- #kart
+- @kulis
+- @ilerle
+
+@ilerle
+title: Bu turu pas geç
+subtitle: Güç topla: Kasa ve örgüt biraz toparlanır
+on-arrival: {! T.e(Q, 'kasa+0.6 org+1', 1); T.log(Q, 'Tur pas geçildi', 0); !}
+go-to: sonraki_tur
+
+@sonraki_tur
+title: İki ay sonra
+on-arrival: {! T.ilerle(Q); !}
+go-to: tur
+
+@kulis
+title: Kulis
+subtitle: Turu harcamadan bir hamle
+new-page: true
+view-if: kulis <= 0
+
+= Kapalı kapılar ardında
+
+Telefon elinizde. Birkaç turda bir yapabileceğiniz, turu harcamayan bir hamle.
+
+- #kulis
+- @gundem: Vazgeç
+
+@secim
+title: Seçim
+new-page: true
+on-arrival: {! var t = Q.olayId; T.secim(Q, t === 'secim94' ? 'yerel' : 'genel'); T.adlar(Q); Q.secimTur = t; T.log(Q, (t === 'secim94' ? 'Yerel seçim: ' : 'Genel seçim: ') + 'yüzde ' + T.say(Q.sonOy) + ', ' + Q.son.benimSira + '. sıra', 0); if (t === 'secim91') Q.f.dg_1991 = 1; if (t === 'secim95') Q.f.dg_1996a = 1; !}
+
+= Sandıklar açıldı
+
+- @secim_dugum
+- @secim_sonra
+- @bitis
+
+@secim_sonra
+title: Belediyeleri devral, devam et
+view-if: secimTur = "secim94"
+go-to: tur
+
+@secim_dugum
+title: Hükümet pazarlığına otur
+view-if: secimTur = "secim91" or secimTur = "secim95"
+on-arrival: {! T.dugum(Q, Q.secimTur === 'secim91' ? '1991' : '1996a'); Q.dgNeden = 'Hiçbir parti tek başına çoğunlukta değil. Cumhurbaşkanı görevi vermek için bekliyor, telefonlar çalıyor.'; if (Q.koTek) Q.dgNeden = 'Meclis çoğunluğu sizde. İsterseniz kimseyle pazarlık etmeden hükümet kurabilirsiniz.'; if (!Q.mv[Q.p]) Q.dgNeden = 'Meclis\'te grubunuz yok. Hükümet pazarlığını televizyondan izleyeceksiniz.'; !}
+go-to: dugum
+
+@dugum
+title: Hükümet pazarlığı
+new-page: true
+
+= Hükümeti kim kuracak?
+
+[+ dgNeden +]
+
+- @ko1
+- @ko2
+- @ko3
+- @ko4
+- @muhalefet
+
+@ko1
+title: [+ ko1 +]
+subtitle: [+ ko1alt +]
+view-if: koN >= 1
+choose-if: ko1ok = 1
+unavailable-subtitle: Bu ortaklık için aranızdaki güven yetersiz
+on-arrival: {! T.koSec(Q, 0); !}
+go-to: kuruldu
+
+@ko2
+title: [+ ko2 +]
+subtitle: [+ ko2alt +]
+view-if: koN >= 2
+choose-if: ko2ok = 1
+unavailable-subtitle: Bu ortaklık için aranızdaki güven yetersiz
+on-arrival: {! T.koSec(Q, 1); !}
+go-to: kuruldu
+
+@ko3
+title: [+ ko3 +]
+subtitle: [+ ko3alt +]
+view-if: koN >= 3
+choose-if: ko3ok = 1
+unavailable-subtitle: Bu ortaklık için aranızdaki güven yetersiz
+on-arrival: {! T.koSec(Q, 2); !}
+go-to: kuruldu
+
+@ko4
+title: [+ ko4 +]
+subtitle: [+ ko4alt +]
+view-if: koN >= 4
+choose-if: ko4ok = 1
+unavailable-subtitle: Bu ortaklık için aranızdaki güven yetersiz
+on-arrival: {! T.koSec(Q, 3); !}
+go-to: kuruldu
+
+@muhalefet
+title: Muhalefette kal
+subtitle: Başkaları kursun, siz büyüyün
+on-arrival: {! T.muhalefet(Q); T.e(Q, 'birlik+2 itibar+1'); !}
+go-to: disarida
+
+@kuruldu
+title: Hükümet kuruldu
+new-page: true
+
+= Yeni hükümet Çankaya'dan onay aldı
+
+[+ sonuc +]
+
+Pazarlığın son sorusu: Hangi bakanlıklar sizin için vazgeçilmez?
+
+- @bk1
+- @bk2
+- @bk3
+- @bk4
+
+@bk1
+title: İçişleri ve Adalet
+subtitle: Karakollar, mahkemeler, af
+on-arrival: {! T.karar(Q, '', 'İçişleri ve Adalet bakanlıkları alındı', 'dem+6 ordu+3 kurt+1 kent+1 ortak-4', 0); !}
+go-to: bk_son
+
+@bk2
+title: Maliye ve Ekonomi
+subtitle: Bütçe sizin, fatura da
+on-arrival: {! T.karar(Q, '', 'Maliye ve ekonomi alındı', 'enf-7 buy+.4 esnaf+1 kent+2 isci-1', 0); !}
+go-to: bk_son
+
+@bk3
+title: Çalışma, Sağlık ve Eğitim
+subtitle: Seçmenin her gün gördüğü kapılar
+on-arrival: {! T.karar(Q, '', 'Çalışma, Sağlık ve Eğitim alındı', 'emek+6 isci+2 memur+3 gece+2 enf+2', 0); !}
+go-to: bk_son
+
+@bk4
+title: Tarım ve Bayındırlık
+subtitle: Köy yolu, baraj, taban fiyat
+on-arrival: {! T.karar(Q, '', 'Tarım ve Bayındırlık alındı', 'kir+4 esnaf+1 org+4 itibar-2 enf+2', 0); !}
+go-to: bk_son
+
+@bk_son
+title: Tamam
+new-page: true
+
+= Anahtarlar teslim edildi
+
+Makam odalarında eski takvimler duruyor. Müsteşarlar kendilerini tanıtıyor, telefonlar susmuyor. Hükümetin başında [+ hukpm +] var.
+
+- @tur: İşe koyul
+
+@disarida
+title: Muhalefet
+new-page: true
+
+= Muhalefet sıralarına
+
+[+ sonuc +]
+
+- @tur: Devam
+
+@son_kurultay
+title: Olağanüstü kurultay
+new-page: true
+on-arrival: {! T.bitis(Q, 'kurultay'); !}
+
+= [+ sonAd +]
+
+[+ sonMetin +]
+
+- @gunumuz: Peki bugün Türkiye nasıl bir yer?
+
+@son_darbe
+title: Darbe
+new-page: true
+on-arrival: {! T.bitis(Q, 'darbe'); !}
+
+= [+ sonAd +]
+
+[+ sonMetin +]
+
+- @gunumuz: Peki bugün Türkiye nasıl bir yer?
+
+@bitis
+title: On yılın sonucu
+view-if: secimTur = "secim99"
+new-page: true
+on-arrival: {! T.bitis(Q); !}
+
+= [+ sonAd +]
+
+[+ sonMetin +]
+
+- @gunumuz: Günümüz Türkiye'sine git
+
+@gunumuz
+title: Günümüz Türkiye
+new-page: true
+on-arrival: {! Q.bugun = T.gunumuz(Q); !}
+
+= Günümüz Türkiye
+
+- @yeniden: Yeni oyun
+
+@yeniden
+title: Yeni oyun
+new-page: true
+
+- @oyun.acilis: Başla

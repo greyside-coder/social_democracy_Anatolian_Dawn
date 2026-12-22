@@ -1,0 +1,399 @@
+// SHP / CHP hikâyesi
+// > başlık | açıklama | etkiler | koşul      >* = tarihte yapılan
+// kanatlar: k1 İnönücüler k2 Baykalcılar k3 Sol kanat k4 Kürt milletvekilleri k5 Belediyeciler
+
+## bahar
+Seçimi bu öfke size kazandırdı. Şimdi işçiler, oy verdikleri partinin nerede durduğuna bakıyor. Belediyelerinizde çalışanlar da zam istiyor.
+>* Eylemleri destekle, ama mesafeyi koru | Dayanışma ziyareti, Meclis'te önerge | isci+3 emek+3 k3+3
+Milletvekilleriniz fabrika kapılarında göründü, çay içti, fotoğraf verdi. İşçi bunu beğendi. Sendikacılar "alkış güzel, ama yasa ne olacak?" diye not aldı.
+> Kaldırıma in, işçiyle yürü | Parti bayrağıyla en önde | isci+6 emek+7 k3+9 k1-4 esnaf-2 org+3
+İl örgütleri kortejlere katıldı. Gazeteler "SHP sokakta" yazdı. Genç işçiler partiye üye oluyor, İnönü'nün çevresi ise tedirgin.
+> Önce kendi belediyelerinde örnek ol | Belediye işçisine hemen sözleşme | isci+4 kasa-2 k5-3 emek+4 itibar+5
+Belediyeleriniz masaya ilk oturan işveren oldu. Kasalar inledi ama "yapan parti" sözü ilk kez duyuldu.
+
+## paris | 1989-11 | Yedi vekile kapı gösterildi mi? | Paris Konferansı | https://en.wikipedia.org/wiki/Social_Democratic_Populist_Party_(Turkey)
+Yedi milletvekiliniz, partinin uyarısına rağmen Paris'te toplanan Kürt konferansına katıldı. Sağ basın "bölücüler Meclis'te" diyor. Baykal'ın ekibi disiplin istiyor, sol kanat bunun bir utanç olacağını söylüyor.
+
+Masanızda ihraç dosyası duruyor.
+% 16 Kasım 1989'da yedi milletvekili ihraç edildi. Tepki istifaları geldi ve HEP bu kopuştan doğdu.
+>* İhraç et | Disiplin her şeyden önce gelir | k2+9 k4-26 k3-12 kurt-7 birlik-5 baris-4 ~hep-15 #ihrac
+Karar çıktı. Aynı akşam peş peşe istifalar geldi. Sağ basın iki gün övdü, üçüncü gün unuttu. Diyarbakır örgütünün telefonu artık açılmıyor.
+> Uyarı ver, partide tut | Orta yol, herkes biraz kızar | k2-6 k4+8 k3+4 kurt+2 memur-1 birlik+1 ~hep+10
+Kınama cezasıyla geçiştirdiniz. Kimse tam memnun olmadı ama kimse de gitmedi. HEP bu yüzden daha zayıf doğacak.
+> Sahip çık: "Konuşmak suç değildir" | Tarihe geçer, bedeli de olur | k4+22 k3+12 k2-16 kurt+8 kir-3 esnaf-3 memur-2 baris+8 dem+5 ordu+6 ~hep+22
+Grup kürsüsünden vekillerinizi savundunuz. Salon ayakta alkışladı, Anadolu'dan teşkilatlar istifa faksı çekti. İlk kez bir düzen partisi bu cümleyi kurdu.
+
+## cumhur89
+SHP ve DYP, Genel Kurul'a girmemeyi konuşuyor. Boş sıralar güçlü bir fotoğraf olur. Ama içeride olmayanın itirazı tutanağa geçmez.
+>* Oylamayı boykot et | DYP ile birlikte salonu terk et | ~dyp+8 oy+.5 dem+2 k2+3
+Sıralarınız boş kaldı. Özal yarısı boş bir salondan Çankaya'ya çıktı. Demirel ile aranızdaki buz biraz çözüldü.
+> Sine-i millete dön, erken seçim zorla | Bütün vekiller istifa etsin | itibar+7 k1-10 k2-6 birlik-6 oy+2 kasa-1 dem+4 ordu+3 #sine
+İstifa dilekçelerini topladınız. Grubun üçte biri imzalamadı ve plan yarım kaldı. Yine de sokak ilk kez sizin ciddi olduğunuzu düşündü.
+> Kendi adayınla yarış | Saygın bir hukukçu öner | itibar+4 memur+2 kent+2 ~dyp-6 dem+3
+Adayınız kazanamadı ama kürsüden okuduğu metin gazetelerde tam sayfa çıktı. DYP bunu bozgunculuk saydı.
+
+## rapor90 | 1990-7 | SHP'nin Kürt raporu masada | Doğu ve Güneydoğu Raporu | https://medyascope.tv/2025/08/28/guvenlikci-tedbirler-yerine-demokrasi-ve-tavizsiz-esit-yurttaslik-iste-shpnin-1989-kurt-raporu/
+Baykal'ın başkanlığındaki komisyon işini bitirdi. Taslak, ana dil yasağının kalkmasını, olağanüstü hal valiliğinin ve koruculuğun bitmesini, bölgeye yatırım yapılmasını istiyor. Bir devlet partisinin çocukları için cesur cümleler bunlar.
+% Rapor 15 Temmuz 1990'da yayımlandı. Yıllarca "zamanının ilerisinde" diye anıldı, iktidarda ise uygulanmadı.
+>* Raporu olduğu gibi yayımla | Partinin imzasıyla, kapaktan | kurt+5 baris+8 dem+4 k4+10 k3+7 kir-1 ordu+4 #rapor ~hep+8
+Rapor kitap olarak basıldı. Lehte ve aleyhte her köşe yazarı aynı hafta sizi yazdı. Bölgede fotokopiyle çoğaltılıyor.
+> Yumuşat: "Bölgesel kalkınma raporu" | Dil bölümü dipnota insin | kurt+1 k2+5 k4-6 k3-4 baris+2
+Rapor çıktı, kimse kızmadı, kimse okumadı.
+> Raporu taahhüde çevir | "İktidara gelirsek yüz günde" | kurt+8 baris+12 dem+6 k4+16 k3+9 k1-4 kir-3 esnaf-2 ordu+7 #rapor #taahhut ~hep+14
+Altına tarih attınız. Yarın hükümete girerseniz bu sayfayı önünüze koyacaklar.
+
+## kurultay90 | 1990-9 | İnönü ile Baykal kurultayda karşı karşıya | Eylül 1990 kurultayı | https://en.wikipedia.org/wiki/Deniz_Baykal
+Ara seçimde beklenen oy gelmedi, genel sekreterlik el değiştirdi, Baykal aday oldu. Delege otobüsleri otellerin önünde. Herkesin cebinde iki liste var.
+% İnönü 1990, 1991 ve 1992 kurultaylarında Baykal'a karşı kazandı. Yarış partiyi yıprattı ve 1992'de kopuşla bitti.
+>* İnönü'nün arkasında dur, Baykal'ı yen | Kazanırsın, yara kalır | k1+12 k2-18 birlik-6 k3+4
+İnönü kazandı. Kaybedenler salonu alkışlamadan terk etti. Bu otobüsler bir gün başka bir partinin önünde duracak.
+> Baykal'la listeyi paylaş | Parti Meclisi'nin yarısı onların | k2+18 k1-7 k3-5 birlik+8 #baykal_ici
+Liste gece üçte bağlandı. Kimse kazanmadı, parti bölünmedi. Baykal genel sekreterliğe geri döndü.
+> Bayrağı Baykal'a devret | Genç lider, yeni dil | k2+26 k1-20 k3-8 kurt-4 kent+2 kir+2 birlik-3 #baykal_ici @lider:Deniz_Baykal
+İnönü kürsüden inerken salon ayaktaydı. Baykal daha sert, daha hızlı, daha hesaplı. Parti bir sabahta değişti.
+
+## korfez
+Özal "bir koyup üç alacağız" havasında. Anketlerde halk savaş istemiyor. Asker de istemiyor gibi, ama bunu yüksek sesle söylemek ayrı iş.
+>* Savaşa hayır de, Meclis'te diren | Yetki tezkeresine karşı oy | oy+1 memur+2 isci+1 dem+3 ordu-2 k3+5
+"Türk askeri Özal'ın macerası için ölmeyecek" afişleri asıldı. Meydanlar doldu, ANAP içinde bile fısıltı başladı.
+> Barış mitingleriyle sokağa çık | Kadınlar, sendikalar, öğrenciler | kent+3 alevi+2 gece+2 emek+2 org+4 kasa-1 k3+8 ordu+2
+Üç büyük şehirde beyaz güvercinler uçtu. Ecevit güvercinin kime ait olduğunu hatırlatan bir demeç verdi.
+> Hükümete şartlı destek ver | Devlet ciddiyeti göster | ~anap+12 kir+1 k3-9 isci-2 itibar-2 ab+3
+Sorumluluk aldınız. Gazete patronları "olgun muhalefet" yazdı, kendi tabanınız ne yaptığınızı anlamadı.
+
+## zonguldak
+Yolun kenarında SHP'li belediyelerin kazanları kaynıyor. Şemsi Denizer sizden hem çorba hem söz istiyor.
+>* Vekillerle yürüyüşe katıl | Barikata kadar | isci+5 emek+6 k3+7 oy+.5
+Milletvekilleriniz karda işçilerle yürüdü. Mengen'de barikatın önünde durdunuz. O fotoğraf seçime kadar duvarlarda kalacak.
+> Arabulucu ol | Hükümetle sendika arasında mekik doku | isci+2 itibar+5 ~anap+6 emek+4 ordu-2
+Kapalı kapılar ardında çalıştınız. Sözleşmeye bir madde de sizin sayenizde girdi. Meydanda adınız az geçti.
+> Genel grev çağrısı yap | Bütün ülke dursun | isci+7 emek+9 k3+12 k1-9 esnaf-5 ordu+8 dem-1 buy-.5
+3 Ocak'ta ülke bir günlüğüne durdu, siz bunu haftaya uzatmak istediniz. Sendikalar ikiye bölündü, sermaye çevreleri alarma geçti.
+
+## tmk
+Kırk yıldır kalkmasını istediğiniz maddeler kalkıyor. Karşılığında önünüze konan kanunun sekizinci maddesi ise herkesi suçlu yapabilecek kadar geniş.
+>* Paketi eleştir, Anayasa Mahkemesi'ne git | Hem sevin hem itiraz et | dem+4 memur+1 kurt+2 k3+4
+Hukukçularınız kalın bir dilekçe yazdı. Birkaç madde iptal edildi, sekizinci madde kaldı.
+> Bütün paketi reddet | Yarım özgürlük olmaz | dem+3 kurt+3 k3+8 kent-1 itibar-1
+Sıralara vurarak protesto ettiniz. Eski mahkûmlar "ama biz çıkıyoruz" dedi. Haklı olmak bazen yalnız kalmaktır.
+> Pakete evet de | Kazanım kazanımdır | ~anap+8 dem+1 kent+2 k3-8 k4-9 kurt-3 ordu-3
+Oy verdiniz. Yıllar sonra bir gazeteci o oturumun tutanağını bulup size soracak.
+
+## ittifak91 | 1991-8 | HEP kapıda: Aynı listeden mi? | HEP ile seçim ittifakı | https://en.wikipedia.org/wiki/People%27s_Labour_Party_(Turkey)
+Seçim 20 Ekim'de. HEP'in tek başına seçime girme şansı yok, adaylarını sizin listenizden göstermek istiyor. Güneydoğu'da büyük oy, Batı'da büyük risk demek.
+% İttifak yapıldı, HEP'liler SHP listesinden Meclis'e girdi. Yemin törenindeki Kürtçe cümle yüzünden SHP Batı'da ağır eleştiri aldı.
+>* İttifakı kabul et | Ortak liste, ortak risk | kurt+7 kir-3 esnaf-3 memur-2 k4+12 k2-6 baris+7 ~hep+18 #hep_ittifak
+İmzalar atıldı. Diyarbakır'da miting alanı taştı. Aynı akşam Ege'den üç il başkanı aradı, üçü de aynı soruyu sordu.
+> Hayır, herkes kendi yoluna | Batı'yı koru | kurt-8 kir+1 esnaf+1 k2+7 k4-16 baris-5 ~hep-20
+Kapıyı nazikçe kapattınız. HEP bağımsızlarla şansını deneyecek. Bölgede il binalarınızın tabelaları indiriliyor.
+> Programla ittifak yap, kamuya açık protokol imzala | "Ortak vatan, eşit yurttaş" | kurt+6 kir-1 esnaf-2 kent+2 k4+9 itibar+4 dem+4 baris+9 kasa-1 ~hep+14 #hep_ittifak #protokol | Q.f.rapor
+Raporunuzu protokole eklediniz. Şiddeti dışlayan, eşitliği tanıyan iki sayfa. Saldıracak olanlar önce okumak zorunda kaldı.
+
+## solittifak91 | 1991-9 | Ecevit'e son bir telefon | Solda birlik arayışı | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Sol oylar bölünürse çevre barajları hepinizi ezecek. DSP yüzde 10'un etrafında dolaşıyor. İnönü'nün masasında bir numara yazılı: Oran, Ankara.
+% Birlik kurulamadı. SHP 88, DSP yalnızca 7 milletvekili çıkardı.
+>* Çağrı yap, ısrar etme | Kamuoyu görsün yeter | itibar+2 ~dsp+3
+Çağrınız basında çıktı. Ecevit'in yanıtı tek cümleydi. Kampanya kaldığı yerden sürdü.
+> Seçim listesinde 60 sıra öner | Büyük taviz | ~dsp+14 k2-9 k1-5 k5-4 itibar+5 birlik-4 !dsp-3 isci+2
+Ecevit kabul etmedi ama öneri DSP tabanında yankılandı. "Birliği isteyen kim?" sorusunun yanıtı artık belli.
+> DSP'ye yüklen: "Bölen kaybeder" | Oylarını al | !dsp-4 isci+3 ~dsp-16 itibar-2
+Afişlerde güvercinin gölgesi yerde bir ANAP arısına dönüşüyordu. Etkili oldu. Ecevit bunu unutmayacak.
+
+## kampanya91 | 1991-10 | Sandığa üç hafta: Ne söyleyeceksiniz? | 1991 seçim kampanyası | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Reklamcılar bir limon sıkacağı fikriyle geldi. İl başkanları bayrak istiyor. Kasada ise ancak bir büyük kampanyaya yetecek para var.
+% SHP yüzde 20,8 ile üçüncü oldu. 1989'daki birinciliğin ardından bu sonuç yenilgi sayıldı.
+>* "Limon gibi sıkıldınız" | Zam ve geçim | isci+3 memur+2 gece+2 kasa-2
+Televizyonda suyu çıkmış bir limon döndü durdu. Herkes güldü, herkes hatırladı. Kaçı oy verecek, onu sandık söyleyecek.
+> "Karakollar şeffaf olacak" | Demokrasi ve insan hakları | kent+4 kurt+3 alevi+3 dem+3 memur+1 kasa-2
+12 Eylül'ün çocukları mitinglerde en öndeydi. Kürsüden verilen her söz bir tapu gibi alkışlandı.
+> "Çalışan belediye, çalışan hükümet" | Belediyelerini göster | gece+4 esnaf+3 k5+10 itibar+3 kasa-2
+Su akan musluklar, yeni otobüsler, halk ekmek kuyrukları. İdeoloji az, kanıt çoktu.
+
+## seffaf | 1991-12 | Karakolun camı ne zaman takılacak? | İktidarın ilk yılı | https://en.wikipedia.org/wiki/49th_government_of_Turkey
+? T.icinde(Q)
+İktidardasınız. İşkence haberleri sürüyor, İçişleri Bakanlığı ortağınızda. Sözünü verdiğiniz yargı reformu DYP grubunda bekletiliyor. Seçmen soruyor: Siz orada ne yapıyorsunuz?
+% Gözaltı sürelerini kısaltan yasa Kasım 1992'de ancak yumuşatılarak ve bölgeyi dışarıda bırakarak çıktı.
+>* Yumuşatılmış yasaya razı ol | Hiç yoktan iyidir | dem+4 ortak+3 kurt-3 k3-5 itibar-2 k4-6
+Avukatlar gözaltına daha erken girebilecek, ama olağanüstü hal bölgesinde değil. Haritada bir çizgi çizdiniz.
+> Hükümeti bozmakla tehdit et | Ya tam yasa ya istifa | dem+8 ortak-20 itibar+6 k3+9 kent+3 ~dyp-10 ordu+3
+Demirel bir gece düşündü ve kabul etti. Yasa çıktı. Koridorda sizinle selamlaşan DYP'li sayısı yarıya indi.
+> Önce ekonomi: Memura sendika | Başka cepheden ilerle | memur+4 emek+7 isci+2 dem+1 enf+2 ortak-4
+Uluslararası sözleşmeler Meclis'ten geçti. Memurlar sendikalarını kurdu, karakollar aynı kaldı.
+
+## nevruz92
+{T.icinde(Q)} HEP kökenli vekilleriniz istifa dilekçeleriyle geldi. "Bu hükümetin içinde ölülerimize ağlayamayız" diyorlar.
+{!T.icinde(Q)} Muhalefettesiniz. Bölgeden gelen vekilleriniz partinin yalnızca kınama yayımlamasını yeterli bulmuyor.
+>* Hükümette kal, taziye yayımla | İstifaları kabul et | k4-24 kurt-8 ortak+2 birlik-4 baris-9 ~hep-18 | T.icinde(Q)
+On beşe yakın milletvekiliniz ayrıldı. Bakanlarınız yerinde. Raporunuz kütüphanede.
+> Bölgeye git, hesap sor | Heyet başkanı genel başkan | kurt+4 dem+4 k4+9 k3+6 ortak-9 ordu+7 kir-2 baris+3 itibar+3
+Cizre'de yıkılmış bir duvarın önünde durdunuz ve not tuttunuz. Raporunuz Ankara'da okunurken bazıları salondan çıktı.
+> Hükümetten çekil | Kan varken koltuk olmaz | kurt+7 alevi+2 k4+16 k3+12 k1-10 k5-8 dem+3 itibar+5 kasa-1 @istifa | T.icinde(Q)
+Dört ay sürdü. Ankara'nın yarısı sizi romantik, öbür yarısı sorumsuz buldu. Diyarbakır'da ise esnaf sizin için kepenk açtı.
+
+> Araştırma önergesi ver | Meclis'te hesap sor | kurt+1 dem+2 k4-4 k3+2 | !T.icinde(Q)
+Önerge gündeme alınmadı. Vekilleriniz bir süre daha sabretmeye karar verdi.
+
+## chpacilis
+? !Q.f.baykal_ici
+Tabela davası ortada. Yasal olarak CHP adını almak için kapatılan partinin son delegeleri toplanacak. Baykal'ın listesi hazır, sizin yalnızca iyi niyetiniz var.
+>* CHP açılsın, biz SHP kalalım | Aile kavgasını büyütme | #chp_acik birlik-7 k2-20 alevi-2 memur-3 oy-1.5 ~chp-5
+Kurultay salonunda altı ok yükseldi. On sekiz milletvekiliniz karşı sıraya geçti. Aynı marş, iki ayrı hoparlörden çalıyor.
+> Kurultaya katıl, SHP'yi CHP'ye taşı | Birleşme bugün olsun | #erken @birles @lider:Erdal_İnönü memur+4 alevi+3 kent+2 k1-14 k3-6 k2+18 birlik-8 itibar+4 kasa-1 #erken_birlesme
+İnönü babasının partisinin kapısından yıllar sonra içeri girdi. Tek tabela, tek kurultay. Genel başkanlık kavgasını ise bir sonraki güne bıraktınız.
+> Baykal'a genel başkan yardımcılığı ve adayların üçte biri | Pahalı barış | k2+20 k1-9 k5-6 birlik+6 itibar-2 #baykal_ici | !Q.f.sine
+Kapalı kapılar ardında tarihî bir el sıkışma oldu. CHP tabelası bir müzeye gitti. Baykal her sabah odanızın önünden geçiyor.
+
+## mumcu
+{T.icinde(Q)} Hükümettesiniz ve cinayetin aydınlatılacağına "namus sözü" verildi. Cenazede atılan slogan doğrudan bu söze.
+{!T.icinde(Q)} Mumcu sizin tabanınızın her sabah okuduğu adamdı. Cenazede herkes size bakıyor.
+>* Yürüyüşe katıl, soruşturmayı takip et | Söz ver | memur+3 kent+3 alevi+3 dem+1 kutup+3
+Ön sıradaydınız. Aylar geçti, dosya kalınlaştı, fail çıkmadı. Verilen söz her 24 Ocak'ta hatırlatılacak.
+> Meclis araştırması için iktidarı zorla | Devletin içine bak | dem+6 itibar+6 ortak-9 ordu+6 kent+3 memur+2 #derin
+Komisyon kuruldu. Bazı kapılar açılmadı, açılmayan kapıların adresleri tutanağa geçti. Üç yıl sonra bu tutanak çok aranacak.
+> Laik cephe çağrısı yap | Refah'a karşı saf tut | memur+5 kent+4 alevi+4 kutup+9 gece-4 kurt-2 ~rp-10
+Meydan bir partiye dönüştü. Karşı mahallede de başka bir meydan aynı hızla doluyor.
+
+## ozalolum
+Demirel sizden Çankaya için oy istiyor. Karşılığında ne isteyebileceğinizi düşünmek için bir haftanız var.
+>* Demirel'e oy ver | Koalisyon sürsün | ~dyp+10 ortak+8 k1+3
+Demirel seçildi. DYP artık başsız, siz de alışık olduğunuz ortaktan yoksunsunuz.
+> Oyun karşılığı demokrasi paketi iste | Yazılı söz al | dem+6 ortak-3 itibar+3 k3+6 kurt+2 baris+4
+İmzalı bir protokolünüz oldu. Demirel onu dosyasına koydu. Dosya Çankaya'ya taşınırken biraz hafifledi.
+> Ateşkes için konuş | "Bu fırsat kaçmasın" | baris+14 kurt+6 kir-3 ordu+8 k4+12 k2-5 ~dyp-6 dem+2
+Cenaze ile barışı aynı cümlede andınız. Bir hafta sonra Bingöl yolunda 33 er öldürüldü. O cümle uzun süre üstünüze yapıştı, bölgede ise unutulmadı.
+
+## ciller | 1993-6 | Yeni ortağınız: Tansu Çiller | Çiller başbakan | https://en.wikipedia.org/wiki/1993_in_Turkey
+? T.icinde(Q)
+DYP'nin yeni genel başkanı bir ekonomi profesörü. Hızlı konuşuyor, özelleştirme diyor, güvenlikte askere alan açıyor. İnönü ise siyasetten çekileceğini açıkladı. Koalisyon protokolü yeniden imzalanacak.
+% İnönü 6 Haziran 1993'te aday olmayacağını duyurdu. DYP-SHP hükümeti Çiller'in başbakanlığında sürdü.
+>* Devam: Protokolü imzala | İstikrar önce gelir | ortak+6 k1+4 isci-2 k3-6 itibar-2
+Fotoğrafta herkes gülüyor. Metindeki "özelleştirme" kelimesini sendikalar daha o akşam buldu.
+> Çalışma, Adalet ve Kültür'de kırmızı çizgi | Metne işçi güvencesi koydur | ortak-3 isci+2 emek+6 dem+3 k3+5 itibar+2
+Üç madde eklettiniz. Çiller imzalarken "hukukçular bakar" dedi. Baktılar.
+> Ayrıl, muhalefette yenilen | Yeni lider, temiz sayfa | itibar+7 isci+3 k3+9 k5-9 k1-6 kasa-1 @istifa
+Bakanlık arabaları geri verildi. Yeni genel başkan muhalefet kürsüsünden konuşacak. Kriz geldiğinde orada olmamak büyük şans olabilir.
+
+## sivas
+{T.icinde(Q)} Başbakan yardımcısı sizin genel başkanınız. Kuşatma sürerken telefonla konuşan, "güvenlik güçleri orada" yanıtı alan odur. Alevi köylerinden gelenler Genel Merkez'in önünde sessizce bekliyor.
+{!T.icinde(Q)} Hükümette değilsiniz. Alevi köylerinden gelenler yine de sizin Genel Merkez'inizin önünde bekliyor, çünkü başka gidecek kapıları yok.
+>* Hükümette kal, soruşturma sözü ver | "Devleti terk edemeyiz" | alevi-10 kent-3 memur-2 itibar-9 k3-12 birlik-6 dem-2 kutup+5 | T.icinde(Q)
+Cenazelerde başınızı öne eğdiniz. O gün verilen oylar bir daha tam geri gelmeyecek.
+> Sorumlular görevden alınmazsa çekilirim de | Vali, emniyet, bakan | alevi-1 itibar+3 ortak-14 dem+5 k3+4 kutup+3 ~dyp-10 | T.icinde(Q)
+Vali ve emniyet müdürü alındı, bakan haftalarca direndikten sonra gitti. Yetmedi. Ama birilerinin hesap verdiği ilk olay oldu.
+> O gece istifa et | Ölülerin yanında dur | alevi+9 kent+5 itibar+14 k3+16 k1-6 k5-6 dem+6 kutup+4 kasa-1 @istifa | T.icinde(Q)
+Sabaha karşı kısa bir metin okundu. Hükümet düştü. Siyasette "yapılamaz" denilen şeyi yaptınız ve herkes bunu yapmanın mümkün olduğunu gördü.
+> Bütün muhalefetle ortak komisyon iste | Gerçek ortaya çıksın | alevi+5 itibar+6 dem+5 k3+6 kutup+2 | !T.icinde(Q)
+Komisyonun raporu bütün partilerin imzasıyla çıktı. Bir utanç belgesiydi. Hiç değilse belgeydi.
+
+> Cenazeleri örgütle, meydanı sakin tut | Yas ve hesap | alevi+7 kent+3 org+3 k3+5 kutup+1 | !T.icinde(Q)
+Yüz binler sessizce yürüdü. Slogan atılmadı. Bu sessizlik günlerce konuşuldu.
+
+## iski | 1993-9 | Musluktan rüşvet aktı: İSKİ | İSKİ skandalı | https://indigodergisi.com/2017/04/iski-skandali-yildirim-cavli-kimdir/
+İstanbul'un su idaresinde şişirilmiş klor ihaleleri ortaya çıktı. Genel Müdür Ergun Göknel'in boşanırken ödediği para gazetelerin birinci sayfasında. "Rüşvet partiye aktı" manşeti atıldı.
+
+Susuz günleri unutmayan İstanbul, bunu da unutmayacak.
+% Skandal SHP'nin temiz belediyecilik imajını yıktı. 1994'te İstanbul ve Ankara Refah'a geçti.
+>* Yargıya bırak, sessiz kal | "Münferit bir olay" | itibar-14 gece-6 esnaf-3 kent-4 k5-4
+Sessizlik suçluluk gibi duyuldu. Her musluk açıldığında birisi aynı fıkrayı anlattı.
+> Kendi elinle temizle | Hesapları noterle açtır | itibar+3 gece-2 k5-15 kasa-3 birlik-3 kent+1 #temiz
+Bağımsız denetçiler partinin defterlerine girdi. İki yönetici ihraç edildi. Utandınız ama saklamadınız.
+> Sözen'i de değiştir, İstanbul'a yeni aday | Bütün kadroyu yenile | itibar-3 gece-1 k5-20 org-4 kent+1 #yeniaday
+Sözen "beni günah keçisi yaptınız" dedi. Yeni adayın altı ayı var.
+
+## lider93 | 1993-9 | İnönü'den sonra kim? | SHP'nin 1993 kurultayı | https://dergipark.org.tr/tr/download/article-file/2221210
+Kurultay salonunda veda var. Ankara Belediye Başkanı Murat Karayalçın metro tünelinden çıkıp kürsüye geldi. Aydın Güven Gürkan soldan aday. Bazıları hâlâ İnönü'ye "kal" diye bağırıyor.
+? !(Q.f.birlesti && T.an(Q) > 1995) && Q.lider !== 'Deniz Baykal'
+% 11-12 Eylül 1993 kurultayında Murat Karayalçın genel başkan seçildi ve başbakan yardımcısı oldu.
+>* Murat Karayalçın | Çalışan belediye başkanı | gece+2 kent+2 k5+14 k3-3 birlik+3 @lider:Murat_Karayalçın
+Metro maketinin yanında poz verdi. İnsanlar ona inşaat soruyor, o siyaset anlatıyor.
+> Aydın Güven Gürkan | Sola dönüş, sendikayla ittifak | isci+4 k3+18 k5-7 k1-5 emek+4 ortak-9 birlik-2 @lider:Aydın_Güven_Gürkan
+Parti ilk kurucularından birine döndü. Sendikalar sevindi, Çiller'in danışmanları takvime baktı.
+> İnönü'yü ikna et, kalsın | Bir dönem daha | itibar+4 k1+12 memur+1 gece-1 birlik+5 @lider:Erdal_İnönü #lider_kal
+İki gün direndi, sonra gülümseyip "peki" dedi. Fizikçi, siyasetin yerçekimine bir kez daha yenildi.
+
+## dep
+Oylama Çiller'in seçim hamlesi. Raporunuz raflarda duruyor, eski listelerinizden gelen vekiller şimdi sanık. Grubunuz serbest oy istiyor.
+>* Grubu serbest bırak | Kimse memnun olmaz | kurt-7 dem-6 k4-14 k3-7 baris-8 itibar-3 ~hep-14
+Oylar çıktı. Bazı vekilleriniz evet dedi. Kapıdaki polis kimseye rapor sormadı.
+> Hayır de, kürsüde sabaha kadar konuş | Meclis kendi üyesini vermez | kurt+7 dem+9 kent+2 kir-3 esnaf-3 k3+12 k4+16 ordu+6 baris+6 ortak-16 ~hep+20
+Kaybettiniz. Ama tutanakta adınız doğru sütunda. Yirmi yıl sonra o sütunu çok kişi okuyacak.
+> Oylamaya karşılık erken seçim iste | Pazarlık yap | itibar-5 k1-4 ortak-7 kurt-4 dem-2
+Pazarlık basına sızdı. İki taraf da sizi pazarlıkçı saydı.
+
+## kampanya94 | 1994-3 | Büyükşehirler elden gidiyor mu? | 1994 yerel seçimi | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
+İstanbul'da sol üç ayrı adayla sandığa gidiyor. Refah'ın genç il başkanı her gece başka bir gecekondu mahallesinde. Sizin afişler hâlâ matbaada.
+% SHP yüzde 13,5'e düştü. İstanbul'da üç sol adayın toplam oyu Refah'ın oyunu geçiyordu.
+>* Kendi adaylarınla gir | Partinin şerefi | k5+3 kasa-2 oy-.5
+Üç sol aday üç ayrı meydanda aynı cümleleri kurdu. Oylar da üçe bölündü.
+> Solda ortak aday için adayını çek | İstanbul ve Ankara'da tek isim | itibar+6 gece+3 kent+4 alevi+2 k5-12 ~chp+14 ~dsp+8 org+5 #ortak_aday
+Kendi adayınız ağladı, sonra ortak adayın kampanyasına başkan oldu. İlk kez üç partinin bayrağı aynı kamyonette.
+> Mahalleye in | Refah'ın yöntemiyle: Kapı kapı | gece+6 org+7 kasa-3 k3+3
+Üç bin gönüllü, otuz bin kapı. Birçok evde "on yıldır ilk kez biri geldi" dediler. Belki biraz geç, ama geldiniz.
+
+## kriz
+{T.icinde(Q)} Paketin altında sizin de imzanız isteniyor.
+Ücretler eriyecek, KİT'ler kapanacak. Sendikalar "bu imzayı atan işçinin yüzüne bakamaz" diyor.
+>* Paketi imzala | Batan gemiden atlanmaz | isci-9 memur-7 gece-5 emek-9 enf-5 ortak+5 k3-14 itibar-5 | T.icinde(Q)
+Kasım maaşıyla nisan ekmeği alınmıyor. Seçmen bunun hesabını önce sola soracak, çünkü sağdan zaten beklemiyordu.
+> Paketi değiştir: Servet vergisi ve ücret koruması | Sert pazarlık | isci-2 memur-2 kent-2 emek+2 enf+3 ortak-13 k3+3 itibar+4 | T.icinde(Q)
+Bir defalık net aktif vergisi sizin satırınız oldu. Zenginler köpürdü, dar gelirli yine de yoksullaştı, ama kimin direndiği görüldü.
+> Çekil | İşçinin faturasını imzalama | isci+7 memur+5 gece+3 itibar+8 k3+14 k5-5 k1-7 kasa-1 @istifa | T.icinde(Q)
+İstifa mektubu piyasayı bir gün daha düşürdü. Üçüncü gün fabrikalarda adınız tezahüratla anıldı.
+> Alternatif program açıkla | "Krizi çıkaran ödesin" | isci+5 memur+4 gece+3 emek+3 itibar+4 k3+6 | !T.icinde(Q)
+On iki maddelik programınız iktisat fakültelerinde tartışıldı. Pazarda ise ikinci madde tutuldu: "Önce faizciden al."
+
+> Miting: "Faturayı kabul etmiyoruz" | Meydanlara in | isci+3 gece+3 org+4 kasa-1 kutup+1 | !T.icinde(Q)
+Tencere sesleri nutukları bastırdı. Kürsüdeki değil, meydandaki konuştu.
+
+## birlesme | 1995-2 | İki tabela, tek çatı | SHP-CHP birleşmesi | https://en.wikipedia.org/wiki/1995_in_Turkey
+? Q.f.chp_acik && !Q.f.birlesti
+İki parti de barajın gölgesinde. Birleşme protokolü hazır. İnönü'nün önerisi sade: Adı CHP olsun, başında geçici olarak Hikmet Çetin bulunsun. Salonun iki kapısı var, delegeler hangisinden gireceğini tartışıyor.
+% 18 Şubat 1995'te SHP, CHP'ye katıldı. Hikmet Çetin genel başkan oldu, eylülde yerine Baykal seçildi.
+>* CHP adıyla birleş | Hikmet Çetin genel başkan | @birles birlik+4 k2+9 k1-3 memur+3 alevi+2 oy+.5 itibar+2
+Altı ok geri geldi. Kürsüde herkes ağladı. Kuliste herkes listede kaçıncı sırada olduğunu sordu.
+> Birleş ama liderini koru | Sert pazarlık | #lider_kal @birles birlik-7 k2-12 k1+9 k5+5 memur+2 oy+.5
+Baykal imza töreninde gülümsemedi. Genel başkan sizin adamınız, örgütün yarısı onun.
+> Birleşme, SHP kal | Kimliğini koru | k3+6 k5+5 memur-4 alevi-2 oy-1 birlik+2 itibar-2 ~chp-14
+Ayrı girilecek bir seçimde iki sol parti yan yana baraja bakacak. Matematik öğretmeni seçmenleriniz mektup yazıyor.
+
+## gazi
+{T.icinde(Q)} Hükümetin içindesiniz ve Sivas'tan sonra ikinci kez aynı soruyla karşılaşıyorsunuz.
+Mahallede barikatın arkasındakiler size eskiden oy vermişti.
+>* Bakanları mahalleye gönder, sükûnet çağrısı yap | Arada kal | alevi-6 gece-3 itibar-4 k3-6 dem-2 | T.icinde(Q)
+Bakanlarınız yuhalandı. Cenazelere girebildiler ama konuşamadılar.
+> Barikata kendin git, polisi çektir | Risk al | alevi+5 gece+3 itibar+8 dem+4 ordu+3 ortak-10 k3+8
+Megafonla değil, yan yana durarak konuştunuz. Polis iki sokak geri çekildi. O gece kimse ölmedi.
+> Emniyet yargılansın de, yasa teklifi ver | Hukukta ısrar et | alevi+3 dem+6 itibar+4 ortak-6 kir-1 k3+6
+Dava açıldı ve yıllarca, şehirden şehre sürüldü. Ama açıldı.
+
+> Cemevinde nöbet tut | Vekillerle sabaha kadar | alevi+5 gece+2 itibar+4 dem+2 | !T.icinde(Q)
+Çay kazanının başında geçen bir geceydi. Söz az, omuz çoktu.
+
+## baykal95 | 1995-9 | Baykal kürsüde: Hükümet bitti | 1995 hükümet krizi | https://en.wikipedia.org/wiki/50th_government_of_Turkey
+? Q.f.birlesti && T.icinde(Q)
+Eylül kurultayı genel başkanlığı Deniz Baykal'a verdi. Seçilir seçilmez Çiller'le görüştü ve masadan kalktı. Kamu işçileri grevde. Ankara'da herkes erken seçimi konuşuyor.
+% Hükümet dağıldı, güvenoyu alamayan Çiller sonunda CHP ile seçim hükümeti kurdu. Seçim 24 Aralık 1995'e alındı.
+>* Hükümeti boz, erken seçime git | Bakanlık değil sandık | k2+10 oy+1 itibar+3 memur+1 @lider:Deniz_Baykal
+"Türkiye'nin önünü açtık" dediniz. Seçmenin bir kısmı, önünde ne olduğunu sordu.
+> İki yıl daha sabret, sosyal program iste | Seçimden kaç, onar | emek+5 isci+2 ortak+2 k2-9 itibar-2 enf-3 @lider:Deniz_Baykal
+Çiller kabul eder göründü. Birkaç hafta sonra seçim yine geldi. Ama grevci işçinin sözleşmesinde sizin imzanız var.
+> Genel başkanı değiştir: Hikmet Çetin kalsın | Kavga değil denge | kurt+3 k1+8 k2-16 birlik-5 baris+4 itibar+2
+Çetin kıl payı kaldı. Lice doğumlu bir genel başkanla seçime giden ilk büyük parti oldunuz.
+
+## gumruk
+Birliğe yıllardır "evet ama" dediniz. Avrupalı sosyalistler telefonda, demokratikleşme için sizden söz istiyor.
+>* Destekle | Avrupa'dan yanayız | ab+6 kent+3 isci-1
+Strasbourg'daki dostlarınızın oyları işe yaradı. Çiller televizyona çıktı, siz haberin üçüncü dakikasında göründünüz.
+> Demokrasi şartıyla destekle | Sekizinci madde değişsin | ab+7 dem+5 kent+3 kurt+2 k3+5
+Terörle Mücadele Kanunu'nun sekizinci maddesi biraz daraltıldı. Birkaç yazar yılbaşını evinde geçirdi.
+> Karşı çık | "Önce işçi korunsun" | isci+3 esnaf+3 ab-7 kent-4 k3+3
+Küçük sanayici sizi ilk kez dinledi. Brüksel'deki kardeş partiler dinlemeyi bıraktı.
+
+## kampanya95 | 1995-12 | Baraj mı, umut mu? | 1995 seçim kampanyası | https://en.wikipedia.org/wiki/1995_Turkish_general_election
+Anketler yüzde 10 çizgisinde titriyor. Bir gazete kapağında partinizin amblemini suyun altında çizmiş. Refah birinci gidiyor.
+% CHP yüzde 10,7 ile barajı 0,7 puanla geçti ve 49 milletvekili çıkardı.
+>* "Laik cumhuriyet için" | Refah korkusuna oyna | memur+4 kent+4 alevi+4 kutup+7 gece-3 kasa-2
+Cumhuriyet mitinglerine benzeyen bir kampanya oldu. Kendi mahallenizi ayağa kaldırdınız, öbür mahalleye hiç uğramadınız.
+> "Ekmek ve hukuk" | Emek ve demokrasi | isci+4 gece+3 kurt+2 emek+3 k3+7 kasa-2
+Afişte bölünmüş bir ekmek ve bir terazi vardı. Eski SHP'liler ilk kez "yine biz" dedi.
+> DSP ile ortak liste için son kez dene | Ecevit'e dört gün | itibar+4 ~dsp+6 oy+1 kasa-1 k2-7 !dsp-2 | Q.r.dsp >= 38
+Ecevit yine hayır dedi. Ama bu kez kapıda onu bekleyen DSP'liler de vardı ve yüzleri asıktı.
+
+## kardak
+Ülke bir gecede asker oldu. Sizin kitabınızda ise Atina'daki sosyalistler aynı Enternasyonal'in üyesi.
+>* Sakin ol, diplomasi de | Kayalar için ölünmez | ab+3 kent+2 ordu+2 kir-2
+Soğukkanlılığınız ancak bir hafta sonra anlaşıldı. O hafta boyunca faks makineniz sustu.
+> Hükümetin arkasında dur | Bayrak bayraktır | kir+2 esnaf+1 k2+3 ab-3 kutup-1
+Kameralar önünde bayraklı bir konuşma yaptınız. Reyting iyiydi.
+> PASOK'la ortak açıklama yap | Ege'nin iki yakası | ab+7 baris+3 kent+2 kir-3 k3+5 itibar+2
+İki partinin imzası yan yana durdu. Üç yıl sonra depremlerde birbirine koşan ekipler bu dosyayı hatırlayacak.
+
+## susurluk
+Yıllardır "devletin içinde bir şey var" diyordunuz. Şimdi o şey bir kamyonun altından çıktı. Fikri Sağlar gibi vekilleriniz dosya dosya geziyor.
+>* Araştırma komisyonunda ısrar et | Dosyanın peşini bırakma | dem+5 kent+3 itibar+6 ordu+3 k3+5
+Komisyon çalıştı, bazı tanıklar gelmedi. Raporun en değerli kısmı şerhler oldu.
+> Işık eylemini örgütle | Her gece saat dokuzda | kent+5 memur+3 dem+6 org+5 itibar+5 kutup-2 kasa-1
+Örgütünüz bayraksız, afişsiz kapıları çaldı. Mahalleler birbirine ışıkla selam verdi. Kimse hangi partiden olduğunuzu sormadı, siz de söylemediniz.
+> 1993 tutanağını masaya koy | Mumcu komisyonunun belgeleri | dem+9 itibar+10 kent+4 ordu+8 kurt+2 k3+8 | Q.f.derin
+Üç yıl önce not ettiğiniz kapalı kapıların numaraları kazadan çıkan adreslerle örtüştü. Başbakanlık müfettişleri ilk kez sizden belge istedi.
+
+## subat28
+Tabanınız kararlardan memnun. Ama tankın solu olmaz diyen gençleriniz de var. 12 Eylül'de kapatılan partinin çocuklarısınız.
+>* Kararları destekle | "Laiklik için gerekli" | memur+4 kent+3 alevi+3 ordu-3 dem-7 kutup+6 gece-3 k3-8 k2+4
+Hükümet zayıfladı, siz güçlenmediniz. Askerin gölgesinde kimin gölgesi uzarsa o büyür.
+> Ne tank ne takke: Seçim | Hem Refah'a hem vesayete karşı | dem+8 kent+2 itibar+6 ordu+6 k3+12 k2-5 gece+2 memur-1 kutup-3
+İki taraf da size kızdı. Demek ki bir şey söylemiştiniz.
+> Gensoruyla Meclis'te düşür | Hükümeti sivil yoldan yolla | dem+5 itibar+5 ordu-1 memur+2 kent+2 ~anap+6 ~dsp+5 !rp-1
+Haftalarca imza topladınız. Hükümet yazın başında, kışladan değil koridordan yıkıldı. En azından tarih kitabında böyle yazma şansınız var.
+
+## laiklik97
+Brifing davetiyesi size de geldi.
+>* Dinle, not al, sus | Devletle kavga etme | ordu-2 dem-4 memur+2 k3-6
+Arka sıraya oturdunuz. Fotoğrafta varsınız.
+> Davetiyeyi iade et | Yargıç kışlada ders almaz | dem+8 itibar+6 ordu+7 kent+3 k3+9 memur-1
+Zarfın üstüne tek cümle yazdınız. Ertesi gün bütün gazeteler o cümleyi tartıştı.
+
+## egitim8
+Programınızda yirmi yıldır duran bir madde. Tasarı oylarınız olmadan geçmez.
+>* Koşulsuz destek ver | Kız çocukları için | memur+3 kent+3 alevi+2 kutup+3 gece-1 dem+1 itibar+2
+Yasa geçti. Köyde altıncı sınıfa başlayan bir kız, kimin oyuyla başladığını bilmeyecek. Siz bileceksiniz.
+> Destekle, ama yurt ve burs şartı koy | Yoksul çocuk da okusun | memur+3 gece+4 isci+2 kent+1 itibar+4 buy+.2 kutup+1
+Taşımalı eğitim ve burs maddeleri sizin önergenizle girdi. İtiraz edenlerin elindeki en iyi kozu aldınız.
+
+## rpkapat
+Rakibiniz kapandı. 1981'de sizin partiniz de böyle kapanmıştı.
+>* "Hukukun kararı" de, geç | Kısa açıklama | memur+1 dem-4 kutup+2 k3-4
+Açıklama iki satırdı. İkinci satırı kimse okumadı.
+> Parti kapatmaya karşı yasa öner | Herkes için hukuk | dem+9 itibar+6 gece+2 kurt+3 kent+1 memur-2 k3+7 k2-3 ordu+3 ~rp+12
+Teklifiniz reddedildi. Refahlılar şaşırdı, kendi tabanınız homurdandı. İlke, işinize gelmediğinde de geçerliyse ilkedir.
+
+## turkbank
+? Q.huk.tarih
+{!T.icinde(Q)} Hükümeti dışarıdan siz ayakta tutuyorsunuz. Kasetler çalıyor, seçmen size bakıyor: "Bu çark dönerken fişi neden çekmiyorsunuz?"
+>* Desteği çek, gensoru ver | Hükümeti düşür | itibar+4 oy-1 k2+5 ~anap-10 ~dsp-9 dem+1
+Hükümet düştü. Boşluğu Ecevit'in azınlık hükümeti doldurdu. Seçim öncesi başbakanlık koltuğunu solda başka birine hediye ettiniz.
+> Bakanlar gitsin, hükümet kalsın | Temizlik şartı | itibar+5 dem+3 kent+2 ~dsp+6 k2-4 #temiz98
+İki bakan istifa etti, ihale iptal oldu. Kimse sizi krizci ilan edemedi.
+> Düşür ve geçici hükümette yer iste | Ecevit'le ortak vitrin | ~dsp+8 oy+2 memur+2 k2-6 k1+4 itibar+1 | Q.r.dsp >= 36
+Seçim hükümetinde üç bakanlık aldınız. Öcalan'ın uçağı indiğinde siz de o hükümetin içindeydiniz.
+
+## ocalan
+Meydanlarda bayrak var, partinizde sessizlik. Ne derseniz deyin, birileri "nereden çıktı" diyecek.
+>* Kutla ve hükümete teşekkür et | Akıntıyla yüz | kir+1 esnaf+1 kurt-3 baris-3 oy-.5 itibar-1
+Teşekkür Ecevit'e yaradı. Siz ikinci cümlede kaldınız.
+> "Şimdi barış ve hukuk zamanı" de | İdam cezası kalksın | baris+12 dem+6 kurt+6 kent+2 kir-4 esnaf-4 memur-1 ab+6 k3+9 ordu+3
+Salonda bir uğultu oldu. Üç yıl sonra Meclis idam cezasını kaldıracak. O gün bu konuşmayı hatırlatacaklar.
+> Gündemi ekonomiye çevir | Bayrak doyurmuyor | isci+3 gece+3 esnaf+1 itibar+2
+Pazarda dinlendiniz, televizyonda dinlenmediniz.
+
+## kampanya99 | 1999-4 | Son meydan | 1999 seçim kampanyası | https://en.wikipedia.org/wiki/1999_Turkish_general_election
+On yıl önce birinci partiydiniz. Şimdi sandık başkanları barajı hesaplıyor. Bu on yılda verdiğiniz her karar o zarfların içinde.
+% CHP yüzde 8,7 aldı ve tarihinde ilk kez Meclis dışında kaldı. Baykal istifa etti.
+>* Partinin adına ve tarihine güven | "Cumhuriyetin partisi" | memur+2 kent+1 kasa-1 k2+4
+Altı ok meydanlarda parladı. Gençler afişin altında başka bir partinin bildirisini okuyordu.
+> On yılın hesabını ver | Hataları tek tek anlat | itibar+8 isci+3 alevi+3 gece+2 kent+2 kasa-1 k2-6
+Kürsüden "şurada yanlış yaptık" diye başlayan bir konuşma. Danışmanlar dehşete düştü. Salon ise ilk kez susup dinledi.
+> Emek, demokrasi, barış ittifakı kur | Küçük sol partiler ve sendikalarla | isci+4 kurt+5 alevi+2 kent+2 kir-3 kasa-2 k3+10 baris+4 org+4
+Aynı kamyonette yedi ayrı flama vardı. Düzen bozuktu, ses gürdü.
+
+## siyahnokta | 1992-5 | Kurultaydan sonra enkaz | SHP örgütünde onarım | https://dergipark.org.tr/tr/download/article-file/2221210
+? !Q.f.baykal_ici && !Q.lider
+Ocak kurultayı da İnönü'nün oldu. Kazanan taraf il örgütlerinde temizlik istiyor, kaybeden taraf eski CHP'nin açılacağı günü bekliyor. İstanbul'da iki ayrı ilçe başkanı aynı binanın iki katında oturuyor.
+% İnönü 25-26 Ocak 1992 kurultayını kazandı. Baykal ve arkadaşları eylülde CHP'yi açtı.
+>* Örgütü kendi ekibinle kur | Disiplin gelsin | k1+8 k2-14 org+3 birlik-4
+Anahtarlar değişti. Eski anahtarların çoğu Baykal'ın cebinde duruyor.
+> Eski kadroları koru | Kimse gitmesin | k2+8 k1-5 birlik+5 org+2
+Kazananlar homurdandı. Ama ayrılmaya hazırlanan bir otobüs dolusu insan bavulunu açtı.
+> Üyelere sor: Önseçimi zorunlu yap | Kavgayı kurala bağla | dem+2 org+7 itibar+6 k1-4 k2-3 kasa-2 k3+6 birlik+3
+On binlerce üye ilk kez aday belirleme sandığı gördü. Beyler rahatsız oldu, gençler geri geldi.
+
+## halkevi | 1996-9 | Bölünmüş solun ortasında bir masa | Solda yeniden arayış | https://en.wikipedia.org/wiki/1996_in_Turkey
+Refahyol iktidarda, sendikalar Ankara'da buluşuyor, üniversite gençliği harçlara karşı yürüyor. Bir grup aydın, sosyal demokratları ve sosyalistleri aynı masaya çağırdı. Masada sizin için bir iskemle var.
+? Q.yil === 1996
+% CHP bu dönemde sokak hareketleriyle kalıcı bir bağ kuramadı ve büyüyemedi.
+>* Nazikçe geri çevir | Merkez oy kaçmasın | k2+4 k3-6
+İskemle boş kaldı. Üzerine birisi kabanını koydu.
+> Otur ve dinle | Emek platformuna katıl | isci+4 emek+6 k3+9 org+4 kent+1 k2-4
+Toplantı altı saat sürdü. Çıkışta bir sendikacı "ilk kez not alan bir siyasetçi gördüm" dedi.
+> Gençlik ve kadın kotası ilan et | Partiyi içeriden aç | kent+3 dem+3 org+6 itibar+4 k2-7 k3+7 k5-3
+Yüzde otuz kota ilan edildi. Yaşlı delegeler toplantının ortasında kahveye çıktı ve bir daha dönmedi. Koltukları boş kalmadı.

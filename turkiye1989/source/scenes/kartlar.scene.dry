@@ -1,0 +1,1342 @@
+# Bu dosya hikaye/ klasöründen derle.js ile üretilir. Elle değiştirmeyin.
+title: kartlar
+
+@miting
+title: Miting turu
+new-page: true
+subtitle: Anadolu'da on şehir, bir otobüs
+tags: kart
+view-if: {! return T.elde(Q, "miting"); !}
+
+= Miting turu
+
+Seçim otobüsünün hoparlörü cızırdıyor. Hangi yöne gidilecek?
+
+- @miting_1
+- @miting_2
+- @miting_3
+- @oyun.gundem: Vazgeç
+
+@miting_1
+title: Köylere ve kasabalara
+subtitle: Traktör konvoyuyla
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Miting turu: Köylere ve kasabalara", "kir+3 kasa-1 org+1", 0); Q.f["b_miting"] = Q.tur + 3; !}
+
+= Köylere ve kasabalara
+
+Taban fiyatı sordular, siz de onlara bir şey söylediniz. Not alan çiftçinin kalemi sizinkinden hızlıydı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@miting_2
+title: Gecekondu mahallelerine
+subtitle: Tapu, su, otobüs
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Miting turu: Gecekondu mahallelerine", "gece+3 kasa-1 org+2", 0); Q.f["b_miting"] = Q.tur + 3; !}
+
+= Gecekondu mahallelerine
+
+Çamurlu yokuşu yürüyerek çıktınız. Üçüncü evde çay hazırdı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@miting_3
+title: Büyük şehir meydanlarına
+subtitle: Konser ve kortej
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Miting turu: Büyük şehir meydanlarına", "kent+2 memur+2 kasa-2 org+2", 0); Q.f["b_miting"] = Q.tur + 3; !}
+
+= Büyük şehir meydanlarına
+
+Meydan doldu. Kaçının sanatçı için geldiği bilinmez, ama rozet tezgâhı boşaldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@esnaf
+title: Çarşı gezisi
+new-page: true
+subtitle: Kepenkler, kiralar, veresiye defteri
+tags: kart
+view-if: {! return T.elde(Q, "esnaf"); !}
+
+= Çarşı gezisi
+
+Esnaf enflasyonu iktisatçılardan önce bilir. Her sabah etiket değiştiriyor.
+
+- @esnaf_1
+- @esnaf_2
+- @oyun.gundem: Vazgeç
+
+@esnaf_1
+title: Vergi kolaylığı sözü ver
+subtitle: Götürü usul kalsın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Çarşı gezisi: Vergi kolaylığı sözü ver", "esnaf+4 memur-1 itibar-1", 0); Q.f["b_esnaf"] = Q.tur + 3; !}
+
+= Vergi kolaylığı sözü ver
+
+Kasap elinizi sıktı, sonra elini sildi. İkisi de iyiye işaretti.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@esnaf_2
+title: Kredi kooperatifi öner
+subtitle: Küçük ama gerçek
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Çarşı gezisi: Kredi kooperatifi öner", "esnaf+3 emek+1 kasa-1 itibar+2", 0); Q.f["b_esnaf"] = Q.tur + 3; !}
+
+= Kredi kooperatifi öner
+
+Broşür kısa, hesap açıktı. Üç ilde kooperatif kuruldu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@isci
+title: Fabrika kapısı
+new-page: true
+subtitle: Vardiya değişiminde beş dakikanız var
+tags: kart
+view-if: {! return T.elde(Q, "isci"); !}
+
+= Fabrika kapısı
+
+Düdük çaldı. Yorgun yüzler servislere yürüyor.
+
+- @isci_1
+- @isci_2
+- @oyun.gundem: Vazgeç
+
+@isci_1
+title: Sendikal haklar
+subtitle: Grev yasağı kalksın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Fabrika kapısı: Sendikal haklar", "isci+3 emek+3 esnaf-1", 0); Q.f["b_isci"] = Q.tur + 3; !}
+
+= Sendikal haklar
+
+Kısa konuştunuz. Bir usta başı bildiriyi katlayıp cebine koydu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@isci_2
+title: Ücret ve vergi
+subtitle: Asgari ücretten vergi alınmasın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Fabrika kapısı: Ücret ve vergi", "isci+4 enf+1", 0); Q.f["b_isci"] = Q.tur + 3; !}
+
+= Ücret ve vergi
+
+Kalabalık bu cümleyi iki kez alkışladı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@memur
+title: Memurun ay sonu
+new-page: true
+subtitle: Öğretmen lojmanında akşam
+tags: kart
+view-if: {! return T.elde(Q, "memur"); !}
+
+= Memurun ay sonu
+
+Öğretmen, ek iş olarak pazarda limon satıyor. Bunu gülerek anlatıyor.
+
+- @memur_1
+- @memur_2
+- @oyun.gundem: Vazgeç
+
+@memur_1
+title: Memura toplu sözleşme
+subtitle: Sendika hakkı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Memurun ay sonu: Memura toplu sözleşme", "memur+4 emek+3 isci+1 ordu+1", 0); Q.f["b_memur"] = Q.tur + 4; !}
+
+= Memura toplu sözleşme
+
+Salonda ders zili gibi bir alkış koptu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@memur_2
+title: Liyakat yasası
+subtitle: Torpile son
+new-page: true
+on-arrival: {! T.karar(Q, "", "Memurun ay sonu: Liyakat yasası", "memur+3 itibar+4 birlik-3", 0); Q.f["b_memur"] = Q.tur + 4; !}
+
+= Liyakat yasası
+
+Kendi partinizdeki bazı isimler birden sessizleşti.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@tarim
+title: Taban fiyat kavgası
+new-page: true
+subtitle: Fındık, pancar, tütün
+tags: kart
+view-if: {! return T.elde(Q, "tarim"); !}
+
+= Taban fiyat kavgası
+
+Çiftçi ürününü yakmaya hazırlanıyor. Kameralar yolda.
+
+- @tarim_1
+- @tarim_2
+- @oyun.gundem: Vazgeç
+
+@tarim_1
+title: Yüksek taban fiyat iste
+subtitle: Çiftçi kazansın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Taban fiyat kavgası: Yüksek taban fiyat iste", "kir+4 enf+2 kent-1", 0); Q.f["b_tarim"] = Q.tur + 4; !}
+
+= Yüksek taban fiyat iste
+
+Tarlada omuzlara alındınız. Bütçeciler hesap makinesini kapattı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@tarim_2
+title: Kooperatif ve sulama planı
+subtitle: Uzun vadeli
+new-page: true
+on-arrival: {! T.karar(Q, "", "Taban fiyat kavgası: Kooperatif ve sulama planı", "kir+2 kurt+1 buy+.3 itibar+3", 0); Q.f["b_tarim"] = Q.tur + 4; !}
+
+= Kooperatif ve sulama planı
+
+Fotoğrafı iyi çıkmadı, ama sulama kanalının haritası muhtarın duvarında asılı kaldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@gecekondu
+title: Tapu ve altyapı
+new-page: true
+subtitle: Yağmurda sel, yazda susuzluk
+tags: kart
+view-if: {! return T.elde(Q, "gecekondu"); !}
+
+= Tapu ve altyapı
+
+Mahallenin adı yok, numarası var. Çocuklar okula iki dolmuşla gidiyor.
+
+- @gecekondu_1
+- @gecekondu_2
+- @oyun.gundem: Vazgeç
+
+@gecekondu_1
+title: Tapu dağıtımını savun
+subtitle: Herkese ev
+new-page: true
+on-arrival: {! T.karar(Q, "", "Tapu ve altyapı: Tapu dağıtımını savun", "gece+4 kent-2 itibar-1", 0); Q.f["b_gecekondu"] = Q.tur + 4; !}
+
+= Tapu dağıtımını savun
+
+Muhtar liste yapmaya başladı. Listede olmayanlar da.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@gecekondu_2
+title: Toplu konut kooperatifi
+subtitle: Planlı kent
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Tapu ve altyapı: Toplu konut kooperatifi", "gece+2 kent+2 emek+1 kasa-1 itibar+2", 0); Q.f["b_gecekondu"] = Q.tur + 4; !}
+
+= Toplu konut kooperatifi
+
+İlk temel atıldı. On beş yıl sonra bu bloklarda oturanlar taksitleri hatırlayacak.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@uyekampanya
+title: Üye kampanyası
+new-page: true
+subtitle: Defterdeki isimlerin yarısı hayalet
+tags: kart
+view-if: {! return T.elde(Q, "uyekampanya"); !}
+
+= Üye kampanyası
+
+İl başkanı "yüz bin üyemiz var" diyor. Aidat ödeyen dört bin.
+
+- @uyekampanya_1
+- @uyekampanya_2
+- @oyun.gundem: Vazgeç
+
+@uyekampanya_1
+title: Kapı kapı üye yaz
+subtitle: Yorucu ama sağlam
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Üye kampanyası: Kapı kapı üye yaz", "org+8 kasa-1", 0); Q.f["b_uyekampanya"] = Q.tur + 4; !}
+
+= Kapı kapı üye yaz
+
+Ayakkabı eskidi, defter doldu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@uyekampanya_2
+title: Hayaletleri sil
+subtitle: Dürüst sayım
+new-page: true
+on-arrival: {! T.karar(Q, "", "Üye kampanyası: Hayaletleri sil", "org-2 itibar+5 birlik+3", 0); Q.f["b_uyekampanya"] = Q.tur + 4; !}
+
+= Hayaletleri sil
+
+Sayı küçüldü, parti büyüdü.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@genclik
+title: Gençlik kolları
+new-page: true
+subtitle: Kantinden Genel Merkez'e
+tags: kart
+view-if: {! return T.elde(Q, "genclik"); !}
+
+= Gençlik kolları
+
+Gençler toplantıda söz istiyor. Son söz verileli sekiz yıl olmuş.
+
+- @genclik_1
+- @genclik_2
+- @oyun.gundem: Vazgeç
+
+@genclik_1
+title: Aday listelerinde yer aç
+subtitle: Yüzde yirmi
+new-page: true
+on-arrival: {! T.karar(Q, "", "Gençlik kolları: Aday listelerinde yer aç", "org+5 kent+2 birlik-3 itibar+3", 0); Q.f["b_genclik"] = Q.tur + 4; !}
+
+= Aday listelerinde yer aç
+
+Otuz yaşında bir il başkanı seçildi. İlk işi çay ocağını kapatıp tartışma salonu açmak oldu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@genclik_2
+title: Yaz okulu aç
+subtitle: Kadro yetiştir
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Gençlik kolları: Yaz okulu aç", "org+6 kasa-1", 0); Q.f["b_genclik"] = Q.tur + 4; !}
+
+= Yaz okulu aç
+
+Bir sahil kasabasında iki hafta boyunca gündüz tarih, gece gitar.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kadin
+title: Kadın kolları konuşuyor
+new-page: true
+subtitle: Çay servisi bitti
+tags: kart
+view-if: {! return T.elde(Q, "kadin"); !}
+
+= Kadın kolları konuşuyor
+
+Kadın kolları başkanı kürsüye çıktı. "Kapıları biz çalıyoruz, listeleri siz yapıyorsunuz."
+
+- @kadin_1
+- @kadin_2
+- @oyun.gundem: Vazgeç
+
+@kadin_1
+title: Seçilebilir sıradan kota
+subtitle: Üçte bir
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kadın kolları konuşuyor: Seçilebilir sıradan kota", "kent+3 org+4 dem+2 birlik-4", 0); Q.f["b_kadin"] = Q.tur + 5; !}
+
+= Seçilebilir sıradan kota
+
+Üç ağır top liste dışında kaldı. Üç yeni isim ilk haftada üç soru önergesi verdi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kadin_2
+title: Mahallede kreş kampanyası
+subtitle: Somut iş
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Kadın kolları konuşuyor: Mahallede kreş kampanyası", "gece+3 isci+2 kasa-1 org+3", 0); Q.f["b_kadin"] = Q.tur + 5; !}
+
+= Mahallede kreş kampanyası
+
+İlk kreş bir düğün salonunun altında açıldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kasa
+title: Kasa boş
+new-page: true
+subtitle: Matbaacı kapıda bekliyor
+tags: kart
+view-if: {! return T.elde(Q, "kasa"); !}
+
+= Kasa boş
+
+Muhasebeci gözlüğünü çıkardı. Bu iyiye işaret değil.
+
+- @kasa_1
+- @kasa_2
+- @kasa_3
+- @oyun.gundem: Vazgeç
+
+@kasa_1
+title: Bağış gecesi
+subtitle: Üyeden, esnaftan
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kasa boş: Bağış gecesi", "kasa+2 org+1", 0); Q.f["b_kasa"] = Q.tur + 3; !}
+
+= Bağış gecesi
+
+Bir halk ozanı üç türkü söyledi, piyangodan televizyon çıktı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kasa_2
+title: İş çevrelerinden destek al
+subtitle: Hızlı para
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kasa boş: İş çevrelerinden destek al", "kasa+4 itibar-6 isci-1", 0); Q.f["b_kasa"] = Q.tur + 3; !}
+
+= İş çevrelerinden destek al
+
+Zarf kalındı. İçinde not yoktu, ama bir gün olacak.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kasa_3
+title: Aidatları topla
+subtitle: Küçük ama temiz
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kasa boş: Aidatları topla", "kasa+1 itibar+3 birlik+1", 0); Q.f["b_kasa"] = Q.tur + 3; !}
+
+= Aidatları topla
+
+Makbuzlar tek tek kesildi. Muhasebeci gözlüğünü taktı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@gazete
+title: Basınla ilişkiler
+new-page: true
+subtitle: Özel televizyonlar yayında
+tags: kart
+view-if: {! return T.elde(Q, "gazete"); !}
+
+= Basınla ilişkiler
+
+Artık TRT'nin yanında renkli kanallar var. Gece yarısı tartışmaları seçim kazandırıyor.
+
+- @gazete_1
+- @gazete_2
+- @gazete_3
+- @oyun.gundem: Vazgeç
+
+@gazete_1
+title: Canlı yayına çık
+subtitle: Riskli ama etkili
+new-page: true
+on-arrival: {! T.karar(Q, "", "Basınla ilişkiler: Canlı yayına çık", "kent+3 gece+1 itibar+2", 0); Q.f["b_gazete"] = Q.tur + 4; !}
+
+= Canlı yayına çık
+
+Sunucu sözünüzü altı kez kesti. Yedincide siz onunkini kestiniz.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@gazete_2
+title: Patronlarla yemek
+subtitle: Manşet yumuşasın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Basınla ilişkiler: Patronlarla yemek", "oy+.8 itibar-4", 0); Q.f["b_gazete"] = Q.tur + 4; !}
+
+= Patronlarla yemek
+
+Ertesi gün üçüncü sayfadan birinci sayfaya çıktınız.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@gazete_3
+title: Kendi gazeteni güçlendir
+subtitle: Örgüte haber
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Basınla ilişkiler: Kendi gazeteni güçlendir", "org+4 kasa-1", 0); Q.f["b_gazete"] = Q.tur + 4; !}
+
+= Kendi gazeteni güçlendir
+
+Baskısı az, okuyanı sadık.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@hukuk
+title: Anayasa tartışması
+new-page: true
+subtitle: 12 Eylül'ün metni hâlâ yürürlükte
+tags: kart
+view-if: {! return T.elde(Q, "hukuk"); !}
+
+= Anayasa tartışması
+
+1982 Anayasası her kapının önünde duruyor.
+
+- @hukuk_1
+- @hukuk_2
+- @oyun.gundem: Vazgeç
+
+@hukuk_1
+title: Yeni anayasa taslağı
+subtitle: Bütün partilere gönder
+new-page: true
+on-arrival: {! T.karar(Q, "", "Anayasa tartışması: Yeni anayasa taslağı", "dem+5 kent+2 memur+1 itibar+2 ordu+2", 0); Q.f["b_hukuk"] = Q.tur + 5; !}
+
+= Yeni anayasa taslağı
+
+Taslağınız fotokopiyle dolaştı. İki maddesini rakipleriniz sahiplendi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@hukuk_2
+title: Yargı bağımsızlığı kampanyası
+subtitle: Hâkimlere güvence
+new-page: true
+on-arrival: {! T.karar(Q, "", "Anayasa tartışması: Yargı bağımsızlığı kampanyası", "dem+4 itibar+2 memur+1", 0); Q.f["b_hukuk"] = Q.tur + 5; !}
+
+= Yargı bağımsızlığı kampanyası
+
+Barolar ayağa kalktı. Bakanlık oturdu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kurt
+title: Bölge gezisi
+new-page: true
+subtitle: Diyarbakır, Batman, Hakkâri
+tags: kart
+view-if: {! return T.elde(Q, "kurt"); !}
+
+= Bölge gezisi
+
+Yolda dört arama noktası. Her birinde aynı soru: "Ne için geldiniz?"
+
+- @kurt_1
+- @kurt_2
+- @kurt_3
+- @oyun.gundem: Vazgeç
+
+@kurt_1
+title: Dinle ve raporla
+subtitle: Boşaltılan köyler
+new-page: true
+on-arrival: {! T.karar(Q, "", "Bölge gezisi: Dinle ve raporla", "kurt+3 dem+2 baris+4 kir-1 ordu+3", 0); Q.f["b_kurt"] = Q.tur + 4; !}
+
+= Dinle ve raporla
+
+Defterinize köy adları yazdınız. Bazı köyler artık yalnızca o defterde var.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kurt_2
+title: Yatırım ve istihdam sözü
+subtitle: Fabrika, okul, yol
+new-page: true
+on-arrival: {! T.karar(Q, "", "Bölge gezisi: Yatırım ve istihdam sözü", "kurt+2 baris+2 buy+.2", 0); Q.f["b_kurt"] = Q.tur + 4; !}
+
+= Yatırım ve istihdam sözü
+
+Kalabalık alkışladı. Arkadan biri Kürtçe bir şey söyledi, çevirmen çevirmedi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kurt_3
+title: Güvenliği öne çıkar
+subtitle: Batı'daki seçmene mesaj
+new-page: true
+on-arrival: {! T.karar(Q, "", "Bölge gezisi: Güvenliği öne çıkar", "kir+3 esnaf+2 kurt-5 baris-5 ordu-3", 0); Q.f["b_kurt"] = Q.tur + 4; !}
+
+= Güvenliği öne çıkar
+
+Akşam haberlerinde ilk sıradaydınız. Kahvehanede televizyonun sesi kısıldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@alevi
+title: Hacıbektaş'ta ağustos
+new-page: true
+subtitle: Cemevi yasada yok
+tags: kart
+view-if: {! return T.elde(Q, "alevi"); !}
+
+= Hacıbektaş'ta ağustos
+
+Binlerce insan aynı lokmayı bekliyor. Sizden beklenen de küçük bir cümle.
+
+- @alevi_1
+- @alevi_2
+- @oyun.gundem: Vazgeç
+
+@alevi_1
+title: Cemevlerine yasal statü
+subtitle: Açıkça söyle
+new-page: true
+on-arrival: {! T.karar(Q, "", "Hacıbektaş'ta ağustos: Cemevlerine yasal statü", "alevi+5 dem+3 gece-1 kutup+1", 0); Q.f["b_alevi"] = Q.tur + 5; !}
+
+= Cemevlerine yasal statü
+
+Cümle söylendi. Yaşlı bir dede "duyduk" dedi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@alevi_2
+title: Eşitlik de, statüyü sonraya bırak
+subtitle: Orta yol
+new-page: true
+on-arrival: {! T.karar(Q, "", "Hacıbektaş'ta ağustos: Eşitlik de, statüyü sonraya bırak", "alevi+2 kutup-1", 0); Q.f["b_alevi"] = Q.tur + 5; !}
+
+= Eşitlik de, statüyü sonraya bırak
+
+Selam verildi, selam alındı. Cümle havada kaldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@avrupa
+title: Brüksel dosyası
+new-page: true
+subtitle: Vizeler, normlar, umutlar
+tags: kart
+view-if: {! return T.elde(Q, "avrupa"); !}
+
+= Brüksel dosyası
+
+Avrupa parlamenterleri cezaevi raporu istiyor, tekstilciler kota.
+
+- @avrupa_1
+- @avrupa_2
+- @oyun.gundem: Vazgeç
+
+@avrupa_1
+title: İnsan hakları heyetini davet et
+subtitle: Kapıyı aç
+new-page: true
+on-arrival: {! T.karar(Q, "", "Brüksel dosyası: İnsan hakları heyetini davet et", "ab+6 dem+3 ordu+2 kent+2", 0); Q.f["b_avrupa"] = Q.tur + 5; !}
+
+= İnsan hakları heyetini davet et
+
+Heyet üç şehir gezdi. Rapor sert, teşekkür içtendi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@avrupa_2
+title: Tekstil kotası için kulis yap
+subtitle: Ekmek davası
+new-page: true
+on-arrival: {! T.karar(Q, "", "Brüksel dosyası: Tekstil kotası için kulis yap", "ab+3 isci+2 kent+1", 0); Q.f["b_avrupa"] = Q.tur + 5; !}
+
+= Tekstil kotası için kulis yap
+
+Bir komisyon üyesi kravatınızın Bursa ipeği olduğunu öğrendi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kanat
+title: Kanatlar kavgalı
+new-page: true
+subtitle: Genel Merkez'de iki ayrı toplantı
+tags: kart
+view-if: {! return T.elde(Q, "kanat"); !}
+
+= Kanatlar kavgalı
+
+Aynı saatte iki salonda iki yönetim toplanmış. İkisi de çay istemiş.
+
+- @kanat_1
+- @kanat_2
+- @kanat_3
+- @oyun.gundem: Vazgeç
+
+@kanat_1
+title: Büyüğünden yana tavır al
+subtitle: Çoğunluk yönetir
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kanatlar kavgalı: Büyüğünden yana tavır al", "k1+9 k2-7 birlik+3", 0); Q.f["b_kanat"] = Q.tur + 3; !}
+
+= Büyüğünden yana tavır al
+
+Tartışma bitti. Kırgınlık başladı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kanat_2
+title: Muhalif kanada görev ver
+subtitle: Kapıyı aralık tut
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kanatlar kavgalı: Muhalif kanada görev ver", "k2+10 k1-4 birlik+4 itibar+1", 0); Q.f["b_kanat"] = Q.tur + 3; !}
+
+= Muhalif kanada görev ver
+
+Eleştiren adam rapor yazmaya başladı. Rapor yazan adam eleştirmeye daha az vakit buldu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@kanat_3
+title: Tüzük kurultayı topla
+subtitle: Kurallar yazılsın
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Kanatlar kavgalı: Tüzük kurultayı topla", "birlik+6 kasa-1 dem+1 org+2", 0); Q.f["b_kanat"] = Q.tur + 3; !}
+
+= Tüzük kurultayı topla
+
+İki gün boyunca virgül tartışıldı. Üçüncü gün kimse kavga edecek hâlde değildi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yolsuzluk
+title: Mal beyanı
+new-page: true
+subtitle: Bir yemekte havada uçuşan rakamlar
+tags: kart
+view-if: {! return T.elde(Q, "yolsuzluk"); !}
+
+= Mal beyanı
+
+Bir gazeteci üç liderin yazlığını sayfaya yan yana koymuş.
+
+- @yolsuzluk_1
+- @yolsuzluk_2
+- @oyun.gundem: Vazgeç
+
+@yolsuzluk_1
+title: Bütün yöneticilerin malını açıkla
+subtitle: Kendinden başla
+new-page: true
+on-arrival: {! T.karar(Q, "", "Mal beyanı: Bütün yöneticilerin malını açıkla", "itibar+8 birlik-4 kent+2", 0); Q.f["b_yolsuzluk"] = Q.tur + 5; !}
+
+= Bütün yöneticilerin malını açıkla
+
+Liste uzun sürdü. İki isim "unuttuğu" daireyi son gün hatırladı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yolsuzluk_2
+title: Rakiplerinkini sor
+subtitle: Topu at
+new-page: true
+on-arrival: {! T.karar(Q, "", "Mal beyanı: Rakiplerinkini sor", "itibar+1 oy+.5 kutup+2", 0); Q.f["b_yolsuzluk"] = Q.tur + 5; !}
+
+= Rakiplerinkini sor
+
+Top geri geldi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ittifak
+title: Rakiple kahve
+new-page: true
+subtitle: Kulis lokantasında arka masa
+tags: kart
+view-if: {! return T.elde(Q, "ittifak"); !}
+
+= Rakiple kahve
+
+Meclis lokantasında karşı masadan biri selam verdi. Selam almak da bir siyasettir.
+
+- @ittifak_1
+- @ittifak_2
+- @ittifak_3
+- @oyun.gundem: Vazgeç
+
+@ittifak_1
+title: Solla konuş
+subtitle: Sosyal demokrat selam
+new-page: true
+on-arrival: {! T.karar(Q, "", "Rakiple kahve: Solla konuş", "~shp+7 ~chp+7 ~dsp+7 k1+1", 0); Q.f["b_ittifak"] = Q.tur + 3; !}
+
+= Solla konuş
+
+Kahveler içildi. Kimin ödediği konusunda bile uzlaşıldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ittifak_2
+title: Merkez sağla konuş
+subtitle: Hesap kitap
+new-page: true
+on-arrival: {! T.karar(Q, "", "Rakiple kahve: Merkez sağla konuş", "~dyp+7 ~anap+7 itibar-1", 0); Q.f["b_ittifak"] = Q.tur + 3; !}
+
+= Merkez sağla konuş
+
+İki eski rakip hava durumundan başlayıp komisyon dağılımına geldi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ittifak_3
+title: Meclis'in dışlananlarıyla konuş
+subtitle: Kimsenin oturmadığı masa
+new-page: true
+on-arrival: {! T.karar(Q, "", "Rakiple kahve: Meclis'in dışlananlarıyla konuş", "~hep+8 ~rp+6 dem+2 kutup-2", 0); Q.f["b_ittifak"] = Q.tur + 3; !}
+
+= Meclis'in dışlananlarıyla konuş
+
+Lokantada bir an çatal sesi kesildi. Sonra herkes yemeğine döndü.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@belediye
+title: Belediyelerden ders
+new-page: true
+subtitle: Çöp, su, ekmek
+tags: kart
+view-if: {! return T.elde(Q, "belediye"); !}
+
+= Belediyelerden ders
+
+Belediye başkanlarınız toplandı. Birinin otobüsü yok, birinin borcu var, birinin ikisi birden.
+
+- @belediye_1
+- @belediye_2
+- @belediye_3
+- @oyun.gundem: Vazgeç
+
+@belediye_1
+title: Halk ekmek ve tanzim satış
+subtitle: Hemen hissedilir
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Belediyelerden ders: Halk ekmek ve tanzim satış", "gece+3 isci+2 esnaf-2 kasa-1", 0); Q.f["b_belediye"] = Q.tur + 4; !}
+
+= Halk ekmek ve tanzim satış
+
+Kuyruk uzundu ama fırının önünde ilk kez gülen birileri vardı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@belediye_2
+title: Raylı sistem başlat
+subtitle: On yılda biter
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Belediyelerden ders: Raylı sistem başlat", "kent+3 gece+2 kasa-2 itibar+3", 0); Q.f["b_belediye"] = Q.tur + 4; !}
+
+= Raylı sistem başlat
+
+Kazı başladı. Trafik kilitlendi. Herkes size kızdı, sonra bindi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@belediye_3
+title: İhaleleri canlı yayımla
+subtitle: Şeffaf belediye
+new-page: true
+on-arrival: {! T.karar(Q, "", "Belediyelerden ders: İhaleleri canlı yayımla", "itibar+7 k5-4 dem+1", 0); Q.f["b_belediye"] = Q.tur + 4; !}
+
+= İhaleleri canlı yayımla
+
+Müteahhitler kravat taktı. İki tanesi katılmaktan vazgeçti.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@grev
+title: Greve destek
+new-page: true
+subtitle: Çadırın önünde soba yanıyor
+tags: kart
+view-if: {! return T.elde(Q, "grev"); !}
+
+= Greve destek
+
+Kırk üçüncü gün. İşçiler halay çekiyor, çünkü durunca üşüyorlar.
+
+- @grev_1
+- @grev_2
+- @oyun.gundem: Vazgeç
+
+@grev_1
+title: Grev fonuna katkı
+subtitle: Somut dayanışma
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Greve destek: Grev fonuna katkı", "isci+4 emek+3 kasa-1", 0); Q.f["b_grev"] = Q.tur + 3; !}
+
+= Grev fonuna katkı
+
+Koliler indirildi. Teşekkür konuşması yapılmadı, sobanın başında yer açıldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@grev_2
+title: İşverenle görüş
+subtitle: Çözüm bul
+new-page: true
+on-arrival: {! T.karar(Q, "", "Greve destek: İşverenle görüş", "isci+2 esnaf+1 itibar+3", 0); Q.f["b_grev"] = Q.tur + 3; !}
+
+= İşverenle görüş
+
+Anlaşma kırk yedinci günde imzalandı. Fotoğrafta köşede duruyorsunuz.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@butce
+title: Bütçe görüşmeleri
+new-page: true
+subtitle: Aralık gecesi, Genel Kurul uyuyor
+tags: kart
+view-if: {! return T.elde(Q, "butce"); !}
+
+= Bütçe görüşmeleri
+
+Bakanlığınızın ödeneği masada. Maliye tek bir kalem için para olduğunu söylüyor.
+
+- @butce_1
+- @butce_2
+- @butce_3
+- @oyun.gundem: Vazgeç
+
+@butce_1
+title: Sağlık ve eğitim
+subtitle: Uzun iş
+new-page: true
+on-arrival: {! T.karar(Q, "", "Bütçe görüşmeleri: Sağlık ve eğitim", "gece+2 memur+2 kent+1 itibar+2 enf+1", 0); Q.f["b_butce"] = Q.tur + 4; !}
+
+= Sağlık ve eğitim
+
+Yeşil karta benzer bir uygulama ilk illerde başladı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@butce_2
+title: Ücret ve emekli zammı
+subtitle: Bugünün derdi
+new-page: true
+on-arrival: {! T.karar(Q, "", "Bütçe görüşmeleri: Ücret ve emekli zammı", "isci+3 memur+3 enf+4 ortak-3", 0); Q.f["b_butce"] = Q.tur + 4; !}
+
+= Ücret ve emekli zammı
+
+Bordrolar yükseldi. Etiketler de peşinden koştu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@butce_3
+title: Kemer sık
+subtitle: Enflasyonla mücadele
+new-page: true
+on-arrival: {! T.karar(Q, "", "Bütçe görüşmeleri: Kemer sık", "enf-6 isci-2 memur-2 buy-.4 itibar+2 kent+1", 0); Q.f["b_butce"] = Q.tur + 4; !}
+
+= Kemer sık
+
+Kimse teşekkür etmedi. Altı ay sonra dolar kıpırdamadı, onu da kimse fark etmedi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@reform
+title: Reform paketi
+new-page: true
+subtitle: Hükümette bir fırsat penceresi
+tags: kart
+view-if: {! return T.elde(Q, "reform"); !}
+
+= Reform paketi
+
+Ortaklar bu ay iyi geçiniyor. Meclis gündeminde boş bir hafta var.
+
+- @reform_1
+- @reform_2
+- @reform_3
+- @oyun.gundem: Vazgeç
+
+@reform_1
+title: Demokratikleşme
+subtitle: Düşünce suçu kalksın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Reform paketi: Demokratikleşme", "dem+7 kurt+2 kent+2 ordu+4 ortak-5 ab+4", 0); Q.f["b_reform"] = Q.tur + 5; !}
+
+= Demokratikleşme
+
+Yasa gece yarısı geçti. Sabah üç yazar cezaevinden çıktı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@reform_2
+title: İş güvencesi
+subtitle: İşten çıkarma zorlaşsın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Reform paketi: İş güvencesi", "isci+4 emek+7 ortak-5 buy-.2", 0); Q.f["b_reform"] = Q.tur + 5; !}
+
+= İş güvencesi
+
+İşveren dernekleri siyah çerçeveli ilan verdi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@reform_3
+title: Özerk TRT ve üniversite
+subtitle: Kurumları bırak
+new-page: true
+on-arrival: {! T.karar(Q, "", "Reform paketi: Özerk TRT ve üniversite", "dem+4 kent+3 memur+2 itibar+4 ortak-3", 0); Q.f["b_reform"] = Q.tur + 5; !}
+
+= Özerk TRT ve üniversite
+
+İlk özerk bültenin ilk haberi sizi eleştiriyordu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ortak
+title: Ortakla yemek
+new-page: true
+subtitle: Koalisyonun bozuk saati
+tags: kart
+view-if: {! return T.elde(Q, "ortak"); !}
+
+= Ortakla yemek
+
+Ortağınız gazetelere sizden şikâyet etmiş. Siz de ondan.
+
+- @ortak_1
+- @ortak_2
+- @ortak_3
+- @oyun.gundem: Vazgeç
+
+@ortak_1
+title: Taviz ver
+subtitle: Bir genel müdürlük
+new-page: true
+on-arrival: {! T.karar(Q, "", "Ortakla yemek: Taviz ver", "ortak+16 birlik-3 itibar-2", 0); Q.f["b_ortak"] = Q.tur + 3; !}
+
+= Taviz ver
+
+Koltuk değişti, sofra toplandı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ortak_2
+title: Protokole dön
+subtitle: Yazılana uyalım
+new-page: true
+on-arrival: {! T.karar(Q, "", "Ortakla yemek: Protokole dön", "ortak+8 itibar+2", 0); Q.f["b_ortak"] = Q.tur + 3; !}
+
+= Protokole dön
+
+Maddeler tek tek okundu. Dördüncü maddede gülüşmeler oldu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ortak_3
+title: Restleş
+subtitle: Kapıyı çarp
+new-page: true
+on-arrival: {! T.karar(Q, "", "Ortakla yemek: Restleş", "ortak-14 oy+1.2 k1+4", 0); Q.f["b_ortak"] = Q.tur + 3; !}
+
+= Restleş
+
+Taban bayıldı. Hükümet biraz daha eğildi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ozel
+title: Özelleştirme tartışması
+new-page: true
+subtitle: Telekom, Tekel, çimento
+tags: kart
+view-if: {! return T.elde(Q, "ozel"); !}
+
+= Özelleştirme tartışması
+
+Satılacaklar listesi elden ele dolaşıyor. Herkes listede kendi fabrikasını arıyor.
+
+- @ozel_1
+- @ozel_2
+- @ozel_3
+- @oyun.gundem: Vazgeç
+
+@ozel_1
+title: Karşı çık
+subtitle: Halkın malı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Özelleştirme tartışması: Karşı çık", "isci+4 emek+3 kent-1 esnaf-1", 0); Q.f["b_ozel"] = Q.tur + 5; !}
+
+= Karşı çık
+
+Fabrika bacasına pankart asıldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ozel_2
+title: Özerkleştirme öner
+subtitle: Ne devlet ne patron
+new-page: true
+on-arrival: {! T.karar(Q, "", "Özelleştirme tartışması: Özerkleştirme öner", "isci+1 kent+2 itibar+3 buy+.2", 0); Q.f["b_ozel"] = Q.tur + 5; !}
+
+= Özerkleştirme öner
+
+Çalışanlara hisse maddesi ilginizi değil, dikkatinizi istedi. Okuyanlar beğendi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ozel_3
+title: Destekle
+subtitle: Zararı kapat
+new-page: true
+on-arrival: {! T.karar(Q, "", "Özelleştirme tartışması: Destekle", "kent+3 esnaf+1 isci-4 emek-3 buy+.4 enf-2", 0); Q.f["b_ozel"] = Q.tur + 5; !}
+
+= Destekle
+
+Borsa yükseldi. Lojmanda bavullar hazırlandı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@sokak
+title: Provokasyon korkusu
+new-page: true
+subtitle: Üniversitede satır, meydanda taş
+tags: kart
+view-if: {! return T.elde(Q, "sokak"); !}
+
+= Provokasyon korkusu
+
+Bir fakültenin kantini savaş alanı. Gençler sizden taraf olmanızı istiyor.
+
+- @sokak_1
+- @sokak_2
+- @oyun.gundem: Vazgeç
+
+@sokak_1
+title: Karşı tarafın yöneticileriyle ortak çağrı
+subtitle: Şiddete hayır
+new-page: true
+on-arrival: {! T.karar(Q, "", "Provokasyon korkusu: Karşı tarafın yöneticileriyle ortak çağrı", "kutup-7 itibar+4 dem+2 org-1", 0); Q.f["b_sokak"] = Q.tur + 5; !}
+
+= Karşı tarafın yöneticileriyle ortak çağrı
+
+Aynı kürsüde iki düşman rozet. Bir hafta boyunca kimse ölmedi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@sokak_2
+title: Kendi gençlerini koru
+subtitle: Savunma hattı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Provokasyon korkusu: Kendi gençlerini koru", "org+3 kutup+5 birlik+2", 0); Q.f["b_sokak"] = Q.tur + 5; !}
+
+= Kendi gençlerini koru
+
+Gençler size daha çok bağlandı. Anneleri daha az uyudu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@anketci
+title: Anketçi geldi
+new-page: true
+subtitle: Renkli grafikler, pahalı kahve
+tags: kart
+view-if: {! return T.elde(Q, "anketci"); !}
+
+= Anketçi geldi
+
+Reklam ajansı "mesajınız çok uzun" diyor. Haklı olması can sıkıcı.
+
+- @anketci_1
+- @anketci_2
+- @oyun.gundem: Vazgeç
+
+@anketci_1
+title: Mesajı sadeleştir
+subtitle: Tek cümle
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Anketçi geldi: Mesajı sadeleştir", "oy+1 kasa-1 k3-2", 0); Q.f["b_anketci"] = Q.tur + 4; !}
+
+= Mesajı sadeleştir
+
+Tek cümle bulundu. Partinin ideologları yas ilan etti.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@anketci_2
+title: Veriyle mahalle seç
+subtitle: Doğru kapıyı çal
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Anketçi geldi: Veriyle mahalle seç", "org+4 oy+.7 kasa-1", 0); Q.f["b_anketci"] = Q.tur + 4; !}
+
+= Veriyle mahalle seç
+
+Harita çıktı, gönüllüler dağıldı. Boşa çalınan kapı azaldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@ku_yemek
+title: Kanat liderleriyle yemek yap
+new-page: true
+subtitle: Birliği toparla
+tags: kulis
+
+= Kanat liderleriyle yemek yap
+
+Ne istiyorsunuz?
+
+- @ku_yemek_1
+- @ku_yemek_2
+- @oyun.gundem: Vazgeç
+
+@ku_yemek_1
+title: Hepsini aynı masaya oturt
+subtitle: Uzun bir gece
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kanat liderleriyle yemek yap: Hepsini aynı masaya oturt", "birlik+5 k1+3 k2+3 k3+3 k4+3", 0); Q.kulis = 3; !}
+
+= Hepsini aynı masaya oturt
+
+Yemekte ilk yarım saat kimse konuşmadı. Tatlıda herkes aynı anda konuşuyordu.
+
+- @oyun.gundem: Devam
+
+@ku_yemek_2
+title: En kırgın kanadı dinle
+subtitle: Bire bir
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kanat liderleriyle yemek yap: En kırgın kanadı dinle", "@kirgin birlik+3", 0); Q.kulis = 3; !}
+
+= En kırgın kanadı dinle
+
+İki saat dinlediniz. Söz vermediniz. Yine de rahatladılar.
+
+- @oyun.gundem: Devam
+
+@ku_bagis
+title: Kaynak bul
+new-page: true
+subtitle: Kasa için telefon trafiği
+tags: kulis
+
+= Kaynak bul
+
+Ne istiyorsunuz?
+
+- @ku_bagis_1
+- @ku_bagis_2
+- @oyun.gundem: Vazgeç
+
+@ku_bagis_1
+title: Üyelerden destek iste
+subtitle: Temiz para
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kaynak bul: Üyelerden destek iste", "kasa+1.5", 0); Q.kulis = 3; !}
+
+= Üyelerden destek iste
+
+Zarflar küçük, sayısı çoktu.
+
+- @oyun.gundem: Devam
+
+@ku_bagis_2
+title: Eski dostları ara
+subtitle: Biraz utandırıcı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kaynak bul: Eski dostları ara", "kasa+3 itibar-3", 0); Q.kulis = 3; !}
+
+= Eski dostları ara
+
+"Tabii ki" dediler. Bunu söylerken bir an durdular.
+
+- @oyun.gundem: Devam
+
+@ku_basin
+title: Gazetecilere kulis ver
+new-page: true
+subtitle: Manşeti etkile
+tags: kulis
+
+= Gazetecilere kulis ver
+
+Ne istiyorsunuz?
+
+- @ku_basin_1
+- @ku_basin_2
+- @oyun.gundem: Vazgeç
+
+@ku_basin_1
+title: Programını anlat
+subtitle: Sakin gündem
+new-page: true
+on-arrival: {! T.karar(Q, "", "Gazetecilere kulis ver: Programını anlat", "itibar+3 kent+1", 0); Q.kulis = 3; !}
+
+= Programını anlat
+
+Köşe yazarı yarısını yazdı, doğru yarısını.
+
+- @oyun.gundem: Devam
+
+@ku_basin_2
+title: Rakip hakkında dosya sızdır
+subtitle: Kirli iş
+new-page: true
+on-arrival: {! T.karar(Q, "", "Gazetecilere kulis ver: Rakip hakkında dosya sızdır", "@sizdir itibar-4 kutup+3", 0); Q.kulis = 3; !}
+
+= Rakip hakkında dosya sızdır
+
+Dosya tam zamanında, yanlış zarfla ulaştı.
+
+- @oyun.gundem: Devam
+
+@ku_asker
+title: Paşalarla görüş
+new-page: true
+subtitle: Tansiyonu düşür
+tags: kulis
+
+= Paşalarla görüş
+
+Ne istiyorsunuz?
+
+- @ku_asker_1
+- @ku_asker_2
+- @oyun.gundem: Vazgeç
+
+@ku_asker_1
+title: Güvence ver
+subtitle: Gerilim azalsın
+new-page: true
+on-arrival: {! T.karar(Q, "", "Paşalarla görüş: Güvence ver", "ordu-9 dem-3", 0); Q.kulis = 3; !}
+
+= Güvence ver
+
+Çay demliydi, cümleler kısa.
+
+- @oyun.gundem: Devam
+
+@ku_asker_2
+title: Sivil denetimi hatırlat
+subtitle: Nazikçe
+new-page: true
+on-arrival: {! T.karar(Q, "", "Paşalarla görüş: Sivil denetimi hatırlat", "dem+3 ordu+3 itibar+2", 0); Q.kulis = 3; !}
+
+= Sivil denetimi hatırlat
+
+Odada bir saatin sesi duyuldu. Sonra konu değişti.
+
+- @oyun.gundem: Devam
+
