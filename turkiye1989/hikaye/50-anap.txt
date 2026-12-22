@@ -1,0 +1,224 @@
+// ANAP hikâyesi. k1 Liberaller k2 Muhafazakârlar k3 Milliyetçiler k4 Özal çevresi
+
+## bahar
+Bu kez karşı taraftasınız: Grevdeki işçinin patronu devlet, devletin başı sizsiniz. Bütçe yüzde kırk diyor, sokak iki katını.
+>* Sonunda büyük zam ver | Geri adım | isci+4 memur+2 enf+6 itibar-2 emek+3 k1-5 kasa-.5
+Zam verildi. İşçi teşekkür etmedi, yürüdüğü için kazandığını biliyordu.
+> Direnmeye devam et | Enflasyonla mücadele | isci-6 memur-3 enf-6 k1+7 ordu+1 emek-4 itibar-1
+Bütçe tuttu. Seçmenin defteri ise başka bir hesap tutuyor.
+> Ücret ve üretim anlaşması | Üç yıllık uzlaşma | isci+2 emek+5 itibar+5 enf+1 k1+2 buy+.3
+Türk-İş, işverenler ve siz. Üç taraf da kaybettiğini söyledi, demek ki denge doğruydu.
+
+## cumhur89
+Özal kararını verdi. Bazı milletvekilleri "Partiyi bırakma" diyor. Muhalefet salonu terk edecek.
+>* Kendi çoğunluğunla seç | Üçüncü tur yeter | k4+8 dem-3 itibar-4 ~shp-8 ~dyp-10 oy-.6
+Oylar sayıldı, alkış yarım salondan geldi. Köşkün yolu açıldı, partinin yolu daraldı.
+> Karşılığında erken seçim tarihi ver | Muhalefeti salona sok | dem+5 itibar+6 k4+2 k2-3 ~shp+8 ~dyp+6 oy+.5 #erken_soz
+Tarih 1991 sonbaharı diye yazıldı. Zaten başka türlüsü zordu.
+> Halkoyuyla seçimi öner | Anayasayı değiştir | dem+4 itibar+3 k1+6 kent+2 k3-3
+Öneri komisyonda kaldı, Özal yine Meclis'te seçildi. Fikir otuz yıl bir çekmecede bekleyecek.
+
+## lider89 | 1989-11 | Özal gitti, parti kimin? | ANAP'ın yeni başkanı | https://en.wikipedia.org/wiki/Yıldırım_Akbulut
+Çankaya'dan gelen telefon Yıldırım Akbulut diyor. Hasan Celal Güzel kendi listesini dağıtıyor. Dışişleri Bakanı Mesut Yılmaz henüz gülümsemekle yetiniyor.
+% Akbulut 16 Kasım 1989'da genel başkan oldu. Ülkeyi fiilen Özal yönetmeye devam etti.
+>* Yıldırım Akbulut | Çankaya'nın adayı | k4+10 k2+4 k1-6 itibar-5 oy-.6 @lider:Yıldırım_Akbulut
+Bir hafta içinde üç yüz fıkra çıktı. Kendisi de ikisini anlattı.
+> Mesut Yılmaz | Genç, şehirli, inatçı | k1+13 k4-9 kent+4 memur+2 birlik-3 @lider:Mesut_Yılmaz
+Özal kutladı, sonra telefonu biraz sert kapattı.
+> Hasan Celal Güzel | Muhafazakâr reformcu | k2+13 k3+5 k1-6 kir+3 gece+2 dem+2 @lider:Hasan_Celal_Güzel
+Anadolu teşkilatları memnun kaldı. Çankaya o akşam protokol listesini yeniden yazdı.
+
+## korfez
+Özal savaşa girmek istiyor, Genelkurmay Başkanı gitti, sizin grubunuz ikiye bölündü.
+>* Özal'ın çizgisini izle | Üs ve ambargo, ama asker yok | ab+5 k4+7 kir-2 memur-1 ordu+4 buy-.4 kent+1
+Boru hattı kapandı. Kamyoncular sınırda aylarca bekledi, bazıları hâlâ bekliyor.
+> Meclis'in sözünü geçir | Yetki hükümette kalsın | dem+5 itibar+5 k4-9 k1+5 ordu-4 kir+2
+Bir bakan ilk kez Çankaya'ya "hayır efendim" dedi. Sesinin titrediği rivayet edilir.
+> Zararın tazminini pazarlık et | Diplomasi ve para | itibar+3 buy+.5 kasa+1 ab+3 k1+4 esnaf+3
+Kota ve kredi alındı. Rakam büyüktü, kamyoncuya düşen küçüktü.
+
+## zonguldak
+Yüz bin kişi size karşı yürüyor. Yolu kesme emri imzanızı bekliyor.
+>* Barikat kur, sonra anlaş | Yürüyüş Mengen'de dursun | isci-4 memur-2 itibar-4 emek+1 ordu+2 oy-.6
+Yürüyüş durdu, fotoğraf durmadı. Madenci çocukları dersini barikatta çalıştı.
+> Ankara'ya gelsinler, heyeti kabul et | Kapıyı aç | isci+2 itibar+7 dem+4 emek+4 k3-5 enf+2 k1+2
+Çizmeli bir heyet halıya bastı. Halı temizlendi, anlaşma kaldı.
+> Maden bölgesi için dönüşüm fonu | Kapanma değil, yeni iş | isci+1 itibar+5 buy+.3 kasa-1 k1+6 emek+2
+İlk kez bir hükümet kömürden sonrasını konuştu. İşçiler önce kömürü konuşmak istedi.
+
+## tmk
+Yasakları kaldıran paketin mimarı sizsiniz. Milliyetçi ve muhafazakâr kanatlar huzursuz.
+>* Üç maddeyi kaldır, terör kanununu getir | Denge | dem+3 k1+5 k2+4 k3-3 ab+3 kurt+2 kent+2
+163 kalkınca muhafazakârlar, 141 kalkınca aydınlar sevindi. Sekizinci maddeyi ilk hafta kimse okumadı.
+> Terör kanununu daralt | Düşünceyi dışarıda bırak | dem+9 ab+7 kent+4 kurt+4 k1+9 k3-10 ordu+6
+Bir cümle silindi. O cümle silinmeseydi yüzlerce dava açılacaktı.
+> Kürtçe yayını da serbest bırak | Özal'ın fikri | kurt+8 baris+9 dem+5 k4+7 k3-14 kir-3 ordu+7
+Bir kasetçi vitrinine ilk kez kapağı görünen bir kaset koydu.
+
+## lider91 | 1991-6 | Akbulut ile Yılmaz kongrede | ANAP'ın 1991 kongresi | https://en.wikipedia.org/wiki/Mesut_Yılmaz
+? Q.lider !== 'Mesut Yılmaz' && T.an(Q) < 1992
+Yılmaz adaylığını koydu. Semra Özal İstanbul il başkanı seçildi, "hanedan" sözü yine gündemde. Delege otellerinde ışıklar sabaha kadar yandı.
+% Yılmaz 15 Haziran 1991'de Akbulut'u yendi, başbakan oldu ve ülkeyi ekimde erken seçime götürdü.
+>* Mesut Yılmaz | Özal'dan sonrası | k1+12 k4-10 k2-4 kent+4 memur+2 oy+1.5 @lider:Mesut_Yılmaz
+Anketler bir haftada üç puan oynadı. Köşk ile konut arasındaki yol uzadı.
+> Yıldırım Akbulut'la devam | Sadakat | k4+9 k2+5 k1-11 birlik+2 kent-3 @lider:Yıldırım_Akbulut
+Fıkralar da devam etti.
+> Uzlaşma listesi | Yılmaz başkan, kanatlara eşit yer | k1+5 k2+6 k3+5 k4-3 birlik+7 @lider:Mesut_Yılmaz
+Merkez karar kurulunda sandalye sayısı artırıldı. Karar sayısı azaldı.
+
+## kampanya91 | 1991-9 | Sekiz yılın hesabı | 1991 seçim kampanyası | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Fransız reklamcı Jacques Séguéla ekibinizde. Her evde telefon, her köyde elektrik var. Her cepte ise eriyen bir para.
+% ANAP yüzde 24 ile ikinci oldu ve sekiz yıl sonra muhalefete düştü.
+>* Genç lider, modern Türkiye | Fransız usulü kampanya | kent+5 memur+2 k1+6 kasa-2 k2-3
+Afişteki gülümseme Paris'te onaylandı. Erzurum'da biraz soğuk bulundu.
+> "Kim yaptı? Biz yaptık" | Yol, baraj, telefon | kir+3 esnaf+4 gece+2 k4+7 kasa-2
+Telefon kulübesi önünde çekilen film başarılıydı. Kulübedeki adam zamdan şikâyet edene kadar.
+> Enflasyon için özür ve takvim | Üç yılda tek hane | itibar+7 memur+3 esnaf+2 kent+2 k1+4 kasa-2
+Muhalefet iki anahtar gösterdi, siz bir takvim. Anahtar daha parlaktı.
+
+## muhalefet92 | 1992-2 | Köşk ile parti arasında | Özal ve ANAP | https://en.wikipedia.org/wiki/Turgut_Özal
+Özal, kurduğu partinin yönetimini açıkça eleştiriyor. Bazı milletvekilleri akşam yemeklerini Çankaya'da yiyor. Yeni bir parti hazırlığı konuşuluyor.
+% Özal'a yakın isimler partiyi geri almak istedi. Özal'ın nisan 1993'teki ölümüyle bu girişim yarım kaldı.
+>* Özal'dan kop | Parti bir ailenin değil | k4-14 k1+8 kent+3 itibar+4 birlik-4
+Köşkün davet listesinde adınız arka sayfaya geçti.
+> Özal'la barış | Aynı masada iki imza | k4+14 k1-5 birlik+6 kir+2 oy+.8 itibar-2 #ozalla
+Yemek dört saat sürdü. Tatlı gelince siyaset konuşulmadı, bu iyiye işaretti.
+> Onun reform programını sahiplen | Kişi değil fikir | k1+6 k4+7 baris+5 dem+4 kurt+3 k3-7 ab+4
+Programda "tabu" kelimesi üç kez geçiyordu. Her birinde birileri yerinde kıpırdadı.
+
+## ozalolum
+Partinin kurucusu öldü. Anadolu'dan otobüsler kalkıyor. Pankartlarda "Sivil, dindar, demokrat cumhurbaşkanı" yazıyor.
+>* Mirasa sahip çık | Kurucunun partisi | k4+9 oy+1.5 kir+2 gece+2 esnaf+2 birlik+4
+Cenazede yan yana durmayan kanat kalmadı. Mezarlık çıkışında yeniden ayrıldılar.
+> Yarım kalan barış girişimini sürdür | Ateşkes ve reform | baris+14 kurt+7 dem+4 k3-11 kir-3 ordu+7 k4+7 #baris
+Bir not defterinden okudunuz. Bir hafta sonra Bingöl'deki saldırı defteri kapattı, ama ne yazdığı biliniyordu.
+> Merkez sağı birleştirmeye çağır | Demirel gitti, sıra sizde | kir+3 esnaf+3 ~dyp+13 itibar+3 k2+3 !dyp-1.5
+DYP kongresi sizi duymadı. Bazı delegeler duydu.
+
+## kriz
+Koltuk sizde olsaydı ne yapardınız? Televizyonlar her akşam bunu soruyor.
+>* Teknik bir program sun | Bizde uzman çok | kent+4 esnaf+3 k1+6 itibar+3 !dyp-1.5
+Grafikler renkliydi. Üç kanalda aynı danışman çıktı.
+> Esnaf için borç erteleme | Çarşıyı kurtar | esnaf+6 kir+3 enf+1 k2+4 k1-3 !dyp-1.5
+Halk Bankası'nın önünde adınız anıldı. Banka müdürü biraz terledi.
+> Reform için hükümete şartlı destek | Ülke önce gelir | itibar+7 ~dyp+10 enf-4 buy+.4 kent+2 oy-.4
+Muhalefetin tatlı günlerini bıraktınız. Bir yıl sonra bunu hatırlayan çıktı mı? Birkaç kişi.
+
+## kampanya94 | 1994-3 | Merkez sağda kardeş kavgası | 1994 yerel seçimi | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
+DYP ile aranız binde birlerle ölçülüyor. İstanbul adayınız İlhan Kesici anketlerde ikinci.
+% ANAP yüzde 21,1 aldı. İstanbul'da Refah'ın birkaç puan gerisinde ikinci oldu.
+>* DYP'yle yarış | Merkez sağın sahibi kim? | !dyp-2 ~dyp-8 kent+3 esnaf+2 kasa-1
+Fark on binde üç çıktı. İki lider de zafer konuşması yaptı.
+> İstanbul için DYP'yle anlaş | Refah'a karşı tek aday | kent+6 ~dyp+12 !rp-3 itibar+4 k2-7 #istanbul_ortak
+Seçim gecesi İstanbul sabaha kadar sayıldı. Kimse uyumadı, kimse emin olamadı.
+> Belediyecilikte uzman kadro | Dalan'ın yolundan | kent+4 gece+3 itibar+4 k1+4 kasa-2
+Haliç'in önceki rengi afişte gösterildi. Şimdiki rengi de çok farklı değildi.
+
+## kampanya95 | 1995-12 | Muhafazakârlarla liste pazarlığı | 1995 seçim kampanyası | https://en.wikipedia.org/wiki/1995_Turkish_general_election
+Büyük Birlik Partisi listelerinizden girmek istiyor. Liberaller "bizi bitirir" diyor, il başkanları "bir buçuk puan" diyor.
+% ANAP, BBP ile birlikte yüzde 19,7 ve 132 milletvekili aldı. BBP'liler seçimden sonra ayrıldı.
+>* BBP'yi listeye al | Milliyetçi ve muhafazakâr oylar | k2+7 k3+10 k1-9 kir+3 esnaf+2 kent-3 kasa-1
+Listeler genişledi. Grup toplantısında selamlaşma biçimleri de çeşitlendi.
+> Avrupa partisi | Gümrük Birliği ve özgürlük | kent+6 ab+8 k1+11 k2-6 dem+3 kasa-2
+İzmir'de ayakta alkış, Çorum'da saygılı bir sessizlik.
+> DYP ile seçim ittifakı ara | Tek merkez sağ | ~dyp+18 kir+3 esnaf+4 itibar+4 k4-2 kasa-1
+İki lider iki ayrı oteldeydi. Arabulucu asansörde mahsur kaldı.
+
+## anayol96 | 1996-5 | Ortağının dosyası Meclis'te | Anayol'un dağılması | https://en.wikipedia.org/wiki/53rd_government_of_Turkey
+? T.icinde(Q) && T.icinde(Q,'dyp')
+Refah, Çiller hakkında TEDAŞ ve TOFAŞ önergeleri verdi. Kendi milletvekilleriniz "yolsuzluğa göz yumamayız" diyor. Evet derseniz hükümet biter.
+% ANAP'lıların bir bölümü soruşturmaya evet dedi. DYP desteğini çekti, hükümet haziranda düştü ve Refahyol kuruldu.
+>* Grubu serbest bırak | Vicdan oyu | itibar+4 ortak-34 ~dyp-20 kent+2 dem+2
+Eller kalktı. Hükümet de kalktı, ama yerinden.
+> Önergeyi reddet | Hükümet yaşasın | ortak+14 ~dyp+12 itibar-10 k1-7 kent-4 gece-1
+Oylama kazanıldı. Refah, tutanağı çoğaltıp kahvelere bıraktı.
+> Bütün liderlerin mal varlığı araştırılsın | Sen de dahil | itibar+10 dem+6 ortak-10 k2+2 k1+5 memur+3
+Herkes ayağa kalkıp alkışladı. Komisyon toplantı yeter sayısını bir daha bulamadı.
+
+## susurluk
+{T.icinde(Q)} Dosya sizin masanızda. Polis, siyaset ve mafya aynı fihriste yazılı.
+{!T.icinde(Q)} Muhalefettesiniz. Elinizde bazı isimler var, kalanını kamuoyu bekliyor.
+% Yılmaz, Kasım 1996'da Budapeşte'de saldırıya uğradı. Başbakan olunca Kutlu Savaş'a bir rapor hazırlattı, raporun bir bölümü gizli kaldı.
+>* Üstüne git, belge açıkla | Lider risk alıyor | itibar+6 kent+4 dem+4 !dyp-2 ~dyp-10 memur+2 k1+5
+Tehditler geldi. Koruma sayısı iki katına, uyku saati yarıya indi.
+> Devleti yıpratma | Kurumlar zarar görmesin | itibar-5 kent-3 ordu-3 k3+7 kir+1 dem-3
+Bazı telefonlar teşekkür etti. Numaraları gizliydi.
+> Bütün siyasetçiler için aklanma yasası | Dokunulmazlığı daralt | itibar+9 dem+7 kent+4 k3-6 k2-3 birlik-3
+Tasarı komisyonda. Komisyon tatilde.
+
+## subat28
+Refahyol sallanıyor. Askerin brifingine çağrılıyorsunuz. Hükümeti siz kurabilirsiniz, ama nasıl hatırlanacağınız bugünkü tavrınıza bağlı.
+>* Hükümetin çekilmesini iste | Yeni çoğunluk ara | kent+3 memur+3 ~dsp+8 ~chp+6 dem-1 k2-4 ordu-2
+Sandalyeler sayıldı. Her hafta DYP'den iki sandalye daha geliyordu.
+> Brifinge gitme | Çözüm sandıkta | dem+8 itibar+6 k1+6 k2+5 ordu+6 memur-1 gece+3
+Karargâhta adınızın yazılı olduğu kart masada kaldı.
+> Askerle açık uyum | "Rejim tehlikede" | memur+4 kent+3 ordu-7 dem-7 k2-11 gece-5 kutup+6
+Koltuk yaklaştı. Gölgesi de.
+
+## egitim8
+{T.icinde(Q)} Tasarı sizin hükümetinizin. Muhafazakâr kanat grup toplantısını terk etti.
+>* Yasayı geçir | Söz verildi | memur+3 kent+4 k2-12 gece-3 ordu-5 kutup+4 emek+1
+Yasa geçti. Bazı milletvekilleri oy verirken tavana baktı.
+> Kademeli geçiş | Üç yıla yay | k2+4 kutup-5 kent-1 ordu+4 kir+3 itibar+2 ~dsp-4
+Takvim uzadı. Her iki taraf takvimden bir yaprak kopardı.
+> Okul yapımı seferberliği ile birlikte | Derslik, öğretmen, bilgisayar | kent+4 kir+3 memur+4 kasa-1 enf+1 itibar+5 k2-5 buy+.2
+Bağış makbuzları defter doldurdu. Okullardan bazıları bağışçının annesinin adını taşıyor.
+
+## avrupa97 | 1997-12 | Lüksemburg'dan soğuk haber | Lüksemburg Zirvesi | https://en.wikipedia.org/wiki/Accession_of_Turkey_to_the_European_Union
+? T.icinde(Q)
+Avrupa Birliği genişleme listesini açıkladı. On bir ülke var, Türkiye yok.
+% Türkiye tepki olarak siyasi diyaloğu askıya aldı. Adaylık iki yıl sonra Helsinki'de geldi.
+>* Diyaloğu askıya al | Onurlu tepki | kir+3 esnaf+2 ab-6 itibar+2 k3+6 kent-1
+Kapıyı çarptınız. Kapı döner kapıydı, iki yıl sonra yine oradaydınız.
+> Ev ödevini yap | Kopenhag ölçütleri | ab+10 dem+7 kent+5 k1+10 k3-7 kurt+3 ordu+3 #odev
+İşkence, idam, ifade özgürlüğü. Liste uzundu ve Brüksel yazmadan önce de doğruydu.
+> Washington ve Bonn'da kulis | Yan kapıdan | ab+5 itibar+3 kasa-.5 k1+3
+Kahveler içildi, sözler alındı. Sözlerin yarısı yazılıydı.
+
+## imf98 | 1998-7 | Enflasyon için yakın izleme | IMF ile 1998 anlaşması | https://en.wikipedia.org/wiki/55th_government_of_Turkey
+? T.icinde(Q)
+Enflasyon yüzde 90'a yakın. IMF ile yakın izleme anlaşması masada. Memur maaşı, taban fiyat ve emeklilik yaşı aynı sayfada yazılı.
+% Anlaşma 1 Temmuz 1998'de başladı. Enflasyon düşmeye başladı, Rusya krizi dengeyi bozdu.
+>* İmzala | Yavaş yavaş düşür | enf-10 memur-3 kir-3 kent+2 k1+6 itibar+2 emek-2
+Eğri ilk kez aşağı döndü. Pazarda henüz kimse grafiğe bakmıyor.
+> Banka denetimiyle birlikte | Krizi çıkaranı da izle | enf-10 itibar+7 kent+2 k1+7 ab+3 memur-1 esnaf-2 buy+.4 #banka
+Bazı patronlar bir gecede banka hissesi sattı. 2001'e giden bir kapı kapanmış olabilir.
+> İmzalama, seçim yakın | Bol kese | memur+4 kir+4 esnaf+3 enf+9 itibar-4 k1-9
+Herkes biraz sevindi. Etiketçiler çok sevindi.
+
+## turkbank
+{T.icinde(Q)} Kasetlerde sizin hükümetinizin ihalesi konuşuluyor. Muhalefet gensoru verdi.
+{!T.icinde(Q)} İhalenin faturası bu kez başkasının.
+% Gensoru 25 Kasım 1998'de kabul edildi, hükümet düştü. Yılmaz 2000'lerde Yüce Divan'da yargılandı, dava ertelemeyle sonuçlandı.
+>* İhaleyi iptal et, görevde kal | Meclis karar versin | itibar-7 kent-3 k1-4 birlik-2 ~dsp-3 oy-.5
+Gece uzundu. Sayım kısa sürdü.
+> Kendi isteğinle soruşturma iste | Dosyaları aç | itibar+6 dem+5 kent+2 k1+3 k3-4 birlik-3
+Üç klasörle kürsüye çıktınız. İkincisini açarken salon sustu.
+> Kasetçileri suçla | Komplo var | itibar-11 k3+5 kent-5 memur-3 kutup+3
+Kaset sayısı arttı. Komplo varsa üretim kapasitesi yüksekti.
+
+## kampanya99 | 1999-4 | Merkez eriyor | 1999 seçim kampanyası | https://en.wikipedia.org/wiki/1999_Turkish_general_election
+Bir yanda Ecevit, bir yanda MHP. Ortada kalanlar giderek azalıyor. On yıl önceki arı rozeti çekmecede bulundu.
+% ANAP yüzde 13,2 ile dördüncü oldu. Yine de yeni koalisyona girdi.
+>* İstikrar ve Avrupa | Şehirli merkez | kent+5 ab+4 k1+7 esnaf+2 kasa-2
+Doğru şeyler söylendi. Doğru şeyler o yıl pek satmıyordu.
+> Özal'ın mirası | Dört eğilim bir çatı | k4+7 k2+6 k3+4 kir+3 esnaf+4 birlik+5 kasa-2
+Eski kampanya müziği yeniden çalındı. Bazıları sözlerini hâlâ biliyordu.
+> Temiz sayfa | Yolsuzluktan yargılanan aday olamaz | itibar+10 kent+4 memur+3 k3-6 birlik-3 kasa-1
+Listeden on dört isim çıktı. Kalanlar birbirine başka gözle baktı.
+
+## kart:bogaz | Boğaz'da iş dünyası | Balık, rakı, vergi | orgut | 5
+Masada iki holding, bir banka ve bir gazete patronu. Hepsi "ülke için" konuşuyor.
+> Bağış al | Karşılığı sonra konuşulur | kasa+3 itibar-6 k1+3 gece-2
+Sonra çabuk geldi.
+> Reform sözü al | Kayıt dışını azaltın | itibar+4 enf-3 k1+6 kasa+.5 esnaf-1
+Balık bitince söz de tutuldu mu, üç ay sonra bakılacak.
+
+## kart:teknoloji | Yarının Türkiyesi | Bilgisayar, otoyol, ihracat | program | 5
+Danışmanlar parlak bir sunum hazırladı. Hangi sayfada duralım?
+> Okullara bilgisayar | Kablolu gelecek | kent+3 memur+2 kasa-1 k1+4 itibar+1
+Bazı okullarda bilgisayar geldi, elektrik bekleniyor.
+> İhracat ve organize sanayi | Anadolu üretsin | esnaf+4 isci+1 buy+.4 k2+3 kasa-1
+Denizli'de bir havlu Almanya'ya gitti. Etiketi iki dildeydi.
+> Otoyol | Beton ve hız | kir+2 esnaf+2 buy+.3 enf+2 itibar-1 k4+5
+Şehirler yaklaştı. İhale dosyası da kalınlaştı.

@@ -14,10 +14,10 @@ T.KIM = {
   rp: { ad: 'RP', uzun: 'Refah Partisi', lid: 'Necmettin Erbakan', oy: '9,8', zorluk: 'Zor', renk: '#1c7a4a',
     dert: 'Mahallede güçlüsünüz, Ankara sizden korkuyor.', hedef: 'Belediyeden hükümete çık, kapatılmadan kal.',
     kanat: [['Millî Görüş ağabeyleri', 38, 66], ['Yenilikçi gençler', 22, 46], ['Mahalle örgütü', 25, 62], ['Anadolu sermayesi', 15, 52]] },
-  anap: { ad: 'ANAP', uzun: 'Anavatan Partisi', lid: 'Turgut Özal', oy: '21,8', zorluk: 'Orta', renk: '#d99a00',
+  anap: { ad: 'ANAP', uzun: 'Anavatan Partisi', lid: 'Turgut Özal', oy: '21,8', zorluk: 'Orta', renk: '#9c6c00',
     dert: 'İktidardasınız ama sandık size sırtını döndü.', hedef: 'Özal\'sız da merkez sağın partisi kal.',
     kanat: [['Liberaller', 30, 52], ['Muhafazakârlar', 28, 48], ['Milliyetçiler', 17, 46], ['Özal çevresi', 25, 62]] },
-  hep: { ad: 'HEP / DEP / HADEP', uzun: 'Halkın Emek Partisi', lid: 'Fehmi Işıklar', oy: 'yeni', zorluk: 'Çok zor', renk: '#7a5a12',
+  hep: { ad: 'HEP / DEP / HADEP', uzun: 'Halkın Emek Partisi', lid: 'Fehmi Işıklar', oy: 'yeni', zorluk: 'Çok zor', renk: '#0f7580',
     dert: 'Partiniz her an kapatılabilir.', hedef: 'Yasal siyasette kal, sesi Meclis\'e taşı.',
     kanat: [['Yasal siyaset savunucuları', 32, 58], ['Radikal gençler', 26, 42], ['Sosyalistler', 20, 50], ['Bölge ileri gelenleri', 22, 48]] }
 };

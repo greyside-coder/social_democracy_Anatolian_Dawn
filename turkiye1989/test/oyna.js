@@ -24,7 +24,7 @@ function oyna(hid, tarihci, zor) {
   return { Q, adim, gor, metin };
 }
 const tum = new Set(), hata = {};
-for (const p of T.ACIK) for (const hid of T.HIKSIRA[p]) for (const th of [1, 0, 2]) {
+for (const p of process.argv[3] ? process.argv[3].split(',') : T.ACIK) for (const hid of T.HIKSIRA[p]) for (const th of [1, 0, 2]) {
   const R = []; for (let i = 0; i < N; i++) try { R.push(oyna(hid, th, i % 3)); } catch (e) { hata[hid + ' ' + e.message] = (hata[hid + ' ' + e.message] || 0) + 1; }
   R.forEach(r => r.gor.forEach(x => tum.add(x))); if (!R.length) continue;
   const ort = f => { const L = R.map(f).filter(x => x !== undefined); return L.length ? (L.reduce((a, b) => a + b, 0) / L.length).toFixed(1) : '-'; }, sec = (y, t) => ort(r => { const s = r.Q.secimler.find(s => s.yil === y); return s && s.oy[p]; });

@@ -22,10 +22,10 @@ T.PARTI = {
   chp: { ad: 'CHP', renk: '#a3121f', uzun: 'Cumhuriyet Halk Partisi' },
   dsp: { ad: 'DSP', renk: '#1f7fc4', uzun: 'Demokratik Sol Parti' },
   dyp: { ad: 'DYP', renk: '#b5471b', uzun: 'Doğru Yol Partisi' },
-  anap:{ ad: 'ANAP', renk: '#d99a00', uzun: 'Anavatan Partisi' },
+  anap:{ ad: 'ANAP', renk: '#9c6c00', uzun: 'Anavatan Partisi' },
   rp:  { ad: 'RP', renk: '#1c7a4a', uzun: 'Refah Partisi' },
   mhp: { ad: 'MÇP', renk: '#5b3a8c', uzun: 'Milliyetçi Çalışma Partisi' },
-  hep: { ad: 'HEP', renk: '#7a5a12', uzun: 'Halkın Emek Partisi' },
+  hep: { ad: 'HEP', renk: '#0f7580', uzun: 'Halkın Emek Partisi' },
   dig: { ad: 'Diğer', renk: '#7d7d84', uzun: 'Diğer partiler' }
 };
 /* Tarihsel oy yolu: gerçek seçimler + ara noktalar (ara noktalar oyun varsayımıdır). */
@@ -284,6 +284,7 @@ T.koalisyonlar = function (Q) {
   var ekle = function (o) {
     var s = ben; each(o, function (q) { s += Q.mv[q]; });
     var hepsi = [p].concat(o), th_ = th && th.o.length === hepsi.length && th.o.every(function (q) { return hepsi.indexOf(q) >= 0; });
+    if (!ben || (s - ben >= gerek && !th_)) return;
     if (s < gerek && !th_) return;
     if (!th_ && o.some(function (q) { return s - Q.mv[q] >= gerek; })) return;
     var il = 100, top = 0; each(o, function (q) { il = Math.min(il, Q.r[q]); top += Q.mv[q]; });
@@ -420,9 +421,11 @@ T.ilerle = function (Q) {
   if (Q.iktidar) { T.e(Q, 'oy' + (-(Q.basbakan ? .32 : .22) * (1 + ene) + (Q.buy > 5 ? .22 : Q.buy < 0 ? -.35 : 0)).toFixed(2).replace(/^(?!-)/, '+'), 1); Q.kasa = clamp(Q.kasa + .5, 0, 12); }
   else T.e(Q, 'oy' + (.05 + (Q.enf > 80 ? .12 : 0)).toFixed(2).replace(/^(?!-)/, '+'), 1);
   Q.kasa = clamp(Q.kasa + .45 + Q.benim / 60 + (Q.org - 50) / 150, 0, 12);
+  // Çok kırılan kanat partiden kopar: güç ve oy kaybı
+  each(Q.kanat, function (k) { if (k.m > 6 || k.g < 6) return; k.g = Math.round(k.g / 2); k.m = 40; T.e(Q, 'birlik-7 org-4 oy-1.2', 1); T.log(Q, 'Partiden kopuş: ' + k.ad + ' kanadının yarısı ayrıldı', 0); });
   // Birlik kanatlardan beslenir
   var s = 0, g = 0; each(Q.kanat, function (k) { s += k.g * k.m; g += k.g; k.m += (50 - k.m) * .04; });
-  Q.birlik = clamp(Q.birlik + (s / g - Q.birlik) * .12, 0, 100);
+  Q.birlik = clamp(Q.birlik + (s / g - Q.birlik) * .07, 0, 100);
   T.e(Q, 'oy' + clamp((Q.birlik - 48) / 80 + (Q.itibar - 50) / 160 + (Q.org - 50) / 200, -.5, .5).toFixed(2).replace(/^(?!-)/, '+'), 1);
   Q.ordu += (40 - Q.ordu) * .03; Q.enfd *= .94; Q.buyd *= .85; Q.org += (48 - Q.org) * .02; Q.itibar += (48 - Q.itibar) * .045; Q.dem += (38 - Q.dem) * .015;
   each(T.P, function (p) { each(T.G, function (gr) { Q.d[p][gr] *= p === Q.p ? .968 : .955; }); });
@@ -452,8 +455,8 @@ T.sonraki = function (Q) {
   }
   if (ilk) { Q.f['g_' + ilk.id] = 1; Q.olayId = ilk.id; return ilk.sahne; }
   if (Q.iktidar && Q.huk.o.length > 1 && Q.ortak <= 10) { T.dugum(Q, ''); Q.dgNeden = 'Koalisyon ortakları birbirine güvenmiyor. Son bakanlar kurulu on dakika sürdü ve hükümet dağıldı.'; return 'dugum'; }
-  if (Q.birlik <= 28 || Q.kanat.some(function (k) { return k.g >= 20 && k.m <= 5; })) return 'son_kurultay';
-  if (Q.ordu >= 80 && Q.dem < 62) return 'son_darbe';
+  if (Q.birlik <= 28) return 'son_kurultay';
+  if (Q.ordu >= 76 && Q.dem < 75) return 'son_darbe';
   if (s >= 1999 * 12 + 4) return 'bitis';
   T.el(Q); return 'gundem';
 };

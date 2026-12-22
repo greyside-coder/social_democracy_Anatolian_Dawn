@@ -1,0 +1,233 @@
+// RP hikâyesi. k1 Millî Görüş ağabeyleri k2 Yenilikçi gençler k3 Mahalle örgütü k4 Anadolu sermayesi
+
+## bahar
+İşçilerin bir bölümü cuma çıkışında sizin gazetenizi okuyor. Ağabeyler greve mesafeli, gençler "faizci düzenin ezdiği herkes bizdendir" diyor.
+>* "Adil Düzen" anlat | Ne grev ne patron, başka bir düzen | gece+3 k1+6 isci+1 k4+2
+Tahtaya üç daire çizildi. Üçü de adaletliydi, hangisinin maaşı ödeyeceği belli değildi.
+> Grev çadırına git | Çorba ve selam | isci+4 gece+3 emek+3 k2+8 k4-5 k1-3
+İşçi önce sakala, sonra kazana baktı. Çorba iyiydi.
+> Yardımlaşma sandığı kur | Sözle değil torbayla | gece+5 k3+7 kasa-1 org+4
+Torbada un, şeker ve takvim vardı. Takvimin arkasında ilçe başkanının telefonu yazılıydı.
+
+## mahalle89 | 1989-7 | Her sokağa bir sorumlu | Refah'ın mahalle örgütü | https://en.wikipedia.org/wiki/Welfare_Party
+İstanbul'un genç il yöneticileri yeni bir çalışma planı getirdi: Her sandığın bir listesi, her hanenin bir ziyaretçisi olacak. Kadınların kapı kapı dolaşması da bu planda. Ağabeylerin bazıları buna sıcak bakmıyor.
+% Hanım komisyonları ve sokak örgütlenmesi Refah'ın 1994 zaferinin en önemli araçları sayılır.
+>* Planı onayla, kadınlar da sahaya | Kapıyı kadın açar | org+10 gece+5 k3+10 k2+6 k1-4 kasa-1
+Bir yılda binlerce ev gezildi. Çay bardakları sayıldı, oylar da.
+> Kadınlara yönetimde de yer aç | Sadece kapıda değil | gece+4 kent+2 dem+3 k2+10 k1-11 org+7 #kadin
+İlk kadın ilçe yöneticisi konuşurken salon çok sessizdi. Konuşma bitince de sessizlik biraz sürdü.
+> Cemaat büyüklerine danış | Eski usul | k1+9 k2-7 kir+3 org+3 k4+3
+Büyükler dua etti. Bazı mahallelerde duanın yanında liste de vardı.
+
+## cumhur89
+Meclis'te grubunuz yok. Özal dindar seçmende seviliyor ve sizin oyunuzun yarısı ona bakıyor.
+>* "Düzen değişmedikçe isim fark etmez" | Mesafeli dur | k1+3 gece+1 oy+.2
+Söz duvarlara yazıldı. Kireç badanası üç ay dayandı.
+> Özal'ın dindar seçmenine seslen | ANAP'tan oy al | esnaf+3 gece+2 !anap-2 k4+6
+Çarşıda bir selam fazladan verildi. Selam alanların bazıları rozet de aldı.
+> Demokrasi vurgusu yap | Halk seçsin | dem+3 k2+6 kent+1 k1-3
+Gençlerin yazdığı metni ağabeyler iki kez okudu, sonra imzaladı.
+
+## korfez
+Bağdat bombalanacak. Tabanınız öfkeli, ama Saddam'ı da sevmiyor.
+>* "Haçlı savaşına hayır" mitingi | Cuma çıkışı | gece+3 kurt+2 k1+6 k3+4 org+3 ab-3 kutup+2
+Meydan tekbirle doldu. Anketçiler ilk kez sizi ayrı bir sütuna yazdı.
+> Arabuluculuk turuna çık | Müslüman başkentler | itibar+4 k1+4 kir+2 kent+1
+Beş başkentte karşılandınız. Savaş yine de başladı, fotoğraflar kaldı.
+> Mültecilere yardım seferberliği | Sınırdaki insanlara koş | itibar+6 kurt+4 kasa-1 org+4 k3+5
+Dağ yolunda battaniye dağıtan gençlerin çoğu yıllar sonra belediye başkanı olacak.
+
+## ittifak91 | 1991-9 | Üç parti, bir liste | RP-MÇP-IDP ittifakı | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Tek başınıza yüzde 10 barajı riskli. Alparslan Türkeş'in MÇP'si ve Aykut Edibali'nin IDP'si aynı listeye girmeye hazır. Kürt seçmeniniz, bozkurt işaretini afişte görmek istemiyor.
+% İttifak yüzde 16,9 oy aldı, 62 milletvekili çıkardı. Seçimden sonra ortaklar ayrıldı, bölgedeki Kürt seçmenin bir bölümü uzaklaştı.
+>* İttifakı kur | Önce baraj | kir+3 esnaf+2 kurt-5 k1+5 k2-7 ~mhp+16
+Listeler üç renk kalemle yazıldı. Diyarbakır il başkanı kalemini masada bıraktı.
+> Tek başına gir | Kendi adın, kendi riskin | #rp_yalniz k2+10 kurt+4 gece+2 k1-6 itibar+4 org+3
+Kasım'da ya Meclis'tesiniz ya sokakta. Gençler sokağı zaten biliyordu.
+> Kürt adaylarla ayrı bir denge kur | İttifak kalsın, bölge listesi sizin olsun | kir+1 kurt+1 k2+3 ~mhp+4 k1-2 itibar+2 kasa-1
+İki afiş basıldı. Kayseri'ye biri, Diyarbakır'a diğeri gitti. Kamyonların karışmaması için dua edildi.
+
+## kampanya91 | 1991-10 | "Millî Görüş geliyor" | 1991 seçim kampanyası | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Televizyonda ilk kez uzun konuşma hakkınız var. Reklamcı gençler, başörtülü ve başı açık kadınların birlikte göründüğü bir film çekmek istiyor.
+% RP'nin 1991'deki televizyon reklamları, farklı yaşam biçimlerinden insanları göstererek dikkat çekti.
+>* Yeni reklam filmini yayınla | Herkesin partisi | kent+3 gece+4 k2+9 k1-3 kasa-2 kutup-2
+Filmde bir emekli, bir işçi ve kısa saçlı bir kadın vardı. İzleyen önce kanalı kontrol etti.
+> Ağır sanayi ve faizsiz düzen | Erbakan tahtanın başında | k1+8 k4+7 esnaf+3 kir+2 kasa-1
+Uçak, tank, fabrika. Çizimler çok iyiydi.
+> Yolsuzluk ve ahlak | Temiz eller | gece+4 esnaf+2 itibar+5 !anap-2 kasa-1
+Hayalî ihracatçıların isimleri tek tek okundu. Liste uzundu, su arası verildi.
+
+## istanbul94 | 1993-12 | İstanbul için aday kim? | İstanbul adaylığı | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
+İl Başkanı Recep Tayyip Erdoğan sahada güçlü. Bazı ağabeyler daha tecrübeli, daha uysal bir isim istiyor.
+% Erdoğan aday oldu ve 27 Mart 1994'te yüzde 25 dolayında oyla kazandı.
+>* Erdoğan'ı göster | Sahanın adayı | gece+4 k2+12 k3+8 k1-5 org+4 #istanbul
+Aday o gece on iki mahalle gezdi. Anketçiler adını yazarken iki kez sordu.
+> Merkeze yakın, tecrübeli bir isim | Büyüklerin adayı | k1+10 k2-14 k3-5 esnaf+2 itibar+1
+Aday efendi, konuşma uzun, mahalle sessizdi.
+> Teknokrat bir mühendis | Su, çöp, trafik | kent+4 k2-3 k3-2 itibar+5 k4+4
+Afişte bir baret vardı. Laik semtlerde bile okunup geçildi, yırtılmadı.
+
+## kampanya94 | 1994-3 | Susuz şehirde son mitingler | 1994 yerel seçimi | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
+İSKİ skandalı konuşuluyor, sol üç adaya bölünmüş. Karşı taraf içkiyi ve otobüste kadın erkek ayrımını soruyor.
+% Refah yüzde 19,1 aldı ve İstanbul ile Ankara dahil altı büyükşehir kazandı.
+>* "Su, çöp, hava" | İdeolojiyi konuşma | gece+5 kent+2 k3+7 !shp-2 kutup-2 kasa-1
+Musluk afişi en çok çalınan afiş oldu. Mutfaklara asıldı.
+> "Beyaz devrim" | İnanç ve heyecan | gece+5 k1+7 kutup+7 ordu+4 kent-3 org+3
+Meydan coştu. Karşı yakadaki apartmanlarda perdeler çekildi.
+> Herkese güvence ver | "Kimsenin hayatına karışmayız" | kent+4 k2+8 kutup-7 k1-5 itibar+3 #ilimli
+Meyhaneciler Derneği randevu istedi. Verildi.
+
+## belediye94 | 1994-7 | Belediyede ilk yaz | Refah belediyeleri | https://en.wikipedia.org/wiki/Welfare_Party
+? T.an(Q) > 1994.2
+Kasa boş, musluk kuru, çöp dağ gibi. Bazı meclis üyeleri ilk iş olarak belediye tesislerinde içkiyi kaldırmak istiyor. Bütün gazeteciler kapıda.
+% Belediye tesislerinde içki yasaklandı. Doğalgaz, su ve çöp hizmetleri ise partinin oyunu artırdı.
+>* İkisini de yap | Hizmet ve kimlik | gece+4 kent-2 k3+5 k1+4 kutup+4 ordu+3 itibar+3
+Su geldi. Tartışma da geldi.
+> Yalnız hizmet | Tartışma çıkarma | gece+4 kent+4 k2+8 k1-6 kutup-5 itibar+6 #ilimli
+Gazeteciler iki ay bekledi, sonra çöp kamyonunun fotoğrafını bastı.
+> Yardım kolisi ve iş | Mahalleyi doyur | gece+6 k3+9 org+6 kasa-2 itibar-2
+Kömür çuvalı kışı geçirdi. Muhalefet makbuz istedi.
+
+## sivas
+Kalabalığın önündekilerin bir bölümü sizin meydanlarınızda da görünmüştü. Belediye sizin partinizde. Bütün ülke, ne diyeceğinize bakıyor.
+>* Olayı kına, kışkırtmayı da suçla | İki taraflı cümle | alevi-3 kent-3 memur-2 kutup+6 itibar-5 k1+3
+Cümlenin ikinci yarısı birinci yarısını sildi. Ölenlerin aileleri yalnızca ikinci yarıyı duydu.
+> Ama'sız kına | "Bunun dinle ilgisi yok" | itibar+7 kutup-5 k2+7 k1-7 alevi+2 kent+2 dem+3 #ilimli
+Bazı ağabeyler telefonla aradı. Bir gazete ilk kez başlığını büyük harfle ama öfkesiz attı.
+> Kendi içinde soruşturma aç | Karışan ihraç edilsin | itibar+10 kutup-7 k1-12 k2+8 alevi+3 birlik-5 dem+4 #ilimli
+Dört kişi ihraç edildi. Dört kişinin otuz akrabası da kapıyı çarptı.
+
+## dep
+Kürt milletvekilleri Meclis kapısında. Bölgede en büyük rakibiniz onlar. Seçime de girmezlerse oylar size kalabilir.
+>* Hayır oyu ver, sonra oylarını topla | İlke ve hesap | kurt+7 dem+2 k2+4 ~hep+4 kir-1
+Bölgede birçok belediye size geçti. Kazanan başkanlar, kapanan binaların önünden sessizce geçti.
+> Meclis'te sert konuş | "Yarın sıra bize gelir" | dem+7 kurt+7 ordu+5 baris+5 ~hep+14 kir-2 k2+6
+Kehanet gibi bir konuşmaydı. Dört yıl sonra tutanağı kendi avukatlarınız isteyecek.
+> Dokunulmazlığın kalkmasına evet de | Devletle uyum | kir+3 esnaf+2 kurt-10 dem-6 ordu-5 k2-7 ~hep-14
+Ankara'da üç kapı birden açıldı. Güneydoğu'da on kapı kapandı.
+
+## kriz
+Banka battı, tasarruf uçtu. "Faiz haram" diyenler ilk kez iktisat sayfasında.
+>* "Adil Düzen olsaydı" | Faize yüklen | gece+4 esnaf+4 k1+5 k4+5 !dyp-2 kutup+1
+Konu faiz olunca herkesin bir hikâyesi vardı. Çoğu acıklıydı.
+> Belediye fırınları ve aşevleri | Ekmek siyaseti | gece+6 k3+7 kasa-2 itibar+4 org+4
+Kuyrukta kimse parti rozeti sormadı. Çıkarken bazıları istedi.
+> Anadolu sermayesine yol aç | Üreten kazansın | esnaf+5 k4+12 kent+1 buy+.2 isci-2
+Kayseri'de bir halı ustası fabrika açtı. Kurdeleyi siz kestiniz.
+
+## kampanya95 | 1995-12 | İlk kez bütün anketlerde birinci | 1995 seçim kampanyası | https://en.wikipedia.org/wiki/1995_Turkish_general_election
+Gümrük Birliği'ne karşısınız. Sermaye korkuyor, asker izliyor. Erbakan "İslam Ortak Pazarı" diyor, gençler asgari ücret konuşmak istiyor.
+% RP yüzde 21,4 ve 158 milletvekiliyle birinci parti oldu.
+>* "Adil Düzen" | Büyük hikâye | gece+4 kir+3 k1+7 kutup+4 ordu+3 ab-5 kasa-2
+Meydan coştu. İktisatçılar da coştu, başka bir nedenle.
+> Asgari ücret, konut, sağlık | Sofrayı konuş | gece+6 isci+4 k2+7 k3+5 emek+3 k1-3 kasa-2
+Defter açıldı, hesap yapıldı. Ev kadınları kalemi elinizden aldı.
+> Merkeze güvence ver | Avrupa'yla kavga yok | kent+4 esnaf+3 ab+6 ordu-6 kutup-6 k1-9 k2+8 kasa-2 #ilimli
+Büyükelçilikler not gönderdi. Notlar kısaydı ve ilk kez soru işaretiyle bitmiyordu.
+
+## libya96 | 1996-10 | Çadırda beklenmedik konuşma | Başbakanın Libya gezisi | https://en.wikipedia.org/wiki/Necmettin_Erbakan
+? Q.basbakan
+Afrika turunun Libya durağındasınız. Kaddafi, çadırında basının önünde Türkiye'yi sert sözlerle eleştirdi ve Kürtler için devlet istedi. Bütün kameralar size döndü.
+% Erbakan ekim 1996'daki gezide ağır eleştiri aldı. Hükümet gensorudan az farkla kurtuldu.
+>* Sakin kal, müteahhit alacaklarını konuş | Diplomasi | itibar-10 esnaf-2 kir-2 ordu+5 k1-2 k4+2
+Alacakların bir bölümü ödendi. Fotoğrafın bedeli hiç bitmedi.
+> Ayağa kalk, geziyi kes | Çadırdan çık | itibar+8 kir+4 esnaf+3 ordu-3 k1-3 k2+5
+Uçak dört saat erken kalktı. Ankara'da karşılayanlar arasında rakipleriniz de vardı.
+> Açık yanıt ver | Türkiye'nin yurttaşları eşittir | itibar+5 kurt+3 baris+4 dem+2 ordu+1 k2+4
+Yanıt tercümeye gerek kalmadan anlaşıldı. Ertesi gün Diyarbakır'da da tartışıldı.
+
+## susurluk
+{T.icinde(Q)} Hükümettesiniz, arabadan ortağınızın milletvekili çıktı. Laik mahallelerde söndürülen ışıklar sizi de hedef alıyor.
+{!T.icinde(Q)} Hükümette değilsiniz. Çeteyi hükümete bağlamak kolay.
+>* Olayı küçümse | Ortağını koru | itibar-9 kent-3 gece-3 ortak+8 dem-4 k2-7 kutup+3
+Tencereler daha yüksek çaldı. Apartmanlar birbirini saat dokuzda tanıdı.
+> Sonuna kadar git | Çeteyi temizle | itibar+10 dem+8 gece+3 kent+3 ortak-16 ordu+6 k2+10 ~dyp-12 #derin
+Işıklar iki hafta sonra sizin adınıza da söndü. Ortağınız karanlıkta kaldı.
+> Meclis komisyonunu genişlet | Usulünce | itibar+3 dem+4 ortak-4 memur+1
+Rapor yazıldı, ekleri çelik dolaba kondu. Dolabın anahtarı iki kişide.
+
+## iftar97 | 1997-1 | Başbakanlıkta tarikat yemeği | 11 Ocak yemeği | https://en.wikipedia.org/wiki/1997_Turkish_military_memorandum
+? Q.basbakan
+Ramazan. Başbakanlık konutuna tarikat ve cemaat önderlerini çağırma fikri geldi. Sarık ve cübbeyle kapıdan girecekler. Fotoğrafçılar da orada olacak.
+% 11 Ocak 1997'deki yemek, 28 Şubat'a giden yolun simgelerinden biri oldu.
+>* Yemeği ver | Tabanın gururu | k1+8 gece+2 ordu+13 kutup+8 memur-3 kent-3 dem-1
+Çorba sıcaktı. Kapıdaki fotoğraf ertesi gün karargâhta masadaydı.
+> Bütün inançları çağır | Alevi, Ermeni, Rum, Yahudi önderler de | itibar+9 kutup-10 ordu-3 dem+5 alevi+4 kent+4 k1-7 k2+9 #ilimli
+Aynı sofrada altı dua okundu. Karargâhtaki fotoğraf bu kez dosyaya sığmadı.
+> Vazgeç, gecekonduda iftar yap | Kapıyı değil sofrayı göster | gece+5 k3+7 ordu-1 kasa-1
+Yer sofrasında tabak eksikti. Başbakan sırasını bekledi.
+
+## subat28
+{T.icinde(Q)} Listenin önünde kalem duruyor. İmzalarsanız tabanınız, imzalamazsanız tanklar konuşacak.
+{!T.icinde(Q)} Liste hükümete verildi, ama her maddesi sizi anlatıyor.
+>* İmzala, uygulamayı geciktir | Zaman kazan | ordu+4 k1-6 k2-5 k3-6 itibar-6 gece-3 dem-4
+İmza 13 Mart'ta atıldı. Uygulama masanın altına kondu, masa camdandı.
+> İmzalama, Meclis'e götür | Millet karar versin | dem+10 ordu+20 gece+6 k2+10 k1+5 kutup+6 itibar+7
+Genel Kurul gece yarısı toplandı. Sıraların yarısı boş, bütün pencereler ışıklıydı.
+> Reform olarak kendin sahiplen | Eğitimi ve denetimi sen yap | ordu-10 memur+3 kent+2 k1-12 k2+4 gece-3 itibar+3 kutup-7 #ilimli
+Sekiz yıllık eğitim tasarısını siz getirdiniz. Askerin elinde boş bir liste kaldı, sizin elinizde bölünmüş bir grup.
+
+## dava97 | 1997-5 | Kapatma davası açıldı | RP hakkında kapatma davası | https://en.wikipedia.org/wiki/Welfare_Party
+Yargıtay Başsavcısı 21 Mayıs'ta dosyayı Anayasa Mahkemesi'ne verdi. Kanıt diye konuşmalar, fotoğraflar, kasetler var. Avukatlar iki yol öneriyor.
+% Dava 21 Mayıs 1997'de açıldı. Erbakan 18 Haziran'da istifa etti, parti 16 Ocak 1998'de kapatıldı.
+>* Yedek parti hazırla | Fazilet'in tabelası bodrumda | org+4 k1+4 k2+2 itibar-1 #yedek
+Tabela kâğıda sarıldı. Matbaacı fatura kesmedi.
+> Savunmayı özgürlükler üstüne kur | Venedik ölçütleri, Avrupa hukuku | dem+6 ab+7 k2+9 itibar+4 k1-3 kasa-1 #savunma
+Savunma dört yüz sayfaydı. Fransızcası daha çok okundu.
+> Meydanlara çık | "Partimize dokunma" | gece+5 org+5 ordu+11 kutup+8 k3+7 dem+1 kasa-1
+Yüz binler geldi. Dosyaya bir ek klasör daha kondu.
+
+## egitim8
+İmam hatiplerin orta kısmı kapanıyor. Bu okullar sizin kadronuzun ve seçmeninizin okulu.
+>* Direnişi destekle | Cuma çıkışları | gece+4 k1+7 k3+7 kutup+6 ordu+4 memur-2 org+4
+Her cuma aynı saatte aynı kalabalık. Polis simitçiyi tanır oldu.
+> Kız çocuklarının okuması için pazarlık | Yasa kalsın, seçmeli ders olsun | kent+3 gece+3 dem+3 kutup-6 k2+7 k1-6 itibar+5 #ilimli
+Bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
+> Özel kurs ve yurt ağı kur | Devlet kapatırsa mahalle açar | k3+9 k4+5 org+7 kasa-2 gece+3 ordu+3
+Her semtte bir daire kiralandı. Kira sözleşmeleri şahıs adına yapıldı.
+
+## rpkapat
+Parti binasında yazıcılar susmuyor. Milletvekilleriniz, belediyeleriniz ve kasadaki para bugün karara bağlanıyor.
+>* Yeni partiye geç | Fazilet Partisi | #fp k1-3 org-5 kasa-2 kutup+3 gece+3 dem-6 itibar+2 oy+.5
+Tabela bodrumdan çıktı. Aynı kapıda, aynı çay ocağıyla, başka bir ad.
+> Yeni parti, yeni ad, yeni program | Millî Görüş'ü geride bırak | #fp k1-20 k2+18 kent+5 esnaf+3 ab+7 kutup-9 dem+3 birlik-8 org-4 kasa-2 itibar+6 #yenilikci @lider:Abdullah_Gül
+Ağabeyler ilk toplantıya gelmedi. Yeni programda "Avrupa" kelimesi on dört kez geçiyordu.
+> Savunma kazandı: Kapatma yok | Mahkeme bir oy farkla reddetti | dem+10 itibar+9 ordu+4 gece+4 ab+5 kutup-3 k2+6 @lider:Necmettin_Erbakan #kapanmadi | Q.f.savunma && Q.f.ilimli && Q.ordu < 58
+Karar okunurken salonda kimse nefes almadı. Türkiye'de bir parti ilk kez kapatılmadığı için manşet oldu.
+
+## lider98 | 1998-5 | Yasaklı lider, sabırsız gençler | Fazilet'in genel başkanlığı | https://en.wikipedia.org/wiki/Virtue_Party
+Erbakan yasaklı, ama her sabah aynı telefondan arıyor. Ağabeyler Recai Kutan'ı öneriyor. Yenilikçiler kendi adaylarını çıkarmayı konuşuyor.
+? Q.f.fp && !Q.f.yenilikci
+% Kutan 14 Mayıs 1998'de genel başkan oldu. Yenilikçiler 2000 kurultayında Abdullah Gül'le yarışıp az farkla kaybetti, 2001'de ayrı parti kurdu.
+>* Recai Kutan | Emanet ellerde | k1+10 k2-10 birlik+3 @lider:Recai_Kutan
+Sakin bir devir teslimdi. Arka sıradakiler saatlerine baktı.
+> Yenilikçi aday: Abdullah Gül | İki yıl erken yarış | k2+18 k1-14 kent+4 ab+5 birlik-5 kutup-4 @lider:Abdullah_Gül #yenilikci
+Oylar gece üçte sayıldı. Fark, bir otobüs dolusu delegeydi.
+> Ortak yönetim | Kutan başkan, gençler yönetimde | k1+3 k2+7 birlik+7 itibar+3 @lider:Recai_Kutan
+Masa uzatıldı. İki uçta oturanlar birbirini zor duyuyor.
+
+## kampanya99 | 1999-3 | Başörtüsü, belediyeler, bayrak | 1999 seçim kampanyası | https://en.wikipedia.org/wiki/1999_Turkish_general_election
+Erdoğan okuduğu şiir yüzünden hapis cezası aldı ve belediye başkanlığını yitirdi. Öcalan yakalandı, milliyetçi oylar kaynıyor. Belediyeleriniz hâlâ seviliyor.
+% FP yüzde 15,4 ile üçüncü oldu. İstanbul ve Ankara belediyelerini korudu. Erdoğan cezaevine 26 Mart 1999'da girdi.
+>* Belediyeleri göster | "Yapan yine yapar" | gece+5 k3+7 itibar+3 kasa-2
+Önce ve sonra fotoğrafları asıldı. Önceki fotoğraflar daha etkiliydi.
+> Özgürlükler | Başörtüsü, şiir, parti yasakları | dem+5 gece+4 kent+2 k2+8 ab+3 ordu+3 kasa-2
+Solcu bir profesör de imza verdi. İmzasının yanına bir çekince ekledi.
+> Bayrağı sen de kaldır | MHP'ye oy kaptırma | kir+4 esnaf+3 !mhp-3 kurt-5 kutup+4 kasa-2
+Bayrak büyüktü. Altında duranların ne düşündüğü görünmüyordu.
+
+## kart:kapi | Kapı ziyareti | Her akşam üç ev | meydan | 5
+Ayakkabılar kapıda, liste cepte. Bu ay hangi mahalle?
+> Yeni göç alanlar | İlk selam sizden | gece+4 k3+5 org+2 kasa-.5
+İlk haftada su saati, ikinci haftada iş soruldu. Üçüncü haftada parti.
+> Memur lojmanları | Zor kapı | memur+3 kutup-3 k2+4 itibar+1
+Üç kapı kapandı, dördüncüde kahve geldi.
+> Bölgeden gelen Kürt aileler | Aynı dilden selam | kurt+4 baris+2 k2+3
+Ziyaretçi Kürtçe selam verince ev sahibi önce pencereye, sonra ona baktı.
+
+## kart:sermaye | Anadolu iş adamları | Kayseri, Konya, Denizli | orgut | 5
+Halı, mobilya, makarna. Küçük atölyeler büyüyor ve bir parti arıyor.
+> Ortak yatırım çağrısı | Faizsiz ortaklık | k4+9 esnaf+3 kasa+2 itibar-2
+Zarflar kalındı. Üstünde ortaklık payı yazıyordu, altında imza eksikti.
+> İşçi haklarını da konuş | Hayır sevabı yetmez | gece+3 isci+3 emek+3 k4-6 k2+4
+İki fabrika sigorta yaptı. Diğerleri sizin için dua etti.

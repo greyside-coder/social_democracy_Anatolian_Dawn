@@ -1,0 +1,1129 @@
+# Bu dosya hikaye/ klasöründen derle.js ile üretilir. Elle değiştirmeyin.
+title: hep
+
+@program90
+title: Kimin partisi olacağız?
+new-page: true
+
+= Kimin partisi olacağız?
+
+Kurucular arasında Türk sosyalistler, sendikacılar ve Kürt milletvekilleri var. Programın ilk sayfasına ne yazılacağı, partinin kaderini de yazacak.
+
+- @program90_1
+- @program90_2
+- @program90_3
+
+@program90_1
+title: Türkiye partisi: Emek ve demokrasi
+subtitle: İki ayak
+new-page: true
+on-arrival: {! T.karar(Q, "hep_program90", "HEP'in kuruluş programı: Türkiye partisi: Emek ve demokrasi", "k3+9 k1+5 isci+2 kent+2 k2-5 org+3 dem+2", 1); !}
+
+= Türkiye partisi: Emek ve demokrasi
+
+Program iki dilde yazıldı, biri fotokopiyle dağıtıldı. Fotokopi daha hızlı bitti.
+
+- @oyun.tur: Devam
+
+@program90_2
+title: Kürt sorununu merkeze al
+subtitle: Adını açıkça koy
+new-page: true
+on-arrival: {! T.karar(Q, "hep_program90", "HEP'in kuruluş programı: Kürt sorununu merkeze al", "kurt+7 k2+8 k4+5 k3-8 ordu+6 baris+3 org+4", 0); !}
+
+= Kürt sorununu merkeze al
+
+İlk hafta savcılık programı istedi. Avukatınız fazladan bir nüsha vermeyi önerdi.
+
+- @oyun.tur: Devam
+
+@program90_3
+title: Yerelden kur: Belediye ve kadın
+subtitle: Mahalleden başla
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_program90", "HEP'in kuruluş programı: Yerelden kur: Belediye ve kadın", "org+8 k1+5 k4-4 gece+3 kasa-1 emek+2 #kadin", 0); !}
+
+= Yerelden kur: Belediye ve kadın
+
+Diyarbakır'da ilk kadın komisyonu bir halı atölyesinde toplandı. Atölye ertesi hafta dava konusu oldu.
+
+- @oyun.tur: Devam
+
+@korfez
+title: Körfez'de savaş kapıda, Genelkurmay Başkanı istifa etti
+new-page: true
+
+= Körfez'de savaş kapıda, Genelkurmay Başkanı istifa etti
+
+Irak'ın Kuveyt'i işgalinin üzerinden dört ay geçti. Özal, Türkiye'nin savaşta etkin rol almasını istiyor. Genelkurmay Başkanı Necip Torumtay görevinden ayrıldı, Ankara'da herkes bunun nedenini konuşuyor.
+
+İncirlik, Musul, petrol boru hattı ve sınırdaki on binlerce asker aynı cümlede geçiyor.
+
+Sınırın öte yanında da Kürtler yaşıyor. Halepçe unutulmadı. Savaş çıkarsa kaçanlar bu dağlardan gelecek.
+
+- @korfez_1
+- @korfez_2
+- @korfez_3
+
+@korfez_1
+title: Savaşa karşı çık, halkların yanında dur
+subtitle: İki diktatöre de hayır
+new-page: true
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Savaşa karşı çık, halkların yanında dur", "kurt+3 k3+5 baris+3 dem+2 kent+1", 1); !}
+
+= Savaşa karşı çık, halkların yanında dur
+
+Bildiri üç dilde okundu. Üçüncü dilde okunurken kayıt durduruldu.
+
+- @oyun.tur: Devam
+
+@korfez_2
+title: Sığınmacılar için yardım ağı
+subtitle: Dağ yolunda kamyon
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Sığınmacılar için yardım ağı", "kurt+6 org+6 kasa-1 itibar+6 k4+6", 0); !}
+
+= Sığınmacılar için yardım ağı
+
+Un ve çadır taşıyan kamyonlar beş kez arandı. Beşinde de un çıktı.
+
+- @oyun.tur: Devam
+
+@korfez_3
+title: Ankara'da Kürt konferansı öner
+subtitle: Açıkça konuşalım
+new-page: true
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Ankara'da Kürt konferansı öner", "baris+7 kurt+4 dem+4 ordu+6 k1+4 kir-2", 0); !}
+
+= Ankara'da Kürt konferansı öner
+
+İzin çıkmadı. İzin dilekçesi ise gazetelerde yayımlandı, o da bir konferans sayılır.
+
+- @oyun.tur: Devam
+
+@tmk
+title: 141, 142 ve 163 tarih oldu, yerine Terörle Mücadele Kanunu geldi
+new-page: true
+
+= 141, 142 ve 163 tarih oldu, yerine Terörle Mücadele Kanunu geldi
+
+Komünizm ve şeriat propagandasını suç sayan maddeler Ceza Kanunu'ndan çıkıyor. Kürtçe üzerindeki yayın yasağı kalkıyor. Aynı pakette, sınırları geniş çizilmiş yeni bir Terörle Mücadele Kanunu var.
+
+Bir kapı açılırken yanındaki kilitleniyor.
+
+Kürtçe konuşma ve yayın yasağı kalkıyor. Ama sekizinci madde, "bölücü propaganda" suçunu geniş tutuyor. Yarın ilk sanıklardan biri siz olabilirsiniz.
+
+- @tmk_1
+- @tmk_2
+- @tmk_3
+
+@tmk_1
+title: Yasağın kalkmasını kutla, 8. maddeye itiraz et
+subtitle: Yarım kapı
+new-page: true
+on-arrival: {! T.karar(Q, "tmk", "Terörle Mücadele Kanunu: Yasağın kalkmasını kutla, 8. maddeye itiraz et", "kurt+3 dem+3 k1+5 ordu+1", 1); !}
+
+= Yasağın kalkmasını kutla, 8. maddeye itiraz et
+
+Bir türkü ilk kez vitrinde satıldı. Satıcı yine de alçak sesle çaldı.
+
+- @oyun.tur: Devam
+
+@tmk_2
+title: Kürtçe gazete ve dergiyi destekle
+subtitle: Yasa ne kadar açık, görelim
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "tmk", "Terörle Mücadele Kanunu: Kürtçe gazete ve dergiyi destekle", "kurt+6 k2+6 k4+3 dem+3 ordu+4 kasa-1", 0); !}
+
+= Kürtçe gazete ve dergiyi destekle
+
+İlk sayı toplatıldı, ikincisi çoğaltıldı. Koleksiyoncular birinciyi arıyor.
+
+- @oyun.tur: Devam
+
+@tmk_3
+title: Davalar için hukuk bürosu kur
+subtitle: Yüz dosyaya hazırlan
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "tmk", "Terörle Mücadele Kanunu: Davalar için hukuk bürosu kur", "org+4 k1+8 itibar+4 kasa-1 dem+2", 0); !}
+
+= Davalar için hukuk bürosu kur
+
+Avukatlar nöbet çizelgesi yaptı. Çizelgede boş gece kalmadı.
+
+- @oyun.tur: Devam
+
+@vedat91
+title: Diyarbakır il başkanı öldürüldü
+new-page: true
+
+= Diyarbakır il başkanı öldürüldü
+
+5 Temmuz gecesi kendilerini polis diye tanıtanlar, HEP Diyarbakır İl Başkanı Vedat Aydın'ı evinden aldı. İki gün sonra bedeni bulundu. Cenazeye on binlerce kişi geliyor.
+
+- @vedat91_1
+- @vedat91_2
+- @vedat91_3
+
+@vedat91_1
+title: Kitlesel cenaze
+subtitle: Onu halk uğurlasın
+new-page: true
+on-arrival: {! T.karar(Q, "hep_vedat91", "Vedat Aydın cinayeti: Kitlesel cenaze", "kurt+7 k2+7 org+4 ordu+7 baris-6 dem+1", 1); !}
+
+= Kitlesel cenaze
+
+Mezarlık yolu kapandı, sonra silah sesleri geldi. O gün şehir büyüdü, çocukları da.
+
+- @oyun.tur: Devam
+
+@vedat91_2
+title: Cenazeyi sakin tut, uluslararası gözlemci çağır
+subtitle: Tanıklık
+new-page: true
+on-arrival: {! T.karar(Q, "hep_vedat91", "Vedat Aydın cinayeti: Cenazeyi sakin tut, uluslararası gözlemci çağır", "kurt+5 k1+8 ab+5 itibar+6 dem+3 ordu+2", 0); !}
+
+= Cenazeyi sakin tut, uluslararası gözlemci çağır
+
+Yabancı bir avukat defterini açtı. O defter yıllar sonra bir mahkemede okunacak.
+
+- @oyun.tur: Devam
+
+@vedat91_3
+title: Meclis'te soruşturma için ülkeyi dolaş
+subtitle: Batı da duysun
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_vedat91", "Vedat Aydın cinayeti: Meclis'te soruşturma için ülkeyi dolaş", "kent+4 kurt+3 isci+1 itibar+5 k3+7 kasa-1 baris+3", 0); !}
+
+= Meclis'te soruşturma için ülkeyi dolaş
+
+İzmir'de bir öğretmen ayağa kalktı ve özür diledi. Kimden, niye, tam bilmiyordu.
+
+- @oyun.tur: Devam
+
+@ittifak91
+title: Seçime kimin listesinden?
+new-page: true
+
+= Seçime kimin listesinden?
+
+Seçime girme şartlarını doldurmanız zor, baraj ise imkânsız. SHP listelerinde yer açılabilir. Karşılığında bir süre onların rozetini takmanız gerekecek.
+
+- @ittifak91_1
+- @ittifak91_2
+- @ittifak91_3
+
+@ittifak91_1
+title: SHP listesinden gir
+subtitle: Yol açık
+new-page: true
+on-arrival: {! T.karar(Q, "hep_ittifak91", "SHP ile ittifak: SHP listesinden gir", "kurt+5 k1+8 k4+8 k2-6 ~shp+12 #hep_ittifak org+3", 1); !}
+
+= SHP listesinden gir
+
+Rozetler değişti. Yaka iğnesinin altında eskisinin izi kaldı.
+
+- @oyun.tur: Devam
+
+@ittifak91_2
+title: Protokolle gir
+subtitle: Dil, olağanüstü hâl ve af yazılı olsun
+new-page: true
+on-arrival: {! T.karar(Q, "hep_ittifak91", "SHP ile ittifak: Protokolle gir", "kurt+5 k1+5 k2+2 baris+6 dem+3 ~shp+4 itibar+4 #hep_ittifak #protokol", 0); !}
+
+= Protokolle gir
+
+İki sayfalık metni iki taraf da imzaladı. İki tarafın da çekmecesinde duruyor.
+
+- @oyun.tur: Devam
+
+@ittifak91_3
+title: Bağımsız adaylarla gir
+subtitle: Kendi adın, küçük grup
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_ittifak91", "SHP ile ittifak: Bağımsız adaylarla gir", "kurt+4 k2+11 k3+4 k4-9 itibar+3 ~shp-6 org+4 kasa-1", 0); !}
+
+= Bağımsız adaylarla gir
+
+Sandık başında isim ezberletildi. İki aday kazandı, ikisi de ezberi iyi yapmıştı.
+
+- @oyun.tur: Devam
+
+@yemin91
+title: Yemin kürsüsünde bir cümle
+new-page: true
+
+= Yemin kürsüsünde bir cümle
+
+6 Kasım'da Meclis açılıyor. Leyla Zana ve Hatip Dicle kürsüye çıkacak. Bazıları yeminin sonuna Kürtçe bir kardeşlik cümlesi eklemek istiyor. Salonun nasıl karşılayacağını herkes biliyor.
+
+- @yemin91_1
+- @yemin91_2
+- @yemin91_3
+
+@yemin91_1
+title: Cümleyi söyle
+subtitle: Kardeşlik, ama Kürtçe
+new-page: true
+on-arrival: {! T.karar(Q, "hep_yemin91", "1991 yemin töreni: Cümleyi söyle", "kurt+9 k2+10 k4+2 kir-1 ordu+8 kutup+7 ~shp-10 dem+2 baris-2", 1); !}
+
+= Cümleyi söyle
+
+On saniye sürdü. Tutanak "anlaşılmayan bir dil" yazdı. Herkes anlamıştı.
+
+- @oyun.tur: Devam
+
+@yemin91_2
+title: Yalnız sarı, kırmızı, yeşil bir bant tak
+subtitle: Sessiz işaret
+new-page: true
+on-arrival: {! T.karar(Q, "hep_yemin91", "1991 yemin töreni: Yalnız sarı, kırmızı, yeşil bir bant tak", "kurt+4 k2+2 k1+3 ordu+3 kutup+2", 0); !}
+
+= Yalnız sarı, kırmızı, yeşil bir bant tak
+
+Kameralar banda odaklandı. Yemin eksiksiz tamamlandı.
+
+- @oyun.tur: Devam
+
+@yemin91_3
+title: Yemini olduğu gibi oku, kürsüyü sonraya sakla
+subtitle: Önce komisyon
+new-page: true
+on-arrival: {! T.karar(Q, "hep_yemin91", "1991 yemin töreni: Yemini olduğu gibi oku, kürsüyü sonraya sakla", "k1+9 k2-9 itibar+5 ~shp+8 baris+4 dem+1", 0); !}
+
+= Yemini olduğu gibi oku, kürsüyü sonraya sakla
+
+İlk hafta sıkıcı bulundunuz. İkinci hafta İnsan Hakları Komisyonu'nda iki üyeniz vardı.
+
+- @oyun.tur: Devam
+
+@nevruz92
+title: Nevruz kana bulandı
+new-page: true
+
+= Nevruz kana bulandı
+
+Cizre, Şırnak ve Nusaybin'de kutlamalar silah seslerine karıştı. Onlarca insan öldü. Devlet örgütü suçluyor, bölgeden gelenler panzerleri anlatıyor.
+
+Altı ay önce "Kürt realitesini tanıyoruz" denilen bir ülkede sözün ağırlığı azalıyor.
+
+Seçim bölgenizde cenaze var. Listelerinden girdiğiniz SHP hükümette. Partinizde kimi bu gece istifa istiyor, kimi içeriden baskı yapmayı.
+
+- @nevruz92_1
+- @nevruz92_2
+- @nevruz92_3
+
+@nevruz92_1
+title: SHP'den ayrıl, kendi grubuna dön
+subtitle: Bu çatı altında kalınmaz
+new-page: true
+on-arrival: {! T.karar(Q, "nevruz92", "1992 Nevruz olayları: SHP'den ayrıl, kendi grubuna dön", "kurt+7 k2+9 k3+3 ~shp-16 baris-4 org+4 k4-3", 1); !}
+
+= SHP'den ayrıl, kendi grubuna dön
+
+İstifalar tek zarfta verildi. Zarfın üstünde şehir isimleri yazıyordu.
+
+- @oyun.tur: Devam
+
+@nevruz92_2
+title: Kal, soruşturma komisyonunu kur
+subtitle: İçeriden zorla
+new-page: true
+on-arrival: {! T.karar(Q, "nevruz92", "1992 Nevruz olayları: Kal, soruşturma komisyonunu kur", "dem+5 k1+7 k2-12 kurt-1 itibar+4 ~shp+8 baris+3", 0); !}
+
+= Kal, soruşturma komisyonunu kur
+
+Komisyon Cizre'ye gitti. Raporun fotoğrafları metninden uzundu.
+
+- @oyun.tur: Devam
+
+@nevruz92_3
+title: Şiddetin her türüne karşı ortak çağrı yap
+subtitle: Devlete de örgüte de
+new-page: true
+on-arrival: {! T.karar(Q, "nevruz92", "1992 Nevruz olayları: Şiddetin her türüne karşı ortak çağrı yap", "baris+10 kent+4 itibar+7 k1+8 k2-14 k3+4 dem+3 #sivil", 0); !}
+
+= Şiddetin her türüne karşı ortak çağrı yap
+
+İki taraf da kızdı. Cizreli bir baba ise metni kesip cüzdanına koydu.
+
+- @oyun.tur: Devam
+
+@lubnan93
+title: Ateşkes uzasın diye
+new-page: true
+
+= Ateşkes uzasın diye
+
+Ateşkesin süresi doluyor. Ahmet Türk ve arkadaşları uzatılması için Bekaa'ya gitmeye hazır. Ankara'da bazıları bunu suç, bazıları umut sayıyor.
+
+- @lubnan93_1
+- @lubnan93_2
+- @lubnan93_3
+
+@lubnan93_1
+title: Heyeti gönder
+subtitle: Kapıyı açık tut
+new-page: true
+on-arrival: {! T.karar(Q, "hep_lubnan93", "1993 ateşkesi: Heyeti gönder", "baris+12 kurt+6 k1+6 k2+3 ordu+6 itibar+2", 1); !}
+
+= Heyeti gönder
+
+Uzatma ilan edildi. Uçak dönerken Ankara'dan başka bir haber geldi.
+
+- @oyun.tur: Devam
+
+@lubnan93_2
+title: Heyeti bütün partilerden kur
+subtitle: Yalnız gitme
+new-page: true
+on-arrival: {! T.karar(Q, "hep_lubnan93", "1993 ateşkesi: Heyeti bütün partilerden kur", "baris+14 dem+6 itibar+7 k1+8 k2-5 ~shp+8 ordu+3 kent+3", 0); !}
+
+= Heyeti bütün partilerden kur
+
+Bir SHP'li ve bir emekli büyükelçi de geldi. Dağ yolunda aynı minibüste sustular.
+
+- @oyun.tur: Devam
+
+@lubnan93_3
+title: Gitme, çağrıyı Meclis'ten yap
+subtitle: Adres burası
+new-page: true
+on-arrival: {! T.karar(Q, "hep_lubnan93", "1993 ateşkesi: Gitme, çağrıyı Meclis'ten yap", "dem+5 k1+7 k2-10 itibar+4 baris+5 ordu-1", 0); !}
+
+= Gitme, çağrıyı Meclis'ten yap
+
+Konuşma on beş dakika sürdü. İlk beş dakika laf atıldı, sonra kesildi.
+
+- @oyun.tur: Devam
+
+@ozalolum
+title: Özal öldü, Çankaya boş
+new-page: true
+
+= Özal öldü, Çankaya boş
+
+Cumhurbaşkanı Turgut Özal 17 Nisan'da öldü. PKK'nin tek taraflı ateşkesi sürüyordu ve kulislerde yeni bir yol konuşuluyordu. Şimdi Süleyman Demirel'in Çankaya'ya çıkmasına kesin gözüyle bakılıyor.
+
+Bir ölüm, bütün partilerin satranç tahtasını devirdi.
+
+Özal'la görüşen milletvekilleriniz onun yeni bir adım hazırladığına inanıyordu. Şimdi muhatap kim, belli değil.
+
+- @ozalolum_1
+- @ozalolum_2
+- @ozalolum_3
+
+@ozalolum_1
+title: Barış sürecine sahip çık
+subtitle: Yarım kalmasın
+new-page: true
+on-arrival: {! T.karar(Q, "ozalolum", "Özal'ın ölümü: Barış sürecine sahip çık", "baris+8 kurt+4 k1+5 itibar+2", 1); !}
+
+= Barış sürecine sahip çık
+
+Bingöl haberi gelene kadar umut sürdü. Otuz üç silahsız asker ve bir ateşkes aynı yolda kaldı.
+
+- @oyun.tur: Devam
+
+@ozalolum_2
+title: Bingöl saldırısını açıkça kına
+subtitle: Barışın adına
+new-page: true
+on-arrival: {! T.karar(Q, "ozalolum", "Özal'ın ölümü: Bingöl saldırısını açıkça kına", "baris+7 kent+5 itibar+9 k2-14 k1+8 kurt-2 dem+3 #sivil", 0); !}
+
+= Bingöl saldırısını açıkça kına
+
+Tehdit telefonları iki dilde geldi. Bir asker annesi de aradı, o yalnızca teşekkür etti.
+
+- @oyun.tur: Devam
+
+@ozalolum_3
+title: Demirel'den randevu iste
+subtitle: Yeni cumhurbaşkanı, eski söz
+new-page: true
+on-arrival: {! T.karar(Q, "ozalolum", "Özal'ın ölümü: Demirel'den randevu iste", "baris+5 dem+2 k4+6 k1+4 k2-4", 0); !}
+
+= Demirel'den randevu iste
+
+Görüşme yirmi dakika sürdü. Çıkışta ikiniz de "faydalı" dediniz.
+
+- @oyun.tur: Devam
+
+@kapatma93
+title: HEP kapatıldı
+new-page: true
+
+= HEP kapatıldı
+
+Anayasa Mahkemesi 14 Temmuz'da kararını verdi. Mayısta kurduğunuz Demokrasi Partisi hazır. Tabela değişecek, adresler aynı kalacak.
+
+- @kapatma93_1
+- @kapatma93_2
+- @kapatma93_3
+
+@kapatma93_1
+title: DEP'e geç, mücadeleyi sertleştir
+subtitle: Geri adım yok
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: DEP'e geç, mücadeleyi sertleştir", "#dep #kapandi kurt+5 k2+9 k1-6 ordu+7 org-2 kasa-1", 1); !}
+
+= DEP'e geç, mücadeleyi sertleştir
+
+Yeni tabela bir gecede asıldı. İkinci gecede kurşunlandı.
+
+- @oyun.tur: Devam
+
+@kapatma93_2
+title: DEP'i geniş bir demokrasi partisi yap
+subtitle: Batı'dan yeni isimler
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: DEP'i geniş bir demokrasi partisi yap", "#dep #kapandi kent+5 isci+2 k3+9 k1+6 k2-7 itibar+5 org-1 kasa-1", 0); !}
+
+= DEP'i geniş bir demokrasi partisi yap
+
+İlk basın toplantısında yedi şehirden yedi kişi konuştu. Yalnızca biri haber oldu.
+
+- @oyun.tur: Devam
+
+@kapatma93_3
+title: Avrupa'ya başvur
+subtitle: Strazburg yolu
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: Avrupa'ya başvur", "#dep #kapandi ab+6 dem+4 k1+7 kurt+2 org-3 kasa-1 #aihm", 0); !}
+
+= Avrupa'ya başvur
+
+Dosya kargoyla gitti. Yanıtı dokuz yıl sonra gelecek ve sizi haklı bulacak.
+
+- @oyun.tur: Devam
+
+@sivas
+title: Sivas'ta oteli yaktılar
+new-page: true
+
+= Sivas'ta oteli yaktılar
+
+2 Temmuz. Pir Sultan Abdal Şenlikleri için Sivas'a gelen yazarlar, ozanlar ve gençler Madımak Oteli'nde kuşatıldı. Kalabalık saatlerce bağırdı, takviye gelmedi, otel ateşe verildi. Şenlik için gelen 33 insan ve iki otel çalışanı öldü.
+
+Ülke, canlı yayında izlenmiş bir katliamın sabahına uyandı.
+
+Alevi köyleriyle Kürt köyleri aynı vadileri paylaşıyor. Acı da öyle.
+
+- @sivas_1
+- @sivas_2
+- @sivas_3
+
+@sivas_1
+title: Cenazelere katıl
+subtitle: Yan yana dur
+new-page: true
+on-arrival: {! T.karar(Q, "sivas", "Sivas Katliamı: Cenazelere katıl", "alevi+6 kent+2 k3+7 itibar+2 kutup+1", 1); !}
+
+= Cenazelere katıl
+
+Pankartta tek cümle vardı. Taşıyanlar üç ayrı dilde ağladı.
+
+- @oyun.tur: Devam
+
+@sivas_2
+title: Eşit yurttaşlık ittifakı kur
+subtitle: Alevi, Kürt, emekçi
+new-page: true
+on-arrival: {! T.karar(Q, "sivas", "Sivas Katliamı: Eşit yurttaşlık ittifakı kur", "alevi+9 isci+2 k3+11 dem+4 k4-4 org+4", 0); !}
+
+= Eşit yurttaşlık ittifakı kur
+
+İlk ortak toplantı bir düğün salonunda yapıldı. Süsler sökülmemişti.
+
+- @oyun.tur: Devam
+
+@sivas_3
+title: Valiliği ve hükümeti birlikte sorumlu tut
+subtitle: Suç duyurusu
+new-page: true
+on-arrival: {! T.karar(Q, "sivas", "Sivas Katliamı: Valiliği ve hükümeti birlikte sorumlu tut", "dem+5 itibar+3 alevi+4 k1+5 ordu+3 ~shp-10", 0); !}
+
+= Valiliği ve hükümeti birlikte sorumlu tut
+
+Dilekçe kabul edildi, numara verildi. Numara hâlâ duruyor.
+
+- @oyun.tur: Devam
+
+@dep
+title: Meclis kapısında gözaltı
+new-page: true
+
+= Meclis kapısında gözaltı
+
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+
+Yarın oylama var. Bazı milletvekilleriniz Meclis'te kalıp teslim olmamayı düşünüyor, bazıları yurt dışına çıkmayı.
+
+- @dep_1
+- @dep_2
+- @dep_3
+
+@dep_1
+title: Meclis'te kal
+subtitle: Seçilmiş, kürsüyü bırakmaz
+new-page: true
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Meclis'te kal", "kurt+10 k2+8 k1+3 dem-4 itibar+6 ordu+5 baris-10 org-4", 1); !}
+
+= Meclis'te kal
+
+Gece binada geçirildi. Sabah kapıda sivil arabalar vardı. Fotoğraf dünyayı dolaştı.
+
+- @oyun.tur: Devam
+
+@dep_2
+title: Avrupa'da sürgün parlamentosu tartışması
+subtitle: Dışarıdan konuş
+new-page: true
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Avrupa'da sürgün parlamentosu tartışması", "kurt+4 k2+6 ab+4 k1-7 baris-7 itibar-2 dem-3", 0); !}
+
+= Avrupa'da sürgün parlamentosu tartışması
+
+Brüksel'de kapılar açıldı. Diyarbakır'dan ses artık telefonla geliyor.
+
+- @oyun.tur: Devam
+
+@dep_3
+title: Son gece bütün gruplarla görüş
+subtitle: Yargılama tutuksuz olsun
+new-page: true
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Son gece bütün gruplarla görüş", "dem+4 k1+9 itibar+7 kurt+3 ~shp+8 ~anap+5 baris-3", 0); !}
+
+= Son gece bütün gruplarla görüş
+
+Dört milletvekili yerine ikisi tutuklandı. İki kişilik bir zafer, zafer sayılır mı?
+
+- @oyun.tur: Devam
+
+@boykot94
+title: Sandığa girelim mi?
+new-page: true
+
+= Sandığa girelim mi?
+
+Adaylarınız tehdit ediliyor, bürolar bombalanıyor. Genç kanat boykot istiyor. Bölge ileri gelenleri belediyeleri Refah'a hediye etmek istemiyor.
+
+- @boykot94_1
+- @boykot94_2
+- @boykot94_3
+
+@boykot94_1
+title: Boykot et
+subtitle: Bu şartlarda seçim olmaz
+new-page: true
+on-arrival: {! T.karar(Q, "hep_boykot94", "1994 yerel seçim boykotu: Boykot et", "k2+8 k4-10 kurt-6 oy-1 dem-1 org-3 !rp+1", 1); !}
+
+= Boykot et
+
+Sandıkların bir bölümü boş geldi. Dolu gelenlerde başka bir partinin mührü vardı.
+
+- @oyun.tur: Devam
+
+@boykot94_2
+title: Her şeye rağmen gir
+subtitle: Belediye elden gitmesin
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_boykot94", "1994 yerel seçim boykotu: Her şeye rağmen gir", "kurt+7 org+6 k4+11 k2-8 dem+3 itibar+3 kasa-2 #belediye", 0); !}
+
+= Her şeye rağmen gir
+
+On bir aday tehdit altında kampanya yaptı. Yedisi kazandı, biri mazbatasını hastanede aldı.
+
+- @oyun.tur: Devam
+
+@boykot94_3
+title: Bağımsız ortak adaylar
+subtitle: İsim başka, seçmen aynı
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_boykot94", "1994 yerel seçim boykotu: Bağımsız ortak adaylar", "kurt+5 k1+6 k4+7 itibar+3 k2-3 kasa-1 #belediye", 0); !}
+
+= Bağımsız ortak adaylar
+
+Adaylardan biri eczacı, biri ebeydi. Reçetelerin arkasına program yazıldı.
+
+- @oyun.tur: Devam
+
+@hadep94
+title: Yeni parti, yeni dil
+new-page: true
+
+= Yeni parti, yeni dil
+
+DEP haziranda kapatıldı. Mayısta kurulan Halkın Demokrasi Partisi'nin ilk odasında bir masa, dört sandalye ve yüz dava dosyası var.
+
+- @hadep94_1
+- @hadep94_2
+- @hadep94_3
+
+@hadep94_1
+title: Mahalle meclisleriyle büyü
+subtitle: Göç edenlerin partisi
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_hadep94", "HADEP'in ilk yazı: Mahalle meclisleriyle büyü", "#dep #hadep #kapandi org+9 gece+3 kurt+4 k1+6 k2+2 kasa-1 @lider:Murat_Bozlak", 1); !}
+
+= Mahalle meclisleriyle büyü
+
+Mersin'de bir çadır mahallesinde ilk toplantı. Tutanak bir çocuk defterine yazıldı.
+
+- @oyun.tur: Devam
+
+@hadep94_2
+title: Türkiye'nin demokrasi cephesi
+subtitle: Sendikalar ve sosyalistlerle
+new-page: true
+on-arrival: {! T.karar(Q, "hep_hadep94", "HADEP'in ilk yazı: Türkiye'nin demokrasi cephesi", "#dep #hadep #kapandi kent+3 isci+3 k3+12 k2-5 org+4 dem+3 @lider:Murat_Bozlak #blok", 0); !}
+
+= Türkiye'nin demokrasi cephesi
+
+Masaya altı örgüt oturdu. Bildirinin tek bir virgülü iki saat tartışıldı.
+
+- @oyun.tur: Devam
+
+@hadep94_3
+title: Kadın kotası ve gençlik
+subtitle: Yeni kadro
+new-page: true
+on-arrival: {! T.karar(Q, "hep_hadep94", "HADEP'in ilk yazı: Kadın kotası ve gençlik", "#dep #hadep #kapandi org+6 k4-7 k2+5 k3+5 itibar+4 kent+2 @lider:Murat_Bozlak #kadin", 0); !}
+
+= Kadın kotası ve gençlik
+
+Listenin üçte biri kadındı. İtiraz eden amcalar kendi kızlarını listede görünce sustu.
+
+- @oyun.tur: Devam
+
+@gazi
+title: Gazi Mahallesi yanıyor
+new-page: true
+
+= Gazi Mahallesi yanıyor
+
+12 Mart gecesi İstanbul'da Alevilerin gittiği kahveler tarandı. Mahalleli sokağa çıktı, polis ateş açtı. Olaylar Ümraniye'ye sıçradı. Sivas'ın üzerinden iki yıl bile geçmedi.
+
+Gazi'de Aleviler, Ümraniye'de Kürtler öldü. Mahalleler birbirine bakıyor.
+
+- @gazi_1
+- @gazi_2
+- @gazi_3
+
+@gazi_1
+title: Dayanışmaya git, gerilimi düşür
+subtitle: Barikatın önünde konuş
+new-page: true
+on-arrival: {! T.karar(Q, "gazi", "Gazi Mahallesi olayları: Dayanışmaya git, gerilimi düşür", "alevi+4 gece+3 kurt+2 itibar+3 k1+4", 1); !}
+
+= Dayanışmaya git, gerilimi düşür
+
+Bozlak'ın sesi megafondan zor duyuldu. Yine de iki sokak evine döndü.
+
+- @oyun.tur: Devam
+
+@gazi_2
+title: Ölenler için hukuk heyeti
+subtitle: Balistik, tanık, fotoğraf
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "gazi", "Gazi Mahallesi olayları: Ölenler için hukuk heyeti", "dem+4 itibar+5 alevi+4 k1+6 kasa-1", 0); !}
+
+= Ölenler için hukuk heyeti
+
+Dava Trabzon'a alındı. Aileler her duruşmaya on sekiz saatlik yoldan gitti.
+
+- @oyun.tur: Devam
+
+@gazi_3
+title: Sokakta kal
+subtitle: Öfke haklı
+new-page: true
+on-arrival: {! T.karar(Q, "gazi", "Gazi Mahallesi olayları: Sokakta kal", "k2+10 k3+3 kutup+5 ordu+6 itibar-4 k1-7 gece+2", 0); !}
+
+= Sokakta kal
+
+Üç gün daha sürdü. Üçüncü gün kimin ne istediği karışmıştı.
+
+- @oyun.tur: Devam
+
+@koy95
+title: Boşalan köyler, dolan şehirler
+new-page: true
+
+= Boşalan köyler, dolan şehirler
+
+Yüz binlerce insan köyünden koparıldı. Diyarbakır, Adana, Mersin ve İstanbul'da oda başına bir aile düşüyor. Devlet bu insanları istatistiğe yazmıyor.
+
+- @koy95_1
+- @koy95_2
+- @koy95_3
+
+@koy95_1
+title: Rapor hazırla, Meclis kapısına bırak
+subtitle: Belgele
+new-page: true
+on-arrival: {! T.karar(Q, "hep_koy95", "Köy boşaltmaları: Rapor hazırla, Meclis kapısına bırak", "dem+3 kurt+4 itibar+5 ab+3 k1+5 ordu+2", 1); !}
+
+= Rapor hazırla, Meclis kapısına bırak
+
+Raporda köy adları vardı. Haritacılar bazılarını bulamadı.
+
+- @oyun.tur: Devam
+
+@koy95_2
+title: Mahallelerde yardımlaşma ağı
+subtitle: Kira, okul, iş
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_koy95", "Köy boşaltmaları: Mahallelerde yardımlaşma ağı", "gece+5 kurt+6 org+8 kasa-2 k4+4 k2+3", 0); !}
+
+= Mahallelerde yardımlaşma ağı
+
+Bir terzi atölyesi akşamları okuldu. Öğretmen de aynı köydendi.
+
+- @oyun.tur: Devam
+
+@koy95_3
+title: Geri dönüş yasası için diğer partilerle konuş
+subtitle: Bölge vekilleri
+new-page: true
+on-arrival: {! T.karar(Q, "hep_koy95", "Köy boşaltmaları: Geri dönüş yasası için diğer partilerle konuş", "baris+6 kurt+3 k4+8 dem+3 ~rp+7 ~anap+6 k2-5", 0); !}
+
+= Geri dönüş yasası için diğer partilerle konuş
+
+DYP'li bir aşiret reisi ile sizin il başkanınız aynı masada. İkisinin köyü de aynı ay boşalmıştı.
+
+- @oyun.tur: Devam
+
+@kampanya95
+title: Baraj yüzde 10, umut yüzde 5
+new-page: true
+
+= Baraj yüzde 10, umut yüzde 5
+
+Küçük sol partilerle bir blok kuruldu. Herkes barajı aşmanın mucize olduğunu biliyor. Yine de mitingler on yılın en kalabalıkları.
+
+- @kampanya95_1
+- @kampanya95_2
+- @kampanya95_3
+
+@kampanya95_1
+title: Barış bloku
+subtitle: Emek, barış, özgürlük
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: Barış bloku", "kurt+6 isci+2 k3+7 baris+4 org+4 kasa-2", 1); !}
+
+= Barış bloku
+
+İstanbul'da bir meydanda halaya on bin kişi durdu. Baraj halayı saymıyor.
+
+- @oyun.tur: Devam
+
+@kampanya95_2
+title: Batı'daki göçmen mahallelere yüklen
+subtitle: İstanbul, İzmir, Mersin
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: Batı'daki göçmen mahallelere yüklen", "gece+6 kurt+5 org+6 kasa-2 k4-3", 0); !}
+
+= Batı'daki göçmen mahallelere yüklen
+
+Seçmen kütüğünde adı olmayanlar listelendi. Liste kütükten uzundu.
+
+- @oyun.tur: Devam
+
+@kampanya95_3
+title: SHP geleneğinden isimlerle ortak liste
+subtitle: Batı'ya güvence
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: SHP geleneğinden isimlerle ortak liste", "kent+5 alevi+4 k1+6 k3+4 k2-9 kurt+1 itibar+4 kasa-2", 0); !}
+
+= SHP geleneğinden isimlerle ortak liste
+
+Emekli bir solcu bakan İzmir adayınız oldu. Her soruya "gecikmiş bir özür" diye başladı.
+
+- @oyun.tur: Devam
+
+@bayrak96
+title: Kongrede bayrak indirildi
+new-page: true
+
+= Kongrede bayrak indirildi
+
+Ankara'daki kongrede bir grup genç Türk bayrağını indirip örgüt bayrağı astı. Televizyonlar görüntüyü durmadan döndürüyor. Yöneticileriniz gözaltında.
+
+- @bayrak96_1
+- @bayrak96_2
+- @bayrak96_3
+
+@bayrak96_1
+title: "Biz yapmadık" de, tutuklulara sahip çık
+subtitle: Savunma
+new-page: true
+on-arrival: {! T.karar(Q, "hep_bayrak96", "HADEP kongresi: \"Biz yapmadık\" de, tutuklulara sahip çık", "k1+2 k2+3 kutup+9 ordu+7 itibar-7 org-6 baris-6", 1); !}
+
+= "Biz yapmadık" de, tutuklulara sahip çık
+
+Kimse açıklamayı dinlemedi. Görüntünün sesi daha yüksekti.
+
+- @oyun.tur: Devam
+
+@bayrak96_2
+title: Bayrağı kendi elinle yeniden as
+subtitle: Ortak yurt, ortak bayrak
+new-page: true
+on-arrival: {! T.karar(Q, "hep_bayrak96", "HADEP kongresi: Bayrağı kendi elinle yeniden as", "itibar+10 kent+4 kutup-5 baris+7 k1+9 k2-16 ordu-2 #sivil", 0); !}
+
+= Bayrağı kendi elinle yeniden as
+
+Salonun yarısı alkışladı, yarısı çıktı. Görüntü bu kez iki kez döndü.
+
+- @oyun.tur: Devam
+
+@bayrak96_3
+title: Kongreyi durdur, delegeleri güvenle evine gönder
+subtitle: Önce insan
+new-page: true
+on-arrival: {! T.karar(Q, "hep_bayrak96", "HADEP kongresi: Kongreyi durdur, delegeleri güvenle evine gönder", "itibar+6 k4+7 k1+5 k2-6 org-2", 0); !}
+
+= Kongreyi durdur, delegeleri güvenle evine gönder
+
+Otobüsler konvoy yaptı. O gece herkes evine vardı, bu manşet olmadı.
+
+- @oyun.tur: Devam
+
+@susurluk
+title: Bir Mercedes, bir kamyon ve devletin sırrı
+new-page: true
+
+= Bir Mercedes, bir kamyon ve devletin sırrı
+
+3 Kasım, Balıkesir Susurluk. Kaza yapan arabadan bir emniyet müdürü, aranan bir ülkücü tetikçi ve iktidar partisinden bir milletvekili çıktı. Bagajda silahlar ve susturucular vardı.
+
+Yurttaşlar her gece saat dokuzda bir dakikalığına ışıklarını söndürmeye hazırlanıyor.
+
+Yıllardır anlattığınız şey bir kamyonun altında kaldı ve herkes gördü. Bölgede "Biz biliyorduk" deniyor.
+
+- @susurluk_1
+- @susurluk_2
+- @susurluk_3
+
+@susurluk_1
+title: Faili meçhuller dosyasını açıkla
+subtitle: İsim isim
+new-page: true
+on-arrival: {! T.karar(Q, "susurluk", "Susurluk kazası: Faili meçhuller dosyasını açıkla", "dem+5 kurt+5 itibar+6 k1+4 ordu+3", 1); !}
+
+= Faili meçhuller dosyasını açıkla
+
+Listede üç bin satır var. Işık söndürenlerden bazıları ilk kez okuyor.
+
+- @oyun.tur: Devam
+
+@susurluk_2
+title: Batı'daki eyleme katıl
+subtitle: Aynı saatte aynı karanlık
+new-page: true
+on-arrival: {! T.karar(Q, "susurluk", "Susurluk kazası: Batı'daki eyleme katıl", "kent+5 dem+5 k3+8 baris+6 itibar+4 k2-3", 0); !}
+
+= Batı'daki eyleme katıl
+
+Diyarbakır'da ve Kadıköy'de ışıklar aynı dakikada söndü. Bu da bir tür ateşkesti.
+
+- @oyun.tur: Devam
+
+@susurluk_3
+title: Uzak dur, bu onların kavgası
+subtitle: Kendi gündemine bak
+new-page: true
+on-arrival: {! T.karar(Q, "susurluk", "Susurluk kazası: Uzak dur, bu onların kavgası", "k2+6 k3-6 kent-2 dem-2", 0); !}
+
+= Uzak dur, bu onların kavgası
+
+Batı sizi sordu. Cevap gelmeyince soru değişti.
+
+- @oyun.tur: Devam
+
+@roma98
+title: Roma'da bir kapı
+new-page: true
+
+= Roma'da bir kapı
+
+Suriye'den çıkarılan Öcalan İtalya'da. Batı şehirlerinde binalarınıza saldırılar var. Tabanınız sokağa çıkmak istiyor.
+
+- @roma98_1
+- @roma98_2
+- @roma98_3
+
+@roma98_1
+title: Açlık grevleri ve protestolar
+subtitle: Taban böyle istiyor
+new-page: true
+on-arrival: {! T.karar(Q, "hep_roma98", "Öcalan krizi: Açlık grevleri ve protestolar", "k2+9 kurt+4 ordu+8 kutup+7 org-6 itibar-3 k1-5", 1); !}
+
+= Açlık grevleri ve protestolar
+
+Bir haftada üç bin gözaltı. Binaların camları dördüncü kez takıldı.
+
+- @oyun.tur: Devam
+
+@roma98_2
+title: Avrupa'ya barış konferansı öner
+subtitle: Fırsat pencere kadar
+new-page: true
+on-arrival: {! T.karar(Q, "hep_roma98", "Öcalan krizi: Avrupa'ya barış konferansı öner", "baris+11 ab+5 k1+8 kurt+4 itibar+5 ordu+3 k2-2", 0); !}
+
+= Avrupa'ya barış konferansı öner
+
+Üç başkent ilgilendi, dördüncüsü telefonu meşgule aldı.
+
+- @oyun.tur: Devam
+
+@roma98_3
+title: Binaları kapat, insanları koru
+subtitle: Gerilimi düşür
+new-page: true
+on-arrival: {! T.karar(Q, "hep_roma98", "Öcalan krizi: Binaları kapat, insanları koru", "itibar+4 k1+7 k4+7 k2-9 org-2 kutup-5", 0); !}
+
+= Binaları kapat, insanları koru
+
+Kepenkler indi. İki hafta sonra aynı kepenkler, aynı ellerle kalktı.
+
+- @oyun.tur: Devam
+
+@ocalan
+title: Öcalan yakalandı
+new-page: true
+
+= Öcalan yakalandı
+
+PKK lideri Abdullah Öcalan Kenya'da yakalanıp uçakla Türkiye'ye getirildi. Haber sabaha karşı televizyondan verildi. Meydanlarda bayraklar, cezaevlerinde ve Avrupa'da protestolar var. Seçime iki ay kaldı.
+
+Bölgede kepenkler kapalı. Batı'da bayraklar açık. Seçime iki ay var ve partinize kapatma davası sürüyor.
+
+- @ocalan_1
+- @ocalan_2
+- @ocalan_3
+
+@ocalan_1
+title: Sakinlik çağrısı yap, seçime hazırlan
+subtitle: Belediyeler önemli
+new-page: true
+on-arrival: {! T.karar(Q, "ocalan", "Öcalan'ın yakalanması: Sakinlik çağrısı yap, seçime hazırlan", "kurt+4 k1+7 k4+6 k2-5 org+3 baris+2", 1); !}
+
+= Sakinlik çağrısı yap, seçime hazırlan
+
+Pek çok genç dinlemedi. Pek çok anne dinletti.
+
+- @oyun.tur: Devam
+
+@ocalan_2
+title: Barış için tarihî çağrı
+subtitle: Silahlar sussun, Meclis konuşsun
+new-page: true
+on-arrival: {! T.karar(Q, "ocalan", "Öcalan'ın yakalanması: Barış için tarihî çağrı", "baris+15 itibar+8 dem+4 kent+4 k1+9 k2-10 ordu-2 #sivil", 0); !}
+
+= Barış için tarihî çağrı
+
+Çağrı üç gazetede basıldı. Aylar sonra silahlı gruplar sınırın dışına çekildiğini açıklayacak.
+
+- @oyun.tur: Devam
+
+@ocalan_3
+title: Kitlesel protesto
+subtitle: Öfkeyi göster
+new-page: true
+on-arrival: {! T.karar(Q, "ocalan", "Öcalan'ın yakalanması: Kitlesel protesto", "k2+12 kurt+4 ordu+10 kutup+9 itibar-6 k1-8 baris-8", 0); !}
+
+= Kitlesel protesto
+
+Meydanlar doldu, cezaevleri de. Seçim listeniz üç kez değişti.
+
+- @oyun.tur: Devam
+
+@kampanya99
+title: Bu kez belediyeler
+new-page: true
+
+= Bu kez belediyeler
+
+Genel ve yerel seçim aynı gün. Meclis barajı yine uzak, ama Diyarbakır, Batman, Van ve Ağrı ellerinizin mesafesinde.
+
+- @kampanya99_1
+- @kampanya99_2
+- @kampanya99_3
+
+@kampanya99_1
+title: Belediyelere yüklen
+subtitle: Su, yol, dil
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kampanya99", "1999 seçimleri: Belediyelere yüklen", "kurt+8 org+6 k4+8 k1+5 kasa-2 #belediye", 1); !}
+
+= Belediyelere yüklen
+
+Sabaha karşı Diyarbakır'da davullar başladı. Meclis kapalıydı, belediyenin kapısı açıktı.
+
+- @oyun.tur: Devam
+
+@kampanya99_2
+title: Barajı zorla: Türkiye'ye seslen
+subtitle: Barış oyu iste
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kampanya99", "1999 seçimleri: Barajı zorla: Türkiye'ye seslen", "kent+6 alevi+4 isci+3 baris+6 k3+9 kasa-2 dem+3", 0); !}
+
+= Barajı zorla: Türkiye'ye seslen
+
+Batı'dan gelen oy bir puanı geçti. Zarfların bazılarında not vardı: "Devam."
+
+- @oyun.tur: Devam
+
+@kampanya99_3
+title: Kadın başkan adayları
+subtitle: Yeni bir belediyecilik
+new-page: true
+choose-if: {! return Q.kasa >= 2; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "hep_kampanya99", "1999 seçimleri: Kadın başkan adayları", "gece+3 kurt+5 k4-6 k3+8 itibar+7 kasa-2 #kadin #belediye", 0); !}
+
+= Kadın başkan adayları
+
+Üç kadın başkan seçildi. Makam odasındaki koltuklar değişmedi, oturanlar değişti.
+
+- @oyun.tur: Devam
+
