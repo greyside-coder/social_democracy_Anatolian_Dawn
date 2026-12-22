@@ -21,11 +21,11 @@ T.PARTI = {
   shp: { ad: 'SHP', renk: '#d6212f', uzun: 'Sosyaldemokrat Halkçı Parti' },
   chp: { ad: 'CHP', renk: '#a3121f', uzun: 'Cumhuriyet Halk Partisi' },
   dsp: { ad: 'DSP', renk: '#1f7fc4', uzun: 'Demokratik Sol Parti' },
-  dyp: { ad: 'DYP', renk: '#b5471b', uzun: 'Doğru Yol Partisi' },
+  dyp: { ad: 'DYP', renk: '#24408e', uzun: 'Doğru Yol Partisi' },
   anap:{ ad: 'ANAP', renk: '#9c6c00', uzun: 'Anavatan Partisi' },
   rp:  { ad: 'RP', renk: '#1c7a4a', uzun: 'Refah Partisi' },
-  mhp: { ad: 'MÇP', renk: '#5b3a8c', uzun: 'Milliyetçi Çalışma Partisi' },
-  hep: { ad: 'HEP', renk: '#0f7580', uzun: 'Halkın Emek Partisi' },
+  mhp: { ad: 'MÇP', renk: '#7550ab', uzun: 'Milliyetçi Çalışma Partisi' },
+  hep: { ad: 'HEP', renk: '#a83c86', uzun: 'Halkın Emek Partisi' },
   dig: { ad: 'Diğer', renk: '#7d7d84', uzun: 'Diğer partiler' }
 };
 /* Tarihsel oy yolu: gerçek seçimler + ara noktalar (ara noktalar oyun varsayımıdır). */
@@ -134,6 +134,7 @@ T.BOLGE = [
   { id: 'gdo', ad: 'Güneydoğu', mv: .07, x: 2, y: 2, k: { kir: 1.2, isci: .4, gece: 1, esnaf: .7, memur: .7, kent: .2, alevi: .1, kurt: 9 } }
 ];
 var tohum = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 1540483477); h ^= h >>> 15; return (h >>> 0) / 4294967296; };
+T.tohum = tohum;
 T.bolgeOy = function (Q, liste) {
   var R = T.grupOy(Q), out = {};
   each(T.BOLGE, function (b) {
@@ -190,13 +191,9 @@ T.secim = function (Q, tur) {
     var top = T.TOPLAM(Q), x = T.sandalye(v, bo, top, 10, Q.yil === 1991 ? 17 : 0);
     r.mv = x.S; r.top = top; Q.mv = x.S; Q.mvTop = top;
     if (Q.p === 'hep' && it.hep) { r.hepmv = Math.max(8, Math.round(ham.hep * 6)); Q.hepmv = r.hepmv; }
-  } else {
-    // Belediyeler: 15 büyükşehir, bölgede birinci olma gücüne göre yaklaşık dağılım
-    r.bel = {}; each(T.P, function (p) { r.bel[p] = 0; });
-    var B = ['ist', 'ank', 'ege', 'mar', 'mar', 'mar', 'ica', 'ica', 'ica', 'ica', 'akd', 'akd', 'akd', 'dka', 'dog', 'gdo'].slice(0, 15);
-    each(B, function (b, i) { var en, m = -1; each(T.P, function (p) { if (p === 'dig') return; var y = bo[b][p] * Math.exp((tohum('bel' + b + i + p) - .5) * .5) * (p === Q.p ? .8 + Q.org / 250 : 1); if (y > m) { m = y; en = p; } }); r.bel[en]++; });
-    Q.bel = r.bel[Q.p];
   }
+  r.il = T.ilSonuc(Q, bo);
+  if (tur !== 'genel' || Q.yil === 1999) T.yerelSecim(Q, r);
   r.sira = T.P.filter(function (p) { return p !== 'dig'; }).sort(function (a, b) { return v[b] - v[a]; });
   r.benimSira = r.sira.indexOf(Q.p) + 1;
   Q.secimler.push(r); Q.son = r;
@@ -241,6 +238,7 @@ T.lider = function (Q, p) {
 /* ---------- Ekonomi ---------- */
 var E_Y = [1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999];
 var ENF = [63, 60, 66, 70, 66, 106, 94, 80, 86, 85, 65], BUY = [1.6, 9.4, .3, 6.4, 8.1, -6.1, 8.0, 7.1, 8.3, 3.9, -6.1];
+T.gercekEnf = function (t) { return ara(E_Y.map(function (e) { return e + .5; }), ENF, t); };
 T.ekonomi = function (Q) {
   var y = Q.yil + (Q.ay - 1) / 12;
   Q.enf = Math.round(clamp(ara(E_Y.map(function (e) { return e + .5; }), ENF, y) + Q.enfd, 8, 190));
@@ -337,6 +335,12 @@ T.muhalefet = function (Q) {
   T.log(Q, 'Muhalefette kaldın: ' + Q.huk.ad, 0); Q.sonuc = 'Siz dışarıda kalınca başka bir formül bulundu: ' + Q.huk.ad + '. Başbakan ' + Q.huk.kisi + '.';
 };
 
+/* ---------- Güç odakları ve dış ilişkiler (0-100) ---------- */
+T.ILISKI = { turkis: 'Türk-İş', hakis: 'Hak-İş', disk: 'DİSK', isveren: 'İş dünyası', abd: 'ABD', yunan: 'Yunanistan', rusya: 'Rusya', arap: 'Arap ülkeleri' };
+T.iBas = function (p) {
+  var B = { shp: [55, 32, 68, 34, 42, 46, 45, 40], dsp: [54, 36, 52, 36, 36, 34, 48, 48], dyp: [52, 44, 22, 52, 52, 32, 44, 44], rp: [36, 64, 14, 26, 18, 24, 34, 70], anap: [38, 42, 18, 66, 66, 38, 46, 46], hep: [34, 28, 58, 18, 32, 44, 36, 34] }[p], r = {};
+  each(Object.keys(T.ILISKI), function (k, i) { r[k] = B[i]; }); return r;
+};
 /* ---------- Etki dili ----------
    "isci+3 birlik-4 ~dyp+10 !dsp-2 k1+8 #bayrak @fonksiyon"
    grup/oy: oyuncunun oyu · ~parti: ilişki · !parti: rakibin oyu · k1..k5: kanat memnuniyeti */
@@ -351,10 +355,15 @@ T.e = function (Q, s, sessiz) {
     var m;
     if (w[0] === '#') { m = w.slice(1).split('='); Q.f[m[0]] = m[1] === undefined ? 1 : +m[1]; return; }
     if (w[0] === '@') { m = w.slice(1).split(':'); if (!T.fn[m[0]]) throw new Error('fonksiyon yok: ' + w); T.fn[m[0]](Q, (m[1] || '').replace(/_/g, ' ')); return; }
-    m = /^([~!]?)([a-z0-9]+)([+-][\d.]+)$/.exec(w);
+    m = /^([~!*]?)([a-z0-9]+)([+-][\d.]+)$/.exec(w);
     if (!m) throw new Error('etki anlaşılmadı: ' + w);
     var n = +m[3], k = m[2];
     if (m[1] === '~') { if (Q.r[k] === undefined) return; Q.r[k] = clamp(Q.r[k] + n, 0, 100); yaz(T.ad(Q, k) + ' ile ilişki', n); return; }
+    if (m[1] === '*') { if (!T.ILISKI[k]) throw new Error('ilişki yok: ' + w); if (Q.i) { Q.i[k] = clamp(Q.i[k] + n, 0, 100); yaz(T.ILISKI[k] + ' ile ilişki', n); } return; }
+    if (Q.i && !m[1] && !sessiz) { // iç kararlar güç odaklarına da yansır
+      if (k === 'isci' || k === 'emek') { Q.i.turkis = clamp(Q.i.turkis + n * .5, 0, 100); Q.i.hakis = clamp(Q.i.hakis + n * .3, 0, 100); Q.i.disk = clamp(Q.i.disk + n * (k === 'emek' ? .9 : .4), 0, 100); if (k === 'emek') Q.i.isveren = clamp(Q.i.isveren - n * .5, 0, 100); }
+      if (k === 'buy') Q.i.isveren = clamp(Q.i.isveren + n * 8, 0, 100); if (k === 'enf') Q.i.isveren = clamp(Q.i.isveren - n * .4, 0, 100);
+    }
     if (m[1] === '!') { each(T.G, function (g) { Q.d[k][g] += n * .025; }); yaz(T.ad(Q, k) + ' oyu', n, 1); return; }
     if (k === 'oy') { each(T.G, function (g) { Q.d[Q.p][g] += n * .025; }); yaz('Genel destek', n); return; }
     if (T.GRUP[k]) { Q.d[Q.p][k] += n * .03; yaz(T.GRUP[k].ad, n); return; }
@@ -393,7 +402,7 @@ T.yeni = function (Q, hid, zor) {
   Q.kasa = 4; Q.org = 50; Q.birlik = 55; Q.itibar = 55; Q.dem = 40; Q.ordu = 40; Q.kutup = 35; Q.baris = 30; Q.emek = 30; Q.ab = 35;
   Q.enfd = 0; Q.buyd = 0; Q.r = {}; each(T.P, function (p) { if (p !== H.p && p !== 'dig') Q.r[p] = YAKIN[H.p][p] || 20; });
   Q.kanat = P.kanat.map(function (k) { return { ad: k[0], g: k[1], m: k[2] }; });
-  Q.secimler = []; Q.kayit = []; Q.etki = []; Q.kararN = 0; Q.tarihN = 0; Q.anket = []; Q.lider = ''; Q.son = null; Q.kulis = 0; Q.bitti = 0; Q.sonuc = ''; Q.bel = H.bel || 0; Q.hepmv = 0;
+  Q.secimler = []; Q.kayit = []; Q.etki = []; Q.kararN = 0; Q.tarihN = 0; Q.anket = []; Q.lider = ''; Q.son = null; Q.kulis = 0; Q.danT = -1; Q.el = null; Q.kadro = null; Q.f.b_kadro = 6; Q.ilk = {}; Q.aday = null; Q.gezi = null; Q.paz = null; Q.bsk = null; Q.i = T.iBas(H.p); Q.bitti = 0; Q.sonuc = ''; Q.bel = H.bel || 0; Q.hepmv = 0;
   Q.mvTop = Q.yil >= 1996 ? 550 : 450; var z = {}; each(T.P, function (p) { z[p] = 0; });
   var m = Q.yil < 1992 && T.an(Q) < 1991.8 ? { anap: 292, shp: 99, dyp: 59 } : T.an(Q) < 1995.98 ? { dyp: 178, anap: 115, shp: 88, rp: 62, dsp: 7 } : { rp: 158, dyp: 135, anap: 132, dsp: 76, chp: 49 };
   for (var k in m) z[k === 'chp' && H.p === 'shp' ? 'shp' : k] = m[k];
@@ -402,7 +411,7 @@ T.yeni = function (Q, hid, zor) {
   if (Q.f.birlesti) Q.huk.ad = Q.huk.ad.replace('SHP', 'CHP');
   Q.taban0 = undefined; var tb = T.taban(Q); Q.taban0 = tb[Q.p];
   T.ekonomi(Q); if (H.etki) T.e(Q, H.etki, 1); T.guncelle(Q); Q.etki = [];
-  Q.anket.push([T.an(Q), Q.benim]);
+  Q.anket.push([T.an(Q), Q.benim]); Q.eko = [[T.an(Q), Q.enf, Q.buy]];
   T.adlar(Q);
 };
 T.AY = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -415,12 +424,22 @@ T.ilerle = function (Q) {
   // Tarihsel hükümet takvimi (düğüm gerektirmeyen devirler)
   if (Q.huk.tarih) { var h = T.tarihHuk(Q, T.an(Q)), x = null; each(T.HUK, function (y) { if (y.t > esk && y.t <= T.an(Q) + .001) x = y; });
     if (x && !x.d) { var og = Q.ortak; if (!(x.t === 1995.12 && Q.p === 'shp')) { T.hukKur(Q, h); if (og && Q.iktidar) Q.ortak = og; } } }
-  T.ekonomi(Q);
+  if (!Q.huk.tarih || Q.basbakan) Q.huk.kisi = T.lider(Q, Q.huk.pm); // parti lideri değişince başbakan da değişir
+  T.ekonomi(Q); if (Q.ilk) for (var n_ in Q.ilk) { Q.ilk[n_] *= .82; if (Q.ilk[n_] < .01) delete Q.ilk[n_]; }
   // İktidar yıpranması
   var ene = clamp((Q.enf - 55) / 40, -.8, 1.6);
   if (Q.iktidar) { T.e(Q, 'oy' + (-(Q.basbakan ? .32 : .22) * (1 + ene) + (Q.buy > 5 ? .22 : Q.buy < 0 ? -.35 : 0)).toFixed(2).replace(/^(?!-)/, '+'), 1); Q.kasa = clamp(Q.kasa + .5, 0, 12); }
   else T.e(Q, 'oy' + (.05 + (Q.enf > 80 ? .12 : 0)).toFixed(2).replace(/^(?!-)/, '+'), 1);
   Q.kasa = clamp(Q.kasa + .45 + Q.benim / 60 + (Q.org - 50) / 150, 0, 12);
+  // Kadroda temsil edilen kanat memnun olur, edilmeyen hafifçe kırılır
+  if (Q.kadro && Q.kadro.length) { var T_ = Q.kadro.map(function (id) { return T.danKanat(Q, id); }); each(Q.kanat, function (k) { var n = T_.filter(function (x) { return x === k; }).length; k.m = clamp(k.m + (n ? .9 * n : -.5), 0, 100); }); }
+  // Güç odakları: iyi ilişki küçük ama sürekli destek verir
+  if (Q.i) {
+    each(Object.keys(Q.i), function (k) { Q.i[k] += (45 - Q.i[k]) * .02; });
+    if (Q.i.isveren > 60) Q.kasa = clamp(Q.kasa + .15, 0, 12); if (Q.i.isveren < 25 && Q.iktidar) Q.buyd -= .08;
+    if ((Q.i.turkis + Q.i.hakis + Q.i.disk) / 3 > 58) T.e(Q, 'isci+.3', 1);
+    if (Q.iktidar && Q.i.abd > 60) Q.buyd += .05;
+  }
   // Çok kırılan kanat partiden kopar: güç ve oy kaybı
   each(Q.kanat, function (k) { if (k.m > 6 || k.g < 6) return; k.g = Math.round(k.g / 2); k.m = 40; T.e(Q, 'birlik-7 org-4 oy-1.2', 1); T.log(Q, 'Partiden kopuş: ' + k.ad + ' kanadının yarısı ayrıldı', 0); });
   // Birlik kanatlardan beslenir
@@ -430,8 +449,9 @@ T.ilerle = function (Q) {
   Q.ordu += (40 - Q.ordu) * .03; Q.enfd *= .94; Q.buyd *= .85; Q.org += (48 - Q.org) * .02; Q.itibar += (48 - Q.itibar) * .045; Q.dem += (38 - Q.dem) * .015;
   each(T.P, function (p) { each(T.G, function (gr) { Q.d[p][gr] *= p === Q.p ? .968 : .955; }); });
   if (Q.iktidar && Q.huk.o.length > 1) Q.ortak = clamp(Q.ortak - .8, 0, 100);
-  T.e(Q, 'oy-' + [.15, .32, .45][Q.zor], 1); // rakipler de çalışıyor
+  T.e(Q, 'oy-' + [.26, .44, .58][Q.zor], 1); // rakipler de çalışıyor
   T.guncelle(Q); Q.anket.push([T.an(Q), Q.benim]); T.adlar(Q);
+  if (Q.eko) Q.eko.push([T.an(Q), Q.enf, Q.buy]);
 };
 /* ---------- Olay sırası, el ve kulis (T.OLAY, T.KART: derleyici üretir) ---------- */
 T.OLAY = []; T.KART = []; T.KULIS = [];
@@ -460,12 +480,30 @@ T.sonraki = function (Q) {
   if (s >= 1999 * 12 + 4) return 'bitis';
   T.el(Q); return 'gundem';
 };
-T.el = function (Q) {
-  var L = T.KART.filter(function (k) { return (!k.p || k.p.indexOf(Q.p) >= 0) && (!k.k || k.k(Q)) && !((Q.f['b_' + k.id] || 0) > Q.tur); });
-  var w = L.map(function (k) { return [Math.random() / (k.p ? 2.2 : k.tur === 'iktidar' ? 1.6 : 1), k]; }).sort(function (a, b) { return a[0] - b[0]; });
-  Q.el = []; var turler = {};
-  each(w, function (x) { if (Q.el.length < 4 && (turler[x[1].tur] || 0) < 2) { Q.el.push(x[1].id); turler[x[1].tur] = (turler[x[1].tur] || 0) + 1; } });
+/* Desteler ve el: el en çok dört kart tutar, her tur iki çekiş hakkı vardır. */
+var uygun = function (Q, k) { return (!k.p || k.p.indexOf(Q.p) >= 0) && (!k.k || k.k(Q)) && !((Q.f['b_' + k.id] || 0) > Q.tur); };
+T.deste = function (Q, tur) { return T.KART.filter(function (k) { return (!tur || k.tur === tur) && uygun(Q, k) && (Q.el || []).indexOf(k.id) < 0; }); };
+T.desteAcik = function (Q, tur) { return tur !== 'iktidar' || T.icinde(Q) || Q.bel > 0; };
+T.cek = function (Q, tur) {
+  var L = T.deste(Q, tur), en = null, m = 9;
+  each(L, function (k) { var v = Math.random() / ((k.p ? 2 : 1) * (k.id === Q.atilan ? .1 : 1)); if (v < m) { m = v; en = k; } });
+  if (!en) return;
+  if (Q.el.length >= 4) Q.atilan = Q.el.shift();
+  Q.el.push(en.id); if (tur) Q.cekHak--;
 };
+T.el = function (Q) {
+  var ilk = !Q.el; if (Q.elTur === Q.tur && !ilk) return;
+  Q.elTur = Q.tur; Q.cekHak = 2;
+  Q.el = (Q.el || []).filter(function (id) { return T.KART.some(function (k) { return k.id === id && uygun(Q, k); }); });
+  for (var n = 0; n < 9 && Q.el.length < (ilk ? 4 : 2); n++) T.cek(Q);
+};
+T.oynandi = function (Q, id) { Q.el = (Q.el || []).filter(function (x) { return x !== id; }); };
+/* Danışman kadrosu: üç koltuk, her danışman bir kanada yaslanır. */
+var DANK = { iktisat: { shp: 1, dsp: 1, dyp: 2, rp: 4, anap: 1, hep: 3 }, hukuk: { shp: 4, dsp: 2, dyp: 1, rp: 2, anap: 3, hep: 1 }, teskilat: { shp: 2, dsp: 1, dyp: 4, rp: 3, anap: 2, hep: 4 }, kampanya: { shp: 5, dsp: 4, dyp: 2, rp: 2, anap: 4, hep: 3 },
+  shp_sendika: 3, shp_belediye: 5, shp_delege: 2, dsp_koy: 1, dsp_sendikaci: 3, dsp_eskichp: 2, dyp_ciftci: 3, dyp_liberal: 2, dyp_emektar: 1, rp_mahalle: 3, rp_agabey: 1, rp_genc: 2, anap_dunya: 1, anap_muhafazakar: 2, anap_ozal: 4, hep_avukat: 1, hep_genc: 2, hep_bolge: 4 };
+T.danKanat = function (Q, id) { var x = DANK[id]; return Q.kanat[(typeof x === 'object' ? x[Q.p] : x) - 1]; };
+T.kadroda = function (Q, id) { return Q.kadro ? Q.kadro.indexOf(id) >= 0 : T.DAN.some(function (d) { return d.id === id && (!d.p || d.p === Q.p); }); };
+T.kadroSec = function (Q, id) { var i = Q.kadro.indexOf(id); if (i >= 0) Q.kadro.splice(i, 1); else if (Q.kadro.length < 3) Q.kadro.push(id); };
 T.elde = function (Q, id) { return !!Q.el && Q.el.indexOf(id) >= 0; };
 /* Olay penceresi: bu turun iki ayı içinde mi, hikâyenin başlangıcından sonra mı? */
 T.v = function (Q, y, a) { var n = y * 12 + a, s = Q.yil * 12 + Q.ay; return n <= s + 1 && n >= s; };

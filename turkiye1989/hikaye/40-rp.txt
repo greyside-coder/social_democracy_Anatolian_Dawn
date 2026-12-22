@@ -30,9 +30,9 @@ Gençlerin yazdığı metni ağabeyler iki kez okudu, sonra imzaladı.
 
 ## korfez
 Bağdat bombalanacak. Tabanınız öfkeli, ama Saddam'ı da sevmiyor.
->* "Haçlı savaşına hayır" mitingi | Cuma çıkışı | gece+3 kurt+2 k1+6 k3+4 org+3 ab-3 kutup+2
+>* "Haçlı savaşına hayır" mitingi | Cuma çıkışı | gece+3 kurt+2 k1+6 k3+4 org+3 ab-3 kutup+2 *abd-10 *arap+6
 Meydan tekbirle doldu. Anketçiler ilk kez sizi ayrı bir sütuna yazdı.
-> Arabuluculuk turuna çık | Müslüman başkentler | itibar+4 k1+4 kir+2 kent+1
+> Arabuluculuk turuna çık | Müslüman başkentler | itibar+4 k1+4 kir+2 kent+1 *arap+11
 Beş başkentte karşılandınız. Savaş yine de başladı, fotoğraflar kaldı.
 > Mültecilere yardım seferberliği | Sınırdaki insanlara koş | itibar+6 kurt+4 kasa-1 org+4 k3+5
 Dağ yolunda battaniye dağıtan gençlerin çoğu yıllar sonra belediye başkanı olacak.
@@ -129,9 +129,9 @@ Büyükelçilikler not gönderdi. Notlar kısaydı ve ilk kez soru işaretiyle b
 ? Q.basbakan
 Afrika turunun Libya durağındasınız. Kaddafi, çadırında basının önünde Türkiye'yi sert sözlerle eleştirdi ve Kürtler için devlet istedi. Bütün kameralar size döndü.
 % Erbakan ekim 1996'daki gezide ağır eleştiri aldı. Hükümet gensorudan az farkla kurtuldu.
->* Sakin kal, müteahhit alacaklarını konuş | Diplomasi | itibar-10 esnaf-2 kir-2 ordu+5 k1-2 k4+2
+>* Sakin kal, müteahhit alacaklarını konuş | Diplomasi | itibar-10 esnaf-2 kir-2 ordu+5 k1-2 k4+2 *arap+4 *abd-8
 Alacakların bir bölümü ödendi. Fotoğrafın bedeli hiç bitmedi.
-> Ayağa kalk, geziyi kes | Çadırdan çık | itibar+8 kir+4 esnaf+3 ordu-3 k1-3 k2+5
+> Ayağa kalk, geziyi kes | Çadırdan çık | itibar+8 kir+4 esnaf+3 ordu-3 k1-3 k2+5 *arap-10 *abd+5
 Uçak dört saat erken kalktı. Ankara'da karşılayanlar arasında rakipleriniz de vardı.
 > Açık yanıt ver | Türkiye'nin yurttaşları eşittir | itibar+5 kurt+3 baris+4 dem+2 ordu+1 k2+4
 Yanıt tercümeye gerek kalmadan anlaşıldı. Ertesi gün Diyarbakır'da da tartışıldı.

@@ -8,7 +8,7 @@ T.KIM = {
   dsp: { ad: 'DSP', uzun: 'Demokratik Sol Parti', lid: 'Bülent Ecevit', oy: '9,0', zorluk: 'Zor', renk: '#1f7fc4',
     dert: 'Efsane bir lideriniz var, partiniz yok gibi.', hedef: 'Barajdan iktidara yürü.',
     kanat: [['Ecevit çevresi', 45, 72], ['Eski CHP\'liler', 20, 42], ['Sendikacılar', 17, 50], ['Genç örgüt', 18, 45]] },
-  dyp: { ad: 'DYP', uzun: 'Doğru Yol Partisi', lid: 'Süleyman Demirel', oy: '25,1', zorluk: 'Orta', renk: '#b5471b',
+  dyp: { ad: 'DYP', uzun: 'Doğru Yol Partisi', lid: 'Süleyman Demirel', oy: '25,1', zorluk: 'Orta', renk: '#24408e',
     dert: 'Altı kere giden Baba yedinciye hazırlanıyor.', hedef: 'İktidara gel, krizde ayakta kal.',
     kanat: [['Demirelciler', 38, 66], ['Liberaller', 18, 45], ['Çiftçi tabanı', 26, 55], ['Yerel ağır toplar', 18, 50]] },
   rp: { ad: 'RP', uzun: 'Refah Partisi', lid: 'Necmettin Erbakan', oy: '9,8', zorluk: 'Zor', renk: '#1c7a4a',
@@ -17,7 +17,7 @@ T.KIM = {
   anap: { ad: 'ANAP', uzun: 'Anavatan Partisi', lid: 'Turgut Özal', oy: '21,8', zorluk: 'Orta', renk: '#9c6c00',
     dert: 'İktidardasınız ama sandık size sırtını döndü.', hedef: 'Özal\'sız da merkez sağın partisi kal.',
     kanat: [['Liberaller', 30, 52], ['Muhafazakârlar', 28, 48], ['Milliyetçiler', 17, 46], ['Özal çevresi', 25, 62]] },
-  hep: { ad: 'HEP / DEP / HADEP', uzun: 'Halkın Emek Partisi', lid: 'Fehmi Işıklar', oy: 'yeni', zorluk: 'Çok zor', renk: '#0f7580',
+  hep: { ad: 'HEP / DEP / HADEP', uzun: 'Halkın Emek Partisi', lid: 'Fehmi Işıklar', oy: 'yeni', zorluk: 'Çok zor', renk: '#a83c86',
     dert: 'Partiniz her an kapatılabilir.', hedef: 'Yasal siyasette kal, sesi Meclis\'e taşı.',
     kanat: [['Yasal siyaset savunucuları', 32, 58], ['Radikal gençler', 26, 42], ['Sosyalistler', 20, 50], ['Bölge ileri gelenleri', 22, 48]] }
 };

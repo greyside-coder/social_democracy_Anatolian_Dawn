@@ -175,7 +175,7 @@ Irak'ın Kuveyt'i işgalinin üzerinden dört ay geçti. Özal, Türkiye'nin sav
 title: Özal'ın çizgisini izle
 subtitle: Üs ve ambargo, ama asker yok
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Özal'ın çizgisini izle", "ab+5 k4+7 kir-2 memur-1 ordu+4 buy-.4 kent+1", 1); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Özal'ın çizgisini izle", "ab+5 k4+7 kir-2 memur-1 ordu+4 buy-.4 kent+1 *abd+14 *arap-5", 1); !}
 
 = Özal'ın çizgisini izle
 
@@ -921,7 +921,7 @@ subtitle: Yan kapıdan
 new-page: true
 choose-if: {! return Q.kasa >= .5; !}
 unavailable-subtitle: Kasada yeterli para yok
-on-arrival: {! T.karar(Q, "anap_avrupa97", "Lüksemburg Zirvesi: Washington ve Bonn'da kulis", "ab+5 itibar+3 kasa-.5 k1+3", 0); !}
+on-arrival: {! T.karar(Q, "anap_avrupa97", "Lüksemburg Zirvesi: Washington ve Bonn'da kulis", "ab+5 itibar+3 kasa-.5 k1+3 *abd+6", 0); !}
 
 = Washington ve Bonn'da kulis
 

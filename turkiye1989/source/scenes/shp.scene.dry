@@ -275,7 +275,7 @@ Irak'ın Kuveyt'i işgalinin üzerinden dört ay geçti. Özal, Türkiye'nin sav
 title: Savaşa hayır de, Meclis'te diren
 subtitle: Yetki tezkeresine karşı oy
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Savaşa hayır de, Meclis'te diren", "oy+1 memur+2 isci+1 dem+3 ordu-2 k3+5", 1); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Savaşa hayır de, Meclis'te diren", "oy+1 memur+2 isci+1 dem+3 ordu-2 k3+5 *abd-8 *arap+5", 1); !}
 
 = Savaşa hayır de, Meclis'te diren
 
@@ -301,7 +301,7 @@ on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Barış mitingleriyle sokağ
 title: Hükümete şartlı destek ver
 subtitle: Devlet ciddiyeti göster
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Hükümete şartlı destek ver", "~anap+12 kir+1 k3-9 isci-2 itibar-2 ab+3", 0); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Hükümete şartlı destek ver", "~anap+12 kir+1 k3-9 isci-2 itibar-2 ab+3 *abd+8", 0); !}
 
 = Hükümete şartlı destek ver
 

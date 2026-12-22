@@ -54,11 +54,11 @@ Liste gece üçte bağlandı. Kimse kazanmadı, parti bölünmedi. Baykal genel 
 
 ## korfez
 Özal "bir koyup üç alacağız" havasında. Anketlerde halk savaş istemiyor. Asker de istemiyor gibi, ama bunu yüksek sesle söylemek ayrı iş.
->* Savaşa hayır de, Meclis'te diren | Yetki tezkeresine karşı oy | oy+1 memur+2 isci+1 dem+3 ordu-2 k3+5
+>* Savaşa hayır de, Meclis'te diren | Yetki tezkeresine karşı oy | oy+1 memur+2 isci+1 dem+3 ordu-2 k3+5 *abd-8 *arap+5
 "Türk askeri Özal'ın macerası için ölmeyecek" afişleri asıldı. Meydanlar doldu, ANAP içinde bile fısıltı başladı.
 > Barış mitingleriyle sokağa çık | Kadınlar, sendikalar, öğrenciler | kent+3 alevi+2 gece+2 emek+2 org+4 kasa-1 k3+8 ordu+2
 Üç büyük şehirde beyaz güvercinler uçtu. Ecevit güvercinin kime ait olduğunu hatırlatan bir demeç verdi.
-> Hükümete şartlı destek ver | Devlet ciddiyeti göster | ~anap+12 kir+1 k3-9 isci-2 itibar-2 ab+3
+> Hükümete şartlı destek ver | Devlet ciddiyeti göster | ~anap+12 kir+1 k3-9 isci-2 itibar-2 ab+3 *abd+8
 Sorumluluk aldınız. Gazete patronları "olgun muhalefet" yazdı, kendi tabanınız ne yaptığınızı anlamadı.
 
 ## zonguldak

@@ -31,7 +31,7 @@ Demirel, İnönü ve Ecevit aynı karede. Fotoğraf birçok evde çerçevelendi,
 ## korfez
 Ecevit savaşı önlemek için Bağdat'a gitmeyi düşünüyor. Eski bir gazeteci ve eski bir başbakan olarak kapılar ona açılabilir.
 % Ecevit kriz sırasında Bağdat'a gitti ve Saddam Hüseyin'le görüştü.
->* Bağdat'a git | Barışı yerinde ara | itibar+6 kent+1 isci+1 oy+.6 ab-2 ordu+1
+>* Bağdat'a git | Barışı yerinde ara | itibar+6 kent+1 isci+1 oy+.6 ab-2 ordu+1 *arap+9 *abd-9
 Dönüşte uçakta uzun bir yazı yazdı. Kimi saf buldu, kimi "hiç değilse gitti" dedi.
 > Ulusal çıkar çizgisi çiz | Ne Saddam ne Washington | kir+3 esnaf+2 memur+1 itibar+2
 Kıbrıs'tan kalma güven bir kez daha işe yaradı. Kahvelerde "Ecevit bilir" cümlesi geri geldi.

@@ -177,7 +177,7 @@ Bağdat bombalanacak. Tabanınız öfkeli, ama Saddam'ı da sevmiyor.
 title: "Haçlı savaşına hayır" mitingi
 subtitle: Cuma çıkışı
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: \"Haçlı savaşına hayır\" mitingi", "gece+3 kurt+2 k1+6 k3+4 org+3 ab-3 kutup+2", 1); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: \"Haçlı savaşına hayır\" mitingi", "gece+3 kurt+2 k1+6 k3+4 org+3 ab-3 kutup+2 *abd-10 *arap+6", 1); !}
 
 = "Haçlı savaşına hayır" mitingi
 
@@ -189,7 +189,7 @@ Meydan tekbirle doldu. Anketçiler ilk kez sizi ayrı bir sütuna yazdı.
 title: Arabuluculuk turuna çık
 subtitle: Müslüman başkentler
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Arabuluculuk turuna çık", "itibar+4 k1+4 kir+2 kent+1", 0); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Arabuluculuk turuna çık", "itibar+4 k1+4 kir+2 kent+1 *arap+11", 0); !}
 
 = Arabuluculuk turuna çık
 
@@ -689,7 +689,7 @@ Afrika turunun Libya durağındasınız. Kaddafi, çadırında basının önünd
 title: Sakin kal, müteahhit alacaklarını konuş
 subtitle: Diplomasi
 new-page: true
-on-arrival: {! T.karar(Q, "rp_libya96", "Başbakanın Libya gezisi: Sakin kal, müteahhit alacaklarını konuş", "itibar-10 esnaf-2 kir-2 ordu+5 k1-2 k4+2", 1); !}
+on-arrival: {! T.karar(Q, "rp_libya96", "Başbakanın Libya gezisi: Sakin kal, müteahhit alacaklarını konuş", "itibar-10 esnaf-2 kir-2 ordu+5 k1-2 k4+2 *arap+4 *abd-8", 1); !}
 
 = Sakin kal, müteahhit alacaklarını konuş
 
@@ -701,7 +701,7 @@ Alacakların bir bölümü ödendi. Fotoğrafın bedeli hiç bitmedi.
 title: Ayağa kalk, geziyi kes
 subtitle: Çadırdan çık
 new-page: true
-on-arrival: {! T.karar(Q, "rp_libya96", "Başbakanın Libya gezisi: Ayağa kalk, geziyi kes", "itibar+8 kir+4 esnaf+3 ordu-3 k1-3 k2+5", 0); !}
+on-arrival: {! T.karar(Q, "rp_libya96", "Başbakanın Libya gezisi: Ayağa kalk, geziyi kes", "itibar+8 kir+4 esnaf+3 ordu-3 k1-3 k2+5 *arap-10 *abd+5", 0); !}
 
 = Ayağa kalk, geziyi kes
 

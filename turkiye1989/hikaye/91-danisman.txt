@@ -1,0 +1,156 @@
+// Danışmanlar: her tur bir tanesiyle görüşülür, turu harcamaz, sonra bir süre dinlenir.
+// ## dan:kimlik | kim | uzmanlığı | bekleme (tur) | yalnız bu parti (isteğe bağlı)
+
+## dan:iktisat | İktisat danışmanı | Enflasyon, bütçe, faiz | 6
+Masaya üç grafik koydu. Üçü de yukarı gidiyor, yalnızca biri iyi haber.
+> Halkın anlayacağı bir ekonomi programı yazdır | Oy ve itibar | itibar+4 esnaf+2 memur+1
+Program tek sayfaya sığdı. Danışman ikinci sayfayı size hediye etti.
+> Hükümetteyken fiyatları soğut | Enflasyon düşer, zamlar yavaşlar | enf-7 isci-1 kir-1 itibar+1 | T.icinde(Q)
+Etiketçiler bir ay dinlendi. Çarşı bunu üç ay sonra fark etti.
+
+## dan:hukuk | Hukuk danışmanı | Yasalar, davalar, tüzük | 6
+Çantasında iki Anayasa var. Birini okumak, diğerini duvara fırlatmak için taşıyor.
+> Özgürlük yasaları için dosya hazırlat | Demokrasi güçlenir | dem+5 kent+1 itibar+1
+Dosyanın her maddesinin yanında bir isim yazıyordu. O madde yüzünden yatanların ismi.
+> Askerle krizi hukukla yatıştır | Ordu gerginliği düşer | ordu-7 dem+1
+Uzun bir gerekçe yazıldı. Karargâhta sonuna kadar okuyan bir albay çıktı.
+
+## dan:teskilat | Teşkilat sorumlusu | İl binaları, delegeler, kavgalar | 5
+Bütün il başkanlarının çocuklarının adını biliyor. Hangisinin kiminle küs olduğunu da.
+> Küsleri barıştır | Birlik ve en kırgın kanat | @kirgin birlik+5
+Yirmi üç telefon, dört yemek, bir nikâh şahitliği. Hafta sonunda herkes birbirine selam veriyordu.
+> Sandık kuruluna adam yetiştir | Örgüt güçlenir | org+7 kasa-.5
+Her sandığa iki isim yazıldı. İkincisi, birincisi uyuyakalırsa diye.
+
+## dan:kampanya | Kampanya danışmanı | Slogan, afiş, televizyon | 6
+Siyaseti sabun gibi anlatıyor. Can sıkıcı olan, bazen haklı çıkması.
+> Kararsız seçmene yönel | Genel destek artar | oy+1 kasa-1
+Kararsızlar arandı. Yarısı kararsız olduğuna da karar verememişti.
+> Kutuplaşmayı düşüren bir dil öner | Sakin kampanya | kutup-6 itibar+3 kent+1
+Mitinglerde ıslık azaldı. Danışman ıslığı da ölçüyordu.
+
+## dan:shp_sendika | Sendikacı milletvekili | İşçi tabanıyla köprü | 6 | shp
+Kürsüye her çıkışında önce ellerini masaya koyuyor. O eller tornada otuz yıl çalışmış.
+> Sendikalarla ortak platform kur | İşçi ve emek | isci+3 emek+4 k3+5
+Üç konfederasyon aynı metne imza attı. Metin kısaydı, tartışması uzundu.
+> Alevi dernekleriyle görüştür | Kırgın tabanı topla | alevi+4 dem+2 k3+3
+Dernek odasında çay ve sitem vardı. İkisini de bitirdiniz.
+
+## dan:dsp_koy | Kooperatifçi | Köykent ve üretici birlikleri | 6 | dsp
+Eski bir ziraat mühendisi. Cebinde kartvizit yerine tohum taşıyor.
+> Üretici birliklerini gez | Köylü desteği | kir+4 itibar+2
+Harman yerinde konuşuldu. Not defterinin arasından saman çıktı.
+> Örgütün kapısını biraz arala | Yeni üyeler | org+7 k4+6 k1-3
+Yeni üyelerin formu bu kez daktiloyla değil elle dolduruldu, sıra uzundu.
+
+## dan:dyp_ciftci | Çiftçi birliği başkanı | Taban fiyat ve köy yolları | 6 | dyp
+Traktörünü genel merkezin önüne park etti. Kimse kaldırmasını istemeye cesaret edemedi.
+> Köylü kurultayı topla | Kırın sesi | kir+4 k3+6 kasa-.5
+Bin çiftçi, tek mikrofon. Mikrofon ikinci saatte pes etti.
+> Yerel beyleri dengele | Partide kavga azalsın | birlik+5 k4+4 k2+3 itibar-1
+İki ağır topun arasına oturdu. Sofra kırılmadan kalktı.
+
+## dan:rp_mahalle | Hanım komisyonu başkanı | Ev ziyaretleri ve dayanışma | 6 | rp
+Bir ilçedeki bütün apartmanların kapıcısını adıyla tanıyor. Kapıcılar da onu.
+> Bin ev ziyareti | Gecekondu | gece+4 k3+6 org+3
+Dönüşte ayakkabılar çamurlu, listeler doluydu.
+> Karşı mahalleyle çay sohbetleri | Korkuyu azalt | kutup-7 kent+2 ordu-3 k2+4
+İlk çay sessizdi. Üçüncüde tarif alındı verildi.
+
+## dan:anap_dunya | Dış ticaret danışmanı | İhracat, Avrupa, yatırımcı | 6 | anap
+Üç telefonla geziyor, üçü de çalıyor. Birinde Frankfurt, birinde Tokyo, birinde annesi.
+> Yatırımcı turu düzenle | Büyüme ve Avrupa | ab+4 buy+.3 k1+5
+On şehir, on sunum, tek takım elbise. Takım elbise dayandı.
+> Anadolu ihracatçısını tanıt | Esnaf ve sanayici | esnaf+4 k2+4 itibar+1
+Çorum'dan bir leblebici fuarda stant açtı. Akşama leblebi kalmadı.
+
+## dan:hep_avukat | Dava avukatı | Kapatma davaları ve tutuklular | 5 | hep
+Gözlüğü bantlı, dosyaları düzenli. Her koridorda bir müvekkili var.
+> Tutuklu yakınları ağını kur | Dayanışma ve örgüt | org+5 kurt+3 k1+4
+Görüş günü otobüsü kalktı. Şoför para almadı.
+> Batı'daki barolarla ortak bildiri | Barış ve demokrasi | dem+3 baris+4 kent+2 itibar+2
+On iki baro imzaladı. On üçüncüsü "içimizden katılıyoruz" dedi.
+
+## dan:shp_belediye | Belediye başkanları temsilcisi | Çöp, su, metro | 6 | shp
+Bir elinde baret, bir elinde borç listesi var. İkisini de masaya aynı ağırlıkta bıraktı.
+> Örnek belediyeleri gezdir | Yapan parti | gece+3 kent+2 k5+5 itibar+2
+Otobüs dolusu gazeteci yeni açılan kreşte öğle yemeği yedi. Yemek iyiydi, haber de.
+> Belediye ihalelerini denetlet | Temiz siyaset | itibar+6 k5-3 dem+1
+Üç ihale yenilendi. İkisi daha ucuza bitti, biri hiç bitmedi.
+
+## dan:shp_delege | Örgütçü | Kurultay hesabı ve delegeler | 6 | shp
+Kurultay salonunu gözü kapalı çizebilir. Kimin hangi sırada oturacağını da.
+> Delegelerle tek tek konuş | Birliği güçlendir | birlik+5 k2+6 kasa-.5
+Doksan delege, doksan ayrı küskünlük. Çoğu aynı yemekten kalma.
+> Yeni ilçe binaları aç | Örgüt | org+6 kasa-1 k2+2
+Bir tanesi eski bir bilardo salonuydu. Masa hâlâ içeride.
+
+## dan:dsp_sendikaci | Eski sendikacı | Grev, sözleşme, kıdem | 6 | dsp
+Kırk grev görmüş, üçünü kazanmış. Üçünü anlatıyor.
+> İşçi kurultayı topla | Sendikalarla köprü | isci+4 k3+6 *turkis+6
+Salonda herkes mavi gömlekliydi, bir kişi hariç. O da utanıp ceketini kapattı.
+> Emekli dernekleriyle buluş | Geçim derdi | memur+2 isci+2 itibar+2
+Emekliler vaktinden bir saat önce geldi. Siz tam vaktinde geldiğiniz hâlde özür dilediniz.
+
+## dan:dsp_eskichp | Eski CHP milletvekili | Meclis tecrübesi | 6 | dsp
+Meclis içtüzüğünü ezbere biliyor. Uyuyamadığı geceler kendine okuyor.
+> CHP geleneğinden isimlerle görüştür | Kadro genişlesin | k2+7 k1-2 org+4 ~chp+3
+Eski dostlar bir lokantada toplandı. Hesap 1978 usulüyle ödendi.
+> Sert bir araştırma önergesi yazdır | Mecliste ses getir | itibar+4 dem+3
+Önergede tek bir yazım hatası yoktu. Hükümet onu bile aradı.
+
+## dan:dyp_liberal | Genç iktisatçı | Reform ve dış dünya | 6 | dyp
+Amerika'dan yeni dönmüş. Cümlelerinin yarısı grafik.
+> Vergi reformu taslağı | Bütçe nefes alsın | enf-5 itibar+3 k2+5 esnaf-1
+Taslağın özeti bir sayfaydı. İtirazların özeti dokuz.
+> Yabancı yatırımcı toplantısı | Dışarıya güven | *abd+6 ab+3 kent+2 k2+3
+Toplantı otelde yapıldı, asıl konuşma otoparkta.
+
+## dan:dyp_emektar | Demirel'in eski arkadaşı | Kırk yıllık hafıza | 6 | dyp
+1950'den beri her seçimi yaşamış. Kaybedilenleri de anlatıyor, bu nadir.
+> Eski Demokratları topla | Baba geleneği | k1+7 birlik+4 kir+1
+Salonda üç kuşak vardı. En yaşlısı en çok alkışlayandı.
+> Çankaya'yla köprü kur | Tansiyon düşsün | ordu-5 itibar+2 ortak+4
+Bir telefon, iki hatır sorusu, bir ricayla mesele kapandı.
+
+## dan:rp_agabey | Millî Görüş ağabeyi | Hareketin hafızası | 6 | rp
+1970'ten beri hareketin içinde. Partinin üç kapatılışını da gördü, kapı numaralarını bile hatırlıyor.
+> Teşkilatın kıdemlilerini topla | Birlik ve sadakat | birlik+5 k1+6
+Sohbet yatsıdan sonra başladı. Kimse saate bakmadı.
+> İslam ülkelerine heyet götür | Dış ilişkiler | *arap+9 k1+3 ab-1
+Dört başkent, dört kahve. Üçü acıydı, biri çok acı.
+
+## dan:rp_genc | Yenilikçi belediyeci | Şehir, hizmet, yeni dil | 6 | rp
+Konuşmasında iki kez "proje", bir kez "inşallah" diyor. Ağabeyler tersini tercih ederdi.
+> Merkez seçmene açılım yazdır | Korkuyu azalt | kent+3 kutup-5 k2+6 k1-2
+Yeni metinde "biz" kelimesi daha kalabalıktı.
+> Brüksel'e ziyaret düzenle | Avrupa'ya kapı | ab+6 dem+2 k2+4 k1-2
+Heyetin en yaşlısı önce tedirgindi, sonra parlamento binasını beğendi.
+
+## dan:anap_muhafazakar | Muhafazakâr milletvekili | Anadolu kasabaları | 6 | anap
+Sabah namazından sonra çarşıyı dolaşıyor. Anketlerin hepsinden önce sonucu biliyor.
+> Kasaba esnafını topla | Sağ taban | esnaf+3 kir+2 k2+6
+Çaylar içildi, veresiye defterleri açıldı. Bir tanesinde partinin de adı vardı.
+> Vakıflarla görüş | Mahalle desteği | gece+3 k2+4 ~rp+3
+Aşevinin önünde sıra vardı. Kepçeyi bir süre siz tuttunuz.
+
+## dan:anap_ozal | Özal'ın eski prensi | Reform yıllarının bürokratı | 6 | anap
+Hâlâ "transformasyon" diyor. Hâlâ inanıyor.
+> Reform yıllarını hatırlat | Özal mirası | k4+7 oy+.7 esnaf+1
+Eski bir kaset oynatıldı. Salon ilk cümleyi birlikte söyledi.
+> Amerikan basınına mülakat | Dış destek | *abd+8 itibar+1 k4+2
+Yazı üçüncü sayfada çıktı. Ankara'da birinci sayfa gibi okundu.
+
+## dan:hep_genc | Gençlik temsilcisi | Üniversite ve mahalle | 6 | hep
+On dokuz yaşında, dört kez gözaltına alınmış. Beşincisi için yanında diş fırçası taşıyor.
+> Mahalle meclisleri kur | Tabandan örgüt | org+6 k2+6 gece+2
+İlk mecliste en çok konuşan, fırıncıydı. En çok dinlenen de.
+> Şiddetten uzak bir gençlik kampı | Barış dili | baris+5 k2-3 k1+4 itibar+3
+Kampta üç dilde şarkı söylendi. Dördüncüsünü jandarma mırıldandı.
+
+## dan:hep_bolge | Bölgenin ileri geleni | Aileler, köyler, arabuluculuk | 6 | hep
+İki kan davasını bitirmiş, üçüncüsünü bekletiyor. Meclis ona kolay geliyor.
+> Köy köy arabuluculuk | Bölgede güven | kurt+4 k4+6 baris+2
+Bir düğüne barışmak için, bir cenazeye barıştırmak için gidildi.
+> Ankara'daki eski dostlarını ara | Kapılar açılsın | ~anap+5 ~dyp+5 ~shp+4 k4+3
+Üç partiden üç vekil aynı akşam aynı lokantadaydı. Tesadüf dediler.

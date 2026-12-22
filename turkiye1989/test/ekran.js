@@ -1,20 +1,46 @@
-/* Telefon ekranı denemesi: node test/ekran.js [klasör]. Playwright gerekir. */
+/* Ekran denemesi: node test/ekran.js [klasör] [parti:hikâye] [light|dark] [telefon|genis] [yazı boyu 0-2]. Playwright gerekir. */
 const { chromium, devices } = require('playwright'), path = require('path');
 (async () => {
-  const out = process.argv[2] || '/tmp/sh', hik = process.argv[3] || 'shp:0'; require('fs').mkdirSync(out, { recursive: true });
-  const b = await chromium.launch(), x = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, colorScheme: process.argv[4] || 'light' }), p = await x.newPage(), hata = [];
+  const [, , out = '/tmp/sh', hik = 'shp:0', tema = 'light', boyut = 'telefon', boy = '0'] = process.argv; require('fs').mkdirSync(out, { recursive: true });
+  const b = await chromium.launch(), x = await b.newContext({ ...(boyut === 'genis' ? { viewport: { width: 1440, height: 900 } } : devices['iPhone 13']), deviceScaleFactor: 1, colorScheme: tema }), p = await x.newPage(), hata = [];
   p.on('pageerror', e => hata.push(e.message)); p.on('console', m => m.type() === 'error' && !/ERR_|Failed to load/.test(m.text()) && hata.push(m.text()));
-  await p.goto('file://' + path.join(__dirname, '../cikti/index.html')); let n = 0;
-  const cek = async (ad, tam) => { await p.waitForTimeout(tam ? 750 : 250); const w = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (w > 0) hata.push(ad + ' yatay taşma ' + w); await p.screenshot({ path: `${out}/${ad}.png`, fullPage: !!tam }); };
+  await p.addInitScript(b => { if (b !== '0' && !localStorage['turkiye1989-ayar']) localStorage['turkiye1989-ayar'] = JSON.stringify({ tema: 'oto', boy: +b, ses: 1 }); }, boy);
+  // file:// adresinde Chromium yenilemede kaydı kaybedebiliyor, bu yüzden küçük bir sunucu açılır.
+  const sunucu = require('http').createServer((q, r) => r.setHeader('content-type', 'text/html; charset=utf-8').end(require('fs').readFileSync(path.join(__dirname, '../cikti/index.html')))).listen(0);
+  await p.goto('http://localhost:' + sunucu.address().port);
+  const cek = async (ad, tam) => {
+    await p.waitForTimeout(tam ? 700 : 200);
+    const s = await p.evaluate(() => { const L = []; if (document.documentElement.scrollWidth > innerWidth) L.push('yatay taşma ' + (document.documentElement.scrollWidth - innerWidth)); document.querySelectorAll('button,select,summary').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.height < 43.5 && !e.classList.contains('pl')) L.push('küçük düğme ' + e.textContent.slice(0, 20) + ' ' + r.height); if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && e.tagName === 'BUTTON') L.push('düğme taşması ' + e.textContent.slice(0, 25)); }); if (/undefined|NaN|\[object/.test(document.body.innerText)) L.push('boş değer'); return L; });
+    s.forEach(z => hata.push(ad + ' ' + z)); await p.screenshot({ path: `${out}/${ad}.png`, fullPage: !!tam });
+  };
   await cek('01-pusula', 1); const [parti, sira] = hik.split(':');
-  await p.click(`[data-parti=${parti}]`); await cek('02-secildi'); await p.click('[data-is=hikayeler]'); await p.locator('[data-hik]').nth(+sira).click(); await cek('03-hikaye', 1);
+  await p.click(`[data-parti=${parti}]`); await p.click('[data-is=hikayeler]'); await p.locator('[data-hik]').nth(+sira).click(); await cek('03-hikaye', 1);
   await p.click('[data-is=basla]'); await cek('04-acilis');
-  const cekildi = {};
-  for (let i = 0; i < 900; i++) {
-    const t = await p.evaluate(() => { const m = document.querySelector('main'); return m.querySelector('.harita') ? 'secim' : document.querySelector('.bugun') ? 'bugun' : /Hükümeti kim/.test(m.textContent) ? 'dugum' : /Bu iki ayda/.test(m.textContent) ? 'gundem' : m.querySelector('.manset.sakin') ? 'sonuc' : 'olay'; });
-    if (!cekildi[t] || (t === 'secim' && cekildi[t] < 2)) { cekildi[t] = (cekildi[t] || 0) + 1; if (t === 'gundem') { await cek('gundem'); for (const s of ['ulke', 'parti', 'arsiv']) { await p.click(`[data-sekme=${s}]`); await cek('sekme-' + s, 1); } await p.reload(); await cek('devam'); await p.click('[data-is=devam]'); } else await cek(t + cekildi[t], t !== 'olay'); }
+  const cekildi = {}, tik = async s => { const l = p.locator(s), n = await l.count(); if (n) await l.nth(Math.floor(Math.random() * n)).click(); return n; };
+  for (let i = 0; i < 1500; i++) {
+    const t = await p.evaluate(() => { const m = document.querySelector('main'), h = m.textContent; return document.querySelector('.bugun') ? 'bugun' : m.querySelector('[data-mesaj]') ? 'gezi' : m.querySelector('[data-aday]') ? 'aday' : m.querySelector('[data-bak]') ? 'bakanlik' : /koltuk var\. Her/.test(h) ? 'kadro' : m.querySelector('[data-hm],.tr') ? 'secim' : /Hükümeti kim/.test(h) ? 'dugum' : m.querySelector('.desteler') ? 'gundem' : m.querySelector('.manset.sakin') ? 'sonuc' : 'olay'; });
+    if (t === 'gezi') { for (const no of [34, 21, 6]) await p.locator(`main path[data-il="${no}"]`).first().dispatchEvent("click"); await tik('main [data-mesaj]'); }
+    if (t === 'aday') for (let j = 0; j < 4; j++) await tik('main [data-aday]');
+    if (t === 'bakanlik') { await p.click('main [data-bak=tarim]'); await p.click('main [data-bak=calisma]'); }
+    if (t === 'kadro') for (let j = 0; j < 9 && await p.locator('main [data-sec][aria-pressed=true]').count() < 3; j++) await tik('main [data-sec][aria-pressed=false]:not([disabled])');
+    const kez = cekildi[t] || 0, geç = await p.evaluate(() => +document.querySelector('.bant .t')?.textContent.slice(-4) || 0);
+    if (!kez || (t === 'secim' && kez < 4) || (t === 'gundem' && kez === 1 && geç >= 1994)) {
+      cekildi[t] = kez + 1; await cek(t + (kez + 1), t !== 'olay');
+      if (t === 'secim' && await p.locator('[data-hm]').count()) { await p.locator('[data-hm]').last().click(); await p.locator('path[data-il="6"]').first().dispatchEvent("click"); await cek('secim' + (kez + 1) + '-gercek', 1); }
+      if (t === 'gundem') {
+        if (boyut === 'genis') for (const y of ['sol', 'sag']) for (const a of await p.locator(`[data-alt^="${y}:"]`).evaluateAll(L => L.map(z => z.dataset.alt))) { await p.click(`[data-alt="${a}"]`); await cek('g' + kez + '-' + a.replace(':', '-')); }
+        else {
+          for (const s of ['harita', 'ulke', 'parti', 'gazete']) { await p.click(`[data-sekme=${s}]`); const A = await p.locator('[data-alt]').evaluateAll(L => L.map(z => z.dataset.alt)); if (!A.length) await cek('p' + kez + '-' + s, 1); for (const a of A) { await p.click(`[data-alt="${a}"]`); await cek('p' + kez + '-' + a.replace(':', '-'), 1); } }
+          await p.click('[data-sekme=harita]'); for (const k of await p.locator('[data-hm]').evaluateAll(L => L.map(z => z.dataset.hm))) { await p.click(`[data-hm="${k}"]`); await p.locator('path[data-il="25"]').first().dispatchEvent("click"); await cek('h' + kez + '-' + k, 1); }
+          await p.click('[data-is=buyut]'); await cek('h' + kez + '-buyuk'); await p.click('[data-is=buyut]');
+        }
+        await p.locator('[data-pt]').first().click().catch(() => {}); await cek('yaprak-parti'); await p.keyboard.press('Escape'); await p.click('[data-is=ayar]'); await cek('yaprak-ayar'); await p.click('[data-is=basarim]'); await cek('yaprak-basarim'); await p.click('.kapat');
+        await p.reload(); await p.click('[data-is=devam]'); if (boyut !== 'genis') await p.click('[data-sekme=oyun]');
+      }
+    }
     if (t === 'bugun') break;
-    const k = p.locator('main [data-sec]:not([disabled])'); await k.nth(Math.floor(Math.random() * await k.count())).click();
+    const S = p.locator('main [data-sec]:not([disabled]):not([aria-pressed])'), n = await S.count(); if (!n) { hata.push('çıkmaz ' + t); break; }
+    await S.nth(Math.floor(Math.random() * n)).click();
   }
-  console.log(Object.keys(cekildi).join(' '), hata.length ? 'HATALAR: ' + [...new Set(hata)].join('\n') : 'hata yok'); await b.close();
+  console.log(hik, tema, boyut, Object.keys(cekildi).join(' '), hata.length ? '\nHATALAR: ' + [...new Set(hata)].slice(0, 25).join('\n') : 'hata yok'); await b.close(); sunucu.close();
 })();

@@ -32,7 +32,7 @@ Anayasa profesörleri televizyona çıktı. Seyirci kanal değiştirdi, tutanak 
 Demirel savaşa karşı. Asker çevreleri sessizce size hak veriyor.
 >* "Macera istemiyoruz" de | Özal'ı yalnız bırak | kir+3 esnaf+2 oy+.6 ordu-2 ~anap-6
 Asker ailelerinden mektuplar geldi. Zarfların çoğu Anadolu köylerinden.
-> Batı'yla dur, hesabı iyi yap | Özal'dan daha iyi pazarlık | kent+3 ab+3 k2+7 kir-2
+> Batı'yla dur, hesabı iyi yap | Özal'dan daha iyi pazarlık | kent+3 ab+3 k2+7 kir-2 *abd+9
 Washington'dan bir heyet genel merkezinize uğradı. Komşular perdeyi araladı.
 > Meclis gizli oturumunda belgeleri iste | Yetkiyi kullan | dem+3 itibar+4 ordu+1
 Bakanlar yarım yanıt verdi. Yarım yanıtlar gazetelere tam çıktı.
@@ -173,11 +173,11 @@ Yılmaz yanıt vermedi. Ama iki partinin il başkanları aynı lokantada görül
 ## kardak
 {T.icinde(Q)} Kriz masasının başında siz varsınız. Üç amiral, iki harita ve bir telefon.
 {!T.icinde(Q)} Masada siz yoksunuz, ama kameralar kapınızda.
->* "O bayrak inecek, o asker gidecek" | Sert dur | kir+4 esnaf+4 memur+2 ordu+2 ab-5 kutup+2
+>* "O bayrak inecek, o asker gidecek" | Sert dur | kir+4 esnaf+4 memur+2 ordu+2 ab-5 kutup+2 *yunan-14 *abd-3
 Bayrak indi, asker gitti. İki helikopter ve bir gece uykusu eksik.
-> Atina'yı doğrudan ara | Sıcak hat | ab+7 itibar+5 kent+3 kir-2 ordu+3
+> Atina'yı doğrudan ara | Sıcak hat | ab+7 itibar+5 kent+3 kir-2 ordu+3 *yunan+15 *abd+4
 İki yorgun ses, iki ayrı çevirmen. Sabaha karşı keçiler ada sahipliğine geri döndü.
-> Lahey'i öner | Hukukla çöz | ab+9 dem+2 kir-4 esnaf-3 k4-5 kent+2
+> Lahey'i öner | Hukukla çöz | ab+9 dem+2 kir-4 esnaf-3 k4-5 kent+2 *yunan+10
 Hukukçular sevindi. Kahvede "keçi davası" diye anıldı.
 
 ## bolunme97 | 1997-1 | Eski dostlar yeni parti kuruyor | DTP'nin kuruluşu | https://en.wikipedia.org/wiki/Democrat_Turkey_Party

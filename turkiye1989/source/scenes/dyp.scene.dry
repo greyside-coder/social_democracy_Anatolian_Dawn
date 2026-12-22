@@ -187,7 +187,7 @@ Asker ailelerinden mektuplar geldi. Zarfların çoğu Anadolu köylerinden.
 title: Batı'yla dur, hesabı iyi yap
 subtitle: Özal'dan daha iyi pazarlık
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Batı'yla dur, hesabı iyi yap", "kent+3 ab+3 k2+7 kir-2", 0); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Batı'yla dur, hesabı iyi yap", "kent+3 ab+3 k2+7 kir-2 *abd+9", 0); !}
 
 = Batı'yla dur, hesabı iyi yap
 
@@ -896,7 +896,7 @@ Ege'de üzerinde keçiden başka canlı yaşamayan iki kaya parçası, Türkiye 
 title: "O bayrak inecek, o asker gidecek"
 subtitle: Sert dur
 new-page: true
-on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: \"O bayrak inecek, o asker gidecek\"", "kir+4 esnaf+4 memur+2 ordu+2 ab-5 kutup+2", 1); !}
+on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: \"O bayrak inecek, o asker gidecek\"", "kir+4 esnaf+4 memur+2 ordu+2 ab-5 kutup+2 *yunan-14 *abd-3", 1); !}
 
 = "O bayrak inecek, o asker gidecek"
 
@@ -908,7 +908,7 @@ Bayrak indi, asker gitti. İki helikopter ve bir gece uykusu eksik.
 title: Atina'yı doğrudan ara
 subtitle: Sıcak hat
 new-page: true
-on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: Atina'yı doğrudan ara", "ab+7 itibar+5 kent+3 kir-2 ordu+3", 0); !}
+on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: Atina'yı doğrudan ara", "ab+7 itibar+5 kent+3 kir-2 ordu+3 *yunan+15 *abd+4", 0); !}
 
 = Atina'yı doğrudan ara
 
@@ -920,7 +920,7 @@ on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: Atina'yı doğrudan ara", "ab
 title: Lahey'i öner
 subtitle: Hukukla çöz
 new-page: true
-on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: Lahey'i öner", "ab+9 dem+2 kir-4 esnaf-3 k4-5 kent+2", 0); !}
+on-arrival: {! T.karar(Q, "kardak", "Kardak krizi: Lahey'i öner", "ab+9 dem+2 kir-4 esnaf-3 k4-5 kent+2 *yunan+10", 0); !}
 
 = Lahey'i öner
 

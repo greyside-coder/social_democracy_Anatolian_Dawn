@@ -30,7 +30,7 @@ Anadolu teşkilatları memnun kaldı. Çankaya o akşam protokol listesini yenid
 
 ## korfez
 Özal savaşa girmek istiyor, Genelkurmay Başkanı gitti, sizin grubunuz ikiye bölündü.
->* Özal'ın çizgisini izle | Üs ve ambargo, ama asker yok | ab+5 k4+7 kir-2 memur-1 ordu+4 buy-.4 kent+1
+>* Özal'ın çizgisini izle | Üs ve ambargo, ama asker yok | ab+5 k4+7 kir-2 memur-1 ordu+4 buy-.4 kent+1 *abd+14 *arap-5
 Boru hattı kapandı. Kamyoncular sınırda aylarca bekledi, bazıları hâlâ bekliyor.
 > Meclis'in sözünü geçir | Yetki hükümette kalsın | dem+5 itibar+5 k4-9 k1+5 ordu-4 kir+2
 Bir bakan ilk kez Çankaya'ya "hayır efendim" dedi. Sesinin titrediği rivayet edilir.
@@ -172,7 +172,7 @@ Avrupa Birliği genişleme listesini açıkladı. On bir ülke var, Türkiye yok
 Kapıyı çarptınız. Kapı döner kapıydı, iki yıl sonra yine oradaydınız.
 > Ev ödevini yap | Kopenhag ölçütleri | ab+10 dem+7 kent+5 k1+10 k3-7 kurt+3 ordu+3 #odev
 İşkence, idam, ifade özgürlüğü. Liste uzundu ve Brüksel yazmadan önce de doğruydu.
-> Washington ve Bonn'da kulis | Yan kapıdan | ab+5 itibar+3 kasa-.5 k1+3
+> Washington ve Bonn'da kulis | Yan kapıdan | ab+5 itibar+3 kasa-.5 k1+3 *abd+6
 Kahveler içildi, sözler alındı. Sözlerin yarısı yazılıydı.
 
 ## imf98 | 1998-7 | Enflasyon için yakın izleme | IMF ile 1998 anlaşması | https://en.wikipedia.org/wiki/55th_government_of_Turkey

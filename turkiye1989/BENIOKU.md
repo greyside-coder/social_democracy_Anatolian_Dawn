@@ -8,10 +8,13 @@
 | `hikaye/00-ortak.txt` | Bütün partilerin yaşadığı tarihî olaylar |
 | `hikaye/10-shp.txt` ... | Partilerin kendi hikâyeleri ve kararları |
 | `hikaye/90-kartlar.txt` | Gündem kartları ve kulis hamleleri |
+| `hikaye/91-danisman.txt` | Danışmanlar ve önerileri |
 | `hikaye/partiler.js` | Partiler, kanatlar, başlangıç hikâyeleri |
 | `motor/sim.js` | Seçmen, seçim, Meclis, ekonomi, koalisyon hesabı |
+| `motor/rehber.js` | Uyarılar, kabine, güvenlik, gazete, tanıtımlar, iller, başarımlar |
+| `motor/harita.js` | İl sınırları, il il oy, belediyeler, il gezisi, adaylar, bakanlık pazarlığı |
 | `motor/son.js` | Oyun sonu ve "Günümüz Türkiye" ekranı |
-| `ekran/` | Telefon arayüzü |
+| `ekran/` | Arayüz: `ekran.js` temel ekranlar, `panel.js` paneller, harita, ayarlar |
 | `derle.js` | Metinleri Dendry sahnelerine, sonra tek bir HTML dosyasına çevirir |
 
 ## Çalıştırma
@@ -31,12 +34,16 @@
     Sonuç metni.
     > Başka seçim | alt yazı | etkiler
 
-Etkiler: grup (`isci+3`), gösterge (`dem+4`), parti ilişkisi (`~dyp+5`), rakip oyu (`!dsp-2`), kanat (`k1+4`), bayrak (`#ad`), fonksiyon (`@istifa`).
+Etkiler: grup (`isci+3`), gösterge (`dem+4`), parti ilişkisi (`~dyp+5`), rakip oyu (`!dsp-2`), kanat (`k1+4`), sendika, iş dünyası ya da ülke (`*turkis+6`, `*abd-4`), bayrak (`#ad`), fonksiyon (`@istifa`).
+
+Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `## dan:id | ad | alt yazı | bekleme | parti` satırıyla başlar.
 
 ## Teşekkür ve lisans
 
 - Social Democracy: An Alternate History, Autumn Chen (MIT)
 - Anatolian Dawn 1972 modunu yapanlar
 - Dendry motoru, Ian Millington ve Autumn Chen'in DendryNexus sürümü (MIT)
+- İl sınırları: turkey-map-react, Erdi Gökçe (MIT), sadeleştirildi
+- 1989, 1994 ve 1999 il belediye sonuçları: Vikipedi
 
-Seçmen gruplarının büyüklükleri ve bölge dağılımları oyun varsayımıdır. Amblemler oyuna özgü çizimlerdir.
+İl il oy oranları, seçmen gruplarının büyüklükleri ve bölge dağılımları oyun varsayımıdır. Amblemler oyuna özgü çizimlerdir.

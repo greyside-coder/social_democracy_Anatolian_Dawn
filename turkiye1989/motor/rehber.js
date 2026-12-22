@@ -1,0 +1,182 @@
+/* Uyarılar, Bakanlar Kurulu, gazete ve tanıtım metinleri: oyunun o anki durumundan hesaplanır. */
+(function (root) {
+'use strict';
+var T = root.T || require('./sim.js');
+var say = T.say;
+
+/* ---------- Seçim takvimi ---------- */
+T.SECIMLER = [['1991 genel seçimi', 1991, 10, 1], ['1994 yerel seçimi', 1994, 3, 0], ['1995 genel seçimi', 1995, 12, 1], ['1999 seçimi', 1999, 4, 1]];
+T.siradakiSecim = function (Q) {
+  var s = Q.yil * 12 + Q.ay, r = null;
+  T.SECIMLER.forEach(function (x) { var n = x[1] * 12 + x[2]; if (!r && n >= s && !Q.secimler.some(function (e) { return e.yil === x[1]; })) r = { ad: x[0], ay: Math.max(0, n - s), genel: x[3] }; });
+  return r;
+};
+
+/* ---------- Bakanlar Kurulu ---------- */
+T.BAKANLIK = [['icisleri', 'İçişleri', 'Emniyet ve valiler'], ['maliye', 'Maliye', 'Vergi ve bütçe'], ['disisleri', 'Dışişleri', 'Avrupa ve komşular'], ['calisma', 'Çalışma', 'Ücret ve sendika'], ['egitim', 'Millî Eğitim', 'Okullar ve öğretmenler'], ['saglik', 'Sağlık', 'Hastaneler'], ['tarim', 'Tarım', 'Taban fiyat ve destek'], ['bayindirlik', 'Bayındırlık', 'Yol, baraj, konut']];
+var OYUNCU = { 1: ['icisleri'], 2: ['maliye'], 3: ['calisma', 'saglik', 'egitim'], 4: ['tarim', 'bayindirlik'] };
+T.kabine = function (Q) {
+  var o = Q.huk.o, al = {}, r = {}, istek = T.icinde(Q) && Q.f.bakl && Q.f.bakh === Q.huk.ad ? Q.f.bakl : T.icinde(Q) && Q.f.bk && Q.f.bkh === Q.huk.ad ? OYUNCU[Q.f.bk] : [];
+  o.forEach(function (p) { al[p] = 0; });
+  istek.forEach(function (b) { r[b] = Q.p; al[Q.p]++; });
+  T.BAKANLIK.forEach(function (b) {
+    if (r[b[0]]) return; var en = o[0], m = -1;
+    o.forEach(function (p) { var v = ((Q.mv[p] || 0) + 10) / (al[p] + 1) * (p === Q.huk.pm ? 1.05 : 1); if (v > m) { m = v; en = p; } });
+    r[b[0]] = en; al[en]++;
+  });
+  return r;
+};
+T.bakan = function (Q, b) { return T.icinde(Q) && T.kabine(Q)[b] === Q.p; };
+
+/* ---------- Uyarılar: ne yaklaşıyor, ne olur, nasıl önlenir ---------- */
+T.uyarilar = function (Q) {
+  var U = [], s = T.siradakiSecim(Q), ek = function (agir, ad, ne, nasil) { U.push({ agir: agir, ad: ad, ne: ne, nasil: nasil }); };
+  if (Q.bitti) return U;
+  if (Q.birlik < 45) ek(Q.birlik < 36, 'Parti içinde isyan büyüyor', 'Birlik ' + Math.round(Q.birlik) + '. 28\'in altına düşerse olağanüstü kurultay toplanır ve oyun biter.', 'Kulisten kanat liderleriyle yemek yapın, teşkilat sorumlusuna küsleri barıştırın ya da "Kanatlar kavgalı" kartını oynayın.');
+  Q.kanat.forEach(function (k) { if (k.g >= 6 && k.m < 24) ek(k.m < 14, k.ad + ' kopmak üzere', 'Memnuniyetleri ' + Math.round(k.m) + '. 6\'ya inerse yarısı partiden ayrılır, oy ve örgüt kaybedersiniz.', 'Kuliste en kırgın kanadı dinleyin. Onları kızdıran kararlardan bir süre kaçının.'); });
+  if (Q.ordu >= 60) ek(Q.ordu >= 69, 'Kışlalarda huzursuzluk', 'Ordu gerginliği ' + Math.round(Q.ordu) + '. 76\'ya çıkar ve demokrasi yeterince güçlü değilse darbe olur, oyun biter.', 'Kulisten paşalarla görüşün, hukuk danışmanını çağırın ve orduyu geren kararları erteleyin. Demokrasi göstergesi yükseldikçe darbe zorlaşır.');
+  if (Q.iktidar && Q.huk.o.length > 1 && Q.ortak < 38) ek(Q.ortak < 22, 'Koalisyon çatırdıyor', 'Uyum ' + Math.round(Q.ortak) + '. 10\'a inerse hükümet dağılır ve pazarlık yeniden başlar.', '"Ortakla yemek" kartı gelince taviz verin ya da protokole dönün.');
+  if (Q.iktidar && Q.enf >= 90) ek(Q.enf >= 110, 'Enflasyon oylarınızı eritiyor', 'Yıllık enflasyon yüzde ' + Q.enf + '. Hükümetteyken yüksek enflasyon her tur oy kaybettirir.', 'İktisat danışmanıyla fiyatları soğutun, bütçe görüşmelerinde kemer sıkın.');
+  if (Q.kasa < 1) ek(0, 'Kasa boş', 'Para isteyen seçenekler kilitlenir. Seçim kampanyaları da para ister.', 'Kulisten kaynak bulun, "Kasa boş" kartını oynayın ya da bir turu pas geçin.');
+  if (s && s.genel && s.ay <= 16 && Q.benim < 13 && !(Q.p === 'hep')) ek(Q.benim < 10.5, 'Baraj tehlikesi', s.ad + ' için ' + (s.ay ? s.ay + ' ay' : 'son günler') + ' kaldı, anketteki oyunuz yüzde ' + say(Q.benim) + '. Yüzde 10\'un altında Meclis\'e giremezsiniz.', 'Size en yakın seçmen gruplarına hitap eden kartları oynayın. Parti sekmesinde kimlerin oy verdiğine bakın.');
+  return U.sort(function (a, b) { return b.agir - a.agir; });
+};
+
+/* ---------- Güvenlik ve devlet ---------- */
+var CATISMA = [30, 40, 48, 78, 86, 90, 78, 68, 58, 42, 28]; // yıllara göre göreli yoğunluk (oyun değeri)
+T.guvenlik = function (Q) {
+  var t = T.an(Q), c = CATISMA[Math.min(10, Math.max(0, Q.yil - 1989))] - (Q.baris - 30) * .5;
+  return { catisma: T.clamp(c, 3, 100), sokak: T.clamp(Q.kutup * .9 + (Q.enf - 60) * .15, 3, 100),
+    darbe: Math.round(T.clamp((Q.ordu - 35) / 41 * 100 - Math.max(0, Q.dem - 50) * .9, 0, 100)),
+    gkb: t < 1990.92 ? 'Necip Torumtay' : t < 1994.6 ? 'Doğan Güreş' : t < 1998.6 ? 'İsmail Hakkı Karadayı' : 'Hüseyin Kıvrıkoğlu',
+    cb: t < 1989.86 ? 'Kenan Evren' : t < 1993.3 ? 'Turgut Özal' : 'Süleyman Demirel', cbp: t < 1989.86 ? '' : t < 1993.3 ? 'anap' : 'dyp',
+    turkis: t < 1992.95 ? 'Şevket Yılmaz' : 'Bayram Meral' };
+};
+T.catismaYol = CATISMA;
+/* İşsizlik ve dolar: gerçek yıllık ortalamalardan yola çıkar, oyundaki ekonomiyle sapar. */
+var ISSIZ = [8.6, 8.0, 8.2, 8.5, 8.9, 8.6, 7.6, 6.6, 6.8, 6.9, 7.7], DOLAR = [2122, 2609, 4172, 6872, 10985, 29609, 45845, 81405, 151865, 260724, 418783];
+T.issizlik = function (Q) { return T.clamp(ISSIZ[T.clamp(Q.yil - 1989, 0, 10)] - Q.buyd * .25, 3, 16); };
+T.dolar = function (Q) {
+  var x = T.clamp(T.an(Q) - 1989.5, 0, 9.999), i = Math.floor(x), v = DOLAR[i] * Math.pow(DOLAR[i + 1] / DOLAR[i], x - i) * Math.exp(Q.enfd / 220);
+  var b = v < 10000 ? 50 : v < 100000 ? 500 : 1000; return Math.round(v / b) * b;
+};
+/* Meclis'te mümkün çoğunluklar: en çok üç parti, fazlalık ortak yok */
+T.cogunluk = function (Q) {
+  var g = Math.floor(Q.mvTop / 2) + 1, L = T.P.filter(function (p) { return p !== 'dig' && Q.mv[p] > 0; }), R = [];
+  var yak = function (a, b) { return a === Q.p ? Q.r[b] : b === Q.p ? Q.r[a] : (T.YAKIN[a] || T.YAKIN[b] || {})[T.YAKIN[a] ? b : a] || 25; };
+  var bak = function (o) { var s = 0, u = 100, i, j; o.forEach(function (p) { s += Q.mv[p]; }); if (s < g || (o.length > 1 && o.some(function (p) { return s - Q.mv[p] >= g; }))) return; for (i = 0; i < o.length; i++) for (j = i + 1; j < o.length; j++) u = Math.min(u, yak(o[i], o[j])); R.push({ o: o, mv: s, u: Math.round(u) }); };
+  L.sort(function (a, b) { return Q.mv[b] - Q.mv[a]; }); L.forEach(function (a, i) { bak([a]); L.forEach(function (b, j) { if (j <= i) return; bak([a, b]); L.forEach(function (c, k) { if (k > j) bak([a, b, c]); }); }); });
+  return R.sort(function (a, b) { return b.u - a.u; }).slice(0, 6);
+};
+
+/* ---------- Tanıtımlar ---------- */
+T.TANIT = {
+  shp: 'Erdal İnönü\'nün partisi. Halkçı Parti ile SODEP\'in 1985\'te birleşmesinden doğdu. 1989 yerel seçiminde birinci oldu, 1995\'te CHP\'ye katıldı.',
+  chp: 'Atatürk\'ün kurduğu parti. 12 Eylül\'den sonra kapatıldı, 9 Eylül 1992\'de yeniden açıldı. Şubat 1995\'te SHP ile birleşti.',
+  dsp: 'Ecevit ailesinin 1985\'te kurduğu merkez sol parti. "Demokratik sol" çizgisini savunur, hiziplere kapalı bir örgütü vardır.',
+  dyp: 'Demokrat Parti ve Adalet Partisi geleneğinin 1983\'te kurulan merkez sağ partisi. Gücünü köylüden ve taşradan alır.',
+  anap: 'Turgut Özal\'ın 1983\'te kurduğu merkez sağ parti. Piyasa ekonomisini savunur, 1983\'ten 1991\'e kadar ülkeyi tek başına yönetti.',
+  rp: 'Necmettin Erbakan\'ın Millî Görüş çizgisindeki İslamcı partisi. 1983\'te kuruldu, Ocak 1998\'de kapatıldı. Yerine Fazilet Partisi (FP) geçti.',
+  mhp: 'Alparslan Türkeş\'in ülkücü milliyetçi partisi. Milliyetçi Çalışma Partisi (MÇP), 1993\'te yeniden Milliyetçi Hareket Partisi (MHP) adını aldı.',
+  hep: 'Kürt siyasetinin ilk yasal partilerinden, 1990\'da kuruldu. Kapatıldıkça yerine yenisi geldi: önce Demokrasi Partisi (DEP), sonra Halkın Demokrasi Partisi (HADEP).'
+};
+T.LIDER = {
+  'Erdal İnönü': 'Fizik profesörü, İsmet İnönü\'nün oğlu. Nazik ve esprili üslubuyla tanınır.',
+  'Murat Karayalçın': 'Ankara Büyükşehir Belediye Başkanlığından geldi. Ankara metrosunu başlattı.',
+  'Hikmet Çetin': 'Diyarbakırlı iktisatçı ve eski dışişleri bakanı. SHP ile CHP birleşirken uzlaşma adıydı.',
+  'Deniz Baykal': 'Antalyalı siyaset bilimci. Örgüte hâkimiyetiyle ve sert muhalefetiyle bilinir.',
+  'Aydın Güven Gürkan': 'Kamu maliyesi profesörü. Halkçı Parti\'yi SODEP ile birleştirip SHP\'nin ilk genel başkanı oldu.',
+  'Bülent Ecevit': 'Şair, gazeteci ve üç kez başbakan. 1974\'te Kıbrıs harekâtı kararını verdi.',
+  'Süleyman Demirel': 'Su mühendisi, "Baba" diye anılır. Hükümetten altı kez gitti, yedi kez geldi.',
+  'Tansu Çiller': 'İktisat profesörü. Haziran 1993\'te Türkiye\'nin ilk kadın başbakanı oldu.',
+  'İsmet Sezgin': 'Aydınlı siyasetçi, Demirel\'in eski yol arkadaşlarından. İçişleri bakanlığı yaptı.',
+  'Köksal Toptan': 'Zonguldaklı hukukçu. Millî eğitim bakanlığı yaptı, uzlaşmacı bilinir.',
+  'Turgut Özal': 'Elektrik mühendisi. 24 Ocak 1980 kararlarının mimarı, ANAP\'ın kurucusu.',
+  'Yıldırım Akbulut': 'Erzincanlı hukukçu. Meclis Başkanlığından başbakanlığa geçti.',
+  'Mesut Yılmaz': 'Rizeli siyasetçi. Özal hükümetlerinde dışişleri bakanlığı yaptı.',
+  'Hasan Celal Güzel': 'Gaziantepli eski bürokrat. Özal hükümetinde millî eğitim bakanlığı yaptı.',
+  'Necmettin Erbakan': 'Makine profesörü, Millî Görüş hareketinin kurucusu. "Ağır sanayi" ve "Adil Düzen" söylemiyle tanınır.',
+  'Recai Kutan': 'Malatyalı inşaat mühendisi. Erbakan\'ın en eski çalışma arkadaşlarından.',
+  'Abdullah Gül': 'Kayserili iktisatçı. Refah\'ın dış ilişkilerini yürüttü, yenilikçi kanadın sözcülerinden.',
+  'Fehmi Işıklar': 'Eski DİSK genel sekreteri. HEP\'in kurucu genel başkanı.',
+  'Feridun Yazar': 'Eski Şanlıurfa belediye başkanı ve avukat. Aralık 1991\'de HEP\'in başına geçti.',
+  'Ahmet Türk': 'Mardinli siyasetçi. Meclis\'e ilk kez 1973\'te girdi.',
+  'Yaşar Kaya': 'Yazar ve gazete sahibi. DEP\'in kurucu genel başkanı.',
+  'Hatip Dicle': 'Diyarbakırlı inşaat mühendisi. İnsan Hakları Derneği\'nin Diyarbakır şubesini yönetti.',
+  'Murat Bozlak': 'Avukat. HADEP\'in kurucu genel başkanı.',
+  'Alparslan Türkeş': 'Emekli albay. 27 Mayıs 1960 darbesini radyodan duyuran subay, ülkücü hareketin lideri.',
+  'Devlet Bahçeli': 'Osmaniyeli iktisatçı. Türkeş\'in ölümünden sonra Temmuz 1997\'de MHP\'nin başına geçti.'
+};
+
+/* ---------- Gazete: Memleket Postası (kurmaca) ---------- */
+var HAYAT = [ // [yıl, ilk ay, son ay, haber] : dönemin gerçek gündelik hayatı
+  [1989, 4, 5, 'Galatasaray, Avrupa Şampiyon Kulüpler Kupası\'nda yarı final oynadı.'], [1989, 6, 12, 'Bulgaristan\'dan zorla göç ettirilen yüz binlerce Türk sınırı geçti. Edirne\'de çadır kentler kuruldu.'],
+  [1990, 5, 12, 'Çanak anteni olan evlere komşu akını var. Ülkenin ilk özel televizyonu uydudan yayında.'], [1991, 3, 6, 'Kuzey Irak\'tan kaçan yüz binlerce insan sınır dağlarında. Kamyonlar battaniye taşıyor.'],
+  [1992, 3, 5, 'Erzincan 13 Mart depreminin yarasını sarıyor. Yüzlerce kişi öldü.'], [1992, 8, 9, 'Naim Süleymanoğlu Barselona\'da ikinci olimpiyat altınını kazandı.'], [1992, 1, 12, 'Her şehirde yeni bir özel radyo açılıyor.'],
+  [1993, 4, 7, 'Özel radyolar kapatıldı. Sürücüler antenlerine siyah kurdele bağlayıp protesto ediyor.'], [1993, 11, 12, 'Galatasaray, Manchester United\'ı eleyip Şampiyonlar Ligi\'ne kaldı.'], [1993, 4, 12, 'Ankara\'da üniversiteliler yeni bir şeyden söz ediyor: internet.'],
+  [1994, 3, 12, 'Cep telefonu geldi. Fiyatı bir memurun aylarca çalışmasına denk.'], [1995, 10, 12, 'Afyon Dinar 1 Ekim depreminin ardından çadırlarda kışa hazırlanıyor.'], [1995, 1, 12, 'Bir milyon liralık banknot cüzdanlara girdi. Herkes milyoner, kimse zengin değil.'],
+  [1996, 6, 7, 'İstanbul, Birleşmiş Milletler\'in konut zirvesi HABITAT II\'ye ev sahipliği yapıyor.'], [1996, 8, 9, 'Naim Süleymanoğlu Atlanta\'da üçüncü olimpiyat altınını kazandı.'], [1997, 1, 12, 'Beş milyon liralık banknot tedavülde. Bakkallar bozuk para yerine sakız veriyor.'],
+  [1998, 7, 9, 'Adana ve Ceyhan 27 Haziran depreminin enkazını kaldırıyor.'], [1998, 10, 12, 'Cumhuriyet 75 yaşında. Meydanlarda konserler, caddelerde fener alayları var.'], [1999, 1, 4, 'On milyon liralık banknot çıktı. Hesap makinelerine sıfır sığmıyor.']
+];
+var sec = function (Q, L, tuz) { return L[(Q.yil * 6 + Math.floor(Q.ay / 2) + (tuz || 0)) % L.length]; };
+T.gazete = function (Q) {
+  var ad = function (p) { return T.ad(Q, p); }, ben = ad(Q.p), B = [], man, alt, n = Q.anket.length, fark = n > 1 ? Q.anket[n - 1][1] - Q.anket[n - 2][1] : 0, s = T.siradakiSecim(Q), U = T.uyarilar(Q);
+  var son = Q.son, yeni = son && Q.yil * 12 + Q.ay - son.yil * 12 - son.ay <= 2, sira = T.P.filter(function (p) { return p !== 'dig'; }).sort(function (a, b) { return Q.oy[b] - Q.oy[a]; });
+  var kirgin = Q.kanat.slice().sort(function (a, b) { return a.m - b.m; })[0], guclu = Q.kanat.slice().sort(function (a, b) { return b.g - a.g; })[0];
+  if (yeni) { man = 'Sandıktan ' + ad(son.sira[0]) + ' çıktı'; alt = ben + ' yüzde ' + say(son.oy[Q.p]) + ' oy aldı.'; if (son.it[Q.p]) alt = ben + ' adayları ' + ad(son.it[Q.p]) + ' listesinden Meclis\'e girdi.'; }
+  else if (Q.ordu >= 66) { man = sec(Q, ['Ankara\'da ışıklar geç sönüyor', 'Paşalar konuştu, siyaset sustu', 'Karargâhtan uzun toplantı']); alt = 'Hükümet ve muhalefet komutanların ne dediğini öğrenmeye çalışıyor.'; }
+  else if (Q.iktidar && Q.huk.o.length > 1 && Q.ortak < 30) { man = 'Ortaklar selamı kesti'; alt = Q.huk.ad + ' için kulislerde ömür biçiliyor.'; }
+  else if (Q.birlik < 40) { man = ben + '\'de bıçaklar çekildi'; alt = kirgin.ad + ' Genel Merkez\'e açıkça karşı çıkıyor.'; }
+  else if (Q.enf >= 95) { man = sec(Q, ['Etiketler sabah başka, akşam başka', 'File boş, cüzdan sıfır dolu', 'Maaş ayın onunu göremedi']); alt = 'Yıllık enflasyon yüzde ' + Q.enf + '.'; }
+  else if (s && s.ay <= 6) { man = sec(Q, ['Meydanlar ısındı', 'Liderler yollarda', 'Afiş kâğıdı kalmadı']); alt = s.ad + ' kapıda. Anketlerde ' + ad(sira[0]) + ' önde.'; }
+  else if (fark >= .8) { man = ben + ' yükseliyor'; alt = 'Son ankette ' + say(fark) + ' puan artış var.'; }
+  else if (fark <= -.8) { man = ben + ' kan kaybediyor'; alt = 'Son ankette ' + say(-fark) + ' puan düşüş var.'; }
+  else if (Q.buy < 0) { man = 'Kepenkler erken iniyor'; alt = 'Ekonomi küçülüyor, işsizlik büyüyor.'; }
+  else { man = sec(Q, Q.iktidar ? ['Kabine gece yarısına kadar toplandı', 'Hükümetten tasarruf genelgesi', 'Bakanlar il il geziyor', 'Güvenoyu yetti, geçim yetmedi'] : ['Muhalefet Meclis\'i sabaha kadar çalıştırdı', 'Gensoru bir oyla reddedildi', 'Lider otobüsleri yola çıktı', 'Genel Kurul\'da su bardakları uçtu']); alt = Q.huk.ad + ' işbaşında, Başbakan ' + Q.huk.kisi + '.'; }
+  B.push(['Siyaset', Q.huk.ad + ' ' + (T.TOPLAM ? Q.huk.o.reduce(function (t, p) { return t + (Q.mv[p] || 0); }, 0) : '') + ' sandalyeyle ülkeyi yönetiyor. Çoğunluk için ' + (Math.floor(Q.mvTop / 2) + 1) + ' gerekiyor. ' + (Q.iktidar ? ben + ' hükümetin ' + (Q.basbakan ? 'başında' : 'ortağı') + '.' : ben + ' muhalefette.')]);
+  B.push(['Çarşı pazar', 'Yıllık enflasyon yüzde ' + Q.enf + ', büyüme ' + (Q.buy < 0 ? 'eksi ' : '') + 'yüzde ' + say(Math.abs(Q.buy)) + '. ' + (Q.enf >= 90 ? 'Ev sahipleri kirayı dolarla istiyor.' : Q.enf >= 70 ? 'Pazarcılar etiket yazmaktan vazgeçti, fiyatı bağırıyor.' : 'Esnaf veresiye defterini inceltmeye çalışıyor.')]);
+  B.push(['Anket', 'İlk üç sıra: ' + sira.slice(0, 3).map(function (p) { return ad(p) + ' yüzde ' + say(Q.oy[p]); }).join(', ') + '. ' + (sira.indexOf(Q.p) > 2 ? ben + ' yüzde ' + say(Q.benim) + ' ile ' + (sira.indexOf(Q.p) + 1) + '. sırada. ' : '') + (s ? s.ad + ' için ' + (s.ay ? s.ay + ' ay var.' : 'geri sayım bitti.') : '')]);
+  B.push([ben + ' kulisi', 'Partide en güçlü grup ' + guclu.ad + '. ' + (kirgin.m < 35 ? kirgin.ad + ' kırgın, kendi aralarında toplanıyor.' : Q.birlik >= 58 ? 'Genel Merkez\'de sular durgun.' : 'Koridorda herkes selamlaşıyor, kimse uzun konuşmuyor.')]);
+  B.push(['Ankara fısıltısı', Q.ordu >= 60 ? 'Orduevlerinde siyaset konuşuluyor. Bu şehirde herkes bunun ne demek olduğunu bilir.' : Q.kutup >= 60 ? 'Meclis lokantasında bile masalar ayrıldı. Garsonlar iki ayrı servis yapıyor.' : Q.dem >= 65 ? 'Yazarlar bu ara savcılıktan çok imza gününe gidiyor.' : 'Milletvekilleri tatil hesabı yapıyor, danışmanları seçim hesabı.']);
+  var h = HAYAT.filter(function (x) { return x[0] === Q.yil && Q.ay >= x[1] && Q.ay <= x[2]; })[0]; if (h) B.push(['Gündelik hayat', h[3]]);
+  return { ad: 'Memleket Postası', manset: man, alt: alt, b: B, sayi: Q.tur + 1, uyari: U.length };
+};
+/* ---------- İl il sonuç (oyun tahmini: bölge sonucu + illerin bilinen eğilimleri) ---------- */
+T.IL = '1,Adana,akd,7,5|2,Adıyaman,gdo,10,5|3,Afyon,ege,4,4|4,Ağrı,dog,14,3|5,Amasya,bka,8,2|6,Ankara,ank,6,2|7,Antalya,akd,4,6|8,Artvin,dka,13,1|9,Aydın,ege,1,5|10,Balıkesir,mar,2,3|11,Bilecik,mar,4,2|12,Bingöl,dog,12,3|13,Bitlis,dog,13,4|14,Bolu,bka,5,2|15,Burdur,akd,3,5|16,Bursa,mar,2,2|17,Çanakkale,mar,0,2|18,Çankırı,ica,6,1|19,Çorum,bka,7,1|20,Denizli,ege,2,4|21,Diyarbakır,gdo,11,4|22,Edirne,mar,0,0|23,Elazığ,dog,10,3|24,Erzincan,dog,10,2|25,Erzurum,dog,13,2|26,Eskişehir,ica,4,3|27,Gaziantep,gdo,9,5|28,Giresun,dka,10,1|29,Gümüşhane,dka,11,2|30,Hakkâri,dog,15,5|31,Hatay,akd,8,6|32,Isparta,akd,4,5|33,İçel,akd,7,6|34,İstanbul,ist,2,1|35,İzmir,ege,1,4|36,Kars,dog,14,2|37,Kastamonu,bka,6,0|38,Kayseri,ica,8,3|39,Kırklareli,mar,1,0|40,Kırşehir,ica,7,3|41,Kocaeli,mar,3,1|42,Konya,ica,5,4|43,Kütahya,ege,3,3|44,Malatya,dog,10,4|45,Manisa,ege,1,3|46,Kahramanmaraş,akd,9,4|47,Mardin,gdo,12,5|48,Muğla,ege,2,5|49,Muş,dog,13,3|50,Nevşehir,ica,7,4|51,Niğde,ica,8,4|52,Ordu,dka,9,1|53,Rize,dka,12,1|54,Sakarya,mar,4,1|55,Samsun,bka,8,1|56,Siirt,gdo,13,5|57,Sinop,bka,7,0|58,Sivas,ica,9,3|59,Tekirdağ,mar,1,1|60,Tokat,bka,9,2|61,Trabzon,dka,11,1|62,Tunceli,dog,11,3|63,Şanlıurfa,gdo,11,5|64,Uşak,ege,3,4|65,Van,dog,14,4|66,Yozgat,ica,7,2|67,Zonguldak,bka,4,0|68,Aksaray,ica,6,4|69,Bayburt,dka,12,2|70,Karaman,ica,6,5|71,Kırıkkale,ica,6,3|72,Batman,gdo,12,4|73,Şırnak,gdo,14,5|74,Bartın,bka,5,0|75,Ardahan,dog,14,1|76,Iğdır,dog,15,2|77,Yalova,mar,3,2|78,Karabük,bka,5,1|79,Kilis,gdo,9,6|80,Osmaniye,akd,8,5';
+T.IL = T.IL.split('|').map(function (s) { var x = s.split(','); return { no: +x[0], ad: x[1], b: x[2], x: +x[3], y: +x[4] }; });
+var KURULUS = { 68: 1989.45, 69: 1989.45, 70: 1989.45, 71: 1989.45, 72: 1990.4, 73: 1990.4, 74: 1991.65, 75: 1992.4, 76: 1992.4, 77: 1995.4, 78: 1995.4, 79: 1995.4, 80: 1996.8 };
+var KALE = {
+  shp: { 62: 1, 8: .3, 75: .5, 24: .3, 22: .3, 33: .2, 31: .3, 58: .15 }, dsp: { 67: .5, 74: .35, 22: .3, 39: .4, 59: .3, 26: .3, 57: .3, 52: .3 },
+  dyp: { 32: .7, 15: .4, 9: .3, 16: .2, 48: .2, 45: .2, 55: .15 }, anap: { 53: .6, 44: .4, 61: .2, 4: .2, 35: .15 },
+  rp: { 42: .5, 46: .35, 63: .2, 12: .7, 58: .3, 23: .45, 38: .45, 54: .4, 29: .2, 25: .35, 2: .3, 72: .2, 61: .15 },
+  mhp: { 66: .7, 80: 1, 40: .4, 25: .35, 60: .35, 18: .5, 29: .4, 71: .3, 76: .5, 79: .3, 3: .2, 68: .3, 70: .2, 1: .1, 33: .2 },
+  hep: { 21: .6, 30: 1, 72: .6, 73: .6, 65: .5, 56: .4, 4: .4, 47: .4, 49: .4, 76: .3, 62: .2, 25: -1.2, 24: -1.5, 23: -1, 44: -1.2, 36: -.6, 75: -.6, 27: -.7, 79: -1.2, 2: -.6, 63: -.2 }
+};
+KALE.chp = KALE.shp;
+T.KALE = KALE; T.KURULUS = KURULUS;
+
+/* ---------- Başarımlar ---------- */
+T.BASARIM = [
+  ['ilk', 'On yılın sonu', 'Bir hikâyeyi 1999\'a kadar götür.', function (Q) { return Q.bugun && Q.sonTur === 'secim'; }],
+  ['birinci', 'Sandığın birincisi', 'Bir genel seçimden birinci parti çık.', function (Q) { return Q.secimler.some(function (s) { return s.tur === 'genel' && s.benimSira === 1; }); }],
+  ['tek', 'Ortağa gerek yok', 'Seçimden sonra tek başına hükümet kur.', function (Q) { return Q.iktidar && Q.huk.o.length === 1 && !Q.huk.tarih; }],
+  ['basbakan', 'Çankaya\'dan davet', 'Tarihte olmayan bir koalisyonda başbakanlığı al.', function (Q) { return Q.basbakan && !Q.huk.tarih && Q.huk.o.length > 1; }],
+  ['uclu', 'Üç kişilik masa', 'Üç partili bir koalisyona gir.', function (Q) { return Q.iktidar && Q.huk.o.length === 3; }],
+  ['kilpayi', 'Kıl payı', 'Barajı yüzde 10 ile 11 arasında bir oyla geç.', function (Q) { return Q.secimler.some(function (s) { return s.tur === 'genel' && s.oy[Q.p] >= 10 && s.oy[Q.p] < 11; }); }],
+  ['tarihci', 'Tarihçi', 'Kararlarının en az yüzde 80\'i tarihtekiyle aynı olsun.', function (Q) { return Q.bugun && Q.kararN >= 6 && Q.yakin >= 80; }],
+  ['baskayol', 'Başka bir yol', 'Kararlarının en çok yüzde 15\'i tarihtekiyle aynı olsun.', function (Q) { return Q.bugun && Q.kararN >= 6 && Q.yakin <= 15; }],
+  ['baris', 'Güvercin havalandı', 'Barış umudunu 75\'e çıkar.', function (Q) { return Q.baris >= 75; }],
+  ['demokrat', 'Konuşan ülke', 'Demokrasi göstergesini 80\'e çıkar.', function (Q) { return Q.dem >= 80; }],
+  ['ucuz', 'Etiketçinin tatili', 'Yıllık enflasyonu 50\'nin altına indir.', function (Q) { return Q.enf < 50; }],
+  ['aile', 'Mutlu aile', 'Parti birliğini 75\'e çıkar.', function (Q) { return Q.birlik >= 75; }],
+  ['kasa', 'Muhasebecinin rüyası', 'Kasayı 11\'e çıkar.', function (Q) { return Q.kasa >= 11; }],
+  ['kapanmaz', 'Kapıya mühür vurulamadı', 'Refah Partisi\'ni kapatılmaktan kurtar.', function (Q) { return !!Q.f.kapanmadi; }],
+  ['bugun', 'Başka bir Türkiye', 'Günümüz Türkiye ekranında en iyi sonucu gör.', function (Q) { return Q.bugun && Q.bugun.puan >= 62 && Q.sonTur === 'secim'; }],
+  ['agir', 'Tarihin ağırlığı', 'Bir hikâyeyi "Ağır" ayarında bitir.', function (Q) { return Q.bugun && Q.zor === 2 && Q.sonTur === 'secim'; }],
+  ['mars', 'Radyoda marş', 'Bir darbeyle oyunu kaybet.', function (Q) { return Q.sonTur === 'darbe'; }],
+  ['harita', 'Haritayı boyadın', 'Bir seçimde en az 25 ilde birinci parti ol.', function (Q) { return Q.secimler.some(function (s) { var n = 0; [s.il, s.yer].forEach(function (r) { var k = 0; for (var x in r || {}) if (r[x][0] === Q.p) k++; n = Math.max(n, k); }); return n >= 25; }); }],
+  ['uckent', 'Üç büyükler', 'İstanbul, Ankara ve İzmir belediyelerini aynı anda yönet.', function (Q) { return Q.bsk && [34, 6, 35].every(function (n) { return T.bskP(Q, n) === Q.p; }); }],
+  ['alti', 'Altı pusula', 'Altı partinin hepsiyle en az bir hikâye bitir.', function (Q, B) { return (B.partiler || []).length >= 6; }]
+];
+if (typeof module !== 'undefined') module.exports = T;
+})(typeof window !== 'undefined' ? window : globalThis);

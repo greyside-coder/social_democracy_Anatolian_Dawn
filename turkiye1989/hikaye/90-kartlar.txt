@@ -234,3 +234,86 @@ Dosya tam zamanında, yanlış zarfla ulaştı.
 Çay demliydi, cümleler kısa.
 > Sivil denetimi hatırlat | Nazikçe | dem+3 ordu+3 itibar+2
 Odada bir saatin sesi duyuldu. Sonra konu değişti.
+
+// Bakanlık kartları: yalnızca o bakanlık sizdeyken gelir.
+
+## kart:icisleri | İçişleri Bakanı kapıda | Emniyet ve valiler sizde | iktidar | 5
+? T.bakan(Q,'icisleri')
+Bakanınız elinde valiler kararnamesiyle geldi. Bir de kimsenin sormadığı gözaltı istatistikleriyle.
+> Karakollara habersiz denetim | İşkenceye karşı | dem+7 kurt+2 kent+2 ordu+3 itibar+2
+Müfettişler sabahın dördünde kapı çaldı. Bazı karakollarda bodrum anahtarı bulunamadı.
+> Tecrübeli valileri ata | Partili değil, işini bilen | itibar+5 birlik-3 kir+2
+Üç il başkanı küstü. Üç ilde yollar açıldı.
+> Kadroyu partililerle doldur | Teşkilat memnun olsun | org+7 itibar-6 dem-3 birlik+3
+Kararname gece imzalandı. Sabah herkes kimin yeğeni olduğunu biliyordu.
+
+## kart:maliye | Maliye Bakanı kapıda | Vergi ve bütçe sizde | iktidar | 5
+? T.bakan(Q,'maliye')
+Bakanınız vergi rekortmenleri listesini uzattı. Listenin ilk sırasında bir kebapçı var, holdingler ortalarda.
+> Büyük vergi kaçağının üstüne git | Zor ama adil | enf-5 itibar+4 memur+2 isci+1 esnaf-2 ortak-3
+Müfettişler defterleri kamyonla taşıdı. İki holding ilanını geri çekti.
+> Vergi barışı | Hızlı gelir | enf-3 esnaf+4 itibar-3 memur-2
+Kuyruklar uzadı. Vergisini vaktinde ödeyenler kuyruğa dışarıdan baktı.
+
+## kart:calisma | Çalışma Bakanı kapıda | Ücret ve sendika sizde | iktidar | 5
+? T.bakan(Q,'calisma')
+Asgari ücret komisyonu toplanıyor. İşçi temsilcisi ekmek fiyatını, işveren temsilcisi rekabeti okuyor.
+> Asgari ücrete gerçek zam | Sofraya yansısın | isci+4 gece+3 emek+3 enf+4 esnaf-1
+Zarf ilk ay kalın geldi. İkinci ay fiyatlar da kalınlaştı.
+> Kaçak işçiliğe denetim | Sigortasız çalışma bitsin | emek+6 isci+3 esnaf-2 buy+.1
+Atölyelerin arka kapısı işlek çıktı. On bin yeni sigorta numarası verildi.
+
+## kart:egitim | Millî Eğitim Bakanı kapıda | Okullar ve öğretmenler sizde | iktidar | 5
+? T.bakan(Q,'egitim')
+Köyde öğretmen yok, şehirde sınıfta yetmiş çocuk var. Bakanınız bir harita açtı, kırmızı noktalar yıldız gibi.
+> Yirmi bin öğretmen ata | Köylere öncelik | memur+4 kir+3 enf+3 itibar+2 kurt+1
+Eylülde bazı köylerin okul zili sekiz yıl sonra ilk kez çaldı.
+> Gece okulları ve kreş | Şehrin çocuğu | gece+4 kent+2 emek+2 enf+2
+Akşam sekizde sınıfta anneler oturuyordu. Bazıları çocuğunun sırasındaydı.
+
+## kart:saglik | Sağlık Bakanı kapıda | Hastaneler sizde | iktidar | 5
+? T.bakan(Q,'saglik')
+Hastane kuyruğu sabah beşte başlıyor. Sosyal güvencesi olmayan milyonlar kuyruğa bile giremiyor.
+> Güvencesizlere sağlık kartı | Yoksul için kapı açılsın | gece+5 kir+2 kurt+2 emek+3 enf+3
+Kartı alan yaşlı bir adam onu nüfus cüzdanının önüne koydu.
+> Mahalle sağlık ocakları | Önce koruma | gece+3 kent+2 itibar+3 enf+1
+Aşı çantası yokuş çıktı. Hastane kuyruğu bir saat kısaldı.
+
+## kart:tarimb | Tarım Bakanı kapıda | Destek ve taban fiyat sizde | iktidar | 5
+? T.bakan(Q,'tarim')
+Ürün bu yıl bol. Çiftçi için kötü haber, çünkü depo dolu, fiyat düşük.
+> Destekleme alımını artır | Çiftçiye nefes | kir+5 enf+4 itibar-1
+Kantar gece gündüz çalıştı. Silolar doldu, sonra okul bahçeleri.
+> Sulama ve kooperatif kredisi | Kalıcı çözüm | kir+3 buy+.3 itibar+3 emek+1 enf+1
+Suyun geldiği gün köy düğün kurdu. Bakanınız iki kez halaya kalktı.
+
+// Güç odakları ve dış dünya
+
+## kart:sendikalar | Sendika başkanları ziyarette | Türk-İş, Hak-İş, bağımsızlar | ittifak | 4
+Üç konfederasyon, üç ayrı kapıdan girdi. Aynı şeyi istiyorlar, aynı odada istemiyorlar.
+> Türk-İş ile çalışma protokolü | En büyük konfederasyon | *turkis+12 isci+2 emek+1
+İmza töreninde kalem dağıtıldı. Kalemlerin yarısı geri geldi, bu iyi bir oran.
+> Hak-İş'in taleplerini dinle | Muhafazakâr işçiler | *hakis+12 gece+2 emek+1
+Not alınan sayfa sayısı dörttü. Kahve sayısı altı.
+> DİSK geleneğine sahip çık | Mücadeleci sendikalar | *disk+13 emek+3 ordu+1 *isveren-3
+Eski genel başkanların fotoğrafları asıldı. Çerçeveler yeniydi, talepler eski.
+
+## kart:isdunyasi | İş dünyasının raporu | Patronlar kulübünde öğle yemeği | ittifak | 4
+Rapor kuşe kâğıda basılmış. İçinde istikrar kelimesi yirmi yedi kez geçiyor.
+> Güven ver | Kurallar değişmeyecek | *isveren+12 buy+.2 kent+1 isci-1
+Alkış ölçülüydü. Döviz de biraz ölçülü davrandı.
+> Demokrasi maddelerini öv, gerisini tartış | Seçerek yakınlaş | *isveren+4 dem+3 itibar+2
+Raporun kimsenin okumadığı bölümünü okumuştunuz. Yazarı çok sevindi.
+> Vergi adaletini hatırlat | Yemeği soğut | *isveren-9 isci+2 memur+2 itibar+2
+Tatlı servisi biraz gecikti.
+
+## kart:disgezi | Dış gezi daveti | Dört zarf, tek uçak bileti | ittifak | 4
+Özel kalem dört davet mektubunu yan yana dizdi. Takvimde yalnızca birine yer var.
+> Washington | Körfez, Kıbrıs, krediler | *abd+13 kent+1 kasa-.5
+Görüşme yirmi dakika sürdü. Koridordaki fotoğraf için kırk dakika beklendi.
+> Atina | Ege'nin öte yakası | *yunan+15 ab+3 baris+1 kir-1
+Aynı tatlının iki adı üzerine konuşuldu. Karar verilemedi, tatlı bitti.
+> Moskova ve Bakü | Kuzey ve doğu | *rusya+13 buy+.1 esnaf+1
+Valizci esnaf sizden önce varmıştı. Laleli'nin adını herkes biliyordu.
+> Kahire ve Riyad | İslam dünyası | *arap+13 gece+1 kir+1
+Ev sahibi üç kez "kardeş" dedi. Müteahhitler dördüncüyü alacak listesinde arıyordu.

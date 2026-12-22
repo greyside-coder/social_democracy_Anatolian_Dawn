@@ -175,7 +175,7 @@ Ecevit savaşı önlemek için Bağdat'a gitmeyi düşünüyor. Eski bir gazetec
 title: Bağdat'a git
 subtitle: Barışı yerinde ara
 new-page: true
-on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Bağdat'a git", "itibar+6 kent+1 isci+1 oy+.6 ab-2 ordu+1", 1); !}
+on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Bağdat'a git", "itibar+6 kent+1 isci+1 oy+.6 ab-2 ordu+1 *arap+9 *abd-9", 1); !}
 
 = Bağdat'a git
 

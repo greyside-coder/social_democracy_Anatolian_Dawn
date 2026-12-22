@@ -14,7 +14,33 @@ new-page: true
 
 [+ acilis_3 +]
 
-- @tur: Göreve başla
+- @kadro: Göreve başla
+
+@kadro
+title: Danışman kadrosu
+new-page: true
+on-arrival: {! if (!Q.kadro) { Q.kadro = []; Q.kadroDon = 'oyun.tur'; } !}
+
+= Danışman kadronu kur
+
+Genel başkanın kapısında bekleyen çok, içeride üç koltuk var. Her danışmanın bir uzmanlığı ve partide yaslandığı bir kanat var. Koltuk verdiğiniz kanat memnun olur, dışarıda kalanlar bunu not eder.
+
+- #aday
+- @kadro_tamam
+
+@kadro_tamam
+title: Kadroyu kur
+choose-if: {! return Q.kadro && Q.kadro.length === 3; !}
+unavailable-subtitle: Üç danışman seçin
+go-to-ref: kadroDon
+
+@kadro_degis
+title: Kadroyu değiştir
+subtitle: Parti içinde biraz söylenti çıkar
+choose-if: {! return !(Q.f.b_kadro > Q.tur); !}
+unavailable-subtitle: Kadro yeni kuruldu, birkaç tur bekleyin
+on-arrival: {! Q.f.b_kadro = Q.tur + 6; Q.kadroDon = 'oyun.gundem'; Q.kadro = []; T.e(Q, 'birlik-2', 1); !}
+go-to: kadro
 
 @tur
 title: Devam
@@ -29,7 +55,10 @@ new-page: true
 = Bu iki ayda ne yapacaksınız?
 
 - #kart
+- #cek
 - @kulis
+- @danisman
+- @gezi
 - @ilerle
 
 @ilerle
@@ -37,6 +66,46 @@ title: Bu turu pas geç
 subtitle: Güç topla: Kasa ve örgüt biraz toparlanır
 on-arrival: {! T.e(Q, 'kasa+0.6 org+1', 1); T.log(Q, 'Tur pas geçildi', 0); !}
 go-to: sonraki_tur
+
+@cek_orgut
+title: Parti işleri
+tags: cek
+view-if: {! return T.desteAcik(Q, 'orgut'); !}
+choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'orgut').length > 0; !}
+on-arrival: {! T.cek(Q, 'orgut'); !}
+go-to: gundem
+
+@cek_program
+title: Siyaset
+tags: cek
+view-if: {! return T.desteAcik(Q, 'program'); !}
+choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'program').length > 0; !}
+on-arrival: {! T.cek(Q, 'program'); !}
+go-to: gundem
+
+@cek_meydan
+title: Meydan
+tags: cek
+view-if: {! return T.desteAcik(Q, 'meydan'); !}
+choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'meydan').length > 0; !}
+on-arrival: {! T.cek(Q, 'meydan'); !}
+go-to: gundem
+
+@cek_ittifak
+title: Diplomasi
+tags: cek
+view-if: {! return T.desteAcik(Q, 'ittifak'); !}
+choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'ittifak').length > 0; !}
+on-arrival: {! T.cek(Q, 'ittifak'); !}
+go-to: gundem
+
+@cek_iktidar
+title: Hükümet işleri
+tags: cek
+view-if: {! return T.desteAcik(Q, 'iktidar'); !}
+choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'iktidar').length > 0; !}
+on-arrival: {! T.cek(Q, 'iktidar'); !}
+go-to: gundem
 
 @sonraki_tur
 title: İki ay sonra
@@ -55,6 +124,72 @@ Telefon elinizde. Birkaç turda bir yapabileceğiniz, turu harcamayan bir hamle.
 
 - #kulis
 - @gundem: Vazgeç
+
+@danisman
+title: Danışmanlar
+subtitle: Turu harcamadan birine akıl sor
+new-page: true
+view-if: {! return Q.danT !== Q.tur; !}
+
+= Kimi çağıralım?
+
+Her tur bir danışmanla görüşebilirsiniz. Görüşülen danışman birkaç tur dinlenir.
+
+- #danisman
+- @kadro_degis
+- @gundem: Vazgeç
+
+@gezi
+title: İl gezisi
+subtitle: Haritadan üç il ve bir konu seç. Turu harcamaz
+new-page: true
+choose-if: {! return !(Q.f.b_gezi > Q.tur) && Q.kasa >= .4; !}
+unavailable-subtitle: Otobüs bakımda, birkaç tur sonra ya da kasada para olunca
+on-arrival: {! T.geziAc(Q); !}
+
+= Otobüs nereye gidiyor?
+
+Haritadan en çok üç il seçin, sonra meydanda ne konuşacağınıza karar verin. Konu ilin seçmenine uyarsa o ildeki oyunuz artar. Etkisi birkaç turda söner, yani seçime yakın gezi daha değerlidir.
+
+- @gezi_yap
+- @gundem: Vazgeç
+
+@gezi_yap
+title: Otobüsü yola çıkar
+new-page: true
+choose-if: {! return T.geziOlur(Q); !}
+unavailable-subtitle: En az bir il seçin ve kasayı aşmayın
+on-arrival: {! T.geziYap(Q); !}
+
+= Üç günde bin kilometre
+
+[+ geziS +]
+
+[+ geziD +]
+
+- @gundem: Genel merkeze dön
+
+@adaylar
+title: Büyükşehir adayları
+new-page: true
+on-arrival: {! T.adayAc(Q); !}
+
+= Aday listesi gece yarısı kapanıyor
+
+Dört büyük şehir için aday seçeceksiniz. Aynı aday her şehirde aynı oyu getirmez. Adaya dokunun, belediye anketi hemen değişir.
+
+- @aday_yap
+
+@aday_yap
+title: Adayları açıkla
+new-page: true
+on-arrival: {! T.adayYap(Q); !}
+
+= Dört aday, tek kürsü
+
+Adaylar sahneye çıktı. Biri mikrofonu, biri eşini, biri de sizi unuttu. Listeye giremeyenler salonu erken terk etti.
+
+- @tur: Kampanyaya başla
 
 @secim
 title: Seçim
@@ -137,40 +272,23 @@ go-to: disarida
 @kuruldu
 title: Hükümet kuruldu
 new-page: true
+on-arrival: {! T.pazAc(Q); !}
 
 = Yeni hükümet Çankaya'dan onay aldı
 
 [+ sonuc +]
 
-Pazarlığın son sorusu: Hangi bakanlıklar sizin için vazgeçilmez?
+[? if {! return Q.paz && !Q.paz.tek; !} : Şimdi sıra anahtarlarda. Her bakanlık ortağınızın sabrından yer. Onun da gözü olan koltuklar daha pahalı. ?]
 
-- @bk1
-- @bk2
-- @bk3
-- @bk4
+[? if {! return Q.paz && Q.paz.tek; !} : Bütün anahtarlar sizde. Yine de her yere aynı anda yetişemezsiniz: öncelik vereceğiniz üç bakanlığı seçin. ?]
 
-@bk1
-title: İçişleri ve Adalet
-subtitle: Karakollar, mahkemeler, af
-on-arrival: {! T.karar(Q, '', 'İçişleri ve Adalet bakanlıkları alındı', 'dem+6 ordu+3 kurt+1 kent+1 ortak-4', 0); !}
-go-to: bk_son
+- @paz_tamam
 
-@bk2
-title: Maliye ve Ekonomi
-subtitle: Bütçe sizin, fatura da
-on-arrival: {! T.karar(Q, '', 'Maliye ve ekonomi alındı', 'enf-7 buy+.4 esnaf+1 kent+2 isci-1', 0); !}
-go-to: bk_son
-
-@bk3
-title: Çalışma, Sağlık ve Eğitim
-subtitle: Seçmenin her gün gördüğü kapılar
-on-arrival: {! T.karar(Q, '', 'Çalışma, Sağlık ve Eğitim alındı', 'emek+6 isci+2 memur+3 gece+2 enf+2', 0); !}
-go-to: bk_son
-
-@bk4
-title: Tarım ve Bayındırlık
-subtitle: Köy yolu, baraj, taban fiyat
-on-arrival: {! T.karar(Q, '', 'Tarım ve Bayındırlık alındı', 'kir+4 esnaf+1 org+4 itibar-2 enf+2', 0); !}
+@paz_tamam
+title: Listeyi imzala
+choose-if: {! return T.pazOlur(Q); !}
+unavailable-subtitle: En az bir bakanlık seçin ve ortağın sabrını aşmayın
+on-arrival: {! T.pazYap(Q); !}
 go-to: bk_son
 
 @bk_son
