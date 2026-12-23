@@ -32,13 +32,14 @@ T.bakan = function (Q, b) { return T.icinde(Q) && T.kabine(Q)[b] === Q.p; };
 T.uyarilar = function (Q) {
   var U = [], s = T.siradakiSecim(Q), ek = function (agir, ad, ne, nasil) { U.push({ agir: agir, ad: ad, ne: ne, nasil: nasil }); };
   if (Q.bitti) return U;
-  if (Q.birlik < 45) ek(Q.birlik < 36, 'Parti içinde isyan büyüyor', 'Birlik ' + Math.round(Q.birlik) + '. 28\'in altına düşerse olağanüstü kurultay toplanır ve oyun biter.', 'Kulisten kanat liderleriyle yemek yapın, teşkilat sorumlusuna küsleri barıştırın ya da "Kanatlar kavgalı" kartını oynayın.');
+  if (Q.birlik < 45) ek(Q.birlik < 36, 'Parti içinde isyan büyüyor', 'Birlik ' + Math.round(Q.birlik) + '. 28\'in altına düşerse olağanüstü kurultay toplanır, koltuğu kaybedebilirsiniz.', 'Kulisten kanat liderleriyle yemek yapın, teşkilat sorumlusuna küsleri barıştırın ya da "Kanatlar kavgalı" kartını oynayın.');
   Q.kanat.forEach(function (k) { if (k.g >= 6 && k.m < 24) ek(k.m < 14, k.ad + ' kopmak üzere', 'Memnuniyetleri ' + Math.round(k.m) + '. 6\'ya inerse yarısı partiden ayrılır, oy ve örgüt kaybedersiniz.', 'Kuliste en kırgın kanadı dinleyin. Onları kızdıran kararlardan bir süre kaçının.'); });
   if (Q.ordu >= 60) ek(Q.ordu >= 69, 'Kışlalarda huzursuzluk', 'Ordu gerginliği ' + Math.round(Q.ordu) + '. 76\'ya çıkar ve demokrasi yeterince güçlü değilse darbe olur, oyun biter.', 'Kulisten paşalarla görüşün, hukuk danışmanını çağırın ve orduyu geren kararları erteleyin. Demokrasi göstergesi yükseldikçe darbe zorlaşır.');
   if (Q.iktidar && Q.huk.o.length > 1 && Q.ortak < 38) ek(Q.ortak < 22, 'Koalisyon çatırdıyor', 'Uyum ' + Math.round(Q.ortak) + '. 10\'a inerse hükümet dağılır ve pazarlık yeniden başlar.', '"Ortakla yemek" kartı gelince taviz verin ya da protokole dönün.');
   if (Q.iktidar && Q.enf >= 90) ek(Q.enf >= 110, 'Enflasyon oylarınızı eritiyor', 'Yıllık enflasyon yüzde ' + Q.enf + '. Hükümetteyken yüksek enflasyon her tur oy kaybettirir.', 'İktisat danışmanıyla fiyatları soğutun, bütçe görüşmelerinde kemer sıkın.');
   if (Q.kasa < 1 || (s && s.ay <= 6 && Q.kasa < 2)) ek(0, Q.kasa < 1 ? 'Kasa boş' : 'Kampanya parası eksik', 'Kampanyalar 1 ile 2 arası para ister. Kasa yetmezse borçlanırsınız, örgüt ve itibar düşer. Para isteyen kartlar kilitli kalır.', 'Kulisten kaynak bulun, "Kasa boş" kartını oynayın ya da bir turu pas geçin.');
-  if (s && s.genel && s.ay <= 16 && Q.benim < 13 && !(Q.p === 'hep')) ek(Q.benim < 10.5, 'Baraj tehlikesi', s.ad + ' için ' + (s.ay ? s.ay + ' ay' : 'son günler') + ' kaldı, anketteki oyunuz yüzde ' + say(Q.benim) + '. Yüzde 10\'un altında Meclis\'e giremezsiniz.', 'Size en yakın seçmen gruplarına hitap eden kartları oynayın. Parti sekmesinde kimlerin oy verdiğine bakın.');
+  if (s && s.genel && s.ay <= 16 && Q.benim < 13 && Q.p !== 'hep' && !(Q.f.ittifak && Q.f.listeYil === Q.yil)) ek(Q.benim < 10.5, 'Baraj tehlikesi', s.ad + ' için ' + (s.ay ? s.ay + ' ay' : 'son günler') + ' kaldı, anketteki oyunuz yüzde ' + say(Q.benim) + '. Yüzde 10\'un altında Meclis\'e giremezsiniz.', 'Size en yakın seçmen gruplarına hitap eden kartları oynayın. Parti sekmesinde kimlerin oy verdiğine bakın.' + (Q.p === 'yeni' ? ' Seçim ayında bir partiyle aranız iyiyse onun listesinden de girebilirsiniz.' : ''));
+  if (Q.f.kurT - Q.tur <= 2 && Q.f.kurT > Q.tur && T.kurZaman) ek(0, 'Kurultay yaklaşıyor', 'Olağan kurultay ' + (Q.f.kurT - Q.tur) * 2 + ' ay içinde. Karşınıza bir aday çıkacak.', 'Oylar kanatlara göre dağılır. Parti sekmesinde kırgın kanatlara bakın ve kurultaydan önce gönüllerini alın.');
   return U.sort(function (a, b) { return b.agir - a.agir; });
 };
 
@@ -134,6 +135,7 @@ T.gazete = function (Q) {
   else if (Q.buy < 0) { man = 'Kepenkler erken iniyor'; alt = 'Ekonomi küçülüyor, işsizlik büyüyor.'; }
   else { man = sec(Q, Q.iktidar ? ['Kabine gece yarısına kadar toplandı', 'Hükümetten tasarruf genelgesi', 'Bakanlar il il geziyor', 'Güvenoyu yetti, geçim yetmedi'] : ['Muhalefet Meclis\'i sabaha kadar çalıştırdı', 'Gensoru bir oyla reddedildi', 'Lider otobüsleri yola çıktı', 'Genel Kurul\'da su bardakları uçtu']); alt = Q.huk.ad + ' işbaşında, Başbakan ' + Q.huk.kisi + '.'; }
   B.push(['Siyaset', Q.huk.ad + ' ' + (T.TOPLAM ? Q.huk.o.reduce(function (t, p) { return t + (Q.mv[p] || 0); }, 0) : '') + ' sandalyeyle ülkeyi yönetiyor. Çoğunluk için ' + (Math.floor(Q.mvTop / 2) + 1) + ' gerekiyor. ' + (Q.iktidar ? ben + ' hükümetin ' + (Q.basbakan ? 'başında' : 'ortağı') + '.' : ben + ' muhalefette.')]);
+  var rk = Q.rk ? Q.rk.son.filter(function (x) { return x.t === Q.tur; }) : []; if (rk.length) B.push(['Rakip cephesi', rk.map(function (x) { return x.ne; }).join(' ')]);
   B.push(['Çarşı pazar', 'Yıllık enflasyon yüzde ' + Q.enf + ', büyüme ' + (Q.buy < 0 ? 'eksi ' : '') + 'yüzde ' + say(Math.abs(Q.buy)) + '. ' + (Q.enf >= 90 ? 'Ev sahipleri kirayı dolarla istiyor.' : Q.enf >= 70 ? 'Pazarcılar etiket yazmaktan vazgeçti, fiyatı bağırıyor.' : 'Esnaf veresiye defterini inceltmeye çalışıyor.')]);
   B.push(['Anket', 'İlk üç sıra: ' + sira.slice(0, 3).map(function (p) { return ad(p) + ' yüzde ' + say(Q.oy[p]); }).join(', ') + '. ' + (sira.indexOf(Q.p) > 2 ? ben + ' yüzde ' + say(Q.benim) + ' ile ' + (sira.indexOf(Q.p) + 1) + '. sırada. ' : '') + (s ? s.ad + ' için ' + (s.ay ? s.ay + ' ay var.' : 'geri sayım bitti.') : '')]);
   B.push([ben + ' kulisi', 'Partide en güçlü grup ' + guclu.ad + '. ' + (kirgin.m < 35 ? kirgin.ad + ' kırgın, kendi aralarında toplanıyor.' : Q.birlik >= 58 ? 'Genel Merkez\'de sular durgun.' : 'Koridorda herkes selamlaşıyor, kimse uzun konuşmuyor.')]);
@@ -176,6 +178,9 @@ T.BASARIM = [
   ['mars', 'Radyoda marş', 'Bir darbeyle oyunu kaybet.', function (Q) { return Q.sonTur === 'darbe'; }],
   ['harita', 'Haritayı boyadın', 'Bir seçimde en az 25 ilde birinci parti ol.', function (Q) { return Q.secimler.some(function (s) { var n = 0; [s.il, s.yer].forEach(function (r) { var k = 0; for (var x in r || {}) if (r[x][0] === Q.p) k++; n = Math.max(n, k); }); return n >= 25; }); }],
   ['uckent', 'Üç büyükler', 'İstanbul, Ankara ve İzmir belediyelerini aynı anda yönet.', function (Q) { return Q.bsk && [34, 6, 35].every(function (n) { return T.bskP(Q, n) === Q.p; }); }],
+  ['kurucu', 'Kendi tabelan', 'Partinden ayrılıp yeni bir parti kur.', function (Q) { return Q.p === 'yeni'; }],
+  ['yenibaraj', 'Apartman katından Meclis\'e', 'Kurduğun partiyle yüzde 10 barajını aş.', function (Q) { return Q.p === 'yeni' && Q.secimler.some(function (s) { return s.tur === 'genel' && s.oy.yeni >= 10; }); }],
+  ['delege', 'Delege ustası', 'İki kurultay kazan.', function (Q) { return Q.f.kurWin >= 2; }],
   ['alti', 'Altı pusula', 'Altı partinin hepsiyle en az bir hikâye bitir.', function (Q, B) { return (B.partiler || []).length >= 6; }]
 ];
 if (typeof module !== 'undefined') module.exports = T;

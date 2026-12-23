@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const K = __dirname, oku = f => fs.readFileSync(path.join(K, f), 'utf8');
-const T = require('./motor/sim.js'); require('./hikaye/partiler.js');
+const T = require('./motor/sim.js'); require('./hikaye/partiler.js'); require('./motor/rehber.js'); require('./motor/harita.js'); require('./motor/yeni.js');
 const PARTI = T.SIRA, hata = [];
 
 /* ---- 1. Metinleri oku ---- */
@@ -31,7 +31,7 @@ const deneQ = {}; T.yeni(deneQ, 'shp89', 0);
 function dene(e) { const q = JSON.parse(JSON.stringify(deneQ)); T.e(q, e); }
 
 const ortak = ayikla('00-ortak.txt'), kartlar = [];
-const dosyalar = { shp: '10-shp.txt', dsp: '20-dsp.txt', dyp: '30-dyp.txt', rp: '40-rp.txt', anap: '50-anap.txt', hep: '60-hep.txt' };
+const dosyalar = { shp: '10-shp.txt', dsp: '20-dsp.txt', dyp: '30-dyp.txt', rp: '40-rp.txt', anap: '50-anap.txt', hep: '60-hep.txt', yeni: '70-yeni.txt' }; // yeni: oyuncunun oyun içinde kurduğu parti
 const ACIK = PARTI.filter(p => fs.existsSync(path.join(K, 'hikaye', dosyalar[p])));
 
 /* ---- 2. Sahneleri yaz ---- */
@@ -63,16 +63,16 @@ const O = {}; ortak.forEach((o, i) => { O[o.id] = o; o.sira = i; META[o.id] = { 
 let og = '';
 ortak.forEach(o => { og += sahne('h_' + o.id, o.p[2], o.m, [], { id: o.id, ad: o.p[3] }, '@oyun.tur'); });
 yaz('ortak', og);
-ACIK.forEach(p => {
+ACIK.concat('yeni').forEach(p => {
   DOS = p; const L = ayikla(dosyalar[p]); let g = '', var_ = {};
   L.forEach((o, i) => {
-    if (o.id.startsWith('kart:') || o.id.startsWith('kulis:')) { o.parti = [p]; kartlar.push(o); return; }
+    if (/^(kart|kulis|dan):/.test(o.id)) { o.parti = [p]; kartlar.push(o); return; }
     const b = O[o.id], t = tarih(b ? b.p[1] : o.p[1] || hata.push(o.yer + ' tarih yok') && '1989-1');
     if (!b) META[p + '_' + o.id] = { b: o.p[2], ad: o.p[3], t: o.p[1], u: o.p[4], g: o.g };
     const id = b ? o.id : p + '_' + o.id, m = META[id];
     if (!o.s.length) hata.push(o.yer + ' seçenek yok: ' + o.id);
     if (o.s.length && o.s.every(s => s.k && !/icinde\(/.test(s.k))) hata.push(o.yer + ' her zaman seçilebilen bir seçenek yok: ' + o.id);
-    if (!o.s.some(s => s.th)) hata.push(o.yer + ' tarihsel seçenek (>*) yok: ' + o.id);
+    if (p !== 'yeni' && !o.s.some(s => s.th)) hata.push(o.yer + ' tarihsel seçenek (>*) yok: ' + o.id);
     var_[o.id] = o.k || '1';
     g += sahne(o.id, m.b, (b ? b.m : []).concat(o.m), o.s, { id, ad: m.ad }, '@oyun.tur');
     const k = [b && b.k, o.k].filter(Boolean).map(x => `(${x})`).join(' && ');
@@ -88,7 +88,7 @@ DOS = 'kartlar';
 let kg = ''; const KART = [];
 kartlar.forEach(k => {
   if (k.id.startsWith('dan:')) {
-    const id = 'dan_' + k.id.slice(4), kid = k.id.slice(4), parti = k.p[4] || '';
+    const parti = k.p[4] || '', kid = (k.parti ? k.parti[0] + '_' : '') + k.id.slice(4), id = 'dan_' + kid;
     DAN.push({ id: kid, ad: k.p[1], alt: k.p[2], p: parti });
     const kos = `view-if: {! return T.kadroda(Q, ${js(kid)}); !}\n`;
     kg += `@aday_${kid}\ntitle: ${k.p[1]}\nsubtitle: ${k.p[2]}\ntags: aday\n${parti ? `view-if: p = "${parti}"\n` : ''}choose-if: {! return Q.kadro.indexOf(${js(kid)}) >= 0 || Q.kadro.length < 3; !}\nunavailable-subtitle: Üç koltuk da dolu\non-arrival: {! T.kadroSec(Q, ${js(kid)}); !}\ngo-to: oyun.kadro\n\n`;
@@ -118,7 +118,7 @@ cmd.run({ project: K, force: true }, (e) => {
   const sahneler = 'window.OYUN=' + cik(oyun) + ';';
   const motor = 'window.Dendry=(function(){var module={exports:{}},exports=module.exports;\n' + oku('motor/dendry-engine.js') + '\nreturn module.exports;})();';
   fs.mkdirSync(path.join(K, 'cikti'), { recursive: true });
-  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('motor/rehber.js'), oku('motor/harita.js'), oku('hikaye/partiler.js'), veri, sahneler].join('\n');
+  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('motor/rehber.js'), oku('motor/harita.js'), oku('hikaye/partiler.js'), oku('motor/yeni.js'), oku('motor/bugun.js'), veri, sahneler].join('\n');
   fs.writeFileSync(path.join(K, 'cikti/oyun.js'), js_);
   /* Tek dosya: stil ve kod sayfanın içinde, telefon tarayıcısında doğrudan açılır. */
   const kapa = x => x.replace(/<\/script/gi, '<\\/script');

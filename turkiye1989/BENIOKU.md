@@ -7,13 +7,16 @@
 | --- | --- |
 | `hikaye/00-ortak.txt` | Bütün partilerin yaşadığı tarihî olaylar |
 | `hikaye/10-shp.txt` ... | Partilerin kendi hikâyeleri ve kararları |
+| `hikaye/70-yeni.txt` | Oyuncunun kurduğu partinin olayları ve kartları |
 | `hikaye/90-kartlar.txt` | Gündem kartları ve kulis hamleleri |
 | `hikaye/91-danisman.txt` | Danışmanlar ve önerileri |
 | `hikaye/partiler.js` | Partiler, kanatlar, başlangıç hikâyeleri |
 | `motor/sim.js` | Seçmen, seçim, Meclis, ekonomi, koalisyon hesabı |
 | `motor/rehber.js` | Uyarılar, kabine, güvenlik, gazete, tanıtımlar, iller, başarımlar |
 | `motor/harita.js` | İl sınırları, il il oy, belediyeler, il gezisi, adaylar, bakanlık pazarlığı |
-| `motor/son.js` | Oyun sonu ve "Günümüz Türkiye" ekranı |
+| `motor/yeni.js` | Rakip hamleleri, kurultay yarışı, partiden kopup yeni parti kurma |
+| `motor/son.js` | Partinin sonu |
+| `motor/bugun.js` | "Günümüz Türkiye" ekranı: konular, kararların izleri, gerçek veriler ve kaynakları |
 | `ekran/` | Arayüz: `ekran.js` temel ekranlar, `panel.js` paneller, harita, ayarlar |
 | `derle.js` | Metinleri Dendry sahnelerine, sonra tek bir HTML dosyasına çevirir |
 
@@ -22,6 +25,7 @@
     npm install                       # depo kökünde, bir kez
     node turkiye1989/derle.js         # cikti/index.html üretir
     node turkiye1989/test/oyna.js 20  # her hikâyeyi otomatik oynar, hata arar
+    node turkiye1989/test/oyna.js 10 shp,dyp kopus  # partiden ayrılıp yeni parti kurarak dener
     node turkiye1989/test/ekran.js    # telefon ekranını dener (Playwright)
 
 ## Hikâye biçimi

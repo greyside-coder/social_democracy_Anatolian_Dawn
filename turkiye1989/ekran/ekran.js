@@ -19,7 +19,12 @@ var AMB = {
   anap: '<path d="M24 4l9 5v10l-9 5-9-5V9ZM15 21l9 5v10l-9 5-9-5V26ZM33 21l9 5v10l-9 5-9-5V26Z"/><path d="M24 9l5 3v5l-5 3-5-3v-5Z" fill="currentColor"/>',
   hep: '<circle cx="24" cy="24" r="8" fill="currentColor"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/>'
 };
-var amb = function (p) { return '<svg class="amb" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + AMB[p] + '</svg>'; };
+/* Yeni partinin seçilebilen amblemleri */
+var AMBY = {
+  kopru: '<path d="M4 34h40M8 34c4-16 28-16 32 0M16 34V23M24 34V20M32 34V23"/>', anahtar: '<circle cx="14" cy="24" r="8"/><path d="M22 24h22M38 24v8M31 24v6"/>',
+  fener: '<path d="M18 44h12l-3-26h-6ZM17 18h14M20 18v-7h8v7M24 11V6"/><path d="M12 12L4 9M36 12l8-3"/>', cinar: '<path d="M24 45V27" /><path d="M24 5c10 0 17 7 15 15-1 6-7 9-15 9s-14-3-15-9C7 12 14 5 24 5Z" fill="currentColor"/>'
+};
+var amb = function (p, y) { return '<svg class="amb" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + (y ? AMBY[y] : p === 'yeni' ? AMBY[Q().yp ? Q().yp.amb : 'kopru'] : AMB[p]) + '</svg>'; };
 
 /* ---- Motor bağlantısı ---- */
 var bas = '', govde = [], sec = [], sekme = 'oyun', e, durum = { ekran: 'pusula', p: null, h: null, zor: 0 }, silSor = 0, sonS = '';
@@ -35,7 +40,7 @@ var Q = function () { return e.state.qualities; };
 var paket = function () { return durum.ekran === 'oyun' && e.state ? { s: JSON.parse(JSON.stringify(e.getExportableState())) } : null; };
 var kaydet = function () { try { localStorage.setItem(KAYIT, JSON.stringify(paket())); } catch (x) {} };
 var kayitli = function () { try { var k = JSON.parse(localStorage.getItem(KAYIT)); return k && k.s && window.OYUN.scenes[k.s.sceneId] ? k : null; } catch (x) { return null; } };
-var yukle = function (k) { try { e.setState(k.s); durum.ekran = 'oyun'; sekme = 'oyun'; if (k.s.sceneId === 'root') e.goToScene(Q().siradaki); else ciz(1); // eski sürümde parasızlıktan takılan kayıtlar olaya geri döner
+var yukle = function (k) { try { e.setState(k.s); T.tamam(Q()); durum.ekran = 'oyun'; sekme = 'oyun'; if (k.s.sceneId === 'root') e.goToScene(Q().siradaki); else ciz(1); // eski sürümde parasızlıktan takılan kayıtlar olaya geri döner
   return true; } catch (x) { durum.ekran = 'pusula'; return false; } };
 var basla = function () {
   durum.ekran = 'baslıyor'; e.beginGame(); T.yeni(Q(), durum.h, durum.zor); T.acilis(Q()); durum.ekran = 'oyun'; e.goToScene('oyun.acilis');
@@ -52,7 +57,7 @@ var oyListe = function (oy, ad, mv) {
 var YER = {};
 var meclis = function (mv, top, ad) {
   if (!YER[top]) { var P = [], S = 9, tr = 0, i, j; for (i = 0; i < S; i++) tr += 62 + i * 15; for (i = 0; i < S; i++) { var r = 62 + i * 15, n = i === S - 1 ? top - P.length : Math.round(top * r / tr); for (j = 0; j < n; j++) { var a = Math.PI * (1 - (j + .5) / n); P.push([200 + r * Math.cos(a), 192 - r * Math.sin(a), a]); } } P.sort(function (x, y) { return y[2] - x[2]; }); YER[top] = P; }
-  var sira = ['hep', 'shp', 'chp', 'dsp', 'dyp', 'anap', 'mhp', 'rp'].filter(function (p) { return mv[p] > 0; }), k = 0, s = '';
+  var sira = ['hep', 'shp', 'chp', 'dsp', 'yeni', 'dyp', 'anap', 'mhp', 'rp'].filter(function (p) { return mv[p] > 0; }), k = 0, s = '';
   sira.forEach(function (p) { s += '<g fill="' + renk(p) + '">'; for (var i = 0; i < mv[p] && k < top; i++, k++) s += '<circle cx="' + YER[top][k][0].toFixed(1) + '" cy="' + YER[top][k][1].toFixed(1) + '" r="3.1"/>'; s += '</g>'; });
   return '<svg class="meclis" viewBox="0 0 400 200" role="img" aria-label="Meclis dağılımı">' + s + '<text x="200" y="190" text-anchor="middle" style="font:800 34px var(--dar);fill:var(--murekkep)">' + top + '</text></svg><div class="lejant">' + sira.map(function (p) { return '<span><i style="--r:' + renk(p) + '"></i>' + esc(ad(p)) + ' ' + mv[p] + '</span>'; }).join('') + '</div>';
 };
@@ -88,8 +93,8 @@ var secenekler = function (f) { return '<div class="secenek">' + sec.map(functio
 var secimEkrani = function (q) {
   var s = q.son, gk = T.GERCEK[s.yil + s.tur[0]], ad = function (p) { return s.ad[p]; }, once = q.secimler[q.secimler.length - 2];
   var h = '<div class="gazete"><div class="kunye"><span>' + { 1991: 'Ekim', 1994: 'Mart', 1995: 'Aralık', 1999: 'Nisan' }[s.yil] + ' ' + s.yil + '</span><span>' + (s.tur === 'genel' ? 'Genel seçim' : 'Yerel seçim') + '</span></div><h1 class="manset" style="background:' + renk(s.sira[0]) + '">' + (s.it[q.p] ? esc(ad(s.sira[0])) + ' önde, ' + esc(ad(q.p)) + ' Meclis\'te' : s.benimSira === 1 ? esc(ad(q.p)) + ' birinci parti' : esc(ad(s.sira[0])) + ' önde, ' + esc(ad(q.p)) + ' ' + s.benimSira + '. sırada') + '</h1><div class="metin"><p>' +
-    (s.tur === 'genel' ? (q.p === 'hep' && s.it.hep ? 'SHP listesinden ' + s.hepmv + ' milletvekili çıkardınız. İttifakın oyu yüzde ' + say(s.oy.shp) + '.' : s.oy[q.p] < 10 ? 'Yüzde ' + say(s.oy[q.p]) + ' aldınız ve yüzde 10 barajının altında kaldınız. Meclis\'e giremiyorsunuz.' : 'Yüzde ' + say(s.oy[q.p]) + ' oy aldınız ve ' + s.mv[q.p] + ' milletvekili çıkardınız.') : 'Yüzde ' + say(s.oy[q.p]) + ' oy aldınız. 15 büyükşehrin ' + s.bel[q.p] + ' tanesi sizde.') +
-    (once && !once.it[q.p] && !s.it[q.p] ? ' Önceki seçimde yüzde ' + say(once.oy[q.p]) + ' almıştınız.' : '') + '</p></div></div>';
+    (s.tur === 'genel' ? (s.it.yeni && q.p === 'yeni' ? ad(s.it.yeni) + ' listesinden ' + s.listemv + ' milletvekili çıkardınız. Listenin oyu yüzde ' + say(s.oy[s.it.yeni]) + '.' : q.p === 'hep' && s.it.hep ? 'SHP listesinden ' + s.hepmv + ' milletvekili çıkardınız. İttifakın oyu yüzde ' + say(s.oy.shp) + '.' : s.oy[q.p] < 10 ? 'Yüzde ' + say(s.oy[q.p]) + ' aldınız ve yüzde 10 barajının altında kaldınız. Meclis\'e giremiyorsunuz.' : 'Yüzde ' + say(s.oy[q.p]) + ' oy aldınız ve ' + s.mv[q.p] + ' milletvekili çıkardınız.') : 'Yüzde ' + say(s.oy[q.p]) + ' oy aldınız. 15 büyükşehrin ' + s.bel[q.p] + ' tanesi sizde.') +
+    (once && once.oy[q.p] > 0 && !once.it[q.p] && !s.it[q.p] ? ' Önceki seçimde yüzde ' + say(once.oy[q.p]) + ' almıştınız.' : '') + '</p></div></div>';
   h += bolum('Türkiye geneli', oyListe(s.oy, ad, s.mv) + (s.mv ? '<p class="not" style="margin-top:6px">Sağdaki sayılar milletvekilleri. ' + Object.keys(s.it).filter(function (o) { return s.it[o] !== q.p || o !== q.p; }).map(function (o) { return ad(o) + ', ' + ad(s.it[o]) + ' listesinden girdi.'; }).join(' ') + '</p>' : ''));
   if (s.mv) h += bolum('Yeni Meclis', meclis(s.mv, s.top, ad));
   var n = q.secimler.length - 1, K = s.tur === 'genel' ? [['s' + n, 'Genel seçim']] : []; if (s.yer) { K.push(['y' + n, 'Belediyeler']); if (T.GERCEK_YEREL[s.yil]) K.push(['g' + s.yil, 'Gerçek belediyeler']); }
@@ -98,12 +103,23 @@ var secimEkrani = function (q) {
   if (gk) h += '<details class="bolum"><summary>Gerçekte ne olmuştu?</summary><div><table><tr><th>Parti</th><th>Sizin oyununuz</th><th>Gerçek</th></tr>' + Object.keys(gk.oy).map(function (p) { var o = q.p === 'shp' && p === 'chp' && !s.oy.chp ? 'shp' : p; return '<tr><td>' + esc(p === 'shp' ? 'SHP' : p === 'chp' ? 'CHP' : ad(p)) + '</td><td>%' + say(s.oy[o] || 0) + '</td><td>%' + say(gk.oy[p]) + (gk.mv ? ' (' + (gk.mv[p] || 0) + ')' : '') + '</td></tr>'; }).join('') + '</table></div></details>';
   return h + secenekler();
 };
+var izYaz = function (z) { // kararların bıraktığı izler
+  if (!z.soz.length && !z.karar.length) return '';
+  return '<div class="iz"><b>Sizin payınız</b>' + z.soz.map(function (x) { return '<p class="' + (x.i ? 'i' : 'k') + '">' + esc(x.m) + '</p>'; }).join('') + (z.karar.length ? '<ul>' + z.karar.map(function (k) { return '<li class="' + (k.i ? 'i' : 'k') + '"><span aria-label="' + (k.i ? 'iyileştirdi' : 'kötüleştirdi') + '">' + (k.i ? '▲' : '▼') + '</span>' + k.y + ', ' + esc(k.n) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+};
 var bugunEkrani = function (q) {
-  var b = q.bugun, h = '<div class="bugun"><div class="dar"><div class="yil">' + new Date().getFullYear() + '</div><h1>' + esc(b.ad) + '</h1><p>' + esc(b.alt) + '</p></div></div><main class="dar oyun">';
-  h += '<section class="bolum"><h2>Sizin Türkiye\'niz ve gerçek</h2>' + b.g.map(function (x) { var n = Math.max(1, Math.round(x.p / 10)), i = '', j; for (j = 0; j < 10; j++) i += '<i' + (j < n ? ' class="d"' : '') + '></i>'; return '<div class="fark"><h3>' + x.ad + '</h3><div class="skala" role="img" aria-label="10 üzerinden ' + n + '">' + i + '</div><div class="iki"><p>' + esc(x.m) + '</p><p class="g"><b>Gerçekte</b>' + esc(x.r) + '</p></div></div>'; }).join('') + '</section>';
-  h += bolum('1999\'dan bugüne', '<ol class="zaman">' + b.yol.map(function (y) { return '<li><b>' + y[0] + '</b><span>' + esc(y[1]) + '</span></li>'; }).join('') + '</ol>');
-  var m = b.oy[0].v; h += bolum('Bugün seçim olsa', '<ul class="oylar genis">' + b.oy.map(function (o) { return '<li class="' + (o.p === q.p ? 'ben' : '') + '"><span>' + esc(o.ad) + '</span><div class="yolcuk"><i style="width:' + o.v / m * 100 + '%;--r:' + renk(o.p) + '"></i></div><span>%' + o.v + '</span></li>'; }).join('') + '</ul>');
-  h += bolum('On yılınızın özeti', '<p><strong>' + esc(b.sonAd) + '.</strong> ' + esc(q.sonMetin) + '</p><div class="ikili" style="margin-top:14px"><div><strong>%' + b.yakin + '</strong><span>büyük kararların tarihle aynı oranı</span></div><div><strong>%' + say(q.benim) + '</strong><span>son oy desteğiniz</span></div></div>' + (q.eko && q.eko.length > 2 ? enfEgri(q) : '') + '<button class="ikinci" data-is="basarim" style="margin-top:16px">' + basSay() + '</button>');
+  if (!q.bugun || q.bugun.s !== 2) q.bugun = T.gunumuz(q);
+  var b = q.bugun, adB = {}, h = '<div class="bugun"><div class="dar"><div class="yil">' + new Date().getFullYear() + '</div><h1>' + esc(b.ad) + '</h1><p>' + esc(b.alt) + '</p></div></div><main class="dar oyun">';
+  b.oy.forEach(function (o) { adB[o.p] = o.ad; }); var ad = function (p) { return adB[p] || T.ad(q, p); };
+  h += bolum('Rakamlarla', '<table class="rakam"><tr><th>Gösterge</th><th>Sizinki</th><th>Gerçek</th></tr>' + b.rakam.map(function (r) { return '<tr><td>' + r[0] + '</td><td><strong>' + r[1].replace('yüzde ', '%') + '</strong></td><td>' + r[2].replace('yüzde ', '%') + '<small>' + r[3] + '</small></td></tr>'; }).join('') + '</table>');
+  h += '<section class="bolum"><h2>Sizin Türkiye\'niz ve gerçek</h2><p class="not">Oklar, hangi kararınızın o konuyu iyileştirdiğini ya da kötüleştirdiğini gösterir.</p>' + b.g.map(function (x) { var n = Math.max(1, Math.round(x.p / 10)), i = '', j; for (j = 0; j < 10; j++) i += '<i' + (j < n ? ' class="d"' : '') + '></i>'; return '<div class="fark"><h3>' + x.ad + '</h3><div class="skala" role="img" aria-label="10 üzerinden ' + n + '">' + i + '</div><div class="iki"><p>' + esc(x.m) + '</p>' + izYaz(x.iz) + '<p class="g"><b>Gerçekte</b>' + esc(x.r) + '</p></div></div>'; }).join('') + '</section>';
+  h += bolum('Bugün beş kişi', b.insan.map(function (x) { return '<div class="kisi"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '<p class="not">Kurmaca kişilerdir. Hayatları, yukarıdaki sonuçlardan hesaplanır.</p>');
+  h += bolum(esc(q.partiad) + ' bugün', '<p>' + esc(b.parti) + '</p>');
+  h += bolum('1999\'dan bugüne', '<ol class="zaman">' + b.yol.map(function (y) { return '<li><b>' + y[0] + '</b><span>' + esc(y[1]) + (y[2] ? '<em>Gerçekte: ' + esc(y[2]) + '</em>' : '') + '</span></li>'; }).join('') + '</ol>');
+  var m = b.oy[0].v; h += bolum('Bugün seçim olsa', '<ul class="oylar genis">' + b.oy.map(function (o) { return '<li class="' + (o.p === q.p ? 'ben' : '') + '"><span>' + esc(o.ad) + '</span><div class="yolcuk"><i style="width:' + o.v / m * 100 + '%;--r:' + renk(o.p) + '"></i></div><span>%' + o.v + '</span></li>'; }).join('') + '</ul>' + (Object.keys(b.mv).length ? '<h3 class="gb2">Yeni Meclis, 600 sandalye</h3>' + meclis(b.mv, 600, ad) + '<p class="not" style="margin-top:6px">Sizin Türkiye\'nizde baraj yüzde ' + b.baraj + '.</p>' : '') +
+    '<h3 class="gb2">İl il birinciler</h3>' + ulkeSvg(function (no) { return [renk(b.il[ilBagli(q, no)] || 'dig'), 1]; }, []));
+  h += bolum('On yılınızın özeti', '<p><strong>' + esc(b.sonAd) + '.</strong> ' + esc(q.sonMetin) + '</p>' + (q.yp ? '<p style="margin-top:8px">' + q.yp.yil + ' yılında ' + esc(q.yp.eskiAd) + (q.yp.eskiAd === 'ANAP' ? '\'tan' : /EP$/.test(q.yp.eskiAd) ? '\'ten' : '\'den') + ' ayrılıp ' + esc(q.yp.uzun) + ' adıyla kendi partinizi kurdunuz.</p>' : '') + '<div class="ikili" style="margin-top:14px"><div><strong>' + (q.kararN ? '%' + b.yakin : '–') + '</strong><span>büyük kararların tarihle aynı oranı</span></div><div><strong>%' + say(q.benim) + '</strong><span>son oy desteğiniz</span></div><div><strong>' + (q.f.kurWin || 0) + '</strong><span>kazandığınız kurultay</span></div><div><strong>' + (q.rk && q.rk.cevap || 0) + '</strong><span>cevap verdiğiniz rakip hamlesi</span></div></div>' + (q.eko && q.eko.length > 2 ? enfEgri(q) : '') + '<button class="ikinci" data-is="basarim" style="margin-top:16px">' + basSay() + '</button>');
+  h += '<details class="bolum"><summary>Gerçek bilgilerin kaynakları</summary><div><ul class="kaynak">' + T.BUGUN_KAYNAK.map(function (k) { return '<li><a href="' + k[1] + '" target="_blank" rel="noopener">' + k[0] + '</a></li>'; }).join('') + '</ul><p class="not">Son kontrol: Aralık 2026.</p></div></details>';
   h += '<p class="not" style="margin:14px 0">Bu ekran, oyundaki kararlarınızdan hesaplanan bir alternatif tarih kurgusudur. "Gerçekte" satırları gerçek gelişmelerdir.</p><button class="ana p" data-is="yeni">Başka bir hikâye oyna</button></main>';
   return h;
 };

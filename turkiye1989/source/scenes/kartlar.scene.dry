@@ -457,6 +457,413 @@ on-arrival: {! T.karar(Q, "", "Toplatılan gazete: Türkçe ve Kürtçe kültür
 
 - @oyun.sonraki_tur: İki ay sonra
 
+@yeni_turne
+title: Kuruluş turnesi
+new-page: true
+subtitle: Tabelası olmayan kırk il var
+tags: kart
+view-if: {! return T.elde(Q, "yeni_turne"); !}
+
+= Kuruluş turnesi
+
+Bir minibüs, iki koli rozet ve her ilde birkaç cesur insan. [+ partiad +] henüz haritada noktalar hâlinde.
+
+- @yeni_turne_1
+- @yeni_turne_2
+- @yeni_turne_3
+- @oyun.gundem: Vazgeç
+
+@yeni_turne_1
+title: Ege ve Marmara'dan başla
+subtitle: Sanayi ve sahil
+new-page: true
+choose-if: {! return Q.kasa >= .8; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Ege ve Marmara'dan başla", "org+8 isci+2 kent+2 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
+
+= Ege ve Marmara'dan başla
+
+Balıkesir'de elektrik kesildi. Kuruluş konuşması mum ışığında yapıldı, herkes çok beğendi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_turne_2
+title: Orta Anadolu'yu dolaş
+subtitle: Kasaba kasaba
+new-page: true
+choose-if: {! return Q.kasa >= .8; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Orta Anadolu'yu dolaş", "org+8 kir+3 esnaf+2 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
+
+= Orta Anadolu'yu dolaş
+
+Yozgat'ta salonu düğünle paylaştınız. Gelin rozet istedi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_turne_3
+title: Doğu'ya git
+subtitle: Kimsenin uğramadığı ilçeler
+new-page: true
+choose-if: {! return Q.kasa >= .8; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Doğu'ya git", "org+7 kurt+3 kir+1 itibar+3 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
+
+= Doğu'ya git
+
+Bir ilçede sizi üç kez alkışladılar. Son gelen genel başkan yirmi yıl önceymiş.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_transfer
+title: Meclis'te sıra arayanlar
+new-page: true
+subtitle: Üç milletvekili sizinle yemek istiyor
+tags: kart
+view-if: {! return T.elde(Q, "yeni_transfer"); !}
+
+= Meclis'te sıra arayanlar
+
+Başka partilerin küskünleri arka masada bekliyor. Kiminin fikri var, kiminin seçim bölgesi.
+
+- @yeni_transfer_1
+- @yeni_transfer_2
+- @yeni_transfer_3
+- @oyun.gundem: Vazgeç
+
+@yeni_transfer_1
+title: Kapıyı aç
+subtitle: Sayı güçtür
+new-page: true
+on-arrival: {! T.karar(Q, "", "Meclis'te sıra arayanlar: Kapıyı aç", "@grup:5 itibar-3 k1-5 k2+8", 0); Q.f["b_yeni_transfer"] = Q.tur + 4; T.oynandi(Q, "yeni_transfer"); !}
+
+= Kapıyı aç
+
+Beş yeni rozet takıldı. İkisi eski rozetini cebine koydu, atmadı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_transfer_2
+title: Yalnızca programı imzalayanı al
+subtitle: Az ama sağlam
+new-page: true
+on-arrival: {! T.karar(Q, "", "Meclis'te sıra arayanlar: Yalnızca programı imzalayanı al", "@grup:2 itibar+3 k1+4", 0); Q.f["b_yeni_transfer"] = Q.tur + 4; T.oynandi(Q, "yeni_transfer"); !}
+
+= Yalnızca programı imzalayanı al
+
+Program on dört sayfaydı. On dört sayfayı okuyan iki kişi çıktı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_transfer_3
+title: Milletvekili değil muhtar topla
+subtitle: Aşağıdan yukarı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Meclis'te sıra arayanlar: Milletvekili değil muhtar topla", "org+7 kir+3 k4+8", 0); Q.f["b_yeni_transfer"] = Q.tur + 4; T.oynandi(Q, "yeni_transfer"); !}
+
+= Milletvekili değil muhtar topla
+
+Otuz muhtar geldi. Otuzu da kendi çayını getirdi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_programy
+title: Program kitapçığı
+new-page: true
+subtitle: Partinin ne istediğini iki cümlede anlat
+tags: kart
+view-if: {! return T.elde(Q, "yeni_programy"); !}
+
+= Program kitapçığı
+
+Yazım kurulu dokuz kişi. Dokuz ayrı ilk cümle var.
+
+- @yeni_programy_1
+- @yeni_programy_2
+- @yeni_programy_3
+- @oyun.gundem: Vazgeç
+
+@yeni_programy_1
+title: İş ve ücret
+subtitle: Emek en önde
+new-page: true
+on-arrival: {! T.karar(Q, "", "Program kitapçığı: İş ve ücret", "isci+4 gece+2 emek+3", 0); Q.f["b_yeni_programy"] = Q.tur + 5; T.oynandi(Q, "yeni_programy"); !}
+
+= İş ve ücret
+
+"Alın teri kurumadan" diye başladı. Kurul bu cümlede uzlaştı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_programy_2
+title: Özgürlük ve hukuk
+subtitle: Yeni anayasa
+new-page: true
+on-arrival: {! T.karar(Q, "", "Program kitapçığı: Özgürlük ve hukuk", "kent+4 dem+4 memur+2 kurt+1", 0); Q.f["b_yeni_programy"] = Q.tur + 5; T.oynandi(Q, "yeni_programy"); !}
+
+= Özgürlük ve hukuk
+
+Kitapçığı en çok hukuk öğrencileri istedi. Bir de iki savcı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_programy_3
+title: Toprak ve üretim
+subtitle: Köy, atölye, çarşı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Program kitapçığı: Toprak ve üretim", "kir+4 esnaf+3 buy+.1", 0); Q.f["b_yeni_programy"] = Q.tur + 5; T.oynandi(Q, "yeni_programy"); !}
+
+= Toprak ve üretim
+
+Kapakta bir el vardı. Kimin eli olduğunu hiç söylemediniz.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_bagisy
+title: Küçük bağış kampanyası
+new-page: true
+subtitle: Kira üç aydır ödenmedi
+tags: kart
+view-if: {! return T.elde(Q, "yeni_bagisy"); !}
+
+= Küçük bağış kampanyası
+
+Ev sahibi partinize oy vereceğini söylüyor, ama kirayı da istiyor.
+
+- @yeni_bagisy_1
+- @yeni_bagisy_2
+- @yeni_bagisy_3
+- @oyun.gundem: Vazgeç
+
+@yeni_bagisy_1
+title: Kumbara dolaştır
+subtitle: Herkesten az, yavaş ama temiz
+new-page: true
+on-arrival: {! T.karar(Q, "", "Küçük bağış kampanyası: Kumbara dolaştır", "kasa+1.6 itibar+4 org+2", 0); Q.f["b_yeni_bagisy"] = Q.tur + 3; T.oynandi(Q, "yeni_bagisy"); !}
+
+= Kumbara dolaştır
+
+Kumbara Anadolu'yu dolaştı. İçinden bir de düğme çıktı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_bagisy_2
+title: Büyük iş insanlarıyla yemek
+subtitle: Hızlı ve pahalı
+new-page: true
+on-arrival: {! T.karar(Q, "", "Küçük bağış kampanyası: Büyük iş insanlarıyla yemek", "kasa+4 itibar-7 *isveren+8 k1-5", 0); Q.f["b_yeni_bagisy"] = Q.tur + 3; T.oynandi(Q, "yeni_bagisy"); !}
+
+= Büyük iş insanlarıyla yemek
+
+Fatura yemekten sonra değil, yıllar sonra gelir.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_bagisy_3
+title: Kurucular cebinden versin
+subtitle: Fedakârlık
+new-page: true
+on-arrival: {! T.karar(Q, "", "Küçük bağış kampanyası: Kurucular cebinden versin", "kasa+2 birlik-2 k1-3 itibar+2", 0); Q.f["b_yeni_bagisy"] = Q.tur + 3; T.oynandi(Q, "yeni_bagisy"); !}
+
+= Kurucular cebinden versin
+
+Bir kurucu arabasını sattı. Artık mitinglere minibüsle geliyor, herkesten önce.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_eskidost
+title: Eski partiden bir telefon
+new-page: true
+subtitle: Hatta tanıdık bir ses
+tags: kart
+view-if: {! return T.elde(Q, "yeni_eskidost"); !}
+
+= Eski partiden bir telefon
+
+Hat cızırdıyor. "Kırgınlık bitsin" diyor telefondaki ses. Arkada tanıdığınız başka sesler var.
+
+- @yeni_eskidost_1
+- @yeni_eskidost_2
+- @oyun.gundem: Vazgeç
+
+@yeni_eskidost_1
+title: Buluş, barış
+subtitle: Eski defteri kapat
+new-page: true
+on-arrival: {! T.karar(Q, "", "Eski partiden bir telefon: Buluş, barış", "k2+9 itibar+2 birlik+2 @eskidost:14", 0); Q.f["b_yeni_eskidost"] = Q.tur + 5; T.oynandi(Q, "yeni_eskidost"); !}
+
+= Buluş, barış
+
+Aynı lokantada aynı masaya oturdunuz. Garson "her zamanki gibi mi?" diye sordu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_eskidost_2
+title: Örgütlerini tek tek davet et
+subtitle: Kapı bizde açık
+new-page: true
+on-arrival: {! T.karar(Q, "", "Eski partiden bir telefon: Örgütlerini tek tek davet et", "@grup:3 org+4 @eskidost:-12", 0); Q.f["b_yeni_eskidost"] = Q.tur + 5; T.oynandi(Q, "yeni_eskidost"); !}
+
+= Örgütlerini tek tek davet et
+
+İki ilçe örgütü tabelasıyla geldi. Tabelayı tersine çevirip sizinkini yazdılar.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_tv
+title: Canlı yayında yeni yüz
+new-page: true
+subtitle: Bir özel kanal sizi merak ediyor
+tags: kart
+view-if: {! return T.elde(Q, "yeni_tv"); !}
+
+= Canlı yayında yeni yüz
+
+Karşınızda üç eski parti sözcüsü, bir saat ve bir bardak su var.
+
+- @yeni_tv_1
+- @yeni_tv_2
+- @yeni_tv_3
+- @oyun.gundem: Vazgeç
+
+@yeni_tv_1
+title: Sakin ve bilgili konuş
+subtitle: Güven ver
+new-page: true
+on-arrival: {! T.karar(Q, "", "Canlı yayında yeni yüz: Sakin ve bilgili konuş", "itibar+5 kent+3 memur+2", 0); Q.f["b_yeni_tv"] = Q.tur + 4; T.oynandi(Q, "yeni_tv"); !}
+
+= Sakin ve bilgili konuş
+
+Bardaktaki suyu içmeyen tek kişi sizdiniz. Bunu iki gazete yazdı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_tv_2
+title: Eskilere yüklen
+subtitle: "Bu üçü de denendi"
+new-page: true
+on-arrival: {! T.karar(Q, "", "Canlı yayında yeni yüz: Eskilere yüklen", "oy+1.6 kutup+3 itibar+1 ~dyp-3 ~anap-3", 0); Q.f["b_yeni_tv"] = Q.tur + 4; T.oynandi(Q, "yeni_tv"); !}
+
+= Eskilere yüklen
+
+Üç sözcü ilk kez aynı fikirdeydi: Size kızdılar.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_tv_3
+title: Seyirciye sor
+subtitle: Mikrofonu ters çevir
+new-page: true
+on-arrival: {! T.karar(Q, "", "Canlı yayında yeni yüz: Seyirciye sor", "gece+3 isci+2 esnaf+2 org+1", 0); Q.f["b_yeni_tv"] = Q.tur + 4; T.oynandi(Q, "yeni_tv"); !}
+
+= Seyirciye sor
+
+Telefonla bağlanan bir terzi, sözcülerin üçünden de iyi konuştu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@aday_yeni_kurucu
+title: Kurucu ortak
+subtitle: Partinin hafızası ve vicdanı
+tags: aday
+view-if: p = "yeni"
+choose-if: {! return Q.kadro.indexOf("yeni_kurucu") >= 0 || Q.kadro.length < 3; !}
+unavailable-subtitle: Üç koltuk da dolu
+on-arrival: {! T.kadroSec(Q, "yeni_kurucu"); !}
+go-to: oyun.kadro
+
+@dan_yeni_kurucu
+title: Kurucu ortak
+new-page: true
+subtitle: Partinin hafızası ve vicdanı
+tags: danisman
+view-if: {! return T.kadroda(Q, "yeni_kurucu"); !}
+choose-if: {! return !(Q.f["b_dan_yeni_kurucu"] > Q.tur); !}
+unavailable-subtitle: Dinleniyor, birkaç tur sonra yine gelir
+
+= Kurucu ortak
+
+İlk toplantıda sandalyeleri birlikte taşımıştınız. Hâlâ en doğruyu o söylüyor, bazen fazla yüksek sesle.
+
+- @dan_yeni_kurucu_1
+- @dan_yeni_kurucu_2
+- @oyun.gundem: Vazgeç
+
+@dan_yeni_kurucu_1
+title: Kuruluş ruhunu hatırlat
+subtitle: Kadro toparlanır
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kurucu ortak: Kuruluş ruhunu hatırlat", "birlik+6 k1+8 itibar+2", 0); Q.f["b_dan_yeni_kurucu"] = Q.tur + 5; Q.danT = Q.tur; !}
+
+= Kuruluş ruhunu hatırlat
+
+Eski bir fotoğraf dolaştırdı. On iki kişiydiniz, sekizi hâlâ odadaydı.
+
+- @oyun.gundem: Devam
+
+@dan_yeni_kurucu_2
+title: Dost bir aydın çevresiyle buluştur
+subtitle: Fikir ve imza
+new-page: true
+on-arrival: {! T.karar(Q, "", "Kurucu ortak: Dost bir aydın çevresiyle buluştur", "kent+3 itibar+4 dem+2", 0); Q.f["b_dan_yeni_kurucu"] = Q.tur + 5; Q.danT = Q.tur; !}
+
+= Dost bir aydın çevresiyle buluştur
+
+Bir evde kırk kişi toplandı. Kırk ayrı itiraz, bir destek bildirisi çıktı.
+
+- @oyun.gundem: Devam
+
+@aday_yeni_vekil
+title: Eski vekil
+subtitle: Meclis kulisini iyi bilir
+tags: aday
+view-if: p = "yeni"
+choose-if: {! return Q.kadro.indexOf("yeni_vekil") >= 0 || Q.kadro.length < 3; !}
+unavailable-subtitle: Üç koltuk da dolu
+on-arrival: {! T.kadroSec(Q, "yeni_vekil"); !}
+go-to: oyun.kadro
+
+@dan_yeni_vekil
+title: Eski vekil
+new-page: true
+subtitle: Meclis kulisini iyi bilir
+tags: danisman
+view-if: {! return T.kadroda(Q, "yeni_vekil"); !}
+choose-if: {! return !(Q.f["b_dan_yeni_vekil"] > Q.tur); !}
+unavailable-subtitle: Dinleniyor, birkaç tur sonra yine gelir
+
+= Eski vekil
+
+Üç partide bulunmuş, üçünde de aynı odada oturmuş. Kimin kime küs olduğunu bilir.
+
+- @dan_yeni_vekil_1
+- @dan_yeni_vekil_2
+- @oyun.gundem: Vazgeç
+
+@dan_yeni_vekil_1
+title: Bir milletvekili daha getir
+subtitle: Meclis'te sayı artar
+new-page: true
+on-arrival: {! T.karar(Q, "", "Eski vekil: Bir milletvekili daha getir", "@grup:2 itibar-1 k2+4", 0); Q.f["b_dan_yeni_vekil"] = Q.tur + 6; Q.danT = Q.tur; !}
+
+= Bir milletvekili daha getir
+
+İki kişi getirdi. Birinin adını o da bilmiyordu.
+
+- @oyun.gundem: Devam
+
+@dan_yeni_vekil_2
+title: Komşu partiyle arayı düzelt
+subtitle: Seçim yaklaşırken işe yarar
+new-page: true
+on-arrival: {! T.karar(Q, "", "Eski vekil: Komşu partiyle arayı düzelt", "@yakinlas k2+3", 0); Q.f["b_dan_yeni_vekil"] = Q.tur + 6; Q.danT = Q.tur; !}
+
+= Komşu partiyle arayı düzelt
+
+İki eski rakip aynı arabada havaalanına gitti. Trafik yoğundu, konuşacak zaman oldu.
+
+- @oyun.gundem: Devam
+
 @miting
 title: Miting turu
 new-page: true

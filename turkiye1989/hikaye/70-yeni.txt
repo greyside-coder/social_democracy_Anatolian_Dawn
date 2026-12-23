@@ -1,0 +1,264 @@
+// Oyuncunun oyun içinde kurduğu parti. Olaylar gerçek, partinin tutumu kurmacadır.
+// [+ partiad +] partinin kısa adını, [+ lid +] genel başkanını yazar.
+
+## korfez
+Partiniz daha çok genç. Yine de bütün televizyonlar aynı soruyu soruyor: Savaşa evet mi, hayır mı?
+> Savaşa açıkça karşı çık | "Bu bizim savaşımız değil" | isci+3 kent+2 dem+3 itibar+3 *abd-5
+İlk büyük mitinginiz bir barış mitingi oldu. Pankartların boyası kurumamıştı.
+> Müttefiklerin yanında dur | Batı ile birlikte | esnaf+2 kent+1 *abd+7 *isveren+3 itibar+1
+Büyükelçilikten bir kart geldi. Partinin adını doğru yazmışlardı, bu bile haberdi.
+> Meclis karar versin de | Kişiye değil kurula güven | dem+4 memur+2 itibar+3
+Anayasa'yı kürsüde elinizde tuttunuz. Kapağı yeniydi.
+
+## zonguldak
+Yeni bir partinin yürüyüşe katılması kolay, unutulmaması zordur.
+> Yürüyüşe katıl | Genel başkan en arkada yürüsün | isci+4 emek+4 itibar+3 kasa-.5 *turkis+5
+Üçüncü gün bir madenci adınızı sordu. Dördüncü gün partinizin adını.
+> Arabuluculuk öner | Hükümetle sendika arasında | itibar+4 isci+2 memur+1
+İki tarafla da görüştünüz. İkisi de öbürünün çayını sordu.
+> Uzak dur | Ankara'da örgütlen | org+4 isci-2
+Kar yağarken üç il binası açtınız. Yürüyüş o illerden geçmiyordu.
+
+## tmk
+Yasa geçerken bir milletvekili bile bir cümledir.
+> Yeni yasaya hayır de | Kapı kapıdır, kilit kilit | dem+5 kent+2 kurt+3 itibar+3 ordu+2
+Ret oyu verdiniz ve gerekçesini yazdınız. Gerekçe yasadan uzun yaşadı.
+> Kaldırılan maddeleri kutla | Bardağın dolu yanı | kent+2 dem+2 birlik+2
+Dernekler gününde her kesimden biri vardı. Yarısı ilk kez aynı masadaydı.
+
+## nevruz92
+Bölgeden gelen telefonlar kesiliyor. Her telefonun ucunda başka bir sayı var.
+> Heyet gönder, gördüğünü yaz | Üç şehir, iki gün | baris+5 kurt+4 dem+3 itibar+3 ordu+3
+Rapor on iki sayfaydı. On ikinci sayfada yalnızca adlar vardı.
+> Sükûnet çağrısı yap | Herkese aynı cümle | kutup-4 itibar+2 baris+2
+Cümle iki tarafa da kısa geldi. Yine de söyleyen azdı.
+> Devletin yanında dur | Batı seçmenine mesaj | kir+3 esnaf+2 kurt-5 baris-4 ordu-2
+Bir akşam haberinde adınız geçti. Ertesi gün Diyarbakır il binanızın kirası iptal edildi.
+
+## chpacilis
+Yeni kurulan bir parti için, yetmiş yıllık bir partinin geri dönmesi kötü haberdir. Ya da fırsattır.
+> Kutlama telgrafı çek | Demokrasi kazanır | ~chp+10 dem+3 itibar+2
+Telgrafınız salonda okundu. Adınız iki kez yanlış söylendi, ama okundu.
+> "Eskinin yenisi olmaz" de | Yenilik sizsiniz | kent+3 memur-1 org+3 ~chp-8 itibar+1
+Gençler bu cümleyi tişörte yazdı. Dedeleri tişörtü ters giydirdi.
+
+## mumcu
+Kimse bu cenazeye parti olarak gitmiyor. Herkes oraya kendisi olarak gidiyor.
+> Flamasız yürü | Kalabalığın içinde | itibar+5 kent+3 memur+2 dem+2
+Kimse sizi fark etmedi. O gün doğru olan buydu.
+> Meclis araştırması iste | Devletin içine bak | dem+6 itibar+4 ordu+5 kent+2 #derin
+Önergenin altındaki imzalar azdı. Azlığı da tarihe geçti.
+
+## ozalolum
+Merkez sağın bütün dengeleri yeniden kuruluyor. Küçük partiler böyle günlerde büyür.
+> Boşta kalan kadroları davet et | Kapı açık | @grup:3 org+4 itibar-1 k1-3 k2+6
+Üç milletvekili aynı gün geldi. Üçü de tek başına geldiğini sanıyordu.
+> Barış umudunu sahiplen | Ateşkes sürsün | baris+8 kurt+4 dem+3 kir-1 ordu+3 #baris
+Bir çağrı metni yazdınız. İmza bölümü metinden uzundu.
+> Uzlaşma adayı öner | Partiler üstü bir cumhurbaşkanı | itibar+5 memur+2 kent+2 ~dyp-5
+Öneriniz üç gün konuşuldu. Üç gün, küçük bir parti için uzun zamandır.
+
+## sivas
+Bu gece konuşmayan parti, bir daha konuşamaz.
+> Sivas'a git, ailelerin yanında dur | Aynı gece yola çık | alevi+6 itibar+6 dem+4 kent+2 gece-1 kutup+1
+Otobüs sabaha karşı vardı. Kimse konuşma yapmadı.
+> Sorumluların yargılanmasını iste | Vali, emniyet, hükümet | dem+5 alevi+4 itibar+4 ordu+1 ~dyp-6
+Suç duyurusunun altında partinizin adı vardı. Dosya yıllarca açık kaldı.
+> Sağduyu çağrısı yap | Kimseyi suçlama | kutup-3 alevi-3 itibar-2
+Cümleniz doğruydu, yeri yanlıştı.
+
+## dep
+Meclis kapısındaki görüntü bütün dünyada yayımlandı. Oylamada yeriniz ayrılmış.
+> Hayır oyu ver | Seçilmişi sandık götürür | dem+7 kurt+6 baris+4 itibar+4 kir-2 ordu+4 #aihm
+Hayır diyenler azdı. Koridorda size selam verenler de.
+> Oylamaya katılma | Ne yanında ne karşısında | itibar-3 birlik+2
+Boş koltuklar da fotoğrafta çıkıyor.
+> Evet oyu ver | Devlet refleksi | kir+3 esnaf+2 kurt-8 dem-5 baris-5 ordu-3
+Alkış aldınız. Alkışlayanlar bir sonraki seçimde kendi partilerine döndü.
+
+## kriz
+Sizin elinizde bütçe yok. Ama öneriniz varsa bugün dinleyen çok.
+> Alternatif program açıkla | Vergi, üretim, banka denetimi | itibar+5 kent+3 memur+2 isci+2 kasa-.5 #banka
+Kitapçık fotokopiyle çoğaldı. Bir bakanlıkta da görüldüğü söylendi.
+> İşçinin yanında dur | Faturayı kim ödeyecek? | isci+4 gece+3 emek+3 *isveren-4
+Fabrika kapısında megafonun pili bitti. Kalabalık cümleyi kendisi tamamladı.
+> Pazarda dolaş | Kürsü yok, file var | gece+3 esnaf+2 kir+2 org+2
+Bir kadın boş filesini size verdi. O file hâlâ genel merkezde asılı.
+
+## gazi
+İstanbul il başkanınız sabah altıda aradı. Sesi kısıktı.
+> Mahalleye git | Kahvede otur, dinle | alevi+5 gece+3 itibar+4 dem+3
+Kahvehaneci üç gün çay parası almadı. Dördüncü gün siz ödediniz.
+> Bağımsız soruşturma iste | Belge, tanık, tutanak | dem+5 alevi+3 itibar+3 ordu+2 #derin
+Tutanakları tek tek topladınız. Bir kısmı yıllar sonra mahkemede okundu.
+
+## gumruk
+Kapı aralandı, ama kimin gireceği belli değil.
+> Destekle | Avrupa yolunun ilk durağı | ab+7 kent+4 esnaf+1 *isveren+6
+Sanayici alkışladı, küçük atölye bekledi.
+> Küçük üretici için geçiş dönemi iste | Kapı açılsın, kimse ezilmesin | esnaf+4 isci+2 ab+2 itibar+3
+Teklifiniz tutanağa geçti. Üç oda başkanı size teşekkür mektubu yazdı.
+> Karşı çık | Söz hakkımız olmayan bir pazar | kir+3 ab-6 gece+2 *isveren-6
+"Karar masasında yokuz" dediniz. Bu cümle otuz yıl sonra da söyleniyor.
+
+## kardak
+Televizyonda canlı savaş provası var. Küçük partiler sesini yükselterek duyuluyor, ya da alçaltarak.
+> Sakin ol de | İki kaya için savaşılmaz | itibar+4 kutup-3 dem+2 kent+2 *yunan+8
+Telefon santraliniz kilitlendi. Yarısı küfür, yarısı teşekkürdü.
+> Hükümeti cesaretsizlikle suçla | Bayrak yarışı | kir+3 esnaf+2 kutup+4 *yunan-8 ordu+2
+Mitingde bayraklar vardı. Kayalarda yine keçiler kaldı.
+
+## susurluk
+Eski partilerin hepsinin bu arabada bir tanıdığı var. Sizin yok. Bu, on yılda bir gelen bir fırsattır.
+> Işıkları ilk sen söndür | Yurttaş eylemine katıl | itibar+8 kent+4 memur+3 dem+6 ordu+3 #derin
+Genel merkez her akşam dokuzda karardı. Karşı apartmandaki dede de sizi bekliyordu.
+> Belgeli dosya hazırla | Kim, kiminle, nerede? | itibar+9 dem+7 kasa-.8 ordu+6 #derin
+Dosya kırk sayfaydı. İki sayfası bir gecede kayboldu, kopyası vardı.
+> Hepsini aynı torbaya koy | "Eskiler gitsin" | oy+1.5 kutup+4 itibar+1
+Slogan tuttu. İçini doldurmak size kaldı.
+
+## subat28
+Tankların arasından geçen partiler küçülür. Ama susan partiler de küçülür.
+> Hem baskıya hem zorlamaya karşı çık | Çözüm sandıkta | dem+7 itibar+5 kent+2 ordu+4 kutup-3
+İki tarafın gazetesi de sizi eleştirdi. Doğru yerde olduğunuzu böyle anladınız.
+> Laiklik cephesine katıl | Kararları destekle | memur+4 alevi+3 kent+2 dem-5 ordu-6 gece-3
+Üniformalı bir selam aldınız. O selamın faturası sonra gelir.
+> İnanç özgürlüğünü savun | Başörtüsü yasağına hayır | gece+4 kir+2 dem+4 ordu+5 memur-2
+Üniversite kapısında bekleyen bir öğrenci broşürünüzü çantasına koydu.
+
+## laiklik97
+Sizi de brifinge çağırdılar. Koltuğunuz arka sıradaydı.
+> Gitme | Siyaset kışlada yapılmaz | dem+6 itibar+4 ordu+4 kent+1
+Boş koltuğunuz ertesi gün iki köşe yazısının konusu oldu.
+> Git, dinle, konuşma | Bilgi güçtür | ordu-4 itibar-2 memur+2
+Çıkışta mikrofonlara "faydalı oldu" dediniz. Kime olduğunu kimse sormadı.
+
+## egitim8
+Bir sınıfa sığmayan çocuklar üç yıl daha okuyacak. Kimin parasıyla, hangi binada?
+> Destekle, okul binası iste | Yasa bina yapmaz | memur+3 kent+3 gece+1 itibar+3 dem+1 #okul
+Kürsüde bir köy okulunun fotoğrafını gösterdiniz. Damı yoktu.
+> Kız çocukları için burs şartı koş | Eşit başlangıç | kent+3 gece+3 kurt+2 itibar+4 #okul #kadin
+Şartınız yasaya girmedi, üç belediyede uygulandı.
+> Zorlamaya karşı çık | Aile karar versin | gece+3 kir+3 memur-3 kutup+2
+Cuma çıkışı kalabalığı sizi alkışladı. Pazartesi öğretmenler odası konuşmadı.
+
+## rpkapat
+Meclis'in en büyük partisi bir kararla yok oldu. Üyeleri yarın bir yere gidecek.
+> Parti kapatmaya karşı çık | Rakibin olsa bile | dem+7 itibar+5 gece+3 ~rp+12 ordu+3 #kapatma
+"Bugün onlar" diye başladınız. Cümlenin devamını herkes biliyordu.
+> Açıkta kalan seçmene kapını aç | Yeni adres | gece+4 kir+2 org+4 itibar-2 ~rp-8
+Üç ilçede üye defteri doldu. Bir kısmı ertesi hafta yeni partilerine döndü.
+> Kararı destekle | Laik cumhuriyet | memur+3 alevi+2 dem-5 ordu-4 ~rp-15
+Mahkeme salonunun önünde kısa konuştunuz. Kısa olması iyi oldu.
+
+## turkbank
+Bir banka, birkaç kaset, çok sayıda tanıdık ses. Sizin sesiniz kasetlerde yok.
+> Banka denetimi yasası öner | Kapıyı kilitle | itibar+6 kent+3 enf-3 *isveren-2 #banka
+Yasa teklifiniz komisyonda bekledi. 2001'de herkes onu aradı.
+> Gensoruya destek ver | Hükümet düşsün | oy+1 itibar+3 ~anap-10 dem+2
+Üç parmak eksikti. Üçü sizindi.
+
+## ocalan
+Meydanlarda tek bir duygu var. Seçime iki ay kala başka bir şey söylemek cesaret ister.
+> Şimdi barış zamanı de | Silahlar tümüyle sussun | baris+10 kurt+4 itibar+4 dem+4 kir-3 ordu+2 #baris
+Konuşmanız canlı yayında kesildi. Tam metni elden ele dolaştı.
+> Adil yargılama iste | Hukuk herkese lazım | dem+5 ab+4 itibar+3 kir-1
+"Güçlü devlet mahkemesinden korkmaz" dediniz. İki gazete manşet yaptı, biri olumlu.
+> Dalgaya katıl | Bayrak ve zafer | kir+4 esnaf+3 kurt-6 kutup+4 baris-5
+Meydan dolu, sesiniz gürdü. Meydandakilerin çoğu oyunu başka partiye verecekti.
+
+## kampanya91 | 1991-10 | İlk seçim: Tabela asıldı, sandık kapıda | 1991 seçim kampanyası | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Bütün partilerin otobüsü var. Sizin bir minibüsünüz ve otuz ilde birer masanız. Önünüzde ise yüzde 10 barajı duruyor.
+% Gerçek 1991 seçiminde MÇP ve IDP adayları RP listesinden, HEP adayları SHP listesinden seçime girdi. Baraj yüzünden kurulan bu ortak listelerle Meclis'e girdiler.
+> Kendi tabelanla gir | Ya hep ya hiç | oy+2.5 org+3 birlik+3 kasa-1
+Pusulanın en sağ köşesinde küçük bir yeriniz vardı. Amblem iyi basılmıştı.
+> Sana en yakın partinin listesinden gir | Oyunuz onlara yazılır, vekiliniz Meclis'e girer | @liste birlik-3 org+1 | T.listeOrtak(Q)
+Protokolü iki lokanta değiştirerek imzaladınız. Seçim gecesi iki ayrı televizyon açılacak.
+> Tek bir ilde yoğunlaş, halkı dinle | Küçük ama gerçek | itibar+5 org+5 oy+1
+Bir ilin bütün kahvelerinde çay içtiniz. Doktorunuz üç hafta çay yasağı koydu.
+
+## kampanya95 | 1995-12 | Yeni parti baraj sınavında | 1995 seçim kampanyası | https://en.wikipedia.org/wiki/1995_Turkish_general_election
+Afişlerinizin yanında yedi ayrı afiş var. Kimi seçmen sizi tanıyor, kimi tabelanızı kooperatif sanıyor.
+% Gerçek 1995 seçiminde Aralık 1994'te kurulan Yeni Demokrasi Hareketi yüzde 0,5 oy aldı. Büyük Birlik Partisi ise ANAP listesinden Meclis'e girdi.
+> "Oyunuz boşa gitmez" turu | Baraj korkusuyla konuş | oy+3 itibar+2 kasa-1.5
+Her mitingde aynı soruyu sordunuz: Boşa giden oy, inanmadığınız partiye verdiğiniz oy değil mi?
+> En yakın partinin listesinden gir | Oyunuz onlara yazılır, vekiliniz Meclis'e girer | @liste birlik-3 | T.listeOrtak(Q)
+Listede üçüncü ve altıncı sıralar sizin. Altıncı sıra için dua edildi.
+> Televizyona yüklen | Genç, hızlı, yeni | kent+5 memur+2 gece+1 kasa-2 k3+7
+Otuz saniyelik reklamınız bir dizinin arasına girdi. Dizinin sonunu kimse hatırlamıyor.
+
+## kampanya99 | 1999-4 | Ya Meclis ya anı kitabı | 1999 seçim kampanyası | https://en.wikipedia.org/wiki/1999_Turkish_general_election
+Yıllarca kurduğunuz örgüt bugün için vardı. Bu gece ya bir grup odanız olacak ya da güzel bir hikâyeniz.
+% Gerçek 1999 seçiminde yirmi parti yarıştı, beşi barajı aştı. CHP bile yüzde 8,7 ile Meclis dışında kaldı.
+> Büyük final mitingi | İstanbul, son pazar | oy+3 gece+2 kent+2 kasa-2
+Meydanın yarısı size, yarısı güneşe gelmişti. Akşam haberlerinde ikisi aynı görünüyordu.
+> En yakın partinin listesinden gir | Oyunuz onlara yazılır, vekiliniz Meclis'e girer | @liste birlik-3 | T.listeOrtak(Q)
+İmza töreninde kalem yazmadı. İkinci kalemi karşı taraf verdi.
+> Her sandığa bir gönüllü | Oyunu say, sahip çık | org+7 oy+1.5 birlik+3 kasa-.5
+Gönüllüler geceyi okullarda geçirdi. Sabaha karşı en çok güvenilen sayılar sizinkilerdi.
+
+## kart:turne | Kuruluş turnesi | Tabelası olmayan kırk il var | orgut | 2
+Bir minibüs, iki koli rozet ve her ilde birkaç cesur insan. [+ partiad +] henüz haritada noktalar hâlinde.
+> Ege ve Marmara'dan başla | Sanayi ve sahil | org+8 isci+2 kent+2 kasa-.8
+Balıkesir'de elektrik kesildi. Kuruluş konuşması mum ışığında yapıldı, herkes çok beğendi.
+> Orta Anadolu'yu dolaş | Kasaba kasaba | org+8 kir+3 esnaf+2 kasa-.8
+Yozgat'ta salonu düğünle paylaştınız. Gelin rozet istedi.
+> Doğu'ya git | Kimsenin uğramadığı ilçeler | org+7 kurt+3 kir+1 itibar+3 kasa-.8
+Bir ilçede sizi üç kez alkışladılar. Son gelen genel başkan yirmi yıl önceymiş.
+
+## kart:transfer | Meclis'te sıra arayanlar | Üç milletvekili sizinle yemek istiyor | orgut | 4
+Başka partilerin küskünleri arka masada bekliyor. Kiminin fikri var, kiminin seçim bölgesi.
+> Kapıyı aç | Sayı güçtür | @grup:5 itibar-3 k1-5 k2+8
+Beş yeni rozet takıldı. İkisi eski rozetini cebine koydu, atmadı.
+> Yalnızca programı imzalayanı al | Az ama sağlam | @grup:2 itibar+3 k1+4
+Program on dört sayfaydı. On dört sayfayı okuyan iki kişi çıktı.
+> Milletvekili değil muhtar topla | Aşağıdan yukarı | org+7 kir+3 k4+8
+Otuz muhtar geldi. Otuzu da kendi çayını getirdi.
+
+## kart:programy | Program kitapçığı | Partinin ne istediğini iki cümlede anlat | program | 5
+Yazım kurulu dokuz kişi. Dokuz ayrı ilk cümle var.
+> İş ve ücret | Emek en önde | isci+4 gece+2 emek+3
+"Alın teri kurumadan" diye başladı. Kurul bu cümlede uzlaştı.
+> Özgürlük ve hukuk | Yeni anayasa | kent+4 dem+4 memur+2 kurt+1
+Kitapçığı en çok hukuk öğrencileri istedi. Bir de iki savcı.
+> Toprak ve üretim | Köy, atölye, çarşı | kir+4 esnaf+3 buy+.1
+Kapakta bir el vardı. Kimin eli olduğunu hiç söylemediniz.
+
+## kart:bagisy | Küçük bağış kampanyası | Kira üç aydır ödenmedi | orgut | 3
+Ev sahibi partinize oy vereceğini söylüyor, ama kirayı da istiyor.
+> Kumbara dolaştır | Herkesten az, yavaş ama temiz | kasa+1.6 itibar+4 org+2
+Kumbara Anadolu'yu dolaştı. İçinden bir de düğme çıktı.
+> Büyük iş insanlarıyla yemek | Hızlı ve pahalı | kasa+4 itibar-7 *isveren+8 k1-5
+Fatura yemekten sonra değil, yıllar sonra gelir.
+> Kurucular cebinden versin | Fedakârlık | kasa+2 birlik-2 k1-3 itibar+2
+Bir kurucu arabasını sattı. Artık mitinglere minibüsle geliyor, herkesten önce.
+
+## kart:eskidost | Eski partiden bir telefon | Hatta tanıdık bir ses | ittifak | 5
+Hat cızırdıyor. "Kırgınlık bitsin" diyor telefondaki ses. Arkada tanıdığınız başka sesler var.
+> Buluş, barış | Eski defteri kapat | k2+9 itibar+2 birlik+2 @eskidost:14
+Aynı lokantada aynı masaya oturdunuz. Garson "her zamanki gibi mi?" diye sordu.
+> Örgütlerini tek tek davet et | Kapı bizde açık | @grup:3 org+4 @eskidost:-12
+İki ilçe örgütü tabelasıyla geldi. Tabelayı tersine çevirip sizinkini yazdılar.
+
+## kart:tv | Canlı yayında yeni yüz | Bir özel kanal sizi merak ediyor | meydan | 4
+Karşınızda üç eski parti sözcüsü, bir saat ve bir bardak su var.
+> Sakin ve bilgili konuş | Güven ver | itibar+5 kent+3 memur+2
+Bardaktaki suyu içmeyen tek kişi sizdiniz. Bunu iki gazete yazdı.
+> Eskilere yüklen | "Bu üçü de denendi" | oy+1.6 kutup+3 itibar+1 ~dyp-3 ~anap-3
+Üç sözcü ilk kez aynı fikirdeydi: Size kızdılar.
+> Seyirciye sor | Mikrofonu ters çevir | gece+3 isci+2 esnaf+2 org+1
+Telefonla bağlanan bir terzi, sözcülerin üçünden de iyi konuştu.
+
+## dan:kurucu | Kurucu ortak | Partinin hafızası ve vicdanı | 5 | yeni
+İlk toplantıda sandalyeleri birlikte taşımıştınız. Hâlâ en doğruyu o söylüyor, bazen fazla yüksek sesle.
+> Kuruluş ruhunu hatırlat | Kadro toparlanır | birlik+6 k1+8 itibar+2
+Eski bir fotoğraf dolaştırdı. On iki kişiydiniz, sekizi hâlâ odadaydı.
+> Dost bir aydın çevresiyle buluştur | Fikir ve imza | kent+3 itibar+4 dem+2
+Bir evde kırk kişi toplandı. Kırk ayrı itiraz, bir destek bildirisi çıktı.
+
+## dan:vekil | Eski vekil | Meclis kulisini iyi bilir | 6 | yeni
+Üç partide bulunmuş, üçünde de aynı odada oturmuş. Kimin kime küs olduğunu bilir.
+> Bir milletvekili daha getir | Meclis'te sayı artar | @grup:2 itibar-1 k2+4
+İki kişi getirdi. Birinin adını o da bilmiyordu.
+> Komşu partiyle arayı düzelt | Seçim yaklaşırken işe yarar | @yakinlas k2+3
+İki eski rakip aynı arabada havaalanına gitti. Trafik yoğundu, konuşacak zaman oldu.

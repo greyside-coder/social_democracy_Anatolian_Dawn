@@ -59,6 +59,7 @@ new-page: true
 - @kulis
 - @danisman
 - @gezi
+- @ayril
 - @ilerle
 
 @ilerle
@@ -106,6 +107,158 @@ view-if: {! return T.desteAcik(Q, 'iktidar'); !}
 choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'iktidar').length > 0; !}
 on-arrival: {! T.cek(Q, 'iktidar'); !}
 go-to: gundem
+
+@ayril
+title: Partiden ayrıl, kendi partini kur
+subtitle: Adını, rengini ve çizgisini siz seçersiniz. Önce kimlerin geleceğini görürsünüz
+view-if: {! return Q.p !== 'yeni'; !}
+choose-if: {! return T.kopusAcik(Q); !}
+unavailable-subtitle: Partinizle bağınız henüz kopmadı. Birlik 46'nın altına inerse, bir kanat kopma noktasına gelirse ya da kurultayı kaybederseniz açılır
+on-arrival: {! T.kopusAc(Q, 'oyun.gundem'); !}
+go-to: kur
+
+@kur
+title: Yeni parti
+new-page: true
+
+= Yeni bir tabela
+
+İstifa dilekçesi masada, üstünde henüz tarih yok. Yanında boş bir kâğıt duruyor: partinin adı, rengi, sözü. Dilekçeyi verirseniz geri dönüş yok.
+
+- @kur_tamam
+- @kur_vazgec
+
+@kur_tamam
+title: Dilekçeyi ver, partiyi kur
+subtitle: Az para, zayıf örgüt ve yüzde 10 barajı sizi bekliyor
+choose-if: {! return !!Q.kur && !T.kurHata(Q); !}
+unavailable-subtitle: Önce partinin adını ve genel başkanını yazın
+new-page: true
+on-arrival: {! T.partiKur(Q); !}
+
+= [+ partiad +] kuruldu
+
+[+ kurM1 +]
+
+[+ kurM2 +]
+
+- @kur_kadro
+
+@kur_kadro
+title: İlk kadronu topla
+on-arrival: {! Q.kadro = []; Q.kadroDon = 'oyun.tur'; !}
+go-to: kadro
+
+@kur_vazgec
+title: Vazgeç
+on-arrival: {! Q.siradaki = Q.kur ? Q.kur.don : 'oyun.gundem'; Q.kur = null; !}
+go-to-ref: siradaki
+
+@kurultay
+title: Kurultay
+new-page: true
+
+= Kurultay salonunda sayım başlamadan
+
+[? if {! return Q.kl && Q.kl.ol; !} : Partideki kavga kapalı kapılara sığmadı. Delegeler olağanüstü kurultay için imza topladı ve salon tutuldu. ?]
+
+[? if {! return Q.kl && !Q.kl.ol; !} : Olağan kurultay günü geldi. Otobüsler Ankara'ya giriyor, her delegenin cebinde iki ayrı liste var. ?]
+
+Karşınızda bir aday daha var. Oylamadan önce birkaç görüşme yapacak zamanınız var. Siz bir kanada giderken rakibiniz başka birine gider.
+
+- @kur_oyla
+
+@kur_oyla
+title: Oylamaya geç
+new-page: true
+choose-if: {! return T.kurOlur(Q); !}
+unavailable-subtitle: Önce görüşmelerinizi tamamlayın
+on-arrival: {! T.kurOy(Q); !}
+go-to: kur_sonuc
+
+@kur_sonuc
+title: Kurultay sonucu
+new-page: true
+
+= [+ kurB +]
+
+[+ kurM +]
+
+- @kur_devam
+- @kur_ayril
+- @kur_kal
+- @kur_birak
+
+@kur_devam
+title: Kürsüden in, işe dön
+view-if: {! return !Q.f.kaybetti; !}
+go-to: tur
+
+@kur_ayril
+title: Partiden ayrıl, kendi partini kur
+subtitle: Sizi seven kanatlardan bir kısmı arkanızdan gelir
+view-if: {! return !!Q.f.kaybetti && Q.p !== 'yeni'; !}
+on-arrival: {! T.kopusAc(Q, 'oyun.kur_sonuc'); !}
+go-to: kur
+
+@kur_kal
+title: Partide kal, yeni genel başkanla çalış
+subtitle: Koltuk gider, oyun sürer. Oy ve itibar biraz düşer
+view-if: {! return !!Q.f.kaybetti; !}
+on-arrival: {! T.kurKal(Q); !}
+go-to: tur
+
+@kur_birak
+title: Siyaseti bırak
+subtitle: Oyun burada biter, günümüz Türkiye'sine geçersiniz
+view-if: {! return !!Q.f.kaybetti; !}
+go-to: son_kurultay
+
+@hamle
+title: Rakip hamlesi
+new-page: true
+
+= [+ hmB +]
+
+[+ hmM +]
+
+- @hm1
+- @hm2
+- @hm3
+
+@hm1
+title: [+ hm1 +]
+subtitle: [+ hm1a +]
+choose-if: {! return Q.kasa >= (Q.hm1k || 0); !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.hmSec(Q, 0); !}
+go-to: hamle_son
+
+@hm2
+title: [+ hm2 +]
+subtitle: [+ hm2a +]
+choose-if: {! return Q.kasa >= (Q.hm2k || 0); !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.hmSec(Q, 1); !}
+go-to: hamle_son
+
+@hm3
+title: [+ hm3 +]
+subtitle: [+ hm3a +]
+choose-if: {! return Q.kasa >= (Q.hm3k || 0); !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.hmSec(Q, 2); !}
+go-to: hamle_son
+
+@hamle_son
+title: Cevabınız
+new-page: true
+
+= [+ hmA +]
+
+[+ hmS +]
+
+- @tur: Gündeme dön
 
 @sonraki_tur
 title: İki ay sonra

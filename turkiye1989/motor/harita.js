@@ -27,7 +27,7 @@ T.ilOy = function (Q, bo) {
   bo = bo || T.bolgeOy(Q); var r = {};
   T.IL.forEach(function (il) {
     if (!T.ilVar(Q, il.no)) return; var v = {};
-    T.P.forEach(function (p) { v[p] = bo[il.b][p] * Math.exp((T.tohum('il' + il.no + p) - .5) * .45 + ((T.KALE[p] || {})[il.no] || 0) + (p === Q.p && Q.ilk ? Q.ilk[il.no] || 0 : 0)); });
+    T.P.forEach(function (p) { v[p] = bo[il.b][p] * Math.exp((T.tohum('il' + il.no + p) - .5) * .45 + ((T.KALE[p] || {})[il.no] || 0) + (p === Q.p && Q.ilk ? Q.ilk[il.no] || 0 : 0) + (Q.rk && Q.rk.il[p] ? Q.rk.il[p][il.no] || 0 : 0)); });
     r[il.no] = say01(v);
   });
   return r;
@@ -36,7 +36,7 @@ T.bsk = function (Q) { // bugünkü belediye başkanları: {plaka: parti}
   if (!Q.bsk) { var g = T.GERCEK_YEREL[T.an(Q) >= 1994.2 ? 1994 : 1989]; Q.bsk = {}; for (var n in g) Q.bsk[n] = g[n]; }
   return Q.bsk;
 };
-T.bskP = function (Q, no) { var b = T.bsk(Q), p = b[T.ilKim(b, no)]; return p === 'chp' && Q.p === 'shp' && Q.f.birlesti ? 'shp' : p; };
+T.bskP = function (Q, no) { var b = T.bsk(Q), p = b[T.ilKim(b, no)]; return p === 'chp' && T.soy(Q) === 'shp' && Q.f.birlesti ? 'shp' : p; };
 T.yerelOy = function (Q) {
   var r = T.ilOy(Q), yok = Q.p !== 'hep' ? T.an(Q) < 1995 : T.an(Q) < 1994.4 && Q.f.g_hep_boykot94 && !Q.f.belediye;
   for (var no in r) {
@@ -98,7 +98,7 @@ T.ADAY = {
   mahalle: { ad: 'Mahalle önderi', alt: 'Gecekondu ve işçi mahallelerinde güçlüdür.', e: 'org+1 gece+.7' },
   kadin: { ad: 'Kadın aday', alt: 'Partilerin nadiren yaptığı bir tercih. Kentte ses getirir, taşra örgütü mırıldanır.', e: 'dem+1 itibar+1 kent+.7 birlik-1.5' }
 };
-T.adayIl = function (Q) { return [34, 6, 35, { shp: 27, dsp: 26, dyp: 16, rp: 42, anap: 1, hep: 21 }[Q.p]]; };
+T.adayIl = function (Q) { return [34, 6, 35, { shp: 27, dsp: 26, dyp: 16, rp: 42, anap: 1, hep: 21 }[T.soy(Q)]]; };
 T.adayGuc = function (Q, no, a) {
   var k = bolge(no).k, o = function (L) { var s = 0; L.forEach(function (g) { s += Math.min(2.4, k[g]); }); return s / L.length; };
   var v = a === 'emektar' ? (Q.org - 30) / 160 : a === 'burokrat' ? .11 * o(['memur', 'kent']) : a === 'isinsani' ? .13 * o(['esnaf']) : a === 'mahalle' ? .11 * o(['gece', 'isci']) : .1 * o(['kent', 'memur']);
@@ -112,7 +112,7 @@ T.adayYap = function (Q) { var s = ''; for (var n in Q.aday) s += ' ' + T.ADAY[Q
 T.BKE = { icisleri: 'dem+3 ordu+2', maliye: 'enf-5 buy+.3 isci-1', disisleri: 'ab+5 itibar+2', calisma: 'emek+5 isci+2', egitim: 'memur+2 kent+1', saglik: 'gece+2 isci+1 enf+1', tarim: 'kir+3 enf+1', bayindirlik: 'org+4 esnaf+1 itibar-2' };
 var BKD = { icisleri: 17, maliye: 17, disisleri: 14, calisma: 9, egitim: 13, saglik: 9, tarim: 10, bayindirlik: 11 };
 var BKS = { shp: ['calisma', 'egitim'], chp: ['egitim', 'disisleri'], dsp: ['egitim', 'calisma'], dyp: ['tarim', 'icisleri'], rp: ['egitim', 'bayindirlik'], anap: ['maliye', 'bayindirlik'], mhp: ['icisleri', 'egitim'], hep: ['icisleri', 'saglik'] };
-T.bkDeger = function (Q, b) { var d = BKD[b]; Q.huk.o.forEach(function (p) { if (p !== Q.p && BKS[p].indexOf(b) >= 0) d += 6; }); return d; };
+T.bkDeger = function (Q, b) { var d = BKD[b]; Q.huk.o.forEach(function (p) { if (p !== Q.p && (BKS[p] || []).indexOf(b) >= 0) d += 6; }); return d; };
 T.pazAc = function (Q) {
   var t = 0, d = 0, tek = Q.huk.o.length === 1; Q.huk.o.forEach(function (p) { t += Q.mv[p] || 0; }); T.BAKANLIK.forEach(function (b) { d += T.bkDeger(Q, b[0]); });
   var pay = t ? (Q.mv[Q.p] || 0) / t : 1; if (Q.basbakan) pay += .04;
