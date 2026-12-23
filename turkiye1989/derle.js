@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const K = __dirname, oku = f => fs.readFileSync(path.join(K, f), 'utf8');
-const T = require('./motor/sim.js'); require('./hikaye/partiler.js'); require('./motor/rehber.js'); require('./motor/harita.js'); require('./motor/yeni.js');
+const T = require('./motor/sim.js'); require('./hikaye/partiler.js'); require('./motor/rehber.js'); require('./motor/harita.js'); require('./motor/yeni.js'); require('./motor/kurucu.js');
 const PARTI = T.SIRA, hata = [];
 
 /* ---- 1. Metinleri oku ---- */
@@ -38,7 +38,7 @@ const ACIK = PARTI.filter(p => fs.existsSync(path.join(K, 'hikaye', dosyalar[p])
 let DOS = 'ortak';
 const DAN = [], BEDEL = {}, META = {}, OLAY = [], kac = t => t.replace(/([*_])/g, '\\$1');
 const js = s => JSON.stringify(s);
-const tarih = t => { const [y, a] = t.split('-').map(Number); return { n: y * 12 + a, y, a }; };
+const tarih = t => { if (t === '+') return { n: 0 }; const [y, a] = t.split('-').map(Number); return { n: y * 12 + a, y, a }; };
 const met = (arr) => arr.map(p => { const m = /^\{(.+?)\}\s+(.*)$/.exec(p); return m ? `[? if {! return ${m[1]}; !} : ${kac(m[2])} ?]` : kac(p); }).join('\n\n');
 function sahne(id, baslik, govde, sec, olay, geri, ek) {
   let o = `@${id}\ntitle: ${kac(baslik)}\nnew-page: true\n${ek || ''}\n= ${kac(baslik)}\n\n${met(govde)}\n\n`;
@@ -52,7 +52,7 @@ function sahne(id, baslik, govde, sec, olay, geri, ek) {
     o += `@${id}_${i + 1}\ntitle: ${kac(s.ad)}\nsubtitle: ${kac(s.alt)}\nnew-page: true\n`;
     if (s.k && gizli) o += `view-if: {! return ${s.k}; !}\n`;
     const ko = []; if (s.k && !gizli) ko.push('(' + s.k + ')'); if (para && !olay.id) ko.push(`Q.kasa >= ${para[1]}`);
-    if (ko.length) o += `choose-if: {! return ${ko.join(' && ')}; !}\nunavailable-subtitle: ${s.k && !gizli ? 'Önceki kararların ya da ilişkilerin buna izin vermiyor' : 'Kasada yeterli para yok'}\n`;
+    if (ko.length) o += `choose-if: {! return ${ko.join(' && ')}; !}\nunavailable-subtitle: ${/girebilir/.test(s.k) ? 'Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili' : s.k && !gizli ? 'Önceki kararların ya da ilişkilerin buna izin vermiyor' : 'Kasada yeterli para yok'}\n`;
     const kapa = olay.dan ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek}; Q.danT = Q.tur;` : geri === '@oyun.gundem' ? ' Q.kulis = 3;' : ek ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek}; T.oynandi(Q, ${js(id)});` : '';
     o += `on-arrival: {! T.karar(Q, ${js(olay.id || '')}, ${js(olay.ad + ': ' + s.ad)}, ${js(s.e)}, ${s.th ? 1 : 0});${kapa} !}\n\n= ${kac(s.ad)}\n\n${met(s.m)}\n\n- ${ek && geri !== '@oyun.gundem' ? '@oyun.sonraki_tur' : geri}: ${ek && geri !== '@oyun.gundem' ? 'İki ay sonra' : 'Devam'}\n\n`;
   });
@@ -118,7 +118,7 @@ cmd.run({ project: K, force: true }, (e) => {
   const sahneler = 'window.OYUN=' + cik(oyun) + ';';
   const motor = 'window.Dendry=(function(){var module={exports:{}},exports=module.exports;\n' + oku('motor/dendry-engine.js') + '\nreturn module.exports;})();';
   fs.mkdirSync(path.join(K, 'cikti'), { recursive: true });
-  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('motor/rehber.js'), oku('motor/harita.js'), oku('hikaye/partiler.js'), oku('motor/yeni.js'), oku('motor/bugun.js'), veri, sahneler].join('\n');
+  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('motor/rehber.js'), oku('motor/harita.js'), oku('hikaye/partiler.js'), oku('motor/yeni.js'), oku('motor/kurucu.js'), oku('motor/bugun.js'), veri, sahneler].join('\n');
   fs.writeFileSync(path.join(K, 'cikti/oyun.js'), js_);
   /* Tek dosya: stil ve kod sayfanın içinde, telefon tarayıcısında doğrudan açılır. */
   const kapa = x => x.replace(/<\/script/gi, '<\\/script');

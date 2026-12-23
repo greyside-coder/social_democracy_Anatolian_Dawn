@@ -1,6 +1,110 @@
 # Bu dosya hikaye/ klasöründen derle.js ile üretilir. Elle değiştirmeyin.
 title: yeni
 
+@bahar
+title: İşçi sokakta: Bahar Eylemleri büyüyor
+new-page: true
+
+= İşçi sokakta: Bahar Eylemleri büyüyor
+
+12 Eylül'ün sessizliği fabrikalarda bozuldu. Kamu işçileri toplu sözleşme için iş yavaşlatıyor, yemek boykotu yapıyor, yalınayak yürüyor. Türk-İş tabanın gerisinde kalmamaya çalışıyor, hükümet ise yüzde kırk diyor.
+
+Yıllardır ilk kez kaldırımdan alkış geliyor.
+
+Kurduğunuz parti daha bir aylık. Fabrika kapısında bekleyen işçiler rozetinize bakıyor, sonra yüzünüze.
+
+- @bahar_1
+- @bahar_2
+- @bahar_3
+
+@bahar_1
+title: Fabrika kapısına git
+subtitle: Yemekhanede kaşık vur
+new-page: true
+on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Fabrika kapısına git", "isci+4 emek+3 itibar+2 *turkis+4 *isveren-2", 0); !}
+
+= Fabrika kapısına git
+
+Kaşığı tersinden tuttunuz. Yanınızdaki usta düzeltti, sonra adınızı sordu.
+
+- @oyun.tur: Devam
+
+@bahar_2
+title: Ücret için teklif hazırla
+subtitle: Rakam ver, slogan verme
+new-page: true
+on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Ücret için teklif hazırla", "memur+3 isci+2 itibar+4", 0); !}
+
+= Ücret için teklif hazırla
+
+Teklif iki sayfaydı. Bir sendika dergisi ikisini de bastı.
+
+- @oyun.tur: Devam
+
+@bahar_3
+title: Karışma, iller bekliyor
+subtitle: Önce örgüt
+new-page: true
+on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Karışma, iller bekliyor", "org+5 isci-2", 0); !}
+
+= Karışma, iller bekliyor
+
+Bahar boyunca iki il binası daha tuttunuz. İşçiler yürürken siz badana yapıyordunuz.
+
+- @oyun.tur: Devam
+
+@cumhur89
+title: Özal Çankaya'ya çıkıyor
+new-page: true
+
+= Özal Çankaya'ya çıkıyor
+
+Yerel seçimde yüzde 22'ye düşen ANAP, Meclis'te hâlâ çoğunlukta. Turgut Özal bu çoğunlukla cumhurbaşkanı seçilmek istiyor. Muhalefet, halk desteğini yitirmiş bir Meclis'in Çankaya'ya kimseyi gönderemeyeceğini söylüyor.
+
+Üçüncü turda salt çoğunluk yetecek. Genel Kurul'da kaç sıranın boş kalacağı belli değil.
+
+Oylama Meclis'te yapılıyor, sokakta herkesin bir fikri var. Küçük partilere mikrofon uzatılan ender günlerden biri.
+
+- @cumhur89_1
+- @cumhur89_2
+- @cumhur89_3
+
+@cumhur89_1
+title: "Halk seçsin" de
+subtitle: Yeni Meclis, yeni cumhurbaşkanı
+new-page: true
+on-arrival: {! T.karar(Q, "cumhur89", "1989 cumhurbaşkanlığı seçimi: \"Halk seçsin\" de", "dem+4 itibar+3 oy+.5 ~anap-6", 0); !}
+
+= "Halk seçsin" de
+
+İmza masanıza üç günde bir defter dolusu isim yazıldı. Defterin sonuna biri şiir eklemiş.
+
+- @oyun.tur: Devam
+
+@cumhur89_2
+title: Kutla ve reform iste
+subtitle: Köprüyü açık tut
+new-page: true
+on-arrival: {! T.karar(Q, "cumhur89", "1989 cumhurbaşkanlığı seçimi: Kutla ve reform iste", "~anap+9 kent+2 esnaf+2 itibar-1", 0); !}
+
+= Kutla ve reform iste
+
+Köşk'ten kısa bir teşekkür yazısı geldi. Partinin adı doğruydu, adresi yanlıştı.
+
+- @oyun.tur: Devam
+
+@cumhur89_3
+title: Boşalan merkez için çalış
+subtitle: İktidar partisi lidersiz kaldı
+new-page: true
+on-arrival: {! T.karar(Q, "cumhur89", "1989 cumhurbaşkanlığı seçimi: Boşalan merkez için çalış", "org+5 kir+2 esnaf+1", 0); !}
+
+= Boşalan merkez için çalış
+
+Üç ilçede eski iktidar partililer kapınızı çaldı. Birinin elinde kendi masası vardı.
+
+- @oyun.tur: Devam
+
 @korfez
 title: Körfez'de savaş kapıda, Genelkurmay Başkanı istifa etti
 new-page: true
@@ -931,12 +1035,12 @@ Meydan dolu, sesiniz gürdü. Meydandakilerin çoğu oyunu başka partiye verece
 - @oyun.tur: Devam
 
 @kampanya91
-title: İlk seçim: Tabela asıldı, sandık kapıda
+title: İlk genel seçim: Tabela asıldı, sandık kapıda
 new-page: true
 
-= İlk seçim: Tabela asıldı, sandık kapıda
+= İlk genel seçim: Tabela asıldı, sandık kapıda
 
-Bütün partilerin otobüsü var. Sizin bir minibüsünüz ve otuz ilde birer masanız. Önünüzde ise yüzde 10 barajı duruyor.
+Bütün partilerin otobüsü var. Sizin bir minibüsünüz ve her ilde birer masanız. Önünüzde ise yüzde 10 barajı duruyor.
 
 - @kampanya91_1
 - @kampanya91_2
@@ -946,6 +1050,8 @@ Bütün partilerin otobüsü var. Sizin bir minibüsünüz ve otuz ilde birer ma
 title: Kendi tabelanla gir
 subtitle: Ya hep ya hiç
 new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
 on-arrival: {! T.karar(Q, "yeni_kampanya91", "1991 seçim kampanyası: Kendi tabelanla gir", "oy+2.5 org+3 birlik+3 kasa-1", 0); !}
 
 = Kendi tabelanla gir
@@ -969,14 +1075,81 @@ Protokolü iki lokanta değiştirerek imzaladınız. Seçim gecesi iki ayrı tel
 - @oyun.tur: Devam
 
 @kampanya91_3
-title: Tek bir ilde yoğunlaş, halkı dinle
-subtitle: Küçük ama gerçek
+title: Bağımsız adaylarla gir
+subtitle: Baraj onları bağlamaz. Oyunuz azalır, birkaç vekil çıkabilir
 new-page: true
-on-arrival: {! T.karar(Q, "yeni_kampanya91", "1991 seçim kampanyası: Tek bir ilde yoğunlaş, halkı dinle", "itibar+5 org+5 oy+1", 0); !}
+on-arrival: {! T.karar(Q, "yeni_kampanya91", "1991 seçim kampanyası: Bağımsız adaylarla gir", "@bagimsiz itibar+3 org+2 kasa-.4", 0); !}
 
-= Tek bir ilde yoğunlaş, halkı dinle
+= Bağımsız adaylarla gir
 
-Bir ilin bütün kahvelerinde çay içtiniz. Doktorunuz üç hafta çay yasağı koydu.
+Adaylarınızın pusulada partisi yok, yalnızca adı var. Kahvede "bizim çocuk" demek, parti adı söylemekten kolaymış.
+
+- @oyun.tur: Devam
+
+@kampanya94
+title: İlk yerel sınav: Bir belediye, bir mucize
+new-page: true
+
+= İlk yerel sınav: Bir belediye, bir mucize
+
+Yerel seçimde baraj yok. Bir şehirde herkesi geçmek, ülkede yüzde on almaktan kolay olabilir. Ama hangi şehirde?
+
+- @kampanya94_1
+- @kampanya94_2
+- @kampanya94_3
+- @kampanya94_4
+
+@kampanya94_1
+title: Kurucunun memleketine yüklen
+subtitle: Bütün güç tek şehre
+new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
+on-arrival: {! T.karar(Q, "yeni_kampanya94", "1994 yerel seçimi: Kurucunun memleketine yüklen", "@odak:ev kasa-1 birlik+2", 0); !}
+
+= Kurucunun memleketine yüklen
+
+Otuz ilin minibüsü tek şehirde buluştu. Şehrin nüfusu bir haftada gözle görülür biçimde arttı.
+
+- @oyun.tur: Devam
+
+@kampanya94_2
+title: En çok oy veren ile yüklen
+subtitle: Haritaya bakıp seç
+new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
+on-arrival: {! T.karar(Q, "yeni_kampanya94", "1994 yerel seçimi: En çok oy veren ile yüklen", "@odak:il kasa-1 org+2", 0); !}
+
+= En çok oy veren ile yüklen
+
+Kapı kapı dolaşıldı. Son gün, aynı kapıyı üçüncü kez çalan gönüllü yemeğe alıkonuldu.
+
+- @oyun.tur: Devam
+
+@kampanya94_3
+title: Her ilde aday göster
+subtitle: Kazanmak değil, tanınmak için
+new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
+on-arrival: {! T.karar(Q, "yeni_kampanya94", "1994 yerel seçimi: Her ilde aday göster", "oy+2 org+6 kasa-.8", 0); !}
+
+= Her ilde aday göster
+
+Adaylarınızın yarısı ilk kez kürsüye çıktı. Yarısı da kürsüden inmek istemedi.
+
+- @oyun.tur: Devam
+
+@kampanya94_4
+title: Bağımsız adayları destekle
+subtitle: Tabela yok, tanıdık yüzler var
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_kampanya94", "1994 yerel seçimi: Bağımsız adayları destekle", "@bagimsiz itibar+3 org+3 kir+1", 0); !}
+
+= Bağımsız adayları destekle
+
+Bir ilçede bağımsız adayınız rozetinizi ceketinin içine taktı. Görmek isteyene ceketini açtı.
 
 - @oyun.tur: Devam
 
@@ -991,11 +1164,14 @@ Afişlerinizin yanında yedi ayrı afiş var. Kimi seçmen sizi tanıyor, kimi t
 - @kampanya95_1
 - @kampanya95_2
 - @kampanya95_3
+- @kampanya95_4
 
 @kampanya95_1
 title: "Oyunuz boşa gitmez" turu
 subtitle: Baraj korkusuyla konuş
 new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
 on-arrival: {! T.karar(Q, "yeni_kampanya95", "1995 seçim kampanyası: \"Oyunuz boşa gitmez\" turu", "oy+3 itibar+2 kasa-1.5", 0); !}
 
 = "Oyunuz boşa gitmez" turu
@@ -1005,6 +1181,20 @@ Her mitingde aynı soruyu sordunuz: Boşa giden oy, inanmadığınız partiye ve
 - @oyun.tur: Devam
 
 @kampanya95_2
+title: Televizyona yüklen
+subtitle: Genç, hızlı, yeni
+new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
+on-arrival: {! T.karar(Q, "yeni_kampanya95", "1995 seçim kampanyası: Televizyona yüklen", "kent+5 memur+2 gece+1 kasa-2 k3+7", 0); !}
+
+= Televizyona yüklen
+
+Otuz saniyelik reklamınız bir dizinin arasına girdi. Dizinin sonunu kimse hatırlamıyor.
+
+- @oyun.tur: Devam
+
+@kampanya95_3
 title: En yakın partinin listesinden gir
 subtitle: Oyunuz onlara yazılır, vekiliniz Meclis'e girer
 new-page: true
@@ -1018,15 +1208,15 @@ Listede üçüncü ve altıncı sıralar sizin. Altıncı sıra için dua edildi
 
 - @oyun.tur: Devam
 
-@kampanya95_3
-title: Televizyona yüklen
-subtitle: Genç, hızlı, yeni
+@kampanya95_4
+title: Bağımsız adaylarla gir
+subtitle: Baraj onları bağlamaz. Oyunuz azalır, birkaç vekil çıkabilir
 new-page: true
-on-arrival: {! T.karar(Q, "yeni_kampanya95", "1995 seçim kampanyası: Televizyona yüklen", "kent+5 memur+2 gece+1 kasa-2 k3+7", 0); !}
+on-arrival: {! T.karar(Q, "yeni_kampanya95", "1995 seçim kampanyası: Bağımsız adaylarla gir", "@bagimsiz itibar+3 org+2 kasa-.5", 0); !}
 
-= Televizyona yüklen
+= Bağımsız adaylarla gir
 
-Otuz saniyelik reklamınız bir dizinin arasına girdi. Dizinin sonunu kimse hatırlamıyor.
+Dört şehirde dört aday, dört ayrı şarkı. Şarkıların bestecisi aynıydı.
 
 - @oyun.tur: Devam
 
@@ -1041,11 +1231,14 @@ Yıllarca kurduğunuz örgüt bugün için vardı. Bu gece ya bir grup odanız o
 - @kampanya99_1
 - @kampanya99_2
 - @kampanya99_3
+- @kampanya99_4
 
 @kampanya99_1
 title: Büyük final mitingi
 subtitle: İstanbul, son pazar
 new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
 on-arrival: {! T.karar(Q, "yeni_kampanya99", "1999 seçim kampanyası: Büyük final mitingi", "oy+3 gece+2 kent+2 kasa-2", 0); !}
 
 = Büyük final mitingi
@@ -1055,6 +1248,20 @@ Meydanın yarısı size, yarısı güneşe gelmişti. Akşam haberlerinde ikisi 
 - @oyun.tur: Devam
 
 @kampanya99_2
+title: Her sandığa bir gönüllü
+subtitle: Oyunu say, sahip çık
+new-page: true
+choose-if: {! return (T.girebilir(Q)); !}
+unavailable-subtitle: Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili
+on-arrival: {! T.karar(Q, "yeni_kampanya99", "1999 seçim kampanyası: Her sandığa bir gönüllü", "org+7 oy+1.5 birlik+3 kasa-.5", 0); !}
+
+= Her sandığa bir gönüllü
+
+Gönüllüler geceyi okullarda geçirdi. Sabaha karşı en çok güvenilen sayılar sizinkilerdi.
+
+- @oyun.tur: Devam
+
+@kampanya99_3
 title: En yakın partinin listesinden gir
 subtitle: Oyunuz onlara yazılır, vekiliniz Meclis'e girer
 new-page: true
@@ -1068,15 +1275,503 @@ on-arrival: {! T.karar(Q, "yeni_kampanya99", "1999 seçim kampanyası: En yakın
 
 - @oyun.tur: Devam
 
-@kampanya99_3
-title: Her sandığa bir gönüllü
-subtitle: Oyunu say, sahip çık
+@kampanya99_4
+title: Bağımsız adaylarla gir
+subtitle: Baraj onları bağlamaz. Oyunuz azalır, birkaç vekil çıkabilir
 new-page: true
-on-arrival: {! T.karar(Q, "yeni_kampanya99", "1999 seçim kampanyası: Her sandığa bir gönüllü", "org+7 oy+1.5 birlik+3 kasa-.5", 0); !}
+on-arrival: {! T.karar(Q, "yeni_kampanya99", "1999 seçim kampanyası: Bağımsız adaylarla gir", "@bagimsiz itibar+3 org+2 kasa-.5", 0); !}
 
-= Her sandığa bir gönüllü
+= Bağımsız adaylarla gir
 
-Gönüllüler geceyi okullarda geçirdi. Sabaha karşı en çok güvenilen sayılar sizinkilerdi.
+Pusulanın en altında bir isim, yanında boş bir daire. Boş daireler dolmaya başladı.
+
+- @oyun.tur: Devam
+
+@ilkgun
+title: Genel merkezde üç sandalye, yirmi kurucu
+new-page: true
+
+= Genel merkezde üç sandalye, yirmi kurucu
+
+Tabela asıldı, telefon bağlanmadı. Yirmi kurucu üç sandalyenin çevresinde ayakta duruyor. İlk karar, ilk paranın nereye gideceği.
+
+- @ilkgun_1
+- @ilkgun_2
+- @ilkgun_3
+
+@ilkgun_1
+title: Telefon ve faks al
+subtitle: İller sizi bulabilsin
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkgun", "İlk hafta: Telefon ve faks al", "org+7 kasa-.4 k4+4", 0); !}
+
+= Telefon ve faks al
+
+Hat üç günde bağlandı. İlk arayan, düğün salonunu soran bir gelindi.
+
+- @oyun.tur: Devam
+
+@ilkgun_2
+title: Bir gazeteye tam sayfa ilan ver
+subtitle: Ülke duysun
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkgun", "İlk hafta: Bir gazeteye tam sayfa ilan ver", "oy+1.2 kasa-.8 kent+1 k3+3", 0); !}
+
+= Bir gazeteye tam sayfa ilan ver
+
+İlan çıktı. Altındaki buzdolabı reklamı daha çok telefon aldı, ama sizinki de fena değildi.
+
+- @oyun.tur: Devam
+
+@ilkgun_3
+title: Kurucularla bütün gece konuş
+subtitle: Önce niye kurulduğunu yaz
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkgun", "İlk hafta: Kurucularla bütün gece konuş", "birlik+7 itibar+3 k1+4", 0); !}
+
+= Kurucularla bütün gece konuş
+
+Sabaha karşı tek cümle yazıldı. Cümle iyiydi, altı yıl kullanıldı.
+
+- @oyun.tur: Devam
+
+@gecmisin
+title: "Peki siz dün neredeydiniz?"
+new-page: true
+
+= "Peki siz dün neredeydiniz?"
+
+[? if {! return Q.yp && Q.yp.kok === 'bakan'; !} : Televizyondaki sunucu eski bir kararnameyi masaya koydu. Altında on iki imza var, biri sizin genel başkanınızın. ?]
+
+[? if {! return Q.yp && Q.yp.kok === 'sendikaci'; !} : Televizyondaki sunucu eski bir grevin fotoğrafını masaya koydu. "O fabrika kapandı" dedi. "Vicdanınız rahat mı?" ?]
+
+[? if {! return Q.yp && Q.yp.kok === 'isinsani'; !} : Televizyondaki sunucu bir bordro çıkardı. Genel başkanın fabrikasından, en alt satırdaki ücret kırmızı kalemle çizilmiş. ?]
+
+[? if {! return Q.yp && Q.yp.kok === 'baskan'; !} : Televizyondaki sunucu bir belediye ihalesinin dosyasını açtı. "Bu köprü neden iki kez yapıldı?" diye sordu. ?]
+
+[? if {! return Q.yp && Q.yp.kok === 'akademisyen'; !} : Televizyondaki sunucu genel başkanın kitabından bir cümle okudu. Cümle dört satır sürdü. "Bunu köyde nasıl anlatacaksınız?" diye sordu. ?]
+
+- @gecmisin_1
+- @gecmisin_2
+- @gecmisin_3
+
+@gecmisin_1
+title: Açıkça özeleştiri yap
+subtitle: "Yanlıştı, şöyle düzeltirdim"
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_gecmisin", "Kurucunun geçmişi: Açıkça özeleştiri yap", "itibar+6 birlik-1 dem+1", 0); !}
+
+= Açıkça özeleştiri yap
+
+Stüdyoda bir an sessizlik oldu. Ertesi gün en çok o sessizlik konuşuldu.
+
+- @oyun.tur: Devam
+
+@gecmisin_2
+title: Geçmişini savun
+subtitle: Yaptığının arkasında dur
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_gecmisin", "Kurucunun geçmişi: Geçmişini savun", "k1+6 birlik+3 kutup+1 oy+.5", 0); !}
+
+= Geçmişini savun
+
+Sesiniz titremedi. Kendi salonunuz ayağa kalktı, sunucu not aldı.
+
+- @oyun.tur: Devam
+
+@gecmisin_3
+title: Soruyu geleceğe çevir
+subtitle: "Ben yarını anlatmaya geldim"
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_gecmisin", "Kurucunun geçmişi: Soruyu geleceğe çevir", "kent+2 gece+1 itibar-2 k3+3", 0); !}
+
+= Soruyu geleceğe çevir
+
+Güzel bir cümleydi. Sunucu iki kez daha aynı soruyu sordu.
+
+- @oyun.tur: Devam
+
+@ilktransfer
+title: İlk transfer kapıda
+new-page: true
+
+= İlk transfer kapıda
+
+Başka bir partinin milletvekili arka kapıdan geldi. Ön kapıda gazeteci yoktu ama o yine de arka kapıyı seçti. "Benimle iki arkadaşım daha gelir" diyor.
+
+- @ilktransfer_1
+- @ilktransfer_2
+- @ilktransfer_3
+
+@ilktransfer_1
+title: Üçünü de al
+subtitle: Meclis'te sesiniz olsun
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilktransfer", "İlk transfer: Üçünü de al", "@grup:3 itibar-3 k2+6 k1-4", 0); !}
+
+= Üçünü de al
+
+Rozetler takıldı. Biri aynada uzun uzun baktı, sonra eskisini de cüzdanına koydu.
+
+- @oyun.tur: Devam
+
+@ilktransfer_2
+title: Yalnızca onu al
+subtitle: Tek kişi, temiz başlangıç
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilktransfer", "İlk transfer: Yalnızca onu al", "@grup:1 itibar+1 k2+2", 0); !}
+
+= Yalnızca onu al
+
+Meclis'teki ilk konuşması dört dakikaydı. Kürsüde partinizin adı ilk kez geçti.
+
+- @oyun.tur: Devam
+
+@ilktransfer_3
+title: Kapıyı kapat
+subtitle: "Bizde transfer olmaz"
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilktransfer", "İlk transfer: Kapıyı kapat", "itibar+6 k1+5 k2-6 oy+.4", 0); !}
+
+= Kapıyı kapat
+
+Haber iki saatte yayıldı. Genel merkezi arayıp teşekkür eden bir emekli, aidat da gönderdi.
+
+- @oyun.tur: Devam
+
+@adkavga
+title: İl başkanı kim olacak?
+new-page: true
+
+= İl başkanı kim olacak?
+
+Aynı ilde iki ayrı grup, iki ayrı tabela asmış. İkisi de sizin partinizin tabelası. Biri sabah, öbürü öğleden sonra açılış yapıyor.
+
+- @adkavga_1
+- @adkavga_2
+- @adkavga_3
+
+@adkavga_1
+title: Seçim yaptır
+subtitle: Üyeler karar versin
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_adkavga", "İlk örgüt kavgası: Seçim yaptır", "dem+2 birlik+4 k4+7 org+1", 0); !}
+
+= Seçim yaptır
+
+Sandık bir ayakkabı kutusuydu. Kaybeden, kazananın elini sıktı ve anahtarı bir hafta sonra verdi.
+
+- @oyun.tur: Devam
+
+@adkavga_2
+title: Genel merkezden atama yap
+subtitle: Hızlı ve net
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_adkavga", "İlk örgüt kavgası: Genel merkezden atama yap", "org+5 k4-7 k1+3", 0); !}
+
+= Genel merkezden atama yap
+
+Atama yazısı faksla gitti. Faks makinesi, kaybeden grubun binasındaydı.
+
+- @oyun.tur: Devam
+
+@adkavga_3
+title: İkisini de görevden al, gençlere ver
+subtitle: Yeni yüz
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_adkavga", "İlk örgüt kavgası: İkisini de görevden al, gençlere ver", "k3+9 k4-4 kent+2 itibar+2", 0); !}
+
+= İkisini de görevden al, gençlere ver
+
+Yirmi yedi yaşında bir il başkanınız oldu. İlk işi kahvedeki okey masasını kaldırmak değil, masaya oturmak oldu.
+
+- @oyun.tur: Devam
+
+@birlesme
+title: Büyük partiden teklif: "Gelin, birleşelim"
+new-page: true
+
+= Büyük partiden teklif: "Gelin, birleşelim"
+
+Köklü bir parti size genel başkan yardımcılığı, on il başkanlığı ve sıcak bir oda öneriyor. Karşılığında tabelanızı istiyor.
+
+- @birlesme_1
+- @birlesme_2
+- @birlesme_3
+
+@birlesme_1
+title: Reddet, mektubu yayımla
+subtitle: Her satırı açık
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_birlesme", "Birleşme teklifi: Reddet, mektubu yayımla", "itibar+5 oy+1 birlik+4 k2-5", 0); !}
+
+= Reddet, mektubu yayımla
+
+Mektup gazetede yayımlandı. Okuyucular en çok "sıcak bir oda" bölümünü sevdi.
+
+- @oyun.tur: Devam
+
+@birlesme_2
+title: İş birliğini konuş, tabelayı verme
+subtitle: Seçim zamanı lazım olabilir
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_birlesme", "Birleşme teklifi: İş birliğini konuş, tabelayı verme", "@yakinlas birlik-2 k2+4", 0); !}
+
+= İş birliğini konuş, tabelayı verme
+
+Çay üç kez tazelendi. Sonuç bildirgesinde "görüş alışverişinde bulunuldu" yazıyordu.
+
+- @oyun.tur: Devam
+
+@birlesme_3
+title: Onların il örgütlerini davet et
+subtitle: Asıl siz gelin
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_birlesme", "Birleşme teklifi: Onların il örgütlerini davet et", "org+6 k4+4 itibar-1 kutup+1", 0); !}
+
+= Onların il örgütlerini davet et
+
+Dört ilçe başkanı davete uydu. Biri tabelayı söküp yanında getirdi, yazıyı sizin boyacıya sildirdi.
+
+- @oyun.tur: Devam
+
+@istifa
+title: Kurucu ortağınız kapıyı çarptı
+new-page: true
+
+= Kurucu ortağınız kapıyı çarptı
+
+İlk gece sandalyeleri birlikte taşıdığınız arkadaşınız, dört sayfalık bir istifa mektubu bıraktı. Üçüncü sayfada haklı olduğu bir cümle var.
+
+- @istifa_1
+- @istifa_2
+- @istifa_3
+
+@istifa_1
+title: Evine git, konuş
+subtitle: Partiden önce arkadaşlık
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_istifa", "Kurucular arasında kopma: Evine git, konuş", "birlik+6 k1+8 itibar+1", 0); !}
+
+= Evine git, konuş
+
+Kapıyı eşi açtı. Gece ikide çıktığınızda mektup sizin cebinizdeydi, yırtılmış olarak.
+
+- @oyun.tur: Devam
+
+@istifa_2
+title: Üçüncü sayfayı bütün partiye okut
+subtitle: Eleştiriden kaçma
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_istifa", "Kurucular arasında kopma: Üçüncü sayfayı bütün partiye okut", "dem+2 itibar+5 k3+5 k1-2", 0); !}
+
+= Üçüncü sayfayı bütün partiye okut
+
+Salonda altı kişi "o cümleyi ben de düşünüyordum" dedi. Tüzükte iki madde değişti.
+
+- @oyun.tur: Devam
+
+@istifa_3
+title: Yerine hemen birini ata
+subtitle: Tren kaçmasın
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_istifa", "Kurucular arasında kopma: Yerine hemen birini ata", "org+4 birlik-4 k1-6 k2+4", 0); !}
+
+= Yerine hemen birini ata
+
+Yeni isim ilk toplantıya erken geldi. Eski ismin sandalyesine kimse oturmadı.
+
+- @oyun.tur: Devam
+
+@ilkvekil
+title: Meclis kapısında yeni bir rozet
+new-page: true
+
+= Meclis kapısında yeni bir rozet
+
+Milletvekilleriniz genel kurulda en arka sırada oturuyor. Grubunuz yok, kürsüde süreniz kısa. Ama tutanağa giren her kelime sizin.
+
+- @ilkvekil_1
+- @ilkvekil_2
+- @ilkvekil_3
+
+@ilkvekil_1
+title: Her hafta bir soru önergesi ver
+subtitle: Çalışkan muhalefet
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkvekil", "Meclis'te ilk gün: Her hafta bir soru önergesi ver", "itibar+5 memur+2 k2+3", 0); !}
+
+= Her hafta bir soru önergesi ver
+
+Bakanlıklar önce cevap yazmadı, sonra kısa yazdı, sonra sizi arayıp "ne istiyorsunuz?" dedi.
+
+- @oyun.tur: Devam
+
+@ilkvekil_2
+title: Meclis'i seçmene aç
+subtitle: Her salı bir otobüs yurttaş
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkvekil", "Meclis'te ilk gün: Meclis'i seçmene aç", "gece+2 kir+2 org+3 kasa-.3", 0); !}
+
+= Meclis'i seçmene aç
+
+Dinleyici locası ilk kez doldu. Bir teyze oturumu fazla gürültülü buldu ve bunu görevliye söyledi.
+
+- @oyun.tur: Devam
+
+@ilkvekil_3
+title: Tek konuya kilitlen
+subtitle: Pahalılık, başka şey yok
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkvekil", "Meclis'te ilk gün: Tek konuya kilitlen", "isci+3 esnaf+3 oy+.5", 0); !}
+
+= Tek konuya kilitlen
+
+Her konuşma aynı fileyle başladı. File bir süre sonra kendi başına haber oldu.
+
+- @oyun.tur: Devam
+
+@ilkbelediye
+title: Anahtar teslim: İlk belediye başkanınız göreve başladı
+new-page: true
+
+= Anahtar teslim: İlk belediye başkanınız göreve başladı
+
+Makam odasında üç telefon var, ikisi çalışmıyor. Kasada borç senetleri, garajda lastiksiz bir çöp kamyonu. Artık bütün ülke "yönetebiliyorlar mı?" diye bakacak.
+
+- @ilkbelediye_1
+- @ilkbelediye_2
+- @ilkbelediye_3
+
+@ilkbelediye_1
+title: Önce çöp ve su
+subtitle: Gösterişsiz işler
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkbelediye", "İlk belediye: Önce çöp ve su", "itibar+5 gece+4 oy+1 kasa-.4", 0); !}
+
+= Önce çöp ve su
+
+İlk ayın sonunda kamyon yürüdü. Mahalleli kamyona el salladı, şoför kornayla selam verdi.
+
+- @oyun.tur: Devam
+
+@ilkbelediye_2
+title: Bütçeyi meydana as
+subtitle: Her kuruş görünsün
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkbelediye", "İlk belediye: Bütçeyi meydana as", "itibar+7 dem+3 kent+3", 0); !}
+
+= Bütçeyi meydana as
+
+Pano meydanda üç hafta durdu. Önünde her akşam küçük bir iktisat dersi yapıldı.
+
+- @oyun.tur: Devam
+
+@ilkbelediye_3
+title: Başkanı ülke turuna çıkar
+subtitle: Örnek şehir
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ilkbelediye", "İlk belediye: Başkanı ülke turuna çıkar", "oy+1.8 org+4 itibar-2 k4+4", 0); !}
+
+= Başkanı ülke turuna çıkar
+
+Başkan on iki ilde konuştu. On üçüncüde şehirden aradılar: Su yine kesilmişti.
+
+- @oyun.tur: Devam
+
+@grupgun
+title: Yirminci sandalye: Meclis'te grubunuz var
+new-page: true
+
+= Yirminci sandalye: Meclis'te grubunuz var
+
+Kapıya grup odası tabelası asıldı. Salı günleri artık sizin de kürsünüz, sizin de canlı yayınınız var.
+
+- @grupgun_1
+- @grupgun_2
+- @grupgun_3
+
+@grupgun_1
+title: İlk konuşmayı sıradan bir yurttaşa yaptır
+subtitle: Kürsü halkın
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_grupgun", "Grup kuruldu: İlk konuşmayı sıradan bir yurttaşa yaptır", "itibar+5 oy+1.2 gece+2 birlik+1", 0); !}
+
+= İlk konuşmayı sıradan bir yurttaşa yaptır
+
+Bir servis şoförü yedi dakika konuştu. Meclis televizyonu tarihinde en çok istenen tekrar yayın oldu.
+
+- @oyun.tur: Devam
+
+@grupgun_2
+title: Yasa paketi sun
+subtitle: Söylemek değil yapmak
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_grupgun", "Grup kuruldu: Yasa paketi sun", "itibar+4 memur+3 kent+2 dem+2", 0); !}
+
+= Yasa paketi sun
+
+Dokuz tekliften biri komisyondan geçti. O bir tanesi, dokuzunun kitapçığını sattırdı.
+
+- @oyun.tur: Devam
+
+@grupgun_3
+title: Diğer gruplarla temas kur
+subtitle: Hesap kitap zamanı
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_grupgun", "Grup kuruldu: Diğer gruplarla temas kur", "@yakinlas k2+5 birlik-1", 0); !}
+
+= Diğer gruplarla temas kur
+
+Üç grup başkanvekili aynı gün çaya geldi. Çay bardağı yetmedi, yan odadan istendi.
+
+- @oyun.tur: Devam
+
+@ondort
+title: Anketçiler sizi "diğer" sütunundan çıkardı
+new-page: true
+
+= Anketçiler sizi "diğer" sütunundan çıkardı
+
+Artık anketlerde kendi renginiz var. Büyük partiler ilk kez size cevap verme ihtiyacı duyuyor. Bu, iyi haberin kötü tarafı.
+
+- @ondort_1
+- @ondort_2
+- @ondort_3
+
+@ondort_1
+title: Büyüklere benzeme, aynı kal
+subtitle: Sizi bu getirdi
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ondort", "Ankette ayrı sütun: Büyüklere benzeme, aynı kal", "birlik+4 itibar+3 k1+5", 0); !}
+
+= Büyüklere benzeme, aynı kal
+
+Kravat takma teklifi oylandı ve reddedildi. Üç kurucu yine de taktı.
+
+- @oyun.tur: Devam
+
+@ondort_2
+title: Merkeze yürü
+subtitle: Daha geniş bir söz
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ondort", "Ankette ayrı sütun: Merkeze yürü", "oy+1.5 k1-5 k2+4 kutup-2", 0); !}
+
+= Merkeze yürü
+
+Konuşma metninden altı sıfat çıkarıldı. Metin kısaldı, alkış uzadı.
+
+- @oyun.tur: Devam
+
+@ondort_3
+title: Barajı hedef göster
+subtitle: "Yüzde on, tek seferde"
+new-page: true
+on-arrival: {! T.karar(Q, "yeni_ondort", "Ankette ayrı sütun: Barajı hedef göster", "org+5 k3+5 isci+1 gece+1", 0); !}
+
+= Barajı hedef göster
+
+Genel merkezin duvarına bir termometre çizildi. Her anketten sonra biri merdivene çıkıp boyuyor.
 
 - @oyun.tur: Devam
 

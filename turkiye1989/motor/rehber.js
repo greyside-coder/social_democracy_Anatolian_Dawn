@@ -39,6 +39,7 @@ T.uyarilar = function (Q) {
   if (Q.iktidar && Q.enf >= 90) ek(Q.enf >= 110, 'Enflasyon oylarınızı eritiyor', 'Yıllık enflasyon yüzde ' + Q.enf + '. Hükümetteyken yüksek enflasyon her tur oy kaybettirir.', 'İktisat danışmanıyla fiyatları soğutun, bütçe görüşmelerinde kemer sıkın.');
   if (Q.kasa < 1 || (s && s.ay <= 6 && Q.kasa < 2)) ek(0, Q.kasa < 1 ? 'Kasa boş' : 'Kampanya parası eksik', 'Kampanyalar 1 ile 2 arası para ister. Kasa yetmezse borçlanırsınız, örgüt ve itibar düşer. Para isteyen kartlar kilitli kalır.', 'Kulisten kaynak bulun, "Kasa boş" kartını oynayın ya da bir turu pas geçin.');
   if (s && s.genel && s.ay <= 16 && Q.benim < 13 && Q.p !== 'hep' && !(Q.f.ittifak && Q.f.listeYil === Q.yil)) ek(Q.benim < 10.5, 'Baraj tehlikesi', s.ad + ' için ' + (s.ay ? s.ay + ' ay' : 'son günler') + ' kaldı, anketteki oyunuz yüzde ' + say(Q.benim) + '. Yüzde 10\'un altında Meclis\'e giremezsiniz.', 'Size en yakın seçmen gruplarına hitap eden kartları oynayın. Parti sekmesinde kimlerin oy verdiğine bakın.' + (Q.p === 'yeni' ? ' Seçim ayında bir partiyle aranız iyiyse onun listesinden de girebilirsiniz.' : ''));
+  if (Q.p === 'yeni' && s && Q.yp && Q.yp.il && s.ay && !T.girebilir(Q)) { var os = T.orgSay(Q); ek(s.ay <= 12, 'Seçime kendi adınızla giremiyorsunuz', 'Kanuna göre bir parti seçimden en az altı ay önce illerin yarısında örgüt kurmuş ve büyük kongresini yapmış olmalı, ya da Meclis\'te 20 milletvekillik grubu bulunmalı. Şu an ' + os.n + ' ildesiniz, gereken ' + os.yari + '. Kongre ' + (Q.yp.kongre ? 'yapıldı' : 'yapılmadı') + '.', s.ay <= 6 ? 'Altı aylık süre geçti. Milletvekili transfer edip grup kurabilir ya da seçim ayında başka partinin listesinden veya bağımsız adaylarla girebilirsiniz.' : '"İl örgütü aç" hamlesini her tur kullanın. Turu harcamaz, yalnızca kasadan ' + say(T.ilBedel) + ' alır.' + (Q.yp.kongre ? '' : ' Büyük kongreye ' + Math.max(1, Q.f.kurT - Q.tur) * 2 + ' ay kadar var.')); }
   if (Q.f.kurT - Q.tur <= 2 && Q.f.kurT > Q.tur && T.kurZaman) ek(0, 'Kurultay yaklaşıyor', 'Olağan kurultay ' + (Q.f.kurT - Q.tur) * 2 + ' ay içinde. Karşınıza bir aday çıkacak.', 'Oylar kanatlara göre dağılır. Parti sekmesinde kırgın kanatlara bakın ve kurultaydan önce gönüllerini alın.');
   return U.sort(function (a, b) { return b.agir - a.agir; });
 };
@@ -178,10 +179,12 @@ T.BASARIM = [
   ['mars', 'Radyoda marş', 'Bir darbeyle oyunu kaybet.', function (Q) { return Q.sonTur === 'darbe'; }],
   ['harita', 'Haritayı boyadın', 'Bir seçimde en az 25 ilde birinci parti ol.', function (Q) { return Q.secimler.some(function (s) { var n = 0; [s.il, s.yer].forEach(function (r) { var k = 0; for (var x in r || {}) if (r[x][0] === Q.p) k++; n = Math.max(n, k); }); return n >= 25; }); }],
   ['uckent', 'Üç büyükler', 'İstanbul, Ankara ve İzmir belediyelerini aynı anda yönet.', function (Q) { return Q.bsk && [34, 6, 35].every(function (n) { return T.bskP(Q, n) === Q.p; }); }],
-  ['kurucu', 'Kendi tabelan', 'Partinden ayrılıp yeni bir parti kur.', function (Q) { return Q.p === 'yeni'; }],
+  ['kurucu', 'Kendi tabelan', 'Baştan ya da partinden ayrılarak yeni bir parti kur.', function (Q) { return Q.p === 'yeni'; }],
   ['yenibaraj', 'Apartman katından Meclis\'e', 'Kurduğun partiyle yüzde 10 barajını aş.', function (Q) { return Q.p === 'yeni' && Q.secimler.some(function (s) { return s.tur === 'genel' && s.oy.yeni >= 10; }); }],
   ['delege', 'Delege ustası', 'İki kurultay kazan.', function (Q) { return Q.f.kurWin >= 2; }],
-  ['alti', 'Altı pusula', 'Altı partinin hepsiyle en az bir hikâye bitir.', function (Q, B) { return (B.partiler || []).length >= 6; }]
+  ['alti', 'Altı pusula', 'Altı partinin hepsiyle en az bir hikâye bitir.', function (Q, B) { return (B.partiler || []).filter(function (p) { return T.SIRA.indexOf(p) >= 0; }).length >= 6; }],
+  ['sifirdan', 'Sıfırdan', 'Oyunun başında kurduğun partiyi 1999\'a kadar yaşat.', function (Q) { return Q.bugun && Q.yp && Q.yp.kok && Q.sonTur === 'secim'; }],
+  ['ilkbel', 'İlk makam odası', 'Baştan kurduğun partiyle bir belediye kazan.', function (Q) { return Q.yp && Q.yp.kok && Q.p === 'yeni' && T.belSay(Q, 'yeni') > 0; }]
 ];
 if (typeof module !== 'undefined') module.exports = T;
 })(typeof window !== 'undefined' ? window : globalThis);

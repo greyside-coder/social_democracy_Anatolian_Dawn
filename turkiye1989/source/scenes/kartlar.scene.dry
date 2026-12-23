@@ -460,7 +460,7 @@ on-arrival: {! T.karar(Q, "", "Toplatılan gazete: Türkçe ve Kürtçe kültür
 @yeni_turne
 title: Kuruluş turnesi
 new-page: true
-subtitle: Tabelası olmayan kırk il var
+subtitle: Haritada hâlâ boş iller var
 tags: kart
 view-if: {! return T.elde(Q, "yeni_turne"); !}
 
@@ -479,7 +479,7 @@ subtitle: Sanayi ve sahil
 new-page: true
 choose-if: {! return Q.kasa >= .8; !}
 unavailable-subtitle: Kasada yeterli para yok
-on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Ege ve Marmara'dan başla", "org+8 isci+2 kent+2 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
+on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Ege ve Marmara'dan başla", "@ilac:mar,ege org+5 isci+2 kent+2 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
 
 = Ege ve Marmara'dan başla
 
@@ -493,7 +493,7 @@ subtitle: Kasaba kasaba
 new-page: true
 choose-if: {! return Q.kasa >= .8; !}
 unavailable-subtitle: Kasada yeterli para yok
-on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Orta Anadolu'yu dolaş", "org+8 kir+3 esnaf+2 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
+on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Orta Anadolu'yu dolaş", "@ilac:ica,bka org+5 kir+3 esnaf+2 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
 
 = Orta Anadolu'yu dolaş
 
@@ -507,7 +507,7 @@ subtitle: Kimsenin uğramadığı ilçeler
 new-page: true
 choose-if: {! return Q.kasa >= .8; !}
 unavailable-subtitle: Kasada yeterli para yok
-on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Doğu'ya git", "org+7 kurt+3 kir+1 itibar+3 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
+on-arrival: {! T.karar(Q, "", "Kuruluş turnesi: Doğu'ya git", "@ilac:dog,gdo org+4 kurt+3 kir+1 itibar+3 kasa-.8", 0); Q.f["b_yeni_turne"] = Q.tur + 2; T.oynandi(Q, "yeni_turne"); !}
 
 = Doğu'ya git
 
@@ -759,6 +759,207 @@ on-arrival: {! T.karar(Q, "", "Canlı yayında yeni yüz: Seyirciye sor", "gece+
 = Seyirciye sor
 
 Telefonla bağlanan bir terzi, sözcülerin üçünden de iyi konuştu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokbakan
+title: Eski makam arkadaşları
+new-page: true
+subtitle: Üç eski müsteşar çay içmek istiyor
+tags: kart
+view-if: {! return T.elde(Q, "yeni_kokbakan"); !}
+
+= Eski makam arkadaşları
+
+Devletin nasıl çalıştığını biliyorlar. Nasıl çalışmadığını da.
+
+- @yeni_kokbakan_1
+- @yeni_kokbakan_2
+- @oyun.gundem: Vazgeç
+
+@yeni_kokbakan_1
+title: Gölge kabine kur
+subtitle: Her bakanlığa bir isim
+new-page: true
+on-arrival: {! T.karar(Q, "", "Eski makam arkadaşları: Gölge kabine kur", "itibar+5 memur+4 k2+5", 0); Q.f["b_yeni_kokbakan"] = Q.tur + 5; T.oynandi(Q, "yeni_kokbakan"); !}
+
+= Gölge kabine kur
+
+Gölge maliye bakanı ilk hafta gerçek bakandan önce rakam açıkladı. Rakam doğruydu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokbakan_2
+title: Eski dosyaları açıkla
+subtitle: Kendi imzan dahil
+new-page: true
+on-arrival: {! T.karar(Q, "", "Eski makam arkadaşları: Eski dosyaları açıkla", "itibar+8 k2-6 dem+3 oy+.5", 0); Q.f["b_yeni_kokbakan"] = Q.tur + 5; T.oynandi(Q, "yeni_kokbakan"); !}
+
+= Eski dosyaları açıkla
+
+Dosyaların üçü başkasını, biri sizi üzdü. Dördünü de yayımladınız.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_koksendika
+title: Grev çadırında gece
+new-page: true
+subtitle: Eski yol arkadaşların bekliyor
+tags: kart
+view-if: {! return T.elde(Q, "yeni_koksendika"); !}
+
+= Grev çadırında gece
+
+Soba yanıyor, çay demli. Çadırdakiler sizi genel başkan değil, eski temsilci olarak tanıyor.
+
+- @yeni_koksendika_1
+- @yeni_koksendika_2
+- @oyun.gundem: Vazgeç
+
+@yeni_koksendika_1
+title: Taleplerini programa yaz
+subtitle: Söz uçar, program kalır
+new-page: true
+on-arrival: {! T.karar(Q, "", "Grev çadırında gece: Taleplerini programa yaz", "isci+5 emek+4 *turkis+6 *disk+5 *isveren-4", 0); Q.f["b_yeni_koksendika"] = Q.tur + 4; T.oynandi(Q, "yeni_koksendika"); !}
+
+= Taleplerini programa yaz
+
+Programın yedinci maddesi o gece, bir peçetenin üstünde yazıldı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_koksendika_2
+title: İşyeri temsilcilerini örgüte kat
+subtitle: Her fabrikaya bir temsilci
+new-page: true
+on-arrival: {! T.karar(Q, "", "Grev çadırında gece: İşyeri temsilcilerini örgüte kat", "org+8 isci+2 k4+5", 0); Q.f["b_yeni_koksendika"] = Q.tur + 4; T.oynandi(Q, "yeni_koksendika"); !}
+
+= İşyeri temsilcilerini örgüte kat
+
+Kırk temsilci üye oldu. Kırkının da elinde daha önce açılmış bir disiplin dosyası vardı.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokis
+title: Fabrikanın yemekhanesinde
+new-page: true
+subtitle: Önce kendi işçin sana inanmalı
+tags: kart
+view-if: {! return T.elde(Q, "yeni_kokis"); !}
+
+= Fabrikanın yemekhanesinde
+
+Genel başkanın fabrikasındaki işçiler partiye değil, bordroya bakıyor.
+
+- @yeni_kokis_1
+- @yeni_kokis_2
+- @oyun.gundem: Vazgeç
+
+@yeni_kokis_1
+title: Kendi fabrikanda sendikaya kapı aç
+subtitle: Pahalı ve inandırıcı
+new-page: true
+choose-if: {! return Q.kasa >= 1; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Fabrikanın yemekhanesinde: Kendi fabrikanda sendikaya kapı aç", "itibar+8 isci+4 kasa-1 *turkis+8 *isveren-8", 0); Q.f["b_yeni_kokis"] = Q.tur + 5; T.oynandi(Q, "yeni_kokis"); !}
+
+= Kendi fabrikanda sendikaya kapı aç
+
+Öbür patronlar aramayı kesti. Ama sendika başkanı ilk kez selam verdi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokis_2
+title: Kasaya bir çek daha yaz
+subtitle: Parti büyüsün
+new-page: true
+on-arrival: {! T.karar(Q, "", "Fabrikanın yemekhanesinde: Kasaya bir çek daha yaz", "kasa+3.5 itibar-5 k1-3", 0); Q.f["b_yeni_kokis"] = Q.tur + 5; T.oynandi(Q, "yeni_kokis"); !}
+
+= Kasaya bir çek daha yaz
+
+Çek karşılıklıydı. Ertesi günkü karikatürde parti, bir kasanın içinde oturuyordu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokbaskan
+title: Hemşehri dernekleri
+new-page: true
+subtitle: Memleketliler büyük şehirde toplanıyor
+tags: kart
+view-if: {! return T.elde(Q, "yeni_kokbaskan"); !}
+
+= Hemşehri dernekleri
+
+Her büyük şehirde bir hemşehri derneği var. Duvarında sizin yaptırdığınız parkın fotoğrafı asılı.
+
+- @yeni_kokbaskan_1
+- @yeni_kokbaskan_2
+- @oyun.gundem: Vazgeç
+
+@yeni_kokbaskan_1
+title: Derneklerden il örgütü çıkar
+subtitle: Hazır masa, hazır çay
+new-page: true
+on-arrival: {! T.karar(Q, "", "Hemşehri dernekleri: Derneklerden il örgütü çıkar", "@ilac:mar,ica org+4 gece+2", 0); Q.f["b_yeni_kokbaskan"] = Q.tur + 4; T.oynandi(Q, "yeni_kokbaskan"); !}
+
+= Derneklerden il örgütü çıkar
+
+Tabelayı asmak için duvardan park fotoğrafını indirmek gerekti. İndirmediler, yanına astılar.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokbaskan_2
+title: Yaptıklarını anlatan sergi aç
+subtitle: Söz değil, fotoğraf
+new-page: true
+choose-if: {! return Q.kasa >= .5; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Hemşehri dernekleri: Yaptıklarını anlatan sergi aç", "itibar+4 oy+1 gece+2 kasa-.5", 0); Q.f["b_yeni_kokbaskan"] = Q.tur + 4; T.oynandi(Q, "yeni_kokbaskan"); !}
+
+= Yaptıklarını anlatan sergi aç
+
+En çok bakılan fotoğraf bir kavşaktı. Bir ziyaretçi önünde on dakika durdu, sonra "burası bizim ev" dedi.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokakademi
+title: Yaz okulu
+new-page: true
+subtitle: Beş yüz genç, bir yatakhane
+tags: kart
+view-if: {! return T.elde(Q, "yeni_kokakademi"); !}
+
+= Yaz okulu
+
+Genel başkan ders vermeyi özlemiş. Gençler de siyaseti ondan dinlemek istiyor.
+
+- @yeni_kokakademi_1
+- @yeni_kokakademi_2
+- @oyun.gundem: Vazgeç
+
+@yeni_kokakademi_1
+title: Gençleri il örgütlerine gönder
+subtitle: Her ile iki mezun
+new-page: true
+choose-if: {! return Q.kasa >= .4; !}
+unavailable-subtitle: Kasada yeterli para yok
+on-arrival: {! T.karar(Q, "", "Yaz okulu: Gençleri il örgütlerine gönder", "org+8 k3+7 kent+2 kasa-.4", 0); Q.f["b_yeni_kokakademi"] = Q.tur + 5; T.oynandi(Q, "yeni_kokakademi"); !}
+
+= Gençleri il örgütlerine gönder
+
+Mezunlar bavulla geldi. Bir ilde ev sahibi önce kiraya zam yaptı, sonra üye oldu.
+
+- @oyun.sonraki_tur: İki ay sonra
+
+@yeni_kokakademi_2
+title: Dersleri köy kahvesinde yap
+subtitle: Sade dille
+new-page: true
+on-arrival: {! T.karar(Q, "", "Yaz okulu: Dersleri köy kahvesinde yap", "kir+5 gece+3 itibar+2", 0); Q.f["b_yeni_kokakademi"] = Q.tur + 5; T.oynandi(Q, "yeni_kokakademi"); !}
+
+= Dersleri köy kahvesinde yap
+
+Kahveci ilk dersin sonunda tek soru sordu. Kitabın ikinci baskısı o soruyla başladı.
 
 - @oyun.sonraki_tur: İki ay sonra
 

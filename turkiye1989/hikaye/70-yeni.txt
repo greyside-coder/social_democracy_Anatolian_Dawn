@@ -1,5 +1,23 @@
-// Oyuncunun oyun içinde kurduğu parti. Olaylar gerçek, partinin tutumu kurmacadır.
+// Oyuncunun kurduğu parti: oyunun başında ya da eski partisinden ayrılarak. Olaylar gerçek, partinin tutumu kurmacadır.
 // [+ partiad +] partinin kısa adını, [+ lid +] genel başkanını yazar.
+
+## bahar
+Kurduğunuz parti daha bir aylık. Fabrika kapısında bekleyen işçiler rozetinize bakıyor, sonra yüzünüze.
+> Fabrika kapısına git | Yemekhanede kaşık vur | isci+4 emek+3 itibar+2 *turkis+4 *isveren-2
+Kaşığı tersinden tuttunuz. Yanınızdaki usta düzeltti, sonra adınızı sordu.
+> Ücret için teklif hazırla | Rakam ver, slogan verme | memur+3 isci+2 itibar+4
+Teklif iki sayfaydı. Bir sendika dergisi ikisini de bastı.
+> Karışma, iller bekliyor | Önce örgüt | org+5 isci-2
+Bahar boyunca iki il binası daha tuttunuz. İşçiler yürürken siz badana yapıyordunuz.
+
+## cumhur89
+Oylama Meclis'te yapılıyor, sokakta herkesin bir fikri var. Küçük partilere mikrofon uzatılan ender günlerden biri.
+> "Halk seçsin" de | Yeni Meclis, yeni cumhurbaşkanı | dem+4 itibar+3 oy+.5 ~anap-6
+İmza masanıza üç günde bir defter dolusu isim yazıldı. Defterin sonuna biri şiir eklemiş.
+> Kutla ve reform iste | Köprüyü açık tut | ~anap+9 kent+2 esnaf+2 itibar-1
+Köşk'ten kısa bir teşekkür yazısı geldi. Partinin adı doğruydu, adresi yanlıştı.
+> Boşalan merkez için çalış | İktidar partisi lidersiz kaldı | org+5 kir+2 esnaf+1
+Üç ilçede eski iktidar partililer kapınızı çaldı. Birinin elinde kendi masası vardı.
 
 ## korfez
 Partiniz daha çok genç. Yine de bütün televizyonlar aynı soruyu soruyor: Savaşa evet mi, hayır mı?
@@ -167,43 +185,165 @@ Konuşmanız canlı yayında kesildi. Tam metni elden ele dolaştı.
 > Dalgaya katıl | Bayrak ve zafer | kir+4 esnaf+3 kurt-6 kutup+4 baris-5
 Meydan dolu, sesiniz gürdü. Meydandakilerin çoğu oyunu başka partiye verecekti.
 
-## kampanya91 | 1991-10 | İlk seçim: Tabela asıldı, sandık kapıda | 1991 seçim kampanyası | https://en.wikipedia.org/wiki/1991_Turkish_general_election
-Bütün partilerin otobüsü var. Sizin bir minibüsünüz ve otuz ilde birer masanız. Önünüzde ise yüzde 10 barajı duruyor.
+## kampanya91 | 1991-10 | İlk genel seçim: Tabela asıldı, sandık kapıda | 1991 seçim kampanyası | https://en.wikipedia.org/wiki/1991_Turkish_general_election
+Bütün partilerin otobüsü var. Sizin bir minibüsünüz ve her ilde birer masanız. Önünüzde ise yüzde 10 barajı duruyor.
 % Gerçek 1991 seçiminde MÇP ve IDP adayları RP listesinden, HEP adayları SHP listesinden seçime girdi. Baraj yüzünden kurulan bu ortak listelerle Meclis'e girdiler.
-> Kendi tabelanla gir | Ya hep ya hiç | oy+2.5 org+3 birlik+3 kasa-1
+> Kendi tabelanla gir | Ya hep ya hiç | oy+2.5 org+3 birlik+3 kasa-1 | T.girebilir(Q)
 Pusulanın en sağ köşesinde küçük bir yeriniz vardı. Amblem iyi basılmıştı.
 > Sana en yakın partinin listesinden gir | Oyunuz onlara yazılır, vekiliniz Meclis'e girer | @liste birlik-3 org+1 | T.listeOrtak(Q)
 Protokolü iki lokanta değiştirerek imzaladınız. Seçim gecesi iki ayrı televizyon açılacak.
-> Tek bir ilde yoğunlaş, halkı dinle | Küçük ama gerçek | itibar+5 org+5 oy+1
-Bir ilin bütün kahvelerinde çay içtiniz. Doktorunuz üç hafta çay yasağı koydu.
+> Bağımsız adaylarla gir | Baraj onları bağlamaz. Oyunuz azalır, birkaç vekil çıkabilir | @bagimsiz itibar+3 org+2 kasa-.4
+Adaylarınızın pusulada partisi yok, yalnızca adı var. Kahvede "bizim çocuk" demek, parti adı söylemekten kolaymış.
+
+## kampanya94 | 1994-3 | İlk yerel sınav: Bir belediye, bir mucize | 1994 yerel seçimi | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
+Yerel seçimde baraj yok. Bir şehirde herkesi geçmek, ülkede yüzde on almaktan kolay olabilir. Ama hangi şehirde?
+% Gerçek 1994 yerel seçiminde oylar altı büyük parti arasında bölündü. RP, İstanbul ve Ankara büyükşehirlerini dörtte birden biraz fazla oyla kazandı.
+> Kurucunun memleketine yüklen | Bütün güç tek şehre | @odak:ev kasa-1 birlik+2 | T.girebilir(Q)
+Otuz ilin minibüsü tek şehirde buluştu. Şehrin nüfusu bir haftada gözle görülür biçimde arttı.
+> En çok oy veren ile yüklen | Haritaya bakıp seç | @odak:il kasa-1 org+2 | T.girebilir(Q)
+Kapı kapı dolaşıldı. Son gün, aynı kapıyı üçüncü kez çalan gönüllü yemeğe alıkonuldu.
+> Her ilde aday göster | Kazanmak değil, tanınmak için | oy+2 org+6 kasa-.8 | T.girebilir(Q)
+Adaylarınızın yarısı ilk kez kürsüye çıktı. Yarısı da kürsüden inmek istemedi.
+> Bağımsız adayları destekle | Tabela yok, tanıdık yüzler var | @bagimsiz itibar+3 org+3 kir+1
+Bir ilçede bağımsız adayınız rozetinizi ceketinin içine taktı. Görmek isteyene ceketini açtı.
 
 ## kampanya95 | 1995-12 | Yeni parti baraj sınavında | 1995 seçim kampanyası | https://en.wikipedia.org/wiki/1995_Turkish_general_election
 Afişlerinizin yanında yedi ayrı afiş var. Kimi seçmen sizi tanıyor, kimi tabelanızı kooperatif sanıyor.
 % Gerçek 1995 seçiminde Aralık 1994'te kurulan Yeni Demokrasi Hareketi yüzde 0,5 oy aldı. Büyük Birlik Partisi ise ANAP listesinden Meclis'e girdi.
-> "Oyunuz boşa gitmez" turu | Baraj korkusuyla konuş | oy+3 itibar+2 kasa-1.5
+> "Oyunuz boşa gitmez" turu | Baraj korkusuyla konuş | oy+3 itibar+2 kasa-1.5 | T.girebilir(Q)
 Her mitingde aynı soruyu sordunuz: Boşa giden oy, inanmadığınız partiye verdiğiniz oy değil mi?
+> Televizyona yüklen | Genç, hızlı, yeni | kent+5 memur+2 gece+1 kasa-2 k3+7 | T.girebilir(Q)
+Otuz saniyelik reklamınız bir dizinin arasına girdi. Dizinin sonunu kimse hatırlamıyor.
 > En yakın partinin listesinden gir | Oyunuz onlara yazılır, vekiliniz Meclis'e girer | @liste birlik-3 | T.listeOrtak(Q)
 Listede üçüncü ve altıncı sıralar sizin. Altıncı sıra için dua edildi.
-> Televizyona yüklen | Genç, hızlı, yeni | kent+5 memur+2 gece+1 kasa-2 k3+7
-Otuz saniyelik reklamınız bir dizinin arasına girdi. Dizinin sonunu kimse hatırlamıyor.
+> Bağımsız adaylarla gir | Baraj onları bağlamaz. Oyunuz azalır, birkaç vekil çıkabilir | @bagimsiz itibar+3 org+2 kasa-.5
+Dört şehirde dört aday, dört ayrı şarkı. Şarkıların bestecisi aynıydı.
 
 ## kampanya99 | 1999-4 | Ya Meclis ya anı kitabı | 1999 seçim kampanyası | https://en.wikipedia.org/wiki/1999_Turkish_general_election
 Yıllarca kurduğunuz örgüt bugün için vardı. Bu gece ya bir grup odanız olacak ya da güzel bir hikâyeniz.
 % Gerçek 1999 seçiminde yirmi parti yarıştı, beşi barajı aştı. CHP bile yüzde 8,7 ile Meclis dışında kaldı.
-> Büyük final mitingi | İstanbul, son pazar | oy+3 gece+2 kent+2 kasa-2
+> Büyük final mitingi | İstanbul, son pazar | oy+3 gece+2 kent+2 kasa-2 | T.girebilir(Q)
 Meydanın yarısı size, yarısı güneşe gelmişti. Akşam haberlerinde ikisi aynı görünüyordu.
+> Her sandığa bir gönüllü | Oyunu say, sahip çık | org+7 oy+1.5 birlik+3 kasa-.5 | T.girebilir(Q)
+Gönüllüler geceyi okullarda geçirdi. Sabaha karşı en çok güvenilen sayılar sizinkilerdi.
 > En yakın partinin listesinden gir | Oyunuz onlara yazılır, vekiliniz Meclis'e girer | @liste birlik-3 | T.listeOrtak(Q)
 İmza töreninde kalem yazmadı. İkinci kalemi karşı taraf verdi.
-> Her sandığa bir gönüllü | Oyunu say, sahip çık | org+7 oy+1.5 birlik+3 kasa-.5
-Gönüllüler geceyi okullarda geçirdi. Sabaha karşı en çok güvenilen sayılar sizinkilerdi.
+> Bağımsız adaylarla gir | Baraj onları bağlamaz. Oyunuz azalır, birkaç vekil çıkabilir | @bagimsiz itibar+3 org+2 kasa-.5
+Pusulanın en altında bir isim, yanında boş bir daire. Boş daireler dolmaya başladı.
 
-## kart:turne | Kuruluş turnesi | Tabelası olmayan kırk il var | orgut | 2
+// ---- Baştan kurulan partinin kendi hikâyesi. Tarih yerine + yazılan olaylar koşulu tutunca gelir. Olaylar kurmacadır. ----
+
+## ilkgun | + | Genel merkezde üç sandalye, yirmi kurucu | İlk hafta
+? Q.yp && Q.yp.kok && Q.tur>=1
+Tabela asıldı, telefon bağlanmadı. Yirmi kurucu üç sandalyenin çevresinde ayakta duruyor. İlk karar, ilk paranın nereye gideceği.
+> Telefon ve faks al | İller sizi bulabilsin | org+7 kasa-.4 k4+4
+Hat üç günde bağlandı. İlk arayan, düğün salonunu soran bir gelindi.
+> Bir gazeteye tam sayfa ilan ver | Ülke duysun | oy+1.2 kasa-.8 kent+1 k3+3
+İlan çıktı. Altındaki buzdolabı reklamı daha çok telefon aldı, ama sizinki de fena değildi.
+> Kurucularla bütün gece konuş | Önce niye kurulduğunu yaz | birlik+7 itibar+3 k1+4
+Sabaha karşı tek cümle yazıldı. Cümle iyiydi, altı yıl kullanıldı.
+
+## gecmisin | + | "Peki siz dün neredeydiniz?" | Kurucunun geçmişi
+? Q.yp && Q.yp.kok && Q.tur>=2
+{Q.yp && Q.yp.kok === 'bakan'} Televizyondaki sunucu eski bir kararnameyi masaya koydu. Altında on iki imza var, biri sizin genel başkanınızın.
+{Q.yp && Q.yp.kok === 'sendikaci'} Televizyondaki sunucu eski bir grevin fotoğrafını masaya koydu. "O fabrika kapandı" dedi. "Vicdanınız rahat mı?"
+{Q.yp && Q.yp.kok === 'isinsani'} Televizyondaki sunucu bir bordro çıkardı. Genel başkanın fabrikasından, en alt satırdaki ücret kırmızı kalemle çizilmiş.
+{Q.yp && Q.yp.kok === 'baskan'} Televizyondaki sunucu bir belediye ihalesinin dosyasını açtı. "Bu köprü neden iki kez yapıldı?" diye sordu.
+{Q.yp && Q.yp.kok === 'akademisyen'} Televizyondaki sunucu genel başkanın kitabından bir cümle okudu. Cümle dört satır sürdü. "Bunu köyde nasıl anlatacaksınız?" diye sordu.
+> Açıkça özeleştiri yap | "Yanlıştı, şöyle düzeltirdim" | itibar+6 birlik-1 dem+1
+Stüdyoda bir an sessizlik oldu. Ertesi gün en çok o sessizlik konuşuldu.
+> Geçmişini savun | Yaptığının arkasında dur | k1+6 birlik+3 kutup+1 oy+.5
+Sesiniz titremedi. Kendi salonunuz ayağa kalktı, sunucu not aldı.
+> Soruyu geleceğe çevir | "Ben yarını anlatmaya geldim" | kent+2 gece+1 itibar-2 k3+3
+Güzel bir cümleydi. Sunucu iki kez daha aynı soruyu sordu.
+
+## ilktransfer | + | İlk transfer kapıda | İlk transfer
+? Q.yp && Q.yp.kok && Q.tur>=3 && (Q.mv.yeni||0)<20
+Başka bir partinin milletvekili arka kapıdan geldi. Ön kapıda gazeteci yoktu ama o yine de arka kapıyı seçti. "Benimle iki arkadaşım daha gelir" diyor.
+> Üçünü de al | Meclis'te sesiniz olsun | @grup:3 itibar-3 k2+6 k1-4
+Rozetler takıldı. Biri aynada uzun uzun baktı, sonra eskisini de cüzdanına koydu.
+> Yalnızca onu al | Tek kişi, temiz başlangıç | @grup:1 itibar+1 k2+2
+Meclis'teki ilk konuşması dört dakikaydı. Kürsüde partinizin adı ilk kez geçti.
+> Kapıyı kapat | "Bizde transfer olmaz" | itibar+6 k1+5 k2-6 oy+.4
+Haber iki saatte yayıldı. Genel merkezi arayıp teşekkür eden bir emekli, aidat da gönderdi.
+
+## adkavga | + | İl başkanı kim olacak? | İlk örgüt kavgası
+? Q.yp && Q.yp.kok && Q.tur>=5
+Aynı ilde iki ayrı grup, iki ayrı tabela asmış. İkisi de sizin partinizin tabelası. Biri sabah, öbürü öğleden sonra açılış yapıyor.
+> Seçim yaptır | Üyeler karar versin | dem+2 birlik+4 k4+7 org+1
+Sandık bir ayakkabı kutusuydu. Kaybeden, kazananın elini sıktı ve anahtarı bir hafta sonra verdi.
+> Genel merkezden atama yap | Hızlı ve net | org+5 k4-7 k1+3
+Atama yazısı faksla gitti. Faks makinesi, kaybeden grubun binasındaydı.
+> İkisini de görevden al, gençlere ver | Yeni yüz | k3+9 k4-4 kent+2 itibar+2
+Yirmi yedi yaşında bir il başkanınız oldu. İlk işi kahvedeki okey masasını kaldırmak değil, masaya oturmak oldu.
+
+## birlesme | + | Büyük partiden teklif: "Gelin, birleşelim" | Birleşme teklifi
+? Q.yp && Q.yp.kok && Q.tur>=8 && T.siradakiSecim(Q) && T.siradakiSecim(Q).ay>4
+Köklü bir parti size genel başkan yardımcılığı, on il başkanlığı ve sıcak bir oda öneriyor. Karşılığında tabelanızı istiyor.
+> Reddet, mektubu yayımla | Her satırı açık | itibar+5 oy+1 birlik+4 k2-5
+Mektup gazetede yayımlandı. Okuyucular en çok "sıcak bir oda" bölümünü sevdi.
+> İş birliğini konuş, tabelayı verme | Seçim zamanı lazım olabilir | @yakinlas birlik-2 k2+4
+Çay üç kez tazelendi. Sonuç bildirgesinde "görüş alışverişinde bulunuldu" yazıyordu.
+> Onların il örgütlerini davet et | Asıl siz gelin | org+6 k4+4 itibar-1 kutup+1
+Dört ilçe başkanı davete uydu. Biri tabelayı söküp yanında getirdi, yazıyı sizin boyacıya sildirdi.
+
+## istifa | + | Kurucu ortağınız kapıyı çarptı | Kurucular arasında kopma
+? Q.yp && Q.yp.kok && Q.tur>=11
+İlk gece sandalyeleri birlikte taşıdığınız arkadaşınız, dört sayfalık bir istifa mektubu bıraktı. Üçüncü sayfada haklı olduğu bir cümle var.
+> Evine git, konuş | Partiden önce arkadaşlık | birlik+6 k1+8 itibar+1
+Kapıyı eşi açtı. Gece ikide çıktığınızda mektup sizin cebinizdeydi, yırtılmış olarak.
+> Üçüncü sayfayı bütün partiye okut | Eleştiriden kaçma | dem+2 itibar+5 k3+5 k1-2
+Salonda altı kişi "o cümleyi ben de düşünüyordum" dedi. Tüzükte iki madde değişti.
+> Yerine hemen birini ata | Tren kaçmasın | org+4 birlik-4 k1-6 k2+4
+Yeni isim ilk toplantıya erken geldi. Eski ismin sandalyesine kimse oturmadı.
+
+## ilkvekil | + | Meclis kapısında yeni bir rozet | Meclis'te ilk gün
+? Q.yp && Q.yp.kok && Q.yp.bas && Q.yp.bas.vekil!==undefined && Q.tur>=2 && (Q.mv.yeni||0)>0
+Milletvekilleriniz genel kurulda en arka sırada oturuyor. Grubunuz yok, kürsüde süreniz kısa. Ama tutanağa giren her kelime sizin.
+> Her hafta bir soru önergesi ver | Çalışkan muhalefet | itibar+5 memur+2 k2+3
+Bakanlıklar önce cevap yazmadı, sonra kısa yazdı, sonra sizi arayıp "ne istiyorsunuz?" dedi.
+> Meclis'i seçmene aç | Her salı bir otobüs yurttaş | gece+2 kir+2 org+3 kasa-.3
+Dinleyici locası ilk kez doldu. Bir teyze oturumu fazla gürültülü buldu ve bunu görevliye söyledi.
+> Tek konuya kilitlen | Pahalılık, başka şey yok | isci+3 esnaf+3 oy+.5
+Her konuşma aynı fileyle başladı. File bir süre sonra kendi başına haber oldu.
+
+## ilkbelediye | + | Anahtar teslim: İlk belediye başkanınız göreve başladı | İlk belediye
+? Q.yp && Q.yp.kok && Q.yp.bas && Q.yp.bas.belediye!==undefined && T.belSay(Q,'yeni')>0
+Makam odasında üç telefon var, ikisi çalışmıyor. Kasada borç senetleri, garajda lastiksiz bir çöp kamyonu. Artık bütün ülke "yönetebiliyorlar mı?" diye bakacak.
+> Önce çöp ve su | Gösterişsiz işler | itibar+5 gece+4 oy+1 kasa-.4
+İlk ayın sonunda kamyon yürüdü. Mahalleli kamyona el salladı, şoför kornayla selam verdi.
+> Bütçeyi meydana as | Her kuruş görünsün | itibar+7 dem+3 kent+3
+Pano meydanda üç hafta durdu. Önünde her akşam küçük bir iktisat dersi yapıldı.
+> Başkanı ülke turuna çıkar | Örnek şehir | oy+1.8 org+4 itibar-2 k4+4
+Başkan on iki ilde konuştu. On üçüncüde şehirden aradılar: Su yine kesilmişti.
+
+## grupgun | + | Yirminci sandalye: Meclis'te grubunuz var | Grup kuruldu
+? Q.yp && Q.yp.kok && Q.yp.bas && Q.yp.bas.grup!==undefined && (Q.mv.yeni||0)>=20
+Kapıya grup odası tabelası asıldı. Salı günleri artık sizin de kürsünüz, sizin de canlı yayınınız var.
+> İlk konuşmayı sıradan bir yurttaşa yaptır | Kürsü halkın | itibar+5 oy+1.2 gece+2 birlik+1
+Bir servis şoförü yedi dakika konuştu. Meclis televizyonu tarihinde en çok istenen tekrar yayın oldu.
+> Yasa paketi sun | Söylemek değil yapmak | itibar+4 memur+3 kent+2 dem+2
+Dokuz tekliften biri komisyondan geçti. O bir tanesi, dokuzunun kitapçığını sattırdı.
+> Diğer gruplarla temas kur | Hesap kitap zamanı | @yakinlas k2+5 birlik-1
+Üç grup başkanvekili aynı gün çaya geldi. Çay bardağı yetmedi, yan odadan istendi.
+
+## ondort | + | Anketçiler sizi "diğer" sütunundan çıkardı | Ankette ayrı sütun
+? Q.yp && Q.yp.kok && Q.benim>=6 && Q.tur>=4
+Artık anketlerde kendi renginiz var. Büyük partiler ilk kez size cevap verme ihtiyacı duyuyor. Bu, iyi haberin kötü tarafı.
+> Büyüklere benzeme, aynı kal | Sizi bu getirdi | birlik+4 itibar+3 k1+5
+Kravat takma teklifi oylandı ve reddedildi. Üç kurucu yine de taktı.
+> Merkeze yürü | Daha geniş bir söz | oy+1.5 k1-5 k2+4 kutup-2
+Konuşma metninden altı sıfat çıkarıldı. Metin kısaldı, alkış uzadı.
+> Barajı hedef göster | "Yüzde on, tek seferde" | org+5 k3+5 isci+1 gece+1
+Genel merkezin duvarına bir termometre çizildi. Her anketten sonra biri merdivene çıkıp boyuyor.
+
+## kart:turne | Kuruluş turnesi | Haritada hâlâ boş iller var | orgut | 2
 Bir minibüs, iki koli rozet ve her ilde birkaç cesur insan. [+ partiad +] henüz haritada noktalar hâlinde.
-> Ege ve Marmara'dan başla | Sanayi ve sahil | org+8 isci+2 kent+2 kasa-.8
+> Ege ve Marmara'dan başla | Sanayi ve sahil | @ilac:mar,ege org+5 isci+2 kent+2 kasa-.8
 Balıkesir'de elektrik kesildi. Kuruluş konuşması mum ışığında yapıldı, herkes çok beğendi.
-> Orta Anadolu'yu dolaş | Kasaba kasaba | org+8 kir+3 esnaf+2 kasa-.8
+> Orta Anadolu'yu dolaş | Kasaba kasaba | @ilac:ica,bka org+5 kir+3 esnaf+2 kasa-.8
 Yozgat'ta salonu düğünle paylaştınız. Gelin rozet istedi.
-> Doğu'ya git | Kimsenin uğramadığı ilçeler | org+7 kurt+3 kir+1 itibar+3 kasa-.8
+> Doğu'ya git | Kimsenin uğramadığı ilçeler | @ilac:dog,gdo org+4 kurt+3 kir+1 itibar+3 kasa-.8
 Bir ilçede sizi üç kez alkışladılar. Son gelen genel başkan yirmi yıl önceymiş.
 
 ## kart:transfer | Meclis'te sıra arayanlar | Üç milletvekili sizinle yemek istiyor | orgut | 4
@@ -234,6 +374,7 @@ Fatura yemekten sonra değil, yıllar sonra gelir.
 Bir kurucu arabasını sattı. Artık mitinglere minibüsle geliyor, herkesten önce.
 
 ## kart:eskidost | Eski partiden bir telefon | Hatta tanıdık bir ses | ittifak | 5
+? Q.eski
 Hat cızırdıyor. "Kırgınlık bitsin" diyor telefondaki ses. Arkada tanıdığınız başka sesler var.
 > Buluş, barış | Eski defteri kapat | k2+9 itibar+2 birlik+2 @eskidost:14
 Aynı lokantada aynı masaya oturdunuz. Garson "her zamanki gibi mi?" diye sordu.
@@ -248,6 +389,46 @@ Bardaktaki suyu içmeyen tek kişi sizdiniz. Bunu iki gazete yazdı.
 Üç sözcü ilk kez aynı fikirdeydi: Size kızdılar.
 > Seyirciye sor | Mikrofonu ters çevir | gece+3 isci+2 esnaf+2 org+1
 Telefonla bağlanan bir terzi, sözcülerin üçünden de iyi konuştu.
+
+## kart:kokbakan | Eski makam arkadaşları | Üç eski müsteşar çay içmek istiyor | program | 5
+? Q.yp && Q.yp.kok==='bakan'
+Devletin nasıl çalıştığını biliyorlar. Nasıl çalışmadığını da.
+> Gölge kabine kur | Her bakanlığa bir isim | itibar+5 memur+4 k2+5
+Gölge maliye bakanı ilk hafta gerçek bakandan önce rakam açıkladı. Rakam doğruydu.
+> Eski dosyaları açıkla | Kendi imzan dahil | itibar+8 k2-6 dem+3 oy+.5
+Dosyaların üçü başkasını, biri sizi üzdü. Dördünü de yayımladınız.
+
+## kart:koksendika | Grev çadırında gece | Eski yol arkadaşların bekliyor | meydan | 4
+? Q.yp && Q.yp.kok==='sendikaci'
+Soba yanıyor, çay demli. Çadırdakiler sizi genel başkan değil, eski temsilci olarak tanıyor.
+> Taleplerini programa yaz | Söz uçar, program kalır | isci+5 emek+4 *turkis+6 *disk+5 *isveren-4
+Programın yedinci maddesi o gece, bir peçetenin üstünde yazıldı.
+> İşyeri temsilcilerini örgüte kat | Her fabrikaya bir temsilci | org+8 isci+2 k4+5
+Kırk temsilci üye oldu. Kırkının da elinde daha önce açılmış bir disiplin dosyası vardı.
+
+## kart:kokis | Fabrikanın yemekhanesinde | Önce kendi işçin sana inanmalı | program | 5
+? Q.yp && Q.yp.kok==='isinsani'
+Genel başkanın fabrikasındaki işçiler partiye değil, bordroya bakıyor.
+> Kendi fabrikanda sendikaya kapı aç | Pahalı ve inandırıcı | itibar+8 isci+4 kasa-1 *turkis+8 *isveren-8
+Öbür patronlar aramayı kesti. Ama sendika başkanı ilk kez selam verdi.
+> Kasaya bir çek daha yaz | Parti büyüsün | kasa+3.5 itibar-5 k1-3
+Çek karşılıklıydı. Ertesi günkü karikatürde parti, bir kasanın içinde oturuyordu.
+
+## kart:kokbaskan | Hemşehri dernekleri | Memleketliler büyük şehirde toplanıyor | orgut | 4
+? Q.yp && Q.yp.kok==='baskan'
+Her büyük şehirde bir hemşehri derneği var. Duvarında sizin yaptırdığınız parkın fotoğrafı asılı.
+> Derneklerden il örgütü çıkar | Hazır masa, hazır çay | @ilac:mar,ica org+4 gece+2
+Tabelayı asmak için duvardan park fotoğrafını indirmek gerekti. İndirmediler, yanına astılar.
+> Yaptıklarını anlatan sergi aç | Söz değil, fotoğraf | itibar+4 oy+1 gece+2 kasa-.5
+En çok bakılan fotoğraf bir kavşaktı. Bir ziyaretçi önünde on dakika durdu, sonra "burası bizim ev" dedi.
+
+## kart:kokakademi | Yaz okulu | Beş yüz genç, bir yatakhane | program | 5
+? Q.yp && Q.yp.kok==='akademisyen'
+Genel başkan ders vermeyi özlemiş. Gençler de siyaseti ondan dinlemek istiyor.
+> Gençleri il örgütlerine gönder | Her ile iki mezun | org+8 k3+7 kent+2 kasa-.4
+Mezunlar bavulla geldi. Bir ilde ev sahibi önce kiraya zam yaptı, sonra üye oldu.
+> Dersleri köy kahvesinde yap | Sade dille | kir+5 gece+3 itibar+2
+Kahveci ilk dersin sonunda tek soru sordu. Kitabın ikinci baskısı o soruyla başladı.
 
 ## dan:kurucu | Kurucu ortak | Partinin hafızası ve vicdanı | 5 | yeni
 İlk toplantıda sandalyeleri birlikte taşımıştınız. Hâlâ en doğruyu o söylüyor, bazen fazla yüksek sesle.

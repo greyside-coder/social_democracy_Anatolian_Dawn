@@ -15,6 +15,7 @@
 | `motor/rehber.js` | Uyarılar, kabine, güvenlik, gazete, tanıtımlar, iller, başarımlar |
 | `motor/harita.js` | İl sınırları, il il oy, belediyeler, il gezisi, adaylar, bakanlık pazarlığı |
 | `motor/yeni.js` | Rakip hamleleri, kurultay yarışı, partiden kopup yeni parti kurma |
+| `motor/kurucu.js` | Oyunun başında parti kurma: kurucu geçmişi, il örgütleri, seçime katılma şartı, kuruluş basamakları |
 | `motor/son.js` | Partinin sonu |
 | `motor/bugun.js` | "Günümüz Türkiye" ekranı: konular, kararların izleri, gerçek veriler ve kaynakları |
 | `ekran/` | Arayüz: `ekran.js` temel ekranlar, `panel.js` paneller, harita, ayarlar |
@@ -26,6 +27,7 @@
     node turkiye1989/derle.js         # cikti/index.html üretir
     node turkiye1989/test/oyna.js 20  # her hikâyeyi otomatik oynar, hata arar
     node turkiye1989/test/oyna.js 10 shp,dyp kopus  # partiden ayrılıp yeni parti kurarak dener
+    node turkiye1989/test/oyna.js 10 yeni            # baştan kurulan partiyi dener
     node turkiye1989/test/ekran.js    # telefon ekranını dener (Playwright)
 
 ## Hikâye biçimi
@@ -38,6 +40,8 @@
     Sonuç metni.
     > Başka seçim | alt yazı | etkiler
 
+`hikaye/70-yeni.txt` oyuncunun kurduğu partinin metinleridir. Orada tarih yerine `+` yazılan olay, koşulu tutunca bir kez gelir.
+
 Etkiler: grup (`isci+3`), gösterge (`dem+4`), parti ilişkisi (`~dyp+5`), rakip oyu (`!dsp-2`), kanat (`k1+4`), sendika, iş dünyası ya da ülke (`*turkis+6`, `*abd-4`), bayrak (`#ad`), fonksiyon (`@istifa`).
 
 Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `## dan:id | ad | alt yazı | bekleme | parti` satırıyla başlar.
@@ -49,5 +53,7 @@ Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `##
 - Dendry motoru, Ian Millington ve Autumn Chen'in DendryNexus sürümü (MIT)
 - İl sınırları: turkey-map-react, Erdi Gökçe (MIT), sadeleştirildi
 - 1989, 1994 ve 1999 il belediye sonuçları: Vikipedi
+
+Seçime katılma şartı gerçektir: 2820 sayılı Siyasi Partiler Kanunu, madde 36 (illerin yarısında örgüt ve büyük kongre altı ay önceden, ya da TBMM'de grup). Metin: https://www.qsl.net/ta2iz/KANUN/SIPARK.htm
 
 İl il oy oranları, seçmen gruplarının büyüklükleri ve bölge dağılımları oyun varsayımıdır. Amblemler oyuna özgü çizimlerdir.

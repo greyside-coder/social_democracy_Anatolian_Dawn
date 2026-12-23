@@ -30,13 +30,14 @@ T.tamam = function (Q) {
   if (Q.mv && Q.mv.yeni === undefined) Q.mv.yeni = 0;
   if (!Q.rk) { Q.rk = { tarz: {}, son: [], il: {} }; T.P.forEach(function (p) { if (p !== 'dig' && p !== 'yeni') Q.rk.tarz[p] = sec(TARZ); }); }
   if (Q.f.kurT === undefined) Q.f.kurT = Q.tur + (Q.hid === 'shp89' && Q.tur < 8 ? 16 - Q.tur : 8);
+  if (Q.yp && !Q.yp.il) { Q.yp.il = {}; T.IL.forEach(function (i) { Q.yp.il[i.no] = 1; }); Q.yp.kongre = 1; Q.yp.hazir = 0; Q.yp.bas = {}; } // il örgütleri eklenmeden önceki kayıtlar
   T.yeniTanim(Q.yp ? Q.yp : null);
 };
 T.yeniTanim = function (y) {
   var C = T.CIZGI[y ? y.cizgi : 'sosdem'], P = T.PARTI.yeni;
   P.ad = y ? y.ad : 'Yeni parti'; P.uzun = y ? y.uzun : 'Yeni parti'; P.renk = y ? y.renk : '#c2500a';
   T.yatkinYaz(C.yat); T.YAKIN.yeni = C.yk;
-  T.KIM.yeni = { ad: P.ad, uzun: P.uzun, renk: P.renk, lid: y ? y.lid : '' };
+  T.KIM.yeni = { ad: P.ad, uzun: P.uzun, renk: P.renk, lid: y ? y.lid : '', zorluk: 'Çok zor', dert: 'Tabelanız yok, paranız az, kimse sizi tanımıyor.', hedef: 'Örgütünü kur, 1991 sandığına yetiş, yüzde 10 barajını aş.' };
   if (y) T.TANIT.yeni = y.uzun + ', ' + T.AY[y.ay] + ' ' + y.yil + '\'da sizin kurduğunuz parti. Çizgisi: ' + C.ad.toLocaleLowerCase('tr') + '. Kurmacadır.';
 };
 
@@ -67,7 +68,8 @@ T.partiKur = function (Q) {
   var e = Q.p, K = Q.kur, S = T.kopusSay(Q), once = {}, n, C = T.CIZGI[K.cizgi], eskiAd = T.ad(Q, e);
   T.P.forEach(function (p) { once[p] = Q.oy[p]; });
   Q.eski = e; Q.eskiL = Q.f.kaybetti && Q.kurS ? Q.kurS.ad : '';
-  Q.yp = { ad: K.ad.trim(), uzun: K.uzun.trim(), lid: K.lid.trim(), renk: K.renk, amb: K.amb, cizgi: K.cizgi, yil: Q.yil, ay: Q.ay, taban: S.oy * [1, .94, .88][Q.zor], mv0: S.mv, oy0: S.oy, eskiAd: eskiAd, sayi: 0 };
+  Q.yp = { ad: K.ad.trim(), uzun: K.uzun.trim(), lid: K.lid.trim(), renk: K.renk, amb: K.amb, cizgi: K.cizgi, yil: Q.yil, ay: Q.ay, taban: S.oy * [1, .94, .88][Q.zor], mv0: S.mv, oy0: S.oy, eskiAd: eskiAd, sayi: 0, il: {}, bas: {}, kongre: 1 }; // ayrılanlar kuruluş kongresini hemen yapar, eski örgütün bir kısmı tabela değiştirir
+  T.IL.slice().sort(function (a, b) { return T.tohum('kop' + a.no) - T.tohum('kop' + b.no); }).slice(0, Math.round(16 + S.F * 90)).forEach(function (i) { Q.yp.il[i.no] = 1; }); T.hazirBak(Q);
   if (Q.mv[e]) Q.mv[e] -= S.mv; else Q.mv.shp = Math.max(0, Q.mv.shp - S.mv); Q.mv.yeni = S.mv; Q.p = 'yeni'; Q.lider = Q.yp.lid; T.tamam(Q);
   Q.r = {}; T.P.forEach(function (p) { if (p !== 'yeni' && p !== 'dig') Q.r[p] = C.yk[p] || 20; }); Q.r[e] = Math.min(Q.r[e], 20);
   Q.i = {}; Object.keys(T.ILISKI).forEach(function (k, i) { Q.i[k] = C.i[i]; });
@@ -111,7 +113,7 @@ T.kurAc = function (Q, ol) {
   for (i = 0; i < Q.kanat.length; i++) { Q.kl.b.push(0); Q.kl.r.push(0); }
 };
 T.kurPay = function (Q) { // kanat kanat size oy verecek delegelerin oranı
-  var K = Q.kl; return Q.kanat.map(function (k, i) { var x = (k.m - 45) / 13 + K.b[i] - K.r[i] + (Q.itibar - 50) / 60 + (Q.birlik - 50) / 80 - (i === K.kan ? 1 : 0) - .3 - Q.zor * .16; return 1 / (1 + Math.exp(-x)); });
+  var K = Q.kl; return Q.kanat.map(function (k, i) { var x = (k.m - 45) / 13 + K.b[i] - K.r[i] + (Q.itibar - 50) / 60 + (Q.birlik - 50) / 80 - (i === K.kan ? 1 : 0) - .3 - Q.zor * .16 + (Q.yp && Q.yp.kok && !Q.yp.kongre ? .75 : 0); return 1 / (1 + Math.exp(-x)); });
 };
 T.kurDelege = function (Q) { var G = topla(Q.kanat, function (k) { return k.g; }), kal = 1000, D = Q.kanat.map(function (k) { var n = Math.round(k.g / G * 1000); kal -= n; return n; }); D[0] += kal; return D; };
 T.kurTop = function (Q) { var P = T.kurPay(Q), D = T.kurDelege(Q), s = 0; P.forEach(function (p, i) { s += p * D[i]; }); return Math.round(s); };
@@ -127,6 +129,7 @@ T.kurHamle = function (Q, m) {
 T.kurOlur = function (Q) { return !!Q.kl && Q.kl.tur >= Q.kl.n; };
 T.kurOy = function (Q) {
   var K = Q.kl, x = clamp(T.kurTop(Q) + Math.round((Math.random() + Math.random() - 1) * 42), 12, 988), ka = x > 500, ben = T.lider(Q, Q.p); if (x === 500) x = 499;
+  if (Q.yp && !Q.yp.kongre) { Q.yp.kongre = 1; T.hazirBak(Q); }
   Q.kurS = { x: x, ad: K.ad, ka: ka ? 1 : 0, kurgu: K.kurgu }; Q.f.kurT = Q.tur + 13; Q.f.b_kur = Q.tur + 6; Q.once = Q.oy[Q.p]; var g = Q.kanat[K.kan];
   if (ka) {
     T.e(Q, (x > 640 ? 'birlik+5 itibar+2' : 'birlik+1') + ' k' + (K.kan + 1) + (x > 640 ? '-3' : '-6')); if (Q.birlik < 42) Q.birlik = 42; Q.kanat.forEach(function (k) { if (k.m < 24) k.m = 24; });

@@ -27,7 +27,7 @@ T.ilOy = function (Q, bo) {
   bo = bo || T.bolgeOy(Q); var r = {};
   T.IL.forEach(function (il) {
     if (!T.ilVar(Q, il.no)) return; var v = {};
-    T.P.forEach(function (p) { v[p] = bo[il.b][p] * Math.exp((T.tohum('il' + il.no + p) - .5) * .45 + ((T.KALE[p] || {})[il.no] || 0) + (p === Q.p && Q.ilk ? Q.ilk[il.no] || 0 : 0) + (Q.rk && Q.rk.il[p] ? Q.rk.il[p][il.no] || 0 : 0)); });
+    T.P.forEach(function (p) { v[p] = bo[il.b][p] * Math.exp((T.tohum('il' + il.no + p) - .5) * .45 + ((T.KALE[p] || {})[il.no] || 0) + (p === Q.p && Q.ilk ? Q.ilk[il.no] || 0 : 0) + (Q.rk && Q.rk.il[p] ? Q.rk.il[p][il.no] || 0 : 0) + (p === 'yeni' ? T.yeniIl(Q, il.no) : 0)); });
     r[il.no] = say01(v);
   });
   return r;
@@ -42,7 +42,7 @@ T.yerelOy = function (Q) {
   for (var no in r) {
     var v = r[no], b = T.bskP(Q, no);
     T.P.forEach(function (p) { v[p] *= Math.exp((T.tohum('yerel' + no + p) - .5) * .5 + (p === b ? .13 : 0)); });
-    v[Q.p] *= Math.exp((Q.org - 50) / 220 + (Q.aday && Q.aday[no] ? T.adayGuc(Q, no, Q.aday[no]) : 0));
+    v[Q.p] *= Math.exp((Q.org - 50) / 220 + (Q.aday && Q.aday[no] ? T.adayGuc(Q, no, Q.aday[no]) : 0) + (Q.p === 'yeni' && Q.yp.odak === +no && Q.yil === 1994 ? Q.yp.odakG : 0));
     if (yok) v.hep = 0; v.dig *= .6; say01(v);
   }
   return r;
@@ -59,6 +59,27 @@ T.yerelSecim = function (Q, r) {
   r.al = []; r.ver = [];
   for (no in r.yer) { var k = r.yer[no][0], e = eski[no] || eski[T.ATA[no]]; r.belil[k]++; if (T.BSB.indexOf(+no) >= 0) r.bel[k]++; if (k === Q.p && e !== Q.p) r.al.push(+no); if (k !== Q.p && e === Q.p) r.ver.push(+no); Q.bsk[no] = k; }
   Q.bel = r.bel[Q.p];
+};
+/* Seçim gecesi: illerin açılma sırası ve ağırlığı. Oran, il sonuçlarıyla aynı hesaptan gelir. Kayda geçicidir. */
+T.geceKur = function (Q, v, r) {
+  var L = [], say = {}, no, i; for (no in v) { i = T.ILNO[no]; say[i.b] = (say[i.b] || 0) + (T.BSB.indexOf(+no) >= 0 ? 3 : 1); }
+  for (no in v) {
+    i = T.ILNO[no]; var o = {}, b = T.BOLGE.filter(function (x) { return x.id === i.b; })[0], bsb = T.BSB.indexOf(+no) >= 0; T.P.forEach(function (p) { o[p] = Math.round(v[no][p] * 10) / 10; });
+    var sr = T.sirala(v[no]); L.push({ no: +no, v: o, b: sr[0], i: sr[1], w: b.mv * (bsb ? 3 : 1) / say[i.b], s: T.tohum('gece' + Q.yil + no) * .55 - i.x / 15 * .4 + (bsb ? .3 : 0) + (+no === 34 ? .5 : 0) });
+  }
+  L.sort(function (a, c) { return a.s - c.s; }); L.forEach(function (x, k) { x.t = Math.round((.02 + k / L.length * .72) * 1000) / 1000; delete x.s; });
+  return { L: L, oy: r.oy, tur: r.tur, yil: r.yil };
+};
+/* t (0-1) anındaki tablo: açılan sandık, ülke geneli, il il önde olan. t=1'de resmî sonuca eşittir. */
+T.geceAn = function (G, t) {
+  var S = {}, F = {}, W = 0, A = 0, il = {}, top = 0; T.P.forEach(function (p) { S[p] = 0; F[p] = 0; });
+  G.L.forEach(function (x) {
+    var a = clamp((t - x.t) / .24, 0, 1), fark = x.v[x.b] - x.v[x.i], ters = fark < 5 && T.tohum('ters' + G.yil + x.no) > .45; W += x.w; A += x.w * a;
+    T.P.forEach(function (p) { F[p] += x.w * x.v[p]; S[p] += x.w * a * x.v[p]; });
+    if (a > 0) il[x.no] = { p: ters && a < .65 ? x.i : x.b, a: a, f: fark };
+  });
+  var oy = {}; T.P.forEach(function (p) { oy[p] = A > 0 ? (F[p] > 0 ? S[p] / A * (G.oy[p] / (F[p] / W)) : G.oy[p]) : 0; top += oy[p]; }); T.P.forEach(function (p) { oy[p] = top ? oy[p] / top * 100 : 0; });
+  return { ac: A / W * 100, oy: t >= 1 ? G.oy : oy, il: il };
 };
 T.belSay = function (Q, p) { var b = T.bsk(Q), n = 0, no; for (no in b) if (T.bskP(Q, no) === p) n++; return n; };
 /* Haritalarda gösterilebilecek geçmiş gerçek yerel seçimler */
@@ -98,7 +119,7 @@ T.ADAY = {
   mahalle: { ad: 'Mahalle önderi', alt: 'Gecekondu ve işçi mahallelerinde güçlüdür.', e: 'org+1 gece+.7' },
   kadin: { ad: 'Kadın aday', alt: 'Partilerin nadiren yaptığı bir tercih. Kentte ses getirir, taşra örgütü mırıldanır.', e: 'dem+1 itibar+1 kent+.7 birlik-1.5' }
 };
-T.adayIl = function (Q) { return [34, 6, 35, { shp: 27, dsp: 26, dyp: 16, rp: 42, anap: 1, hep: 21 }[T.soy(Q)]]; };
+T.adayIl = function (Q) { return [34, 6, 35, { shp: 27, dsp: 26, dyp: 16, rp: 42, anap: 1, hep: 21 }[T.soy(Q)] || (Q.yp && [34, 6, 35].indexOf(Q.yp.ev) < 0 && T.ilVar(Q, Q.yp.ev) ? Q.yp.ev : 26)]; };
 T.adayGuc = function (Q, no, a) {
   var k = bolge(no).k, o = function (L) { var s = 0; L.forEach(function (g) { s += Math.min(2.4, k[g]); }); return s / L.length; };
   var v = a === 'emektar' ? (Q.org - 30) / 160 : a === 'burokrat' ? .11 * o(['memur', 'kent']) : a === 'isinsani' ? .13 * o(['esnaf']) : a === 'mahalle' ? .11 * o(['gece', 'isci']) : .1 * o(['kent', 'memur']);

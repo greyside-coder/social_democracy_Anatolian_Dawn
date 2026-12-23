@@ -42,7 +42,7 @@ var IZ = [
   ['ab', function (f) { return f.yenilikci; }, 'Yenilikçileri öne çıkarmanız, muhafazakâr seçmenin Avrupa\'ya bakışını değiştirdi.', 1]
 ];
 /* Olayın gerçek tarihi, yoksa kararın verildiği tur. */
-T.olayTarih = function (k) { var M = k.o && T.META && T.META[k.o], x = M && M.t ? M.t.split('-') : [k.y, k.a]; return T.AY[+x[1]] + ' ' + x[0]; };
+T.olayTarih = function (k) { var M = k.o && T.META && T.META[k.o], x = M && M.t && M.t !== '+' ? M.t.split('-') : [k.y, k.a]; return T.AY[+x[1]] + ' ' + x[0]; };
 /* Bir kararın her konuya katkısı, kararın değiştirdiği göstergelerden hesaplanır. */
 var KATKI = { dem: { dem: 1, ordu: -.4 }, basin: { dem: .6, itibar: .3 }, eko: { enfd: -1, buyd: 3, itibar: .1 }, emek: { emek: 1 }, baris: { baris: 1 }, bir: { kutup: -1 }, ab: { ab: 1 }, sehir: { org: .25 }, kadin: {}, egitim: {} };
 var ADLI = { kadin: /kadın|kreş|kız çocuk/i, egitim: /okul|genç|eğitim|burs|öğretmen/i, sehir: /belediye|büyükşehir|konut/i };

@@ -58,6 +58,7 @@ new-page: true
 - #cek
 - @kulis
 - @danisman
+- @ilorgut
 - @gezi
 - @ayril
 - @ilerle
@@ -107,6 +108,37 @@ view-if: {! return T.desteAcik(Q, 'iktidar'); !}
 choose-if: {! return Q.cekHak > 0 && T.deste(Q, 'iktidar').length > 0; !}
 on-arrival: {! T.cek(Q, 'iktidar'); !}
 go-to: gundem
+
+@ilorgut
+title: İl örgütü aç
+subtitle: Haritadan bir bölge seç. Tur başına bir kez, turu harcamaz. Kasa −0,5
+new-page: true
+view-if: {! return Q.p === 'yeni' && !!Q.yp.il && T.ilKalan(Q).length > 0; !}
+choose-if: {! return T.ilAcOlur(Q); !}
+unavailable-subtitle: Bu tur zaten yola çıktınız ya da kasada 0,5 yok
+on-arrival: {! T.ilHazirla(Q); !}
+
+= Tabela nereye asılacak?
+
+Bir bölge seçin. Kurucular minibüsle yola çıkar, her ilde birkaç cesur insan, bir kiralık oda ve bir soba bulmaya çalışır.
+
+- @ilorgut_ac
+- @gundem: Vazgeç
+
+@ilorgut_ac
+title: Minibüsü yola çıkar
+new-page: true
+choose-if: {! return T.ilAcOlur(Q) && T.ilKalan(Q, Q.yp.bol).length > 0; !}
+unavailable-subtitle: Bu bölgede açılacak il kalmadı
+on-arrival: {! T.ilYap(Q); !}
+
+= Yeni tabelalar
+
+[+ ilM1 +]
+
+[+ ilM2 +]
+
+- @gundem: Genel merkeze dön
 
 @ayril
 title: Partiden ayrıl, kendi partini kur

@@ -19,10 +19,10 @@ T.SONLAR = {
   hep: { iktidar: ['Meclis\'te kendi adıyla', 'Barajı aştınız. Kürt siyaseti ilk kez kendi tabelasıyla, kendi grubuyla kürsüde.'],
     ortak: ['Meclis\'te kendi adıyla', 'Barajı aştınız. Kürt siyaseti ilk kez kendi tabelasıyla, kendi grubuyla kürsüde.'], mec: ['Meclis\'te kendi adıyla', 'Barajı aştınız. Kürt siyaseti ilk kez kendi tabelasıyla, kendi grubuyla kürsüde.'],
     dis: ['Barajın öbür yanında, belediyede', 'Meclis kapısı kapalı, ama bölgede belediyeler sizin. Parti kapatıldıkça yenisi kuruldu, siyaset sürdü.'] },
-  yeni: { iktidar: ['Tabela ülkeyi yönetiyor', 'İstifa dilekçesiyle başlayan yol sandığın birinci sırasında bitti. Türkiye\'de yeni partilerin çoğu bir seçim yaşar, sizinki kalıcı oldu.'],
-    ortak: ['Siz olmadan hükümet yok', 'Bir minibüsle başladınız, şimdi hükümet pazarlığının ortasındasınız. Eski partiniz telefonlarınıza hemen çıkıyor.'], mec: ['Kapıdan girdiniz', 'Küçük bir grup, büyük bir salon. Yeni bir partinin Meclis\'e girmesi bile o yıllarda haberdi.'], dis: ['Güzel bir deneme', 'Baraj, yeni partilerin en eski rakibi. Tabela indi, ama rozetleri hâlâ çekmecelerde duruyor.'] }
+  yeni: { iktidar: ['Tabela ülkeyi yönetiyor', 'Bir apartman katında başlayan yol sandığın birinci sırasında bitti. Türkiye\'de yeni partilerin çoğu bir seçim yaşar, sizinki kalıcı oldu.'],
+    ortak: ['Siz olmadan hükümet yok', 'Bir minibüsle başladınız, şimdi hükümet pazarlığının ortasındasınız. Eskiden sizi bekleten partiler telefonlarınıza hemen çıkıyor.'], mec: ['Kapıdan girdiniz', 'Küçük bir ekip, büyük bir salon. Yeni bir partinin Meclis\'e girmesi bile o yıllarda haberdi.'], dis: ['Güzel bir deneme', 'Baraj, yeni partilerin en eski rakibi. Tabela indi, ama rozetleri hâlâ çekmecelerde duruyor.'] }
 };
-T.acilis = function (Q) { var H = T.HIK[Q.hid]; Q.acilis_ad = H.ad; Q.acilis_1 = H.acilis[0]; Q.acilis_2 = H.acilis[1]; Q.acilis_3 = H.acilis[2]; };
+T.acilis = function (Q) { var H = T.HIK[Q.hid]; Q.acilis_ad = H.ad; for (var i = 0; i < 3; i++) Q['acilis_' + (i + 1)] = T.kurucuYazi(Q, H.acilis[i]); };
 T.bitis = function (Q, tur) {
   Q.bitti = 1; Q.sonTur = tur || 'secim';
   var s = Q.son, mv = s && s.mv ? s.mv[Q.p] : 0, S = T.SONLAR[Q.p], k = !mv ? 'dis' : s.benimSira === 1 ? 'iktidar' : (mv >= 75 && s.benimSira <= 4) ? 'ortak' : 'mec';
