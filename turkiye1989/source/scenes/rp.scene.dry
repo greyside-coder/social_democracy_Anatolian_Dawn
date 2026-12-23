@@ -45,8 +45,6 @@ on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Grev çadırına git", "isc
 title: Yardımlaşma sandığı kur
 subtitle: Sözle değil torbayla
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Yardımlaşma sandığı kur", "gece+5 k3+7 kasa-1 org+4", 0); !}
 
 = Yardımlaşma sandığı kur
@@ -71,8 +69,6 @@ new-page: true
 title: Planı onayla, kadınlar da sahaya
 subtitle: Kapıyı kadın açar
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_mahalle89", "Refah'ın mahalle örgütü: Planı onayla, kadınlar da sahaya", "org+10 gece+5 k3+10 k2+6 k1-4 kasa-1", 1); !}
 
 = Planı onayla, kadınlar da sahaya
@@ -201,8 +197,6 @@ Beş başkentte karşılandınız. Savaş yine de başladı, fotoğraflar kaldı
 title: Mültecilere yardım seferberliği
 subtitle: Sınırdaki insanlara koş
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Mültecilere yardım seferberliği", "itibar+6 kurt+4 kasa-1 org+4 k3+5", 0); !}
 
 = Mültecilere yardım seferberliği
@@ -251,8 +245,6 @@ Kasım'da ya Meclis'tesiniz ya sokakta. Gençler sokağı zaten biliyordu.
 title: Kürt adaylarla ayrı bir denge kur
 subtitle: İttifak kalsın, bölge listesi sizin olsun
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_ittifak91", "RP-MÇP-IDP ittifakı: Kürt adaylarla ayrı bir denge kur", "kir+1 kurt+1 k2+3 ~mhp+4 k1-2 itibar+2 kasa-1", 0); !}
 
 = Kürt adaylarla ayrı bir denge kur
@@ -277,8 +269,6 @@ Televizyonda ilk kez uzun konuşma hakkınız var. Reklamcı gençler, başört�
 title: Yeni reklam filmini yayınla
 subtitle: Herkesin partisi
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya91", "1991 seçim kampanyası: Yeni reklam filmini yayınla", "kent+3 gece+4 k2+9 k1-3 kasa-2 kutup-2", 1); !}
 
 = Yeni reklam filmini yayınla
@@ -291,8 +281,6 @@ Filmde bir emekli, bir işçi ve kısa saçlı bir kadın vardı. İzleyen önce
 title: Ağır sanayi ve faizsiz düzen
 subtitle: Erbakan tahtanın başında
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya91", "1991 seçim kampanyası: Ağır sanayi ve faizsiz düzen", "k1+8 k4+7 esnaf+3 kir+2 kasa-1", 0); !}
 
 = Ağır sanayi ve faizsiz düzen
@@ -305,8 +293,6 @@ Uçak, tank, fabrika. Çizimler çok iyiydi.
 title: Yolsuzluk ve ahlak
 subtitle: Temiz eller
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya91", "1991 seçim kampanyası: Yolsuzluk ve ahlak", "gece+4 esnaf+2 itibar+5 !anap-2 kasa-1", 0); !}
 
 = Yolsuzluk ve ahlak
@@ -379,8 +365,6 @@ new-page: true
 title: "Su, çöp, hava"
 subtitle: İdeolojiyi konuşma
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya94", "1994 yerel seçimi: \"Su, çöp, hava\"", "gece+5 kent+2 k3+7 !shp-2 kutup-2 kasa-1", 1); !}
 
 = "Su, çöp, hava"
@@ -453,8 +437,6 @@ Gazeteciler iki ay bekledi, sonra çöp kamyonunun fotoğrafını bastı.
 title: Yardım kolisi ve iş
 subtitle: Mahalleyi doyur
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_belediye94", "Refah belediyeleri: Yardım kolisi ve iş", "gece+6 k3+9 org+6 kasa-2 itibar-2", 0); !}
 
 = Yardım kolisi ve iş
@@ -597,8 +579,6 @@ Konu faiz olunca herkesin bir hikâyesi vardı. Çoğu acıklıydı.
 title: Belediye fırınları ve aşevleri
 subtitle: Ekmek siyaseti
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "kriz", "1994 ekonomik krizi: Belediye fırınları ve aşevleri", "gece+6 k3+7 kasa-2 itibar+4 org+4", 0); !}
 
 = Belediye fırınları ve aşevleri
@@ -635,8 +615,6 @@ Gümrük Birliği'ne karşısınız. Sermaye korkuyor, asker izliyor. Erbakan "�
 title: "Adil Düzen"
 subtitle: Büyük hikâye
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya95", "1995 seçim kampanyası: \"Adil Düzen\"", "gece+4 kir+3 k1+7 kutup+4 ordu+3 ab-5 kasa-2", 1); !}
 
 = "Adil Düzen"
@@ -649,8 +627,6 @@ Meydan coştu. İktisatçılar da coştu, başka bir nedenle.
 title: Asgari ücret, konut, sağlık
 subtitle: Sofrayı konuş
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya95", "1995 seçim kampanyası: Asgari ücret, konut, sağlık", "gece+6 isci+4 k2+7 k3+5 emek+3 k1-3 kasa-2", 0); !}
 
 = Asgari ücret, konut, sağlık
@@ -663,8 +639,6 @@ Defter açıldı, hesap yapıldı. Ev kadınları kalemi elinizden aldı.
 title: Merkeze güvence ver
 subtitle: Avrupa'yla kavga yok
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya95", "1995 seçim kampanyası: Merkeze güvence ver", "kent+4 esnaf+3 ab+6 ordu-6 kutup-6 k1-9 k2+8 kasa-2 #ilimli", 0); !}
 
 = Merkeze güvence ver
@@ -815,8 +789,6 @@ Aynı sofrada altı dua okundu. Karargâhtaki fotoğraf bu kez dosyaya sığmad�
 title: Vazgeç, gecekonduda iftar yap
 subtitle: Kapıyı değil sofrayı göster
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_iftar97", "11 Ocak yemeği: Vazgeç, gecekonduda iftar yap", "gece+5 k3+7 ordu-1 kasa-1", 0); !}
 
 = Vazgeç, gecekonduda iftar yap
@@ -907,8 +879,6 @@ Tabela kâğıda sarıldı. Matbaacı fatura kesmedi.
 title: Savunmayı özgürlükler üstüne kur
 subtitle: Venedik ölçütleri, Avrupa hukuku
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_dava97", "RP hakkında kapatma davası: Savunmayı özgürlükler üstüne kur", "dem+6 ab+7 k2+9 itibar+4 k1-3 kasa-1 #savunma", 0); !}
 
 = Savunmayı özgürlükler üstüne kur
@@ -921,8 +891,6 @@ Savunma dört yüz sayfaydı. Fransızcası daha çok okundu.
 title: Meydanlara çık
 subtitle: "Partimize dokunma"
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_dava97", "RP hakkında kapatma davası: Meydanlara çık", "gece+5 org+5 ordu+11 kutup+8 k3+7 dem+1 kasa-1", 0); !}
 
 = Meydanlara çık
@@ -973,8 +941,6 @@ Bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
 title: Özel kurs ve yurt ağı kur
 subtitle: Devlet kapatırsa mahalle açar
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Özel kurs ve yurt ağı kur", "k3+9 k4+5 org+7 kasa-2 gece+3 ordu+3", 0); !}
 
 = Özel kurs ve yurt ağı kur
@@ -1001,8 +967,6 @@ Parti binasında yazıcılar susmuyor. Milletvekilleriniz, belediyeleriniz ve ka
 title: Yeni partiye geç
 subtitle: Fazilet Partisi
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rpkapat", "Refah Partisi'nin kapatılması: Yeni partiye geç", "#fp k1-3 org-5 kasa-2 kutup+3 gece+3 dem-6 itibar+2 oy+.5", 1); !}
 
 = Yeni partiye geç
@@ -1015,8 +979,6 @@ Tabela bodrumdan çıktı. Aynı kapıda, aynı çay ocağıyla, başka bir ad.
 title: Yeni parti, yeni ad, yeni program
 subtitle: Millî Görüş'ü geride bırak
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rpkapat", "Refah Partisi'nin kapatılması: Yeni parti, yeni ad, yeni program", "#fp k1-20 k2+18 kent+5 esnaf+3 ab+7 kutup-9 dem+3 birlik-8 org-4 kasa-2 itibar+6 #yenilikci @lider:Abdullah_Gül", 0); !}
 
 = Yeni parti, yeni ad, yeni program
@@ -1103,8 +1065,6 @@ Erdoğan okuduğu şiir yüzünden hapis cezası aldı ve belediye başkanlığ�
 title: Belediyeleri göster
 subtitle: "Yapan yine yapar"
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya99", "1999 seçim kampanyası: Belediyeleri göster", "gece+5 k3+7 itibar+3 kasa-2", 1); !}
 
 = Belediyeleri göster
@@ -1117,8 +1077,6 @@ on-arrival: {! T.karar(Q, "rp_kampanya99", "1999 seçim kampanyası: Belediyeler
 title: Özgürlükler
 subtitle: Başörtüsü, şiir, parti yasakları
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya99", "1999 seçim kampanyası: Özgürlükler", "dem+5 gece+4 kent+2 k2+8 ab+3 ordu+3 kasa-2", 0); !}
 
 = Özgürlükler
@@ -1131,8 +1089,6 @@ Solcu bir profesör de imza verdi. İmzasının yanına bir çekince ekledi.
 title: Bayrağı sen de kaldır
 subtitle: MHP'ye oy kaptırma
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "rp_kampanya99", "1999 seçim kampanyası: Bayrağı sen de kaldır", "kir+4 esnaf+3 !mhp-3 kurt-5 kutup+4 kasa-2", 0); !}
 
 = Bayrağı sen de kaldır

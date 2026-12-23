@@ -378,8 +378,12 @@ T.e = function (Q, s, sessiz) {
   T.guncelle(Q);
 };
 T.log = function (Q, ne, th, olay) { Q.kayit.push({ y: Q.yil, a: Q.ay, n: ne, t: th ? 1 : 0, o: olay || '' }); };
+/* Olaylar parasızlıktan kilitlenmez: eksik kalan para borç alınır, örgüt ve itibar düşer. */
+T.borc = function (Q, bedel) { return Math.max(0, bedel - Q.kasa); };
 /* Karar: etkileri uygula, arşive yaz. */
 T.karar = function (Q, olay, ne, etki, th) {
+  var ek = olay ? T.borc(Q, +(/(?:^| )kasa-([\d.]+)/.exec(etki) || [0, 0])[1]) : 0;
+  if (ek > .05) etki += ' org-' + (ek * 2.5).toFixed(1) + ' itibar-' + (ek * 2.5).toFixed(1);
   Q.once = Q.oy[Q.p]; T.e(Q, etki); Q.fark = Q.oy[Q.p] - Q.once;
   T.log(Q, ne, th, olay); if (olay) { Q.kararN++; if (th) Q.tarihN++; }
 };

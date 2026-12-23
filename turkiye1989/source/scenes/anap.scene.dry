@@ -21,8 +21,6 @@ Bu kez karşı taraftasınız: Grevdeki işçinin patronu devlet, devletin baş�
 title: Sonunda büyük zam ver
 subtitle: Geri adım
 new-page: true
-choose-if: {! return Q.kasa >= .5; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Sonunda büyük zam ver", "isci+4 memur+2 enf+6 itibar-2 emek+3 k1-5 kasa-.5", 1); !}
 
 = Sonunda büyük zam ver
@@ -251,8 +249,6 @@ on-arrival: {! T.karar(Q, "zonguldak", "Büyük Madenci Yürüyüşü: Ankara'ya
 title: Maden bölgesi için dönüşüm fonu
 subtitle: Kapanma değil, yeni iş
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "zonguldak", "Büyük Madenci Yürüyüşü: Maden bölgesi için dönüşüm fonu", "isci+1 itibar+5 buy+.3 kasa-1 k1+6 emek+2", 0); !}
 
 = Maden bölgesi için dönüşüm fonu
@@ -377,8 +373,6 @@ Fransız reklamcı Jacques Séguéla ekibinizde. Her evde telefon, her köyde el
 title: Genç lider, modern Türkiye
 subtitle: Fransız usulü kampanya
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya91", "1991 seçim kampanyası: Genç lider, modern Türkiye", "kent+5 memur+2 k1+6 kasa-2 k2-3", 1); !}
 
 = Genç lider, modern Türkiye
@@ -391,8 +385,6 @@ Afişteki gülümseme Paris'te onaylandı. Erzurum'da biraz soğuk bulundu.
 title: "Kim yaptı? Biz yaptık"
 subtitle: Yol, baraj, telefon
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya91", "1991 seçim kampanyası: \"Kim yaptı? Biz yaptık\"", "kir+3 esnaf+4 gece+2 k4+7 kasa-2", 0); !}
 
 = "Kim yaptı? Biz yaptık"
@@ -405,8 +397,6 @@ Telefon kulübesi önünde çekilen film başarılıydı. Kulübedeki adam zamda
 title: Enflasyon için özür ve takvim
 subtitle: Üç yılda tek hane
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya91", "1991 seçim kampanyası: Enflasyon için özür ve takvim", "itibar+7 memur+3 esnaf+2 kent+2 k1+4 kasa-2", 0); !}
 
 = Enflasyon için özür ve takvim
@@ -583,8 +573,6 @@ DYP ile aranız binde birlerle ölçülüyor. İstanbul adayınız İlhan Kesici
 title: DYP'yle yarış
 subtitle: Merkez sağın sahibi kim?
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya94", "1994 yerel seçimi: DYP'yle yarış", "!dyp-2 ~dyp-8 kent+3 esnaf+2 kasa-1", 1); !}
 
 = DYP'yle yarış
@@ -609,8 +597,6 @@ Seçim gecesi İstanbul sabaha kadar sayıldı. Kimse uyumadı, kimse emin olama
 title: Belediyecilikte uzman kadro
 subtitle: Dalan'ın yolundan
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya94", "1994 yerel seçimi: Belediyecilikte uzman kadro", "kent+4 gece+3 itibar+4 k1+4 kasa-2", 0); !}
 
 = Belediyecilikte uzman kadro
@@ -635,8 +621,6 @@ Büyük Birlik Partisi listelerinizden girmek istiyor. Liberaller "bizi bitirir"
 title: BBP'yi listeye al
 subtitle: Milliyetçi ve muhafazakâr oylar
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya95", "1995 seçim kampanyası: BBP'yi listeye al", "k2+7 k3+10 k1-9 kir+3 esnaf+2 kent-3 kasa-1", 1); !}
 
 = BBP'yi listeye al
@@ -649,8 +633,6 @@ Listeler genişledi. Grup toplantısında selamlaşma biçimleri de çeşitlendi
 title: Avrupa partisi
 subtitle: Gümrük Birliği ve özgürlük
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya95", "1995 seçim kampanyası: Avrupa partisi", "kent+6 ab+8 k1+11 k2-6 dem+3 kasa-2", 0); !}
 
 = Avrupa partisi
@@ -663,8 +645,6 @@ on-arrival: {! T.karar(Q, "anap_kampanya95", "1995 seçim kampanyası: Avrupa pa
 title: DYP ile seçim ittifakı ara
 subtitle: Tek merkez sağ
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya95", "1995 seçim kampanyası: DYP ile seçim ittifakı ara", "~dyp+18 kir+3 esnaf+4 itibar+4 k4-2 kasa-1", 0); !}
 
 = DYP ile seçim ittifakı ara
@@ -869,8 +849,6 @@ Takvim uzadı. Her iki taraf takvimden bir yaprak kopardı.
 title: Okul yapımı seferberliği ile birlikte
 subtitle: Derslik, öğretmen, bilgisayar
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Okul yapımı seferberliği ile birlikte", "kent+4 kir+3 memur+4 kasa-1 enf+1 itibar+5 k2-5 buy+.2", 0); !}
 
 = Okul yapımı seferberliği ile birlikte
@@ -919,8 +897,6 @@ on-arrival: {! T.karar(Q, "anap_avrupa97", "Lüksemburg Zirvesi: Ev ödevini yap
 title: Washington ve Bonn'da kulis
 subtitle: Yan kapıdan
 new-page: true
-choose-if: {! return Q.kasa >= .5; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_avrupa97", "Lüksemburg Zirvesi: Washington ve Bonn'da kulis", "ab+5 itibar+3 kasa-.5 k1+3 *abd+6", 0); !}
 
 = Washington ve Bonn'da kulis
@@ -1045,8 +1021,6 @@ Bir yanda Ecevit, bir yanda MHP. Ortada kalanlar giderek azalıyor. On yıl önc
 title: İstikrar ve Avrupa
 subtitle: Şehirli merkez
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya99", "1999 seçim kampanyası: İstikrar ve Avrupa", "kent+5 ab+4 k1+7 esnaf+2 kasa-2", 1); !}
 
 = İstikrar ve Avrupa
@@ -1059,8 +1033,6 @@ Doğru şeyler söylendi. Doğru şeyler o yıl pek satmıyordu.
 title: Özal'ın mirası
 subtitle: Dört eğilim bir çatı
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya99", "1999 seçim kampanyası: Özal'ın mirası", "k4+7 k2+6 k3+4 kir+3 esnaf+4 birlik+5 kasa-2", 0); !}
 
 = Özal'ın mirası
@@ -1073,8 +1045,6 @@ Eski kampanya müziği yeniden çalındı. Bazıları sözlerini hâlâ biliyord
 title: Temiz sayfa
 subtitle: Yolsuzluktan yargılanan aday olamaz
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "anap_kampanya99", "1999 seçim kampanyası: Temiz sayfa", "itibar+10 kent+4 memur+3 k3-6 birlik-3 kasa-1", 0); !}
 
 = Temiz sayfa

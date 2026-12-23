@@ -35,7 +35,8 @@ var Q = function () { return e.state.qualities; };
 var paket = function () { return durum.ekran === 'oyun' && e.state ? { s: JSON.parse(JSON.stringify(e.getExportableState())) } : null; };
 var kaydet = function () { try { localStorage.setItem(KAYIT, JSON.stringify(paket())); } catch (x) {} };
 var kayitli = function () { try { var k = JSON.parse(localStorage.getItem(KAYIT)); return k && k.s && window.OYUN.scenes[k.s.sceneId] ? k : null; } catch (x) { return null; } };
-var yukle = function (k) { try { e.setState(k.s); durum.ekran = 'oyun'; sekme = 'oyun'; ciz(1); return true; } catch (x) { durum.ekran = 'pusula'; return false; } };
+var yukle = function (k) { try { e.setState(k.s); durum.ekran = 'oyun'; sekme = 'oyun'; if (k.s.sceneId === 'root') e.goToScene(Q().siradaki); else ciz(1); // eski sürümde parasızlıktan takılan kayıtlar olaya geri döner
+  return true; } catch (x) { durum.ekran = 'pusula'; return false; } };
 var basla = function () {
   durum.ekran = 'baslıyor'; e.beginGame(); T.yeni(Q(), durum.h, durum.zor); T.acilis(Q()); durum.ekran = 'oyun'; e.goToScene('oyun.acilis');
 };
@@ -79,10 +80,11 @@ var hikayeler = function () {
 var TUR = { orgut: ['Parti işi', '#6a7078'], program: ['Siyaset', '#5b3a8c'], meydan: ['Meydan', '#1f7fc4'], ittifak: ['Diğer partiler', '#17693f'], iktidar: ['Hükümet işi', '#b57a00'] };
 var cipler = function (q) { return q.etki.length ? '<div class="cipler" aria-label="Kararın etkileri">' + q.etki.map(function (x) { var iyi = x[2] ? x[1] < 0 : x[1] > 0, b = Math.abs(x[1]); return '<span class="cip' + (iyi ? '' : ' k') + '">' + esc(x[0]) + ' ' + (x[0] === 'Kasa' ? (x[1] > 0 ? '+' : '−') + say(b) : (x[1] > 0 ? '▲' : '▼').repeat(b >= 10 ? 3 : b >= 4 ? 2 : 1)) + '</span>'; }).join('') + (Math.abs(q.fark) >= .1 ? '<span class="cip n">Anket ' + (q.fark > 0 ? '+' : '−') + say(Math.abs(q.fark)) + ' puan</span>' : '') + '</div>' : ''; };
 var paralar = function () { return govde.map(function (p) { return '<p>' + p + '</p>'; }).join(''); };
+var bedelYaz = function (c, kapali) { var b = T.BEDEL[c.id], x = kapali ? 0 : T.borc(Q(), b); return '<u class="bedel">Kasa −' + say(b) + (x > .05 ? '. Eksik ' + say(x) + ' borç alınır: örgüt ve itibar düşer' : '') + '</u>'; };
 var secenekler = function (f) { return '<div class="secenek">' + sec.map(function (c, i) {
   if (f && !f(c)) return ''; var t = harf(c.title).trim(), a = harf(c.subtitle).trim(), kapali = c.canChoose === false, tek = sec.length === 1 && !a;
   if (kapali && c.unavailableSubtitle) a = harf(c.unavailableSubtitle).trim();
-  return tek ? '<button class="ana p" data-sec="' + i + '">' + t + '</button>' : '<button class="sk' + (/Vazgeç|pas geç/.test(t) ? ' sade' : '') + '" data-sec="' + i + '"' + (kapali ? ' disabled' : '') + '><b>' + t + '</b>' + (a ? '<span>' + a + '</span>' : '') + (T.BEDEL[c.id] ? '<u class="bedel">Kasa −' + say(T.BEDEL[c.id]) + '</u>' : '') + '</button>'; }).join('') + '</div>'; };
+  return tek ? '<button class="ana p" data-sec="' + i + '">' + t + '</button>' : '<button class="sk' + (/Vazgeç|pas geç/.test(t) ? ' sade' : '') + '" data-sec="' + i + '"' + (kapali ? ' disabled' : '') + '><b>' + t + '</b>' + (a ? '<span>' + a + '</span>' : '') + (T.BEDEL[c.id] ? bedelYaz(c, kapali) : '') + '</button>'; }).join('') + '</div>'; };
 var secimEkrani = function (q) {
   var s = q.son, gk = T.GERCEK[s.yil + s.tur[0]], ad = function (p) { return s.ad[p]; }, once = q.secimler[q.secimler.length - 2];
   var h = '<div class="gazete"><div class="kunye"><span>' + { 1991: 'Ekim', 1994: 'Mart', 1995: 'Aralık', 1999: 'Nisan' }[s.yil] + ' ' + s.yil + '</span><span>' + (s.tur === 'genel' ? 'Genel seçim' : 'Yerel seçim') + '</span></div><h1 class="manset" style="background:' + renk(s.sira[0]) + '">' + (s.it[q.p] ? esc(ad(s.sira[0])) + ' önde, ' + esc(ad(q.p)) + ' Meclis\'te' : s.benimSira === 1 ? esc(ad(q.p)) + ' birinci parti' : esc(ad(s.sira[0])) + ' önde, ' + esc(ad(q.p)) + ' ' + s.benimSira + '. sırada') + '</h1><div class="metin"><p>' +

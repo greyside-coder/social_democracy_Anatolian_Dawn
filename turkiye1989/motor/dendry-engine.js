@@ -1341,23 +1341,10 @@
       numChoosable = data.numChoosable;
     }
 
-    if (numChoosable === 0) {
-      // We have no choosable options, so add the default option (NB:
-      // this may take us over the max-choices limit).
-      var root = this.state.rootSceneId;
-      if (root !== this.state.sceneId) {
-        var rootSceneChoose = this.game.scenes[root].chooseIf;
-        if (!rootSceneChoose || this._runPredicate(rootSceneChoose, true)) {
-          choiceOutput.push({id:root, title:'Continue...', canChoose:true});
-          ++numChoosable;
-        }
-      }
-    }
-    if (numChoosable > 0) {
-      return choiceOutput;
-    } else {
-      return null;
-    }
+    // Turkiye 1989: the original engine adds a "Continue..." option back to the
+    // root scene here. The interface unlocks options by itself, so we show the
+    // locked options instead of leaving the game.
+    return choiceOutput.length > 0 ? choiceOutput : null;
   };
 
 

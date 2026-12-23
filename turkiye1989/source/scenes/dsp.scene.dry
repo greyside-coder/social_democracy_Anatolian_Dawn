@@ -93,8 +93,6 @@ On bin üye bir yazda geldi. İlk ilçe kongresinde ilk sandalye de havada uçtu
 title: Gençlerle mahalle dernekleri kur
 subtitle: Yavaş ama yeni
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_orgut89", "DSP'nin örgütlenmesi: Gençlerle mahalle dernekleri kur", "k4+14 org+7 kasa-1 gece+2 k1-3", 0); !}
 
 = Gençlerle mahalle dernekleri kur
@@ -323,8 +321,6 @@ Reklam ajansına verecek paranız yok. Ecevit'in sesi, Rahşan Hanım'ın listes
 title: "Üretici ve tüketici el ele"
 subtitle: Kooperatif, köy, küçük esnaf
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya91", "1991 seçim kampanyası: \"Üretici ve tüketici el ele\"", "kir+4 esnaf+2 itibar+2 kasa-1", 1); !}
 
 = "Üretici ve tüketici el ele"
@@ -337,8 +333,6 @@ Köylerde uzun uzun dinlediler. Kooperatif kelimesi eski ama temizdi.
 title: "Karaoğlan geri döndü"
 subtitle: Efsaneye oyna
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya91", "1991 seçim kampanyası: \"Karaoğlan geri döndü\"", "isci+3 kir+2 memur+2 k1+6 kasa-1 k4-3", 0); !}
 
 = "Karaoğlan geri döndü"
@@ -351,8 +345,6 @@ Eski plaklar tavan arasından indi. Meydanlar doldu, gözler doldu. Gençler say
 title: Zonguldak ve Ege'ye yığıl
 subtitle: Az yerde kazan
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya91", "1991 seçim kampanyası: Zonguldak ve Ege'ye yığıl", "isci+4 org+5 kasa-2 kent-1", 0); !}
 
 = Zonguldak ve Ege'ye yığıl
@@ -481,8 +473,6 @@ SHP Zülfü Livaneli'yi, CHP Ertuğrul Günay'ı, siz Necdet Özkan'ı gösteriy
 title: Adayınla devam et
 subtitle: Partinin adını duyur
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya94", "1994 yerel seçimi: Adayınla devam et", "org+2 kasa-1 k1+4 k2-3", 1); !}
 
 = Adayınla devam et
@@ -507,8 +497,6 @@ Masadan iki belediye umuduyla kalktınız. İstanbul'da güvercin ilk kez başka
 title: Temiz belediyecilik sözleşmesi
 subtitle: Adaylar mal varlığını açıklasın
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya94", "1994 yerel seçimi: Temiz belediyecilik sözleşmesi", "itibar+7 gece+2 esnaf+2 kent+2 kasa-1", 0); !}
 
 = Temiz belediyecilik sözleşmesi
@@ -561,8 +549,6 @@ Yetmişlerin planı tozlu ama hazırdı. Üç KİT işçisi genel merkeze gelip 
 title: Erken seçim için imza topla
 subtitle: Dalgayı yakala
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "kriz", "1994 ekonomik krizi: Erken seçim için imza topla", "oy+1.5 org+4 kasa-1 !dyp-2 kutup+1", 0); !}
 
 = Erken seçim için imza topla
@@ -635,8 +621,6 @@ CHP ile yan yana iki afiş. Seçmen, Ecevit'i dürüst ama yaşlı, Baykal'ı h�
 title: Dürüstlük
 subtitle: Temiz siyaset, temiz toplum
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya95", "1995 seçim kampanyası: Dürüstlük", "memur+3 kent+2 isci+2 itibar+4 kasa-1", 1); !}
 
 = Dürüstlük
@@ -649,8 +633,6 @@ Ecevit'in evini gösteren iki dakikalık film yetti. Koltuklar yirmi yıllıktı
 title: Refah'a karşı sakin güç
 subtitle: Dindarla kavga etmeden laiklik
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya95", "1995 seçim kampanyası: Refah'a karşı sakin güç", "gece+3 kir+3 kent+1 kutup-5 !rp-2 kasa-1", 0); !}
 
 = Refah'a karşı sakin güç
@@ -663,8 +645,6 @@ on-arrival: {! T.karar(Q, "dsp_kampanya95", "1995 seçim kampanyası: Refah'a ka
 title: CHP'nin oylarını iste
 subtitle: Baraj altında kalacaklara gitmesin
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya95", "1995 seçim kampanyası: CHP'nin oylarını iste", "!chp-4 alevi+2 memur+3 ~chp-10 kutup+1 kasa-1", 0); !}
 
 = CHP'nin oylarını iste
@@ -1046,8 +1026,6 @@ On yıl önce bir apartman katındaydınız. Şimdi anketlerin üst sırasındas
 title: Liderin güvenilirliği
 subtitle: "Dürüst başbakan"
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya99", "1999 seçim kampanyası: Liderin güvenilirliği", "memur+3 kir+3 kent+2 k1+6 kasa-2", 1); !}
 
 = Liderin güvenilirliği
@@ -1060,8 +1038,6 @@ Afişte yalnızca bir şapka vardı. Altına isim yazmaya gerek görülmedi.
 title: Genç ve kadın adaylar
 subtitle: Partinin yarınını göster
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya99", "1999 seçim kampanyası: Genç ve kadın adaylar", "k4+14 k1-7 kent+3 gece+2 itibar+4 kasa-2 #genclik", 0); !}
 
 = Genç ve kadın adaylar
@@ -1074,8 +1050,6 @@ Listelerin üçte biri yenilendi. İlk kez "Ecevit'ten sonra kim?" sorusunun yan
 title: Sosyal güvenlik sözü
 subtitle: Emekli, işçi, SSK kuyruğu
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dsp_kampanya99", "1999 seçim kampanyası: Sosyal güvenlik sözü", "isci+5 memur+2 emek+4 kasa-2 enf+1", 0); !}
 
 = Sosyal güvenlik sözü

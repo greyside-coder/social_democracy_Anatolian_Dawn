@@ -45,8 +45,6 @@ on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Kaldırıma in, işçiyle y
 title: Önce kendi belediyelerinde örnek ol
 subtitle: Belediye işçisine hemen sözleşme
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Önce kendi belediyelerinde örnek ol", "isci+4 kasa-2 k5-3 emek+4 itibar+5", 0); !}
 
 = Önce kendi belediyelerinde örnek ol
@@ -137,8 +135,6 @@ Sıralarınız boş kaldı. Özal yarısı boş bir salondan Çankaya'ya çıkt�
 title: Sine-i millete dön, erken seçim zorla
 subtitle: Bütün vekiller istifa etsin
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "cumhur89", "1989 cumhurbaşkanlığı seçimi: Sine-i millete dön, erken seçim zorla", "itibar+7 k1-10 k2-6 birlik-6 oy+2 kasa-1 dem+4 ordu+3 #sine", 0); !}
 
 = Sine-i millete dön, erken seçim zorla
@@ -287,8 +283,6 @@ on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Savaşa hayır de, Meclis'te
 title: Barış mitingleriyle sokağa çık
 subtitle: Kadınlar, sendikalar, öğrenciler
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Barış mitingleriyle sokağa çık", "kent+3 alevi+2 gece+2 emek+2 org+4 kasa-1 k3+8 ordu+2", 0); !}
 
 = Barış mitingleriyle sokağa çık
@@ -453,7 +447,7 @@ Kapıyı nazikçe kapattınız. HEP bağımsızlarla şansını deneyecek. Bölg
 title: Programla ittifak yap, kamuya açık protokol imzala
 subtitle: "Ortak vatan, eşit yurttaş"
 new-page: true
-choose-if: {! return (Q.f.rapor) && Q.kasa >= 1; !}
+choose-if: {! return (Q.f.rapor); !}
 unavailable-subtitle: Önceki kararların ya da ilişkilerin buna izin vermiyor
 on-arrival: {! T.karar(Q, "shp_ittifak91", "HEP ile seçim ittifakı: Programla ittifak yap, kamuya açık protokol imzala", "kurt+6 kir-1 esnaf-2 kent+2 k4+9 itibar+4 dem+4 baris+9 kasa-1 ~hep+14 #hep_ittifak #protokol", 0); !}
 
@@ -527,8 +521,6 @@ Reklamcılar bir limon sıkacağı fikriyle geldi. İl başkanları bayrak istiy
 title: "Limon gibi sıkıldınız"
 subtitle: Zam ve geçim
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya91", "1991 seçim kampanyası: \"Limon gibi sıkıldınız\"", "isci+3 memur+2 gece+2 kasa-2", 1); !}
 
 = "Limon gibi sıkıldınız"
@@ -541,8 +533,6 @@ Televizyonda suyu çıkmış bir limon döndü durdu. Herkes güldü, herkes hat
 title: "Karakollar şeffaf olacak"
 subtitle: Demokrasi ve insan hakları
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya91", "1991 seçim kampanyası: \"Karakollar şeffaf olacak\"", "kent+4 kurt+3 alevi+3 dem+3 memur+1 kasa-2", 0); !}
 
 = "Karakollar şeffaf olacak"
@@ -555,8 +545,6 @@ on-arrival: {! T.karar(Q, "shp_kampanya91", "1991 seçim kampanyası: \"Karakoll
 title: "Çalışan belediye, çalışan hükümet"
 subtitle: Belediyelerini göster
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya91", "1991 seçim kampanyası: \"Çalışan belediye, çalışan hükümet\"", "gece+4 esnaf+3 k5+10 itibar+3 kasa-2", 0); !}
 
 = "Çalışan belediye, çalışan hükümet"
@@ -662,8 +650,6 @@ title: Hükümetten çekil
 subtitle: Kan varken koltuk olmaz
 new-page: true
 view-if: {! return T.icinde(Q); !}
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "nevruz92", "1992 Nevruz olayları: Hükümetten çekil", "kurt+7 alevi+2 k4+16 k3+12 k1-10 k5-8 dem+3 itibar+5 kasa-1 @istifa", 0); !}
 
 = Hükümetten çekil
@@ -717,8 +703,6 @@ Kurultay salonunda altı ok yükseldi. On sekiz milletvekiliniz karşı sıraya 
 title: Kurultaya katıl, SHP'yi CHP'ye taşı
 subtitle: Birleşme bugün olsun
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "chpacilis", "CHP'nin yeniden açılması: Kurultaya katıl, SHP'yi CHP'ye taşı", "#erken @birles @lider:Erdal_İnönü memur+4 alevi+3 kent+2 k1-14 k3-6 k2+18 birlik-8 itibar+4 kasa-1 #erken_birlesme", 0); !}
 
 = Kurultaya katıl, SHP'yi CHP'ye taşı
@@ -885,8 +869,6 @@ on-arrival: {! T.karar(Q, "shp_ciller", "Çiller başbakan: Çalışma, Adalet v
 title: Ayrıl, muhalefette yenilen
 subtitle: Yeni lider, temiz sayfa
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_ciller", "Çiller başbakan: Ayrıl, muhalefette yenilen", "itibar+7 isci+3 k3+9 k5-9 k1-6 kasa-1 @istifa", 0); !}
 
 = Ayrıl, muhalefette yenilen
@@ -946,8 +928,6 @@ title: O gece istifa et
 subtitle: Ölülerin yanında dur
 new-page: true
 view-if: {! return T.icinde(Q); !}
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "sivas", "Sivas Katliamı: O gece istifa et", "alevi+9 kent+5 itibar+14 k3+16 k1-6 k5-6 dem+6 kutup+4 kasa-1 @istifa", 0); !}
 
 = O gece istifa et
@@ -1012,8 +992,6 @@ Sessizlik suçluluk gibi duyuldu. Her musluk açıldığında birisi aynı fıkr
 title: Kendi elinle temizle
 subtitle: Hesapları noterle açtır
 new-page: true
-choose-if: {! return Q.kasa >= 3; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_iski", "İSKİ skandalı: Kendi elinle temizle", "itibar+3 gece-2 k5-15 kasa-3 birlik-3 kent+1 #temiz", 0); !}
 
 = Kendi elinle temizle
@@ -1148,8 +1126,6 @@ new-page: true
 title: Kendi adaylarınla gir
 subtitle: Partinin şerefi
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya94", "1994 yerel seçimi: Kendi adaylarınla gir", "k5+3 kasa-2 oy-.5", 1); !}
 
 = Kendi adaylarınla gir
@@ -1174,8 +1150,6 @@ Kendi adayınız ağladı, sonra ortak adayın kampanyasına başkan oldu. İlk 
 title: Mahalleye in
 subtitle: Refah'ın yöntemiyle: Kapı kapı
 new-page: true
-choose-if: {! return Q.kasa >= 3; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya94", "1994 yerel seçimi: Mahalleye in", "gece+6 org+7 kasa-3 k3+3", 0); !}
 
 = Mahalleye in
@@ -1235,8 +1209,6 @@ title: Çekil
 subtitle: İşçinin faturasını imzalama
 new-page: true
 view-if: {! return T.icinde(Q); !}
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "kriz", "1994 ekonomik krizi: Çekil", "isci+7 memur+5 gece+3 itibar+8 k3+14 k5-5 k1-7 kasa-1 @istifa", 0); !}
 
 = Çekil
@@ -1263,8 +1235,6 @@ title: Miting: "Faturayı kabul etmiyoruz"
 subtitle: Meydanlara in
 new-page: true
 view-if: {! return !T.icinde(Q); !}
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "kriz", "1994 ekonomik krizi: Miting: \"Faturayı kabul etmiyoruz\"", "isci+3 gece+3 org+4 kasa-1 kutup+1", 0); !}
 
 = Miting: "Faturayı kabul etmiyoruz"
@@ -1502,8 +1472,6 @@ Anketler yüzde 10 çizgisinde titriyor. Bir gazete kapağında partinizin amble
 title: "Laik cumhuriyet için"
 subtitle: Refah korkusuna oyna
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya95", "1995 seçim kampanyası: \"Laik cumhuriyet için\"", "memur+4 kent+4 alevi+4 kutup+7 gece-3 kasa-2", 1); !}
 
 = "Laik cumhuriyet için"
@@ -1516,8 +1484,6 @@ Cumhuriyet mitinglerine benzeyen bir kampanya oldu. Kendi mahallenizi ayağa kal
 title: "Ekmek ve hukuk"
 subtitle: Emek ve demokrasi
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya95", "1995 seçim kampanyası: \"Ekmek ve hukuk\"", "isci+4 gece+3 kurt+2 emek+3 k3+7 kasa-2", 0); !}
 
 = "Ekmek ve hukuk"
@@ -1530,7 +1496,7 @@ Afişte bölünmüş bir ekmek ve bir terazi vardı. Eski SHP'liler ilk kez "yin
 title: DSP ile ortak liste için son kez dene
 subtitle: Ecevit'e dört gün
 new-page: true
-choose-if: {! return (Q.r.dsp >= 38) && Q.kasa >= 1; !}
+choose-if: {! return (Q.r.dsp >= 38); !}
 unavailable-subtitle: Önceki kararların ya da ilişkilerin buna izin vermiyor
 on-arrival: {! T.karar(Q, "shp_kampanya95", "1995 seçim kampanyası: DSP ile ortak liste için son kez dene", "itibar+4 ~dsp+6 oy+1 kasa-1 k2-7 !dsp-2", 0); !}
 
@@ -1622,8 +1588,6 @@ Komisyon çalıştı, bazı tanıklar gelmedi. Raporun en değerli kısmı şerh
 title: Işık eylemini örgütle
 subtitle: Her gece saat dokuzda
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "susurluk", "Susurluk kazası: Işık eylemini örgütle", "kent+5 memur+3 dem+6 org+5 itibar+5 kutup-2 kasa-1", 0); !}
 
 = Işık eylemini örgütle
@@ -1927,8 +1891,6 @@ On yıl önce birinci partiydiniz. Şimdi sandık başkanları barajı hesaplıy
 title: Partinin adına ve tarihine güven
 subtitle: "Cumhuriyetin partisi"
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya99", "1999 seçim kampanyası: Partinin adına ve tarihine güven", "memur+2 kent+1 kasa-1 k2+4", 1); !}
 
 = Partinin adına ve tarihine güven
@@ -1941,8 +1903,6 @@ Altı ok meydanlarda parladı. Gençler afişin altında başka bir partinin bil
 title: On yılın hesabını ver
 subtitle: Hataları tek tek anlat
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya99", "1999 seçim kampanyası: On yılın hesabını ver", "itibar+8 isci+3 alevi+3 gece+2 kent+2 kasa-1 k2-6", 0); !}
 
 = On yılın hesabını ver
@@ -1955,8 +1915,6 @@ Kürsüden "şurada yanlış yaptık" diye başlayan bir konuşma. Danışmanlar
 title: Emek, demokrasi, barış ittifakı kur
 subtitle: Küçük sol partiler ve sendikalarla
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_kampanya99", "1999 seçim kampanyası: Emek, demokrasi, barış ittifakı kur", "isci+4 kurt+5 alevi+2 kent+2 kir-3 kasa-2 k3+10 baris+4 org+4", 0); !}
 
 = Emek, demokrasi, barış ittifakı kur
@@ -2005,8 +1963,6 @@ Kazananlar homurdandı. Ama ayrılmaya hazırlanan bir otobüs dolusu insan bavu
 title: Üyelere sor: Önseçimi zorunlu yap
 subtitle: Kavgayı kurala bağla
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "shp_siyahnokta", "SHP örgütünde onarım: Üyelere sor: Önseçimi zorunlu yap", "dem+2 org+7 itibar+6 k1-4 k2-3 kasa-2 k3+6 birlik+3", 0); !}
 
 = Üyelere sor: Önseçimi zorunlu yap

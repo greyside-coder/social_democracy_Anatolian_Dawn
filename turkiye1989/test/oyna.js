@@ -14,6 +14,8 @@ function oyna(hid, tarihci, zor) {
   while (e.state.sceneId !== 'oyun.gunumuz') {
     if (++adim > 1500) throw new Error('sonsuz döngü ' + e.state.sceneId);
     gor.add(e.state.sceneId); let S = ch.map((c, i) => ({ c, i })).filter(x => x.c.canChoose !== false);
+    if (S.some(x => x.c.id === 'root')) throw new Error('kilit: ' + e.state.sceneId);
+    if (e.state.sceneId.includes('kampanya') && !/_\d$/.test(e.state.sceneId) && Math.random() < .5) { Q.kasa = 0; ch = e.choiceCache = e._compileChoices(e.getCurrentScene()); S = ch.map((c, i) => ({ c, i })).filter(x => x.c.canChoose !== false); if (!S.length) throw new Error('parasız kilit: ' + e.state.sceneId); }
     if (!S.length && !/kuruldu/.test(e.state.sceneId)) throw new Error('çıkmaz: ' + e.state.sceneId);
     if (e.state.sceneId.startsWith('oyun.gundem')) S = S.filter(x => !/ilerle|cek_/.test(x.c.id) || Math.random() < .1 || S.length < 3);
     if (/kadro$/.test(e.state.sceneId) && Q.kadro.length === 3) S = S.filter(x => /tamam/.test(x.c.id));
@@ -22,7 +24,7 @@ function oyna(hid, tarihci, zor) {
     if (e.state.sceneId === 'oyun.kuruldu') { T.BAKANLIK.map(b => b[0]).sort(() => Math.random() - .5).forEach(b => { T.pazSec(Q, b); if (!T.pazOlur(Q)) T.pazSec(Q, b); }); if (!T.pazOlur(Q)) throw new Error('bakanlık seçilemiyor'); }
     if (/gezi$|adaylar|kuruldu/.test(e.state.sceneId)) { ch = e.choiceCache = e._compileChoices(e.getCurrentScene()); S = ch.map((c, i) => ({ c, i })).filter(x => x.c.canChoose !== false); }
     let k = S[Math.floor(Math.random() * S.length)];
-    if (tarihci === 2 && !/kadro$/.test(e.state.sceneId)) { const kod = x => String((w.OYUN.scenes[x.c.id].onArrival || [])[0]), pu = x => (kod(x).match(/(birlik-|k\d-|ordu\+|kutup\+)([\d.]+)/g) || []).reduce((a, m) => a + parseFloat(m.split(/[-+]/)[1]) * (/birlik/.test(m) ? 2 : /ordu/.test(m) ? 3 : 1), 0); k = S.slice().sort((a, b) => pu(b) - pu(a))[0]; }
+    if (tarihci === 2 && Math.random() < .85 && !/kadro$/.test(e.state.sceneId)) { const kod = x => String((w.OYUN.scenes[x.c.id].onArrival || [])[0]), pu = x => (kod(x).match(/(birlik-|k\d-|ordu\+|kutup\+)([\d.]+)/g) || []).reduce((a, m) => a + parseFloat(m.split(/[-+]/)[1]) * (/birlik/.test(m) ? 2 : /ordu/.test(m) ? 3 : 1), 0); k = S.slice().sort((a, b) => pu(b) - pu(a))[0]; }
     if (tarihci === 1) { const h = S.find(x => /, 1\);/.test(String((w.OYUN.scenes[x.c.id].onArrival || [])[0]))); if (h) k = h; else if (/dugum/.test(e.state.sceneId)) k = Q.ko1th && S.find(x => /ko1$/.test(x.c.id)) || S.find(x => /muhalefet/.test(x.c.id)) || k; }
     e.choose(k.i); for (const g of T.G) for (const p of T.P) if (!isFinite(Q.d[p][g])) throw new Error('NaN sapma ' + e.state.sceneId);
   }

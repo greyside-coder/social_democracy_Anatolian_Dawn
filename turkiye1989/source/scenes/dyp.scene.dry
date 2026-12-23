@@ -33,8 +33,6 @@ Meydanda herkese yetecek kadar söz vardı. Hesabını kimse sormadı, daha ikti
 title: Çiftçiyle işçiyi aynı mitinge getir
 subtitle: Köylüyle emekçi
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "bahar", "Bahar Eylemleri: Çiftçiyle işçiyi aynı mitinge getir", "kir+3 isci+3 emek+2 k3+7 kasa-1", 0); !}
 
 = Çiftçiyle işçiyi aynı mitinge getir
@@ -275,8 +273,6 @@ Kampanya ekibi masaya iki anahtar koydu. Biri ev, biri araba için. Yaşı altm�
 title: İki anahtarı göster
 subtitle: Orta sınıf düşü
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya91", "1991 seçim kampanyası: İki anahtarı göster", "esnaf+3 memur+3 gece+3 kasa-2 itibar-3", 1); !}
 
 = İki anahtarı göster
@@ -289,8 +285,6 @@ Anahtarlar meydanda şıngırdadı. Seçmen kilidi sormadı.
 title: "Konuşan Türkiye"
 subtitle: Demokrasi ve şeffaf devlet
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya91", "1991 seçim kampanyası: \"Konuşan Türkiye\"", "kent+4 dem+4 kurt+3 k2+7 kasa-2 itibar+3", 0); !}
 
 = "Konuşan Türkiye"
@@ -303,8 +297,6 @@ on-arrival: {! T.karar(Q, "dyp_kampanya91", "1991 seçim kampanyası: \"Konuşan
 title: Köy köy gez
 subtitle: Baba geliyor
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya91", "1991 seçim kampanyası: Köy köy gez", "kir+6 k3+6 k4+4 org+5 kasa-2", 0); !}
 
 = Köy köy gez
@@ -679,8 +671,6 @@ Dolar yükseliyor, kimse yüksek sesle söylemiyor. Seçimden sonra açıklanaca
 title: Krizi sakla, bayrak göster
 subtitle: Önce seçim
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya94", "1994 yerel seçimi: Krizi sakla, bayrak göster", "kir+3 esnaf+2 kutup+4 itibar-5 kasa-1", 1); !}
 
 = Krizi sakla, bayrak göster
@@ -705,8 +695,6 @@ Danışmanlar üç gün konuşmadı. Seçmenin bir bölümü ise ilk kez dinledi
 title: Yerel ağır toplara güven
 subtitle: Her ilde kendi beyi
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya94", "1994 yerel seçimi: Yerel ağır toplara güven", "k4+12 kir+3 org+5 itibar-3 kasa-1", 0); !}
 
 = Yerel ağır toplara güven
@@ -838,8 +826,6 @@ Gümrük Birliği çıktı, Avrupa bayrakları asıldı. Refah önde. ANAP ile a
 title: "Refah'ı ancak biz durdururuz"
 subtitle: Laiklik ve Avrupa
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya95", "1995 seçim kampanyası: \"Refah'ı ancak biz durdururuz\"", "kent+4 memur+3 kutup+5 !rp-2 ~rp-10 kasa-2 #durdur", 1); !}
 
 = "Refah'ı ancak biz durdururuz"
@@ -852,8 +838,6 @@ Kadın seçmenler meydanları doldurdu. Bu söz altı ay sonra geri dönüp sizi
 title: Köylüye geri dön
 subtitle: Taban fiyat, elektrik borcu
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya95", "1995 seçim kampanyası: Köylüye geri dön", "kir+6 k3+8 enf+3 kasa-2", 0); !}
 
 = Köylüye geri dön
@@ -866,8 +850,6 @@ Avrupa afişinin arkasına mazot fiyatı yazıldı. Arka yüz daha çok okundu.
 title: ANAP'a ortak liste öner
 subtitle: Merkez sağ birleşsin
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya95", "1995 seçim kampanyası: ANAP'a ortak liste öner", "~anap+18 kent+3 esnaf+3 itibar+4 k1+4 k4-9 kasa-1", 0); !}
 
 = ANAP'a ortak liste öner
@@ -968,8 +950,6 @@ Sert bir gündü. Herkes bağırdı, çoğu kaldı.
 title: Bakanlık dağıt
 subtitle: Kalana ödül
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_bolunme97", "DTP'nin kuruluşu: Bakanlık dağıt", "birlik+3 k4+8 itibar-7 kasa-1", 0); !}
 
 = Bakanlık dağıt
@@ -1151,8 +1131,6 @@ On yılda iktidara geldiniz, krize girdiniz, ortak değiştirdiniz. Köy kahvesi
 title: Bayrak ve kararlılık
 subtitle: Milliyetçi oyu tut
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya99", "1999 seçim kampanyası: Bayrak ve kararlılık", "kir+3 esnaf+3 kutup+4 !mhp-2 kurt-3 kasa-2", 1); !}
 
 = Bayrak ve kararlılık
@@ -1165,8 +1143,6 @@ Aynı bayrağı üç parti salladı. Seçmen en yenisine baktı.
 title: Özür ve hesap
 subtitle: "Hata yaptık, düzelttik"
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya99", "1999 seçim kampanyası: Özür ve hesap", "itibar+9 kent+3 memur+3 k1+6 kir+1 kasa-2", 0); !}
 
 = Özür ve hesap
@@ -1179,8 +1155,6 @@ Türk siyasetinde nadir bir kelime afişe yazıldı. Matbaacı iki kez sordu.
 title: Çiftçinin partisi
 subtitle: Mazot, gübre, borç
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "dyp_kampanya99", "1999 seçim kampanyası: Çiftçinin partisi", "kir+7 k3+10 kent-2 kasa-2 enf+2", 0); !}
 
 = Çiftçinin partisi

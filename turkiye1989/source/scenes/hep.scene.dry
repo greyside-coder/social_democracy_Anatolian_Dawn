@@ -41,8 +41,6 @@ on-arrival: {! T.karar(Q, "hep_program90", "HEP'in kuruluş programı: Kürt sor
 title: Yerelden kur: Belediye ve kadın
 subtitle: Mahalleden başla
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_program90", "HEP'in kuruluş programı: Yerelden kur: Belediye ve kadın", "org+8 k1+5 k4-4 gece+3 kasa-1 emek+2 #kadin", 0); !}
 
 = Yerelden kur: Belediye ve kadın
@@ -83,8 +81,6 @@ Bildiri üç dilde okundu. Üçüncü dilde okunurken kayıt durduruldu.
 title: Sığınmacılar için yardım ağı
 subtitle: Dağ yolunda kamyon
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "korfez", "Körfez krizi: Sığınmacılar için yardım ağı", "kurt+6 org+6 kasa-1 itibar+6 k4+6", 0); !}
 
 = Sığınmacılar için yardım ağı
@@ -137,8 +133,6 @@ Bir türkü ilk kez vitrinde satıldı. Satıcı yine de alçak sesle çaldı.
 title: Kürtçe gazete ve dergiyi destekle
 subtitle: Yasa ne kadar açık, görelim
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "tmk", "Terörle Mücadele Kanunu: Kürtçe gazete ve dergiyi destekle", "kurt+6 k2+6 k4+3 dem+3 ordu+4 kasa-1", 0); !}
 
 = Kürtçe gazete ve dergiyi destekle
@@ -151,8 +145,6 @@ on-arrival: {! T.karar(Q, "tmk", "Terörle Mücadele Kanunu: Kürtçe gazete ve 
 title: Davalar için hukuk bürosu kur
 subtitle: Yüz dosyaya hazırlan
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "tmk", "Terörle Mücadele Kanunu: Davalar için hukuk bürosu kur", "org+4 k1+8 itibar+4 kasa-1 dem+2", 0); !}
 
 = Davalar için hukuk bürosu kur
@@ -201,8 +193,6 @@ Yabancı bir avukat defterini açtı. O defter yıllar sonra bir mahkemede okuna
 title: Meclis'te soruşturma için ülkeyi dolaş
 subtitle: Batı da duysun
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_vedat91", "Vedat Aydın cinayeti: Meclis'te soruşturma için ülkeyi dolaş", "kent+4 kurt+3 isci+1 itibar+5 k3+7 kasa-1 baris+3", 0); !}
 
 = Meclis'te soruşturma için ülkeyi dolaş
@@ -251,8 +241,6 @@ on-arrival: {! T.karar(Q, "hep_ittifak91", "SHP ile ittifak: Protokolle gir", "k
 title: Bağımsız adaylarla gir
 subtitle: Kendi adın, küçük grup
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_ittifak91", "SHP ile ittifak: Bağımsız adaylarla gir", "kurt+4 k2+11 k3+4 k4-9 itibar+3 ~shp-6 org+4 kasa-1", 0); !}
 
 = Bağımsız adaylarla gir
@@ -477,8 +465,6 @@ Anayasa Mahkemesi 14 Temmuz'da kararını verdi. Mayısta kurduğunuz Demokrasi 
 title: DEP'e geç, mücadeleyi sertleştir
 subtitle: Geri adım yok
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: DEP'e geç, mücadeleyi sertleştir", "#dep #kapandi kurt+5 k2+9 k1-6 ordu+7 org-2 kasa-1", 1); !}
 
 = DEP'e geç, mücadeleyi sertleştir
@@ -491,8 +477,6 @@ Yeni tabela bir gecede asıldı. İkinci gecede kurşunlandı.
 title: DEP'i geniş bir demokrasi partisi yap
 subtitle: Batı'dan yeni isimler
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: DEP'i geniş bir demokrasi partisi yap", "#dep #kapandi kent+5 isci+2 k3+9 k1+6 k2-7 itibar+5 org-1 kasa-1", 0); !}
 
 = DEP'i geniş bir demokrasi partisi yap
@@ -505,8 +489,6 @@ on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: DEP'i geniş bir demo
 title: Avrupa'ya başvur
 subtitle: Strazburg yolu
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kapatma93", "HEP'ten DEP'e: Avrupa'ya başvur", "#dep #kapandi ab+6 dem+4 k1+7 kurt+2 org-3 kasa-1 #aihm", 0); !}
 
 = Avrupa'ya başvur
@@ -645,8 +627,6 @@ Sandıkların bir bölümü boş geldi. Dolu gelenlerde başka bir partinin müh
 title: Her şeye rağmen gir
 subtitle: Belediye elden gitmesin
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_boykot94", "1994 yerel seçim boykotu: Her şeye rağmen gir", "kurt+7 org+6 k4+11 k2-8 dem+3 itibar+3 kasa-2 #belediye", 0); !}
 
 = Her şeye rağmen gir
@@ -659,8 +639,6 @@ On bir aday tehdit altında kampanya yaptı. Yedisi kazandı, biri mazbatasını
 title: Bağımsız ortak adaylar
 subtitle: İsim başka, seçmen aynı
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_boykot94", "1994 yerel seçim boykotu: Bağımsız ortak adaylar", "kurt+5 k1+6 k4+7 itibar+3 k2-3 kasa-1 #belediye", 0); !}
 
 = Bağımsız ortak adaylar
@@ -685,8 +663,6 @@ DEP haziranda kapatıldı. Mayısta kurulan Halkın Demokrasi Partisi'nin ilk od
 title: Mahalle meclisleriyle büyü
 subtitle: Göç edenlerin partisi
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_hadep94", "HADEP'in ilk yazı: Mahalle meclisleriyle büyü", "#dep #hadep #kapandi org+9 gece+3 kurt+4 k1+6 k2+2 kasa-1 @lider:Murat_Bozlak", 1); !}
 
 = Mahalle meclisleriyle büyü
@@ -749,8 +725,6 @@ Bozlak'ın sesi megafondan zor duyuldu. Yine de iki sokak evine döndü.
 title: Ölenler için hukuk heyeti
 subtitle: Balistik, tanık, fotoğraf
 new-page: true
-choose-if: {! return Q.kasa >= 1; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "gazi", "Gazi Mahallesi olayları: Ölenler için hukuk heyeti", "dem+4 itibar+5 alevi+4 k1+6 kasa-1", 0); !}
 
 = Ölenler için hukuk heyeti
@@ -799,8 +773,6 @@ Raporda köy adları vardı. Haritacılar bazılarını bulamadı.
 title: Mahallelerde yardımlaşma ağı
 subtitle: Kira, okul, iş
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_koy95", "Köy boşaltmaları: Mahallelerde yardımlaşma ağı", "gece+5 kurt+6 org+8 kasa-2 k4+4 k2+3", 0); !}
 
 = Mahallelerde yardımlaşma ağı
@@ -837,8 +809,6 @@ Küçük sol partilerle bir blok kuruldu. Herkes barajı aşmanın mucize olduğ
 title: Barış bloku
 subtitle: Emek, barış, özgürlük
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: Barış bloku", "kurt+6 isci+2 k3+7 baris+4 org+4 kasa-2", 1); !}
 
 = Barış bloku
@@ -851,8 +821,6 @@ on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: B
 title: Batı'daki göçmen mahallelere yüklen
 subtitle: İstanbul, İzmir, Mersin
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: Batı'daki göçmen mahallelere yüklen", "gece+6 kurt+5 org+6 kasa-2 k4-3", 0); !}
 
 = Batı'daki göçmen mahallelere yüklen
@@ -865,8 +833,6 @@ Seçmen kütüğünde adı olmayanlar listelendi. Liste kütükten uzundu.
 title: SHP geleneğinden isimlerle ortak liste
 subtitle: Batı'ya güvence
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kampanya95", "Emek, Barış, Özgürlük Bloku: SHP geleneğinden isimlerle ortak liste", "kent+5 alevi+4 k1+6 k3+4 k2-9 kurt+1 itibar+4 kasa-2", 0); !}
 
 = SHP geleneğinden isimlerle ortak liste
@@ -1089,8 +1055,6 @@ Genel ve yerel seçim aynı gün. Meclis barajı yine uzak, ama Diyarbakır, Bat
 title: Belediyelere yüklen
 subtitle: Su, yol, dil
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kampanya99", "1999 seçimleri: Belediyelere yüklen", "kurt+8 org+6 k4+8 k1+5 kasa-2 #belediye", 1); !}
 
 = Belediyelere yüklen
@@ -1103,8 +1067,6 @@ Sabaha karşı Diyarbakır'da davullar başladı. Meclis kapalıydı, belediyeni
 title: Barajı zorla: Türkiye'ye seslen
 subtitle: Barış oyu iste
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kampanya99", "1999 seçimleri: Barajı zorla: Türkiye'ye seslen", "kent+6 alevi+4 isci+3 baris+6 k3+9 kasa-2 dem+3", 0); !}
 
 = Barajı zorla: Türkiye'ye seslen
@@ -1117,8 +1079,6 @@ Batı'dan gelen oy bir puanı geçti. Zarfların bazılarında not vardı: "Deva
 title: Kadın başkan adayları
 subtitle: Yeni bir belediyecilik
 new-page: true
-choose-if: {! return Q.kasa >= 2; !}
-unavailable-subtitle: Kasada yeterli para yok
 on-arrival: {! T.karar(Q, "hep_kampanya99", "1999 seçimleri: Kadın başkan adayları", "gece+3 kurt+5 k4-6 k3+8 itibar+7 kasa-2 #kadin #belediye", 0); !}
 
 = Kadın başkan adayları

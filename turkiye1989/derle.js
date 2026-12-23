@@ -51,7 +51,7 @@ function sahne(id, baslik, govde, sec, olay, geri, ek) {
     const gizli = /icinde\(/.test(s.k);
     o += `@${id}_${i + 1}\ntitle: ${kac(s.ad)}\nsubtitle: ${kac(s.alt)}\nnew-page: true\n`;
     if (s.k && gizli) o += `view-if: {! return ${s.k}; !}\n`;
-    const ko = []; if (s.k && !gizli) ko.push('(' + s.k + ')'); if (para) ko.push(`Q.kasa >= ${para[1]}`);
+    const ko = []; if (s.k && !gizli) ko.push('(' + s.k + ')'); if (para && !olay.id) ko.push(`Q.kasa >= ${para[1]}`);
     if (ko.length) o += `choose-if: {! return ${ko.join(' && ')}; !}\nunavailable-subtitle: ${s.k && !gizli ? 'Önceki kararların ya da ilişkilerin buna izin vermiyor' : 'Kasada yeterli para yok'}\n`;
     const kapa = olay.dan ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek}; Q.danT = Q.tur;` : geri === '@oyun.gundem' ? ' Q.kulis = 3;' : ek ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek}; T.oynandi(Q, ${js(id)});` : '';
     o += `on-arrival: {! T.karar(Q, ${js(olay.id || '')}, ${js(olay.ad + ': ' + s.ad)}, ${js(s.e)}, ${s.th ? 1 : 0});${kapa} !}\n\n= ${kac(s.ad)}\n\n${met(s.m)}\n\n- ${ek && geri !== '@oyun.gundem' ? '@oyun.sonraki_tur' : geri}: ${ek && geri !== '@oyun.gundem' ? 'İki ay sonra' : 'Devam'}\n\n`;
@@ -71,6 +71,7 @@ ACIK.forEach(p => {
     if (!b) META[p + '_' + o.id] = { b: o.p[2], ad: o.p[3], t: o.p[1], u: o.p[4], g: o.g };
     const id = b ? o.id : p + '_' + o.id, m = META[id];
     if (!o.s.length) hata.push(o.yer + ' seçenek yok: ' + o.id);
+    if (o.s.length && o.s.every(s => s.k && !/icinde\(/.test(s.k))) hata.push(o.yer + ' her zaman seçilebilen bir seçenek yok: ' + o.id);
     if (!o.s.some(s => s.th)) hata.push(o.yer + ' tarihsel seçenek (>*) yok: ' + o.id);
     var_[o.id] = o.k || '1';
     g += sahne(o.id, m.b, (b ? b.m : []).concat(o.m), o.s, { id, ad: m.ad }, '@oyun.tur');
@@ -100,6 +101,7 @@ kartlar.forEach(k => {
   META['k_' + id] = { tur: k.p[3] };
 });
 yaz('kartlar', kg);
+// Olaylarda en az bir seçenek her durumda açık olmalı, yoksa oyun kilitlenir (parası yetmeyen borçlanır).
 if (hata.length) { console.error('HATALAR:\n' + hata.join('\n')); process.exit(1); }
 const veri = `/* derle.js üretir */\n(function(){var T=(typeof window!=='undefined'?window:globalThis).T;\nT.ACIK=${js(ACIK)};\nT.META=${JSON.stringify(META)};\nT.BEDEL=${JSON.stringify(BEDEL)};\nT.DAN=${JSON.stringify(DAN)};\nT.OLAY=[${OLAY.join(',\n')}];\nT.KART=[${KART.join(',\n')}];\n})();\n`;
 
