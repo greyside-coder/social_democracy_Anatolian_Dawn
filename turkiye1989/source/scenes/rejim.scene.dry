@@ -1,0 +1,681 @@
+# Bu dosya hikaye/ klasöründen derle.js ile üretilir. Elle değiştirmeyin.
+title: rejim
+
+@madde4
+title: Dördüncü madde ne diyor?
+new-page: true
+
+= Dördüncü madde ne diyor?
+
+Akşam haberlerinde üç anayasa profesörü aynı kitabı gösteriyor. Biri kapağından, biri ortasından, biri sonundan okuyor.
+
+[? if {! return Q.rej.k !== 'monarsi'; !} : Projeniz devletin adındaki "cumhuriyet" sözüne dokunmuyor. Ama metnin geri kalanı, bugünkü anayasayla aynı masada oturamıyor. ?]
+
+[? if {! return Q.rej.k === 'monarsi'; !} : Projeniz tam da o maddeye dokunuyor. Üç profesör ilk kez aynı fikirde: Bu anayasayla olmaz, ancak yenisiyle olur. ?]
+
+- @madde4_1
+- @madde4_2
+- @madde4_3
+
+@madde4_1
+title: "Kurucu bir metin yazıyoruz"
+subtitle: Eski anayasayı değiştirmiyoruz, yenisini öneriyoruz
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_madde4", "Anayasa tartışması: \"Kurucu bir metin yazıyoruz\"", "@rejhalk:3 dem-1 ordu+3 itibar+2", 0); !}
+
+= "Kurucu bir metin yazıyoruz"
+
+Hukukçularınız iki gece uyumadı. Çıkan metin kısaydı, tartışması uzun sürdü.
+
+- @oyun.tur: Devam
+
+@madde4_2
+title: Muhalefetle ortak komisyon kur
+subtitle: Yavaş, ama Meclis'in kapısını açar
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_madde4", "Anayasa tartışması: Muhalefetle ortak komisyon kur", "@rejmec:7 dem+3 birlik-1", 0); !}
+
+= Muhalefetle ortak komisyon kur
+
+Komisyon ilk gün yalnızca başkanını seçebildi. İkinci gün çayın şekerini tartıştı. Üçüncü gün çalışmaya başladı.
+
+- @oyun.tur: Devam
+
+@madde4_3
+title: Tartışmayı meydana taşı
+subtitle: "Anayasayı halk yapar"
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_madde4", "Anayasa tartışması: Tartışmayı meydana taşı", "@rejhalk:5 kutup+4 itibar-2", 0); !}
+
+= Tartışmayı meydana taşı
+
+Meydanda herkesin elinde küçük bir anayasa vardı. Çoğu ilk kez okuyordu.
+
+- @oyun.tur: Devam
+
+@savci
+title: Başsavcılık dosyanızı istedi
+new-page: true
+
+= Başsavcılık dosyanızı istedi
+
+Yargıtay Başsavcılığı parti programınızı, konuşmalarınızı ve bir gençlik kampının şarkı listesini istedi. Dosyanın üstünde henüz bir ad yok, ama herkes ne dosyası olduğunu biliyor.
+
+- @savci_1
+- @savci_2
+- @savci_3
+
+@savci_1
+title: Savunmayı kürsüden yap
+subtitle: Her cümlenin arkasında dur
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_savci", "Kapatma tehdidi: Savunmayı kürsüden yap", "@rejhalk:4 dem+2 ordu+3 itibar+3", 0); !}
+
+= Savunmayı kürsüden yap
+
+Savunmanız kırk dakika sürdü. Şarkı listesini de siz okudunuz, salon ikinci nakaratta eşlik etti.
+
+- @oyun.tur: Devam
+
+@savci_2
+title: Programdaki sert cümleleri yumuşat
+subtitle: Dosya incelsin
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_savci", "Kapatma tehdidi: Programdaki sert cümleleri yumuşat", "ordu-5 @rejhalk:-3 itibar-2", 0); !}
+
+= Programdaki sert cümleleri yumuşat
+
+Üç cümle çıkarıldı, bir cümle eklendi. Eklenen cümleyi kimse anlamadı, savcılık da anlamadı.
+
+- @oyun.tur: Devam
+
+@savci_3
+title: Parti kapatmayı zorlaştıran yasa öner
+subtitle: Herkes için geçerli olsun
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_savci", "Kapatma tehdidi: Parti kapatmayı zorlaştıran yasa öner", "dem+6 @rejmec:3 ordu+4 kasa-.5", 0); !}
+
+= Parti kapatmayı zorlaştıran yasa öner
+
+Teklifi en çok, daha önce kapatılmış partilerin eski yöneticileri destekledi. Kalabalık bir gruptular.
+
+- @oyun.tur: Devam
+
+@hanedan
+title: Kapınızda eski bir soyağacı var
+new-page: true
+
+= Kapınızda eski bir soyağacı var
+
+Taslakta tek bir boşluk var: hükümdarın adı. Genel merkeze her gün üç yeni soyağacı geliyor. Bir tanesi muhasebecinizin dayısına çıkıyor.
+
+- @hanedan_1
+- @hanedan_2
+- @hanedan_3
+
+@hanedan_1
+title: Hükümdarı Meclis seçsin
+subtitle: Soy değil, uzlaşma
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_hanedan", "Taç kimin olacak?: Hükümdarı Meclis seçsin", "@rejmec:7 dem+2 @rejhalk:-1", 0); !}
+
+= Hükümdarı Meclis seçsin
+
+Gelenekçiler buna taç değil makam dedi. Milletvekilleri ise ilk kez metni sevmeye başladı.
+
+- @oyun.tur: Devam
+
+@hanedan_2
+title: Tarihî hanedanın hatırasını öne çıkar
+subtitle: Nostalji güçlü bir duygudur
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_hanedan", "Taç kimin olacak?: Tarihî hanedanın hatırasını öne çıkar", "@rejhalk:5 kir+2 esnaf+2 memur-3 alevi-3 kutup+4", 0); !}
+
+= Tarihî hanedanın hatırasını öne çıkar
+
+Afişlerde eski bir tuğra vardı. Matbaa ilk baskıda ters bastı, kimse fark etmedi.
+
+- @oyun.tur: Devam
+
+@hanedan_3
+title: Yetkisi olmayan, simgesel bir taç yaz
+subtitle: "Kurdele keser, kanun kesmez"
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_hanedan", "Taç kimin olacak?: Yetkisi olmayan, simgesel bir taç yaz", "ordu-4 kutup-3 @rejhalk:2 k1-3", 0); !}
+
+= Yetkisi olmayan, simgesel bir taç yaz
+
+Metne "hükümdar siyasi görüş açıklayamaz" cümlesi girdi. Maddenin gerekçesi, maddenin kendisinden dört kat uzun.
+
+- @oyun.tur: Devam
+
+@ortaktavir
+title: Ortağınız ayrı bir basın toplantısı yapıyor
+new-page: true
+
+= Ortağınız ayrı bir basın toplantısı yapıyor
+
+Hükümet protokolünde yönetim sistemiyle ilgili tek kelime yok. Ortağınız bunu yüksek sesle okuyor, sonra protokolü kameraya gösteriyor.
+
+- @ortaktavir_1
+- @ortaktavir_2
+- @ortaktavir_3
+
+@ortaktavir_1
+title: Protokole ek madde teklif et
+subtitle: Sen bana oy, ben sana bakanlık
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_ortaktavir", "Koalisyonda sistem kavgası: Protokole ek madde teklif et", "ortak+9 @rejmec:4 birlik-3 org-2", 0); !}
+
+= Protokole ek madde teklif et
+
+İki genel sekreter bir pazar günü buluştu. Ek madde bir satırdı, dipnotu bir sayfa.
+
+- @oyun.tur: Devam
+
+@ortaktavir_2
+title: "Beğenmeyen çekilir"
+subtitle: Restini gör
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_ortaktavir", "Koalisyonda sistem kavgası: \"Beğenmeyen çekilir\"", "ortak-14 @rejhalk:3 birlik+3", 0); !}
+
+= "Beğenmeyen çekilir"
+
+O gece kimse çekilmedi. Ama bakanlar kurulunda sandalyelerin arası biraz açıldı.
+
+- @oyun.tur: Devam
+
+@ortaktavir_3
+title: Projeyi iki ay sessize al
+subtitle: Fırtına geçsin
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_ortaktavir", "Koalisyonda sistem kavgası: Projeyi iki ay sessize al", "ortak+7 @rejhalk:-4 ordu-2", 0); !}
+
+= Projeyi iki ay sessize al
+
+Taslak bir çekmeceye girdi. Çekmecenin kilidi yok, herkes bunu biliyor.
+
+- @oyun.tur: Devam
+
+@sosbanka
+title: Bankaların önünde iki ayrı kuyruk
+new-page: true
+
+= Bankaların önünde iki ayrı kuyruk
+
+Birinci kuyruktakiler hesabını kapatmaya, ikinci kuyruktakiler yeni kamu bankasının kurasız ev kredisine geldi. İki kuyruk bir noktada birbirine karıştı.
+
+- @sosbanka_1
+- @sosbanka_2
+- @sosbanka_3
+
+@sosbanka_1
+title: Küçük mevduata tam güvence ver
+subtitle: Panik en pahalı seçenektir
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosbanka", "Kamulaştırma günü: Küçük mevduata tam güvence ver", "itibar+4 esnaf+3 memur+2 enf+2 kasa-.6", 0); !}
+
+= Küçük mevduata tam güvence ver
+
+Güvence kâğıdı bütün şubelerin camına asıldı. Kuyruk ertesi gün yarıya indi.
+
+- @oyun.tur: Devam
+
+@sosbanka_2
+title: Eski sahiplere uzun vadeli tazminat öde
+subtitle: Avrupa'nın kapısı açık kalsın
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosbanka", "Kamulaştırma günü: Eski sahiplere uzun vadeli tazminat öde", "*isveren+9 ab+5 *abd+4 isci-3 birlik-2", 0); !}
+
+= Eski sahiplere uzun vadeli tazminat öde
+
+Tazminat tablosu yirmi yıla yayıldı. Eski bir banka sahibi, kendisine dostça davranıldığını söyleyip taşındı.
+
+- @oyun.tur: Devam
+
+@sosbanka_3
+title: Kredileri çiftçiye ve kooperatiflere aç
+subtitle: Para toprağa insin
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosbanka", "Kamulaştırma günü: Kredileri çiftçiye ve kooperatiflere aç", "kir+5 isci+2 buy+.6 enf+4 *isveren-4", 0); !}
+
+= Kredileri çiftçiye ve kooperatiflere aç
+
+Traktör bayilerinde sıra oluştu. Bir kooperatif, kredisiyle önce çatısını onardı.
+
+- @oyun.tur: Devam
+
+@sosfabrika
+title: Fabrika kurulu müdürü seçimle değiştirdi
+new-page: true
+
+= Fabrika kurulu müdürü seçimle değiştirdi
+
+Bir döküm fabrikasında işçiler ilk kez müdürünü oylamayla seçti. Kazanan yirmi yıllık bir ustabaşı. Yeni müdür odasını kreşe çevirdi, kendisi tezgâhın yanında oturuyor. Üretim ise geçen ay yüzde dokuz düştü.
+
+- @sosfabrika_1
+- @sosfabrika_2
+- @sosfabrika_3
+
+@sosfabrika_1
+title: Kurullara eğitim ve mühendis desteği ver
+subtitle: Demokrasi öğrenilir
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosfabrika", "İşçi yönetimi: Kurullara eğitim ve mühendis desteği ver", "buy+.8 emek+4 isci+3 kasa-.7", 0); !}
+
+= Kurullara eğitim ve mühendis desteği ver
+
+Muhasebe dersine beklenenin üç katı işçi geldi. İlk ödev kendi fabrikalarının bilançosuydu.
+
+- @oyun.tur: Devam
+
+@sosfabrika_2
+title: Üretim hedefini Ankara belirlesin
+subtitle: Önce rakamlar
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosfabrika", "İşçi yönetimi: Üretim hedefini Ankara belirlesin", "buy+.5 emek-4 *disk-6 dem-3 memur+2", 0); !}
+
+= Üretim hedefini Ankara belirlesin
+
+Hedef listesi fabrikaya ulaştığında dört sayfa uzamıştı. Usta yalnızca ilk satırı okudu.
+
+- @oyun.tur: Devam
+
+@sosfabrika_3
+title: Küçük işletmeleri kuralların dışında tut
+subtitle: Esnaf nefes alsın
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosfabrika", "İşçi yönetimi: Küçük işletmeleri kuralların dışında tut", "esnaf+6 *isveren+5 enf-2 birlik-3", 0); !}
+
+= Küçük işletmeleri kuralların dışında tut
+
+Terziler, berberler ve lokantalar için ayrı bir yasa çıktı. Berberler yasayı bir gün boyunca aynanın önünde tartıştı.
+
+- @oyun.tur: Devam
+
+@sosdis
+title: Washington kredi hatlarını dondurdu
+new-page: true
+
+= Washington kredi hatlarını dondurdu
+
+Dışişleri'ndeki faks bütün gece çalıştı. Kredi notu iki basamak indi, iki şirket yatırımını erteledi. Bir ülke dostluk mesajı gönderdi, ama mesajda para yok.
+
+- @sosdis_1
+- @sosdis_2
+- @sosdis_3
+
+@sosdis_1
+title: Tarafsız dış politika ilan et
+subtitle: Kimsenin bloğunda değiliz
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosdis", "Yaptırım gölgesi: Tarafsız dış politika ilan et", "*abd+7 *arap+4 ordu-3 itibar+3 ab+3", 0); !}
+
+= Tarafsız dış politika ilan et
+
+Konuşmanın çevirisi beş dile yapıldı. Her dilde başka bir cümlesi manşet oldu.
+
+- @oyun.tur: Devam
+
+@sosdis_2
+title: İttifaklardan çekilmeyi tartışmaya aç
+subtitle: Üsler masada
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosdis", "Yaptırım gölgesi: İttifaklardan çekilmeyi tartışmaya aç", "*abd-14 ordu+9 @rejhalk:4 isci+2 kutup+4", 0); !}
+
+= İttifaklardan çekilmeyi tartışmaya aç
+
+Komutanlar toplantıyı yarıda kesmedi, ama kimse not da almadı.
+
+- @oyun.tur: Devam
+
+@sosdis_3
+title: Komşularla takas ticareti başlat
+subtitle: Domates ver, doğal gaz al
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_sosdis", "Yaptırım gölgesi: Komşularla takas ticareti başlat", "*rusya+8 *arap+5 enf-3 buy+.4", 0); !}
+
+= Komşularla takas ticareti başlat
+
+İlk tren buğdayla gitti, traktör lastiğiyle döndü. Lastiklerin ölçüsü tutmadı, pazarlık yeniden başladı.
+
+- @oyun.tur: Devam
+
+@komparti
+title: Öteki partiler ne olacak?
+new-page: true
+
+= Öteki partiler ne olacak?
+
+Yeni anayasa ülkeyi tek partinin yönettiğini söylüyor, ötekilerin ne olacağını söylemiyor. Masanızda üç taslak var. Üçüncüsünün üstünde "gizli" yazıyor ve koridorda herkes onu konuşuyor.
+
+- @komparti_1
+- @komparti_2
+- @komparti_3
+
+@komparti_1
+title: Ulusal cephe kur, öteki partilere sınırlı yer ver
+subtitle: Sesler kısılır, ama susmaz
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_komparti", "Tek parti kararı: Ulusal cephe kur, öteki partilere sınırlı yer ver", "dem+6 kutup-5 birlik-3 @rejhalk:3", 0); !}
+
+= Ulusal cephe kur, öteki partilere sınırlı yer ver
+
+Cephe toplantısında on dört söz isteyen oldu. Altısı konuşabildi, üçü sonuna kadar.
+
+- @oyun.tur: Devam
+
+@komparti_2
+title: Hepsini kapat
+subtitle: Tek bayrak, tek liste
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_komparti", "Tek parti kararı: Hepsini kapat", "dem-14 ordu+7 kutup+9 birlik+4 @rejhalk:-6", 0); !}
+
+= Hepsini kapat
+
+Mühürler bir gecede vuruldu. Eski milletvekillerinden biri kendi binasının önünde sabaha kadar ayakta bekledi.
+
+- @oyun.tur: Devam
+
+@komparti_3
+title: Çok adaylı seçim sözü ver
+subtitle: Listeler tek, isimler çok
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_komparti", "Tek parti kararı: Çok adaylı seçim sözü ver", "dem+3 itibar+3 k1-3", 0); !}
+
+= Çok adaylı seçim sözü ver
+
+Sandıkta parti değil kişi seçilecek. Kampanya afişlerinde herkes aynı cümleyi farklı yazı tipiyle söylüyor.
+
+- @oyun.tur: Devam
+
+@kompaz
+title: Ekmek ucuz, tezgâh boş
+new-page: true
+
+= Ekmek ucuz, tezgâh boş
+
+Ekmeğe, kiraya ve otobüse zam yok. Et ise en son geçen salı görüldü. Kuyruktaki bir kadın defterine sırayı değil, sıradakilerin adını yazıyor. "Artık tanışıyoruz" diyor.
+
+- @kompaz_1
+- @kompaz_2
+- @kompaz_3
+
+@kompaz_1
+title: Köylünün kendi ürününü satmasına izin ver
+subtitle: Pazar yeri geri gelsin
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_kompaz", "Planın ilk kışı: Köylünün kendi ürününü satmasına izin ver", "kir+6 enf-2 buy+.8 birlik-4 @rejhalk:3", 0); !}
+
+= Köylünün kendi ürününü satmasına izin ver
+
+Pazarlar cumartesi açıldı. İlk tezgâhta yumurta, ikinci tezgâhta yine yumurta vardı.
+
+- @oyun.tur: Devam
+
+@kompaz_2
+title: Karne sistemi kur
+subtitle: Az, ama eşit
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_kompaz", "Planın ilk kışı: Karne sistemi kur", "isci+2 gece+3 enf-4 kent-4 esnaf-5", 0); !}
+
+= Karne sistemi kur
+
+Karneler üç renkte basıldı. Dördüncü renk karaborsada çıktı.
+
+- @oyun.tur: Devam
+
+@kompaz_3
+title: Tarımı devlet çiftliklerinde topla
+subtitle: Büyük tarla, büyük makine
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_kompaz", "Planın ilk kışı: Tarımı devlet çiftliklerinde topla", "kir-9 buy-.8 emek+4 kutup+4 @rejhalk:-4", 0); !}
+
+= Tarımı devlet çiftliklerinde topla
+
+Tapular bir binada toplandı. Köylüler o binanın önünden geçerken yolunu değiştiriyor.
+
+- @oyun.tur: Devam
+
+@komyazar
+title: Bir şairin defteri sınırda bulundu
+new-page: true
+
+= Bir şairin defteri sınırda bulundu
+
+Defterde kırk iki şiir ve bir liste var. Liste, gözaltına alınan gazetecilerin adları. Dosya masanıza "iç güvenlik" etiketiyle geldi.
+
+- @komyazar_1
+- @komyazar_2
+- @komyazar_3
+
+@komyazar_1
+title: Şiirleri yayımla, listedekileri serbest bırak
+subtitle: Düzen bundan korkmamalı
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_komyazar", "Söz ve sansür: Şiirleri yayımla, listedekileri serbest bırak", "dem+10 kent+4 itibar+5 birlik-4 ordu+2", 0); !}
+
+= Şiirleri yayımla, listedekileri serbest bırak
+
+Kitap iki günde tükendi. En çok altı çizilen dize, kuyrukla ilgili olandı.
+
+- @oyun.tur: Devam
+
+@komyazar_2
+title: Listeyi incele, şiirleri iade et
+subtitle: Yarım bir kapı
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_komyazar", "Söz ve sansür: Listeyi incele, şiirleri iade et", "dem+3 itibar-1", 0); !}
+
+= Listeyi incele, şiirleri iade et
+
+Defter sahibine döndü. İçinden bir sayfa eksikti, hangi sayfa olduğunu kimse sormadı.
+
+- @oyun.tur: Devam
+
+@komyazar_3
+title: Sınırları kapat
+subtitle: Söz de geçmesin
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_komyazar", "Söz ve sansür: Sınırları kapat", "dem-9 kutup+6 *abd-6 ab-6 ordu-3 @rejhalk:-4", 0); !}
+
+= Sınırları kapat
+
+Son tren yarı dolu gitti, bir sonrakinin saati tabelada boş kaldı.
+
+- @oyun.tur: Devam
+
+@monyemin
+title: Yemin metninde bir kelime eksik
+new-page: true
+
+= Yemin metninde bir kelime eksik
+
+Tören üç saat sonra. Hükümdarın okuyacağı metinde "Meclis'e bağlı kalacağıma" sözünü biri silmiş. Kimin sildiği belli değil, ama silginin tozu hâlâ masada.
+
+- @monyemin_1
+- @monyemin_2
+- @monyemin_3
+
+@monyemin_1
+title: Sözü geri yaz
+subtitle: Taç Meclis'in altında
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monyemin", "Tahta çıkış günü: Sözü geri yaz", "dem+7 kent+3 memur+2 birlik-2 @rejhalk:2", 0); !}
+
+= Sözü geri yaz
+
+Hükümdar o cümleyi iki kez okudu. İkincisi metinde yoktu, en büyük alkışı o aldı.
+
+- @oyun.tur: Devam
+
+@monyemin_2
+title: Eksik kalsın
+subtitle: Yetkiler sonra konuşulur
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monyemin", "Tahta çıkış günü: Eksik kalsın", "dem-7 kir+2 kutup+5 ordu+3", 0); !}
+
+= Eksik kalsın
+
+Kimse törende bir şey söylemedi. Ertesi gün bütün gazeteler aynı boşluğu yazdı.
+
+- @oyun.tur: Devam
+
+@monyemin_3
+title: Metni televizyonda halka okut
+subtitle: Yurttaşlar da yemin etsin
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monyemin", "Tahta çıkış günü: Metni televizyonda halka okut", "@rejhalk:4 itibar+3 kasa-.5", 0); !}
+
+= Metni televizyonda halka okut
+
+Köy kahvelerinden stüdyoya bağlanıldı. Bir çoban metni ezbere okudu, sonra koyunlarına döndü.
+
+- @oyun.tur: Devam
+
+@monsaray
+title: Sarayın elektrik faturası Meclis'te
+new-page: true
+
+= Sarayın elektrik faturası Meclis'te
+
+Bütçe görüşmesinde bir milletvekili kürsüye faturayla çıktı. Aynı hafta emekli maaşlarına yüzde yirmi zam yapılmıştı, faturaya da.
+
+- @monsaray_1
+- @monsaray_2
+- @monsaray_3
+
+@monsaray_1
+title: Saray bütçesini Meclis denetlesin
+subtitle: Kuruşu kuruşuna
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monsaray", "Taç bütçesi: Saray bütçesini Meclis denetlesin", "dem+4 itibar+4 isci+2 *arap-2", 0); !}
+
+= Saray bütçesini Meclis denetlesin
+
+Denetim raporunda en büyük kalem avizeydi. Avize bir müzeye taşındı, giriş ücretli.
+
+- @oyun.tur: Devam
+
+@monsaray_2
+title: Bütçeyi sponsorlarla karşıla
+subtitle: İş dünyası taca yakın durmak istiyor
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monsaray", "Taç bütçesi: Bütçeyi sponsorlarla karşıla", "*isveren+10 kasa+1 itibar-5 gece-3", 0); !}
+
+= Bütçeyi sponsorlarla karşıla
+
+Törende perdelerin kenarında küçük bir banka logosu vardı. Büyük bir tartışma başlattı.
+
+- @oyun.tur: Devam
+
+@monsaray_3
+title: "Devletin itibarı ölçülmez"
+subtitle: Geri adım yok
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monsaray", "Taç bütçesi: \"Devletin itibarı ölçülmez\"", "kutup+6 isci-3 memur-3 kir+1 @rejhalk:-3", 0); !}
+
+= "Devletin itibarı ölçülmez"
+
+Cümle bir hafta manşette kaldı. Pazarcılar etiketlerine aynı cümleyi yazdı.
+
+- @oyun.tur: Devam
+
+@monekim
+title: Ekim geldi, meydanlar doldu
+new-page: true
+
+= Ekim geldi, meydanlar doldu
+
+Cumhuriyetçiler 29 Ekim'de yürümek istiyor. Valilik izin için "bu tarihte resmî bir gün yoktur" diye yazmış. Dilekçeyi veren emekli öğretmen, yazıyı düzeltip geri göndermiş.
+
+- @monekim_1
+- @monekim_2
+- @monekim_3
+
+@monekim_1
+title: Yürüyüşe izin ver, siz de mesaj gönder
+subtitle: Aynı ülkenin iki hatırası
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monekim", "Cumhuriyet yürüyüşü: Yürüyüşe izin ver, siz de mesaj gönder", "dem+6 kutup-6 memur+3 alevi+2 k1-3", 0); !}
+
+= Yürüyüşe izin ver, siz de mesaj gönder
+
+Mesajınız kürsüde okundu. Önce ıslık, sonra kısa bir sessizlik, en sonunda birkaç alkış geldi.
+
+- @oyun.tur: Devam
+
+@monekim_2
+title: Resmî gün olarak tanı
+subtitle: Takvimde ikisine de yer var
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monekim", "Cumhuriyet yürüyüşü: Resmî gün olarak tanı", "kutup-8 dem+4 ordu-4 @rejhalk:-2", 0); !}
+
+= Resmî gün olarak tanı
+
+Takvim matbaası iki kez baskı yaptı. Okullar iki bayramda da tatil, çocuklar çok memnun.
+
+- @oyun.tur: Devam
+
+@monekim_3
+title: Yasakla
+subtitle: Tek bir tören olur
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_monekim", "Cumhuriyet yürüyüşü: Yasakla", "dem-10 kutup+10 ordu+8 memur-4 kent-4", 0); !}
+
+= Yasakla
+
+Barikatlar kuruldu. Akşam bütün balkonlarda bayraklar vardı, hangisi neyi söylüyor belli değildi.
+
+- @oyun.tur: Devam
+
+@geridon
+title: Yeni hükümet eski anayasayı geri istiyor
+new-page: true
+
+= Yeni hükümet eski anayasayı geri istiyor
+
+Kurduğunuz düzeni artık başkaları yönetiyor. İlk işleri, eski anayasayı raftan indirip tozunu almak oldu. Meclis'te sayı ellerinde, ama sokakta sizin de kalabalığınız var.
+
+- @geridon_1
+- @geridon_2
+- @geridon_3
+
+@geridon_1
+title: Dönüşü kabul et
+subtitle: Sandığın getirdiğini sandık götürür
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_geridon", "Düzen değişecek mi?: Dönüşü kabul et", "@rejdon dem+4 kutup-4 itibar+5", 0); !}
+
+= Dönüşü kabul et
+
+Son oturumda söz aldınız ve yalnızca teşekkür ettiniz. Tutanakta "alkışlar" yazıyor, hangi sıralardan olduğu yazmıyor.
+
+- @oyun.tur: Devam
+
+@geridon_2
+title: Meydanlarda savun
+subtitle: "Bu düzen halkındır"
+new-page: true
+choose-if: {! return (T.rejHalk(Q, Q.rejim.k) >= 45); !}
+unavailable-subtitle: Önceki kararların ya da ilişkilerin buna izin vermiyor
+on-arrival: {! T.karar(Q, "rejim_geridon", "Düzen değişecek mi?: Meydanlarda savun", "kutup+6 ordu+4 birlik+4 oy+1 dem+1", 0); !}
+
+= Meydanlarda savun
+
+Üç şehirde art arda konuştunuz. Hükümet teklifini geri çekti ve komisyona gönderdi. Komisyonun toplanma tarihi yok.
+
+- @oyun.tur: Devam
+
+@geridon_3
+title: Yumuşatılmış bir ortak metin öner
+subtitle: Yarısı kalsın
+new-page: true
+on-arrival: {! T.karar(Q, "rejim_geridon", "Düzen değişecek mi?: Yumuşatılmış bir ortak metin öner", "dem+4 kutup-3 birlik-3 @rejhalk:-3 ordu-3", 0); !}
+
+= Yumuşatılmış bir ortak metin öner
+
+Metin öyle yumuşadı ki iki taraf da kendi zaferini ilan etti.
+
+- @oyun.tur: Devam
+

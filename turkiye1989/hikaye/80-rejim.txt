@@ -1,0 +1,149 @@
+// Yönetim sistemini değiştirme: projenin ve yeni düzenin olayları. Bütün partiler yaşar, hepsi kurmacadır.
+// % satırları gerçek bilgidir. Biçim 70-yeni.txt ile aynıdır, tarih yerine + yazılır.
+
+## madde4 | + | Dördüncü madde ne diyor? | Anayasa tartışması | https://bianet.org/haber/1982-tc-anayasasi-4485
+? Q.rej && Q.tur > Q.rej.t0
+Akşam haberlerinde üç anayasa profesörü aynı kitabı gösteriyor. Biri kapağından, biri ortasından, biri sonundan okuyor.
+
+{Q.rej.k !== 'monarsi'} Projeniz devletin adındaki "cumhuriyet" sözüne dokunmuyor. Ama metnin geri kalanı, bugünkü anayasayla aynı masada oturamıyor.
+{Q.rej.k === 'monarsi'} Projeniz tam da o maddeye dokunuyor. Üç profesör ilk kez aynı fikirde: Bu anayasayla olmaz, ancak yenisiyle olur.
+> "Kurucu bir metin yazıyoruz" | Eski anayasayı değiştirmiyoruz, yenisini öneriyoruz | @rejhalk:3 dem-1 ordu+3 itibar+2
+Hukukçularınız iki gece uyumadı. Çıkan metin kısaydı, tartışması uzun sürdü.
+> Muhalefetle ortak komisyon kur | Yavaş, ama Meclis'in kapısını açar | @rejmec:7 dem+3 birlik-1
+Komisyon ilk gün yalnızca başkanını seçebildi. İkinci gün çayın şekerini tartıştı. Üçüncü gün çalışmaya başladı.
+> Tartışmayı meydana taşı | "Anayasayı halk yapar" | @rejhalk:5 kutup+4 itibar-2
+Meydanda herkesin elinde küçük bir anayasa vardı. Çoğu ilk kez okuyordu.
+% 1982 Anayasası'nın 4. maddesi, devletin şeklinin cumhuriyet olduğu hükmünün değiştirilemeyeceğini ve değiştirilmesinin teklif edilemeyeceğini söyler.
+
+## savci | + | Başsavcılık dosyanızı istedi | Kapatma tehdidi | https://en.wikipedia.org/wiki/United_Communist_Party_of_Turkey
+? Q.rej && Q.rej.k !== 'monarsi' && Q.tur > Q.rej.t0 + 1
+Yargıtay Başsavcılığı parti programınızı, konuşmalarınızı ve bir gençlik kampının şarkı listesini istedi. Dosyanın üstünde henüz bir ad yok, ama herkes ne dosyası olduğunu biliyor.
+> Savunmayı kürsüden yap | Her cümlenin arkasında dur | @rejhalk:4 dem+2 ordu+3 itibar+3
+Savunmanız kırk dakika sürdü. Şarkı listesini de siz okudunuz, salon ikinci nakaratta eşlik etti.
+> Programdaki sert cümleleri yumuşat | Dosya incelsin | ordu-5 @rejhalk:-3 itibar-2
+Üç cümle çıkarıldı, bir cümle eklendi. Eklenen cümleyi kimse anlamadı, savcılık da anlamadı.
+> Parti kapatmayı zorlaştıran yasa öner | Herkes için geçerli olsun | dem+6 @rejmec:3 ordu+4 kasa-.5
+Teklifi en çok, daha önce kapatılmış partilerin eski yöneticileri destekledi. Kalabalık bir gruptular.
+% Haziran 1990'da kurulan Türkiye Birleşik Komünist Partisi'ni Anayasa Mahkemesi 1991'de kapattı. Avrupa İnsan Hakları Mahkemesi 1998'de bu kararın sözleşmeyi ihlal ettiğine hükmetti.
+
+## hanedan | + | Kapınızda eski bir soyağacı var | Taç kimin olacak? | https://en.wikipedia.org/wiki/Osmano%C4%9Flu_family
+? Q.rej && Q.rej.k === 'monarsi' && Q.tur > Q.rej.t0 + 1
+Taslakta tek bir boşluk var: hükümdarın adı. Genel merkeze her gün üç yeni soyağacı geliyor. Bir tanesi muhasebecinizin dayısına çıkıyor.
+> Hükümdarı Meclis seçsin | Soy değil, uzlaşma | @rejmec:7 dem+2 @rejhalk:-1
+Gelenekçiler buna taç değil makam dedi. Milletvekilleri ise ilk kez metni sevmeye başladı.
+> Tarihî hanedanın hatırasını öne çıkar | Nostalji güçlü bir duygudur | @rejhalk:5 kir+2 esnaf+2 memur-3 alevi-3 kutup+4
+Afişlerde eski bir tuğra vardı. Matbaa ilk baskıda ters bastı, kimse fark etmedi.
+> Yetkisi olmayan, simgesel bir taç yaz | "Kurdele keser, kanun kesmez" | ordu-4 kutup-3 @rejhalk:2 k1-3
+Metne "hükümdar siyasi görüş açıklayamaz" cümlesi girdi. Maddenin gerekçesi, maddenin kendisinden dört kat uzun.
+% Saltanat 1 Kasım 1922'de kaldırıldı, Osmanlı hanedanı 1924'te yurt dışına çıkarıldı. Kadın üyelerin 1951'den, erkek üyelerin 1973'ten sonra dönmesine izin verildi.
+
+## ortaktavir | + | Ortağınız ayrı bir basın toplantısı yapıyor | Koalisyonda sistem kavgası
+? Q.rej && Q.iktidar && Q.huk.o.length > 1 && Q.tur > Q.rej.t0
+Hükümet protokolünde yönetim sistemiyle ilgili tek kelime yok. Ortağınız bunu yüksek sesle okuyor, sonra protokolü kameraya gösteriyor.
+> Protokole ek madde teklif et | Sen bana oy, ben sana bakanlık | ortak+9 @rejmec:4 birlik-3 org-2
+İki genel sekreter bir pazar günü buluştu. Ek madde bir satırdı, dipnotu bir sayfa.
+> "Beğenmeyen çekilir" | Restini gör | ortak-14 @rejhalk:3 birlik+3
+O gece kimse çekilmedi. Ama bakanlar kurulunda sandalyelerin arası biraz açıldı.
+> Projeyi iki ay sessize al | Fırtına geçsin | ortak+7 @rejhalk:-4 ordu-2
+Taslak bir çekmeceye girdi. Çekmecenin kilidi yok, herkes bunu biliyor.
+
+## sosbanka | + | Bankaların önünde iki ayrı kuyruk | Kamulaştırma günü
+? Q.rejim && Q.rejim.k === 'sosyalizm' && Q.tur > Q.rejim.tur
+Birinci kuyruktakiler hesabını kapatmaya, ikinci kuyruktakiler yeni kamu bankasının kurasız ev kredisine geldi. İki kuyruk bir noktada birbirine karıştı.
+> Küçük mevduata tam güvence ver | Panik en pahalı seçenektir | itibar+4 esnaf+3 memur+2 enf+2 kasa-.6
+Güvence kâğıdı bütün şubelerin camına asıldı. Kuyruk ertesi gün yarıya indi.
+> Eski sahiplere uzun vadeli tazminat öde | Avrupa'nın kapısı açık kalsın | *isveren+9 ab+5 *abd+4 isci-3 birlik-2
+Tazminat tablosu yirmi yıla yayıldı. Eski bir banka sahibi, kendisine dostça davranıldığını söyleyip taşındı.
+> Kredileri çiftçiye ve kooperatiflere aç | Para toprağa insin | kir+5 isci+2 buy+.6 enf+4 *isveren-4
+Traktör bayilerinde sıra oluştu. Bir kooperatif, kredisiyle önce çatısını onardı.
+
+## sosfabrika | + | Fabrika kurulu müdürü seçimle değiştirdi | İşçi yönetimi
+? Q.rejim && Q.rejim.k === 'sosyalizm' && Q.tur > Q.rejim.tur + 2
+Bir döküm fabrikasında işçiler ilk kez müdürünü oylamayla seçti. Kazanan yirmi yıllık bir ustabaşı. Yeni müdür odasını kreşe çevirdi, kendisi tezgâhın yanında oturuyor. Üretim ise geçen ay yüzde dokuz düştü.
+> Kurullara eğitim ve mühendis desteği ver | Demokrasi öğrenilir | buy+.8 emek+4 isci+3 kasa-.7
+Muhasebe dersine beklenenin üç katı işçi geldi. İlk ödev kendi fabrikalarının bilançosuydu.
+> Üretim hedefini Ankara belirlesin | Önce rakamlar | buy+.5 emek-4 *disk-6 dem-3 memur+2
+Hedef listesi fabrikaya ulaştığında dört sayfa uzamıştı. Usta yalnızca ilk satırı okudu.
+> Küçük işletmeleri kuralların dışında tut | Esnaf nefes alsın | esnaf+6 *isveren+5 enf-2 birlik-3
+Terziler, berberler ve lokantalar için ayrı bir yasa çıktı. Berberler yasayı bir gün boyunca aynanın önünde tartıştı.
+
+## sosdis | + | Washington kredi hatlarını dondurdu | Yaptırım gölgesi
+? Q.rejim && Q.rejim.k !== 'monarsi' && Q.i.abd < 45 && Q.tur > Q.rejim.tur + 3
+Dışişleri'ndeki faks bütün gece çalıştı. Kredi notu iki basamak indi, iki şirket yatırımını erteledi. Bir ülke dostluk mesajı gönderdi, ama mesajda para yok.
+> Tarafsız dış politika ilan et | Kimsenin bloğunda değiliz | *abd+7 *arap+4 ordu-3 itibar+3 ab+3
+Konuşmanın çevirisi beş dile yapıldı. Her dilde başka bir cümlesi manşet oldu.
+> İttifaklardan çekilmeyi tartışmaya aç | Üsler masada | *abd-14 ordu+9 @rejhalk:4 isci+2 kutup+4
+Komutanlar toplantıyı yarıda kesmedi, ama kimse not da almadı.
+> Komşularla takas ticareti başlat | Domates ver, doğal gaz al | *rusya+8 *arap+5 enf-3 buy+.4
+İlk tren buğdayla gitti, traktör lastiğiyle döndü. Lastiklerin ölçüsü tutmadı, pazarlık yeniden başladı.
+
+## komparti | + | Öteki partiler ne olacak? | Tek parti kararı
+? Q.rejim && Q.rejim.k === 'komunizm' && Q.tur > Q.rejim.tur
+Yeni anayasa ülkeyi tek partinin yönettiğini söylüyor, ötekilerin ne olacağını söylemiyor. Masanızda üç taslak var. Üçüncüsünün üstünde "gizli" yazıyor ve koridorda herkes onu konuşuyor.
+> Ulusal cephe kur, öteki partilere sınırlı yer ver | Sesler kısılır, ama susmaz | dem+6 kutup-5 birlik-3 @rejhalk:3
+Cephe toplantısında on dört söz isteyen oldu. Altısı konuşabildi, üçü sonuna kadar.
+> Hepsini kapat | Tek bayrak, tek liste | dem-14 ordu+7 kutup+9 birlik+4 @rejhalk:-6
+Mühürler bir gecede vuruldu. Eski milletvekillerinden biri kendi binasının önünde sabaha kadar ayakta bekledi.
+> Çok adaylı seçim sözü ver | Listeler tek, isimler çok | dem+3 itibar+3 k1-3
+Sandıkta parti değil kişi seçilecek. Kampanya afişlerinde herkes aynı cümleyi farklı yazı tipiyle söylüyor.
+
+## kompaz | + | Ekmek ucuz, tezgâh boş | Planın ilk kışı
+? Q.rejim && Q.rejim.k === 'komunizm' && Q.tur > Q.rejim.tur + 2
+Ekmeğe, kiraya ve otobüse zam yok. Et ise en son geçen salı görüldü. Kuyruktaki bir kadın defterine sırayı değil, sıradakilerin adını yazıyor. "Artık tanışıyoruz" diyor.
+> Köylünün kendi ürününü satmasına izin ver | Pazar yeri geri gelsin | kir+6 enf-2 buy+.8 birlik-4 @rejhalk:3
+Pazarlar cumartesi açıldı. İlk tezgâhta yumurta, ikinci tezgâhta yine yumurta vardı.
+> Karne sistemi kur | Az, ama eşit | isci+2 gece+3 enf-4 kent-4 esnaf-5
+Karneler üç renkte basıldı. Dördüncü renk karaborsada çıktı.
+> Tarımı devlet çiftliklerinde topla | Büyük tarla, büyük makine | kir-9 buy-.8 emek+4 kutup+4 @rejhalk:-4
+Tapular bir binada toplandı. Köylüler o binanın önünden geçerken yolunu değiştiriyor.
+
+## komyazar | + | Bir şairin defteri sınırda bulundu | Söz ve sansür
+? Q.rejim && Q.rejim.k === 'komunizm' && Q.tur > Q.rejim.tur + 4
+Defterde kırk iki şiir ve bir liste var. Liste, gözaltına alınan gazetecilerin adları. Dosya masanıza "iç güvenlik" etiketiyle geldi.
+> Şiirleri yayımla, listedekileri serbest bırak | Düzen bundan korkmamalı | dem+10 kent+4 itibar+5 birlik-4 ordu+2
+Kitap iki günde tükendi. En çok altı çizilen dize, kuyrukla ilgili olandı.
+> Listeyi incele, şiirleri iade et | Yarım bir kapı | dem+3 itibar-1
+Defter sahibine döndü. İçinden bir sayfa eksikti, hangi sayfa olduğunu kimse sormadı.
+> Sınırları kapat | Söz de geçmesin | dem-9 kutup+6 *abd-6 ab-6 ordu-3 @rejhalk:-4
+Son tren yarı dolu gitti, bir sonrakinin saati tabelada boş kaldı.
+
+## monyemin | + | Yemin metninde bir kelime eksik | Tahta çıkış günü
+? Q.rejim && Q.rejim.k === 'monarsi' && Q.tur > Q.rejim.tur
+Tören üç saat sonra. Hükümdarın okuyacağı metinde "Meclis'e bağlı kalacağıma" sözünü biri silmiş. Kimin sildiği belli değil, ama silginin tozu hâlâ masada.
+> Sözü geri yaz | Taç Meclis'in altında | dem+7 kent+3 memur+2 birlik-2 @rejhalk:2
+Hükümdar o cümleyi iki kez okudu. İkincisi metinde yoktu, en büyük alkışı o aldı.
+> Eksik kalsın | Yetkiler sonra konuşulur | dem-7 kir+2 kutup+5 ordu+3
+Kimse törende bir şey söylemedi. Ertesi gün bütün gazeteler aynı boşluğu yazdı.
+> Metni televizyonda halka okut | Yurttaşlar da yemin etsin | @rejhalk:4 itibar+3 kasa-.5
+Köy kahvelerinden stüdyoya bağlanıldı. Bir çoban metni ezbere okudu, sonra koyunlarına döndü.
+
+## monsaray | + | Sarayın elektrik faturası Meclis'te | Taç bütçesi
+? Q.rejim && Q.rejim.k === 'monarsi' && Q.tur > Q.rejim.tur + 2
+Bütçe görüşmesinde bir milletvekili kürsüye faturayla çıktı. Aynı hafta emekli maaşlarına yüzde yirmi zam yapılmıştı, faturaya da.
+> Saray bütçesini Meclis denetlesin | Kuruşu kuruşuna | dem+4 itibar+4 isci+2 *arap-2
+Denetim raporunda en büyük kalem avizeydi. Avize bir müzeye taşındı, giriş ücretli.
+> Bütçeyi sponsorlarla karşıla | İş dünyası taca yakın durmak istiyor | *isveren+10 kasa+1 itibar-5 gece-3
+Törende perdelerin kenarında küçük bir banka logosu vardı. Büyük bir tartışma başlattı.
+> "Devletin itibarı ölçülmez" | Geri adım yok | kutup+6 isci-3 memur-3 kir+1 @rejhalk:-3
+Cümle bir hafta manşette kaldı. Pazarcılar etiketlerine aynı cümleyi yazdı.
+
+## monekim | + | Ekim geldi, meydanlar doldu | Cumhuriyet yürüyüşü
+? Q.rejim && Q.rejim.k === 'monarsi' && Q.ay >= 9 && Q.ay <= 11
+Cumhuriyetçiler 29 Ekim'de yürümek istiyor. Valilik izin için "bu tarihte resmî bir gün yoktur" diye yazmış. Dilekçeyi veren emekli öğretmen, yazıyı düzeltip geri göndermiş.
+> Yürüyüşe izin ver, siz de mesaj gönder | Aynı ülkenin iki hatırası | dem+6 kutup-6 memur+3 alevi+2 k1-3
+Mesajınız kürsüde okundu. Önce ıslık, sonra kısa bir sessizlik, en sonunda birkaç alkış geldi.
+> Resmî gün olarak tanı | Takvimde ikisine de yer var | kutup-8 dem+4 ordu-4 @rejhalk:-2
+Takvim matbaası iki kez baskı yaptı. Okullar iki bayramda da tatil, çocuklar çok memnun.
+> Yasakla | Tek bir tören olur | dem-10 kutup+10 ordu+8 memur-4 kent-4
+Barikatlar kuruldu. Akşam bütün balkonlarda bayraklar vardı, hangisi neyi söylüyor belli değildi.
+% Cumhuriyet 29 Ekim 1923'te ilan edildi.
+
+## geridon | + | Yeni hükümet eski anayasayı geri istiyor | Düzen değişecek mi?
+? Q.rejim && Q.rejim.dis >= 2
+Kurduğunuz düzeni artık başkaları yönetiyor. İlk işleri, eski anayasayı raftan indirip tozunu almak oldu. Meclis'te sayı ellerinde, ama sokakta sizin de kalabalığınız var.
+> Dönüşü kabul et | Sandığın getirdiğini sandık götürür | @rejdon dem+4 kutup-4 itibar+5
+Son oturumda söz aldınız ve yalnızca teşekkür ettiniz. Tutanakta "alkışlar" yazıyor, hangi sıralardan olduğu yazmıyor.
+> Meydanlarda savun | "Bu düzen halkındır" | kutup+6 ordu+4 birlik+4 oy+1 dem+1 | T.rejHalk(Q, Q.rejim.k) >= 45
+Üç şehirde art arda konuştunuz. Hükümet teklifini geri çekti ve komisyona gönderdi. Komisyonun toplanma tarihi yok.
+> Yumuşatılmış bir ortak metin öner | Yarısı kalsın | dem+4 kutup-3 birlik-3 @rejhalk:-3 ordu-3
+Metin öyle yumuşadı ki iki taraf da kendi zaferini ilan etti.

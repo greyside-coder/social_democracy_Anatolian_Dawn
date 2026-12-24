@@ -29,6 +29,7 @@ T.bitis = function (Q, tur) {
   if (tur === 'kurultay') { Q.sonAd = 'Koltuk başkasının'; Q.sonMetin = 'Kurultayda alkışlar başka birine gitti, siz de siyaseti bıraktınız. Parti yoluna sizsiz devam ediyor.'; k = 'dis'; }
   else if (tur === 'darbe') { Q.sonAd = 'Radyoda marş çalıyor'; Q.sonMetin = 'Sabahın dördünde kapı çalındı. Partiler kapatıldı, Meclis dağıtıldı. Cumhuriyet dördüncü kez aynı sabaha uyandı.'; k = 'dis'; Q.dem = Math.min(Q.dem, 10); }
   else { Q.sonAd = S[k][0]; Q.sonMetin = S[k][1]; }
+  if (Q.rejim && tur !== 'darbe') Q.sonMetin += ' Geride ' + T.ulkeAd(Q) + ' adında bir devlet bıraktınız.';
   Q.sonK = k; Q.yakin = Q.kararN ? Math.round(Q.tarihN / Q.kararN * 100) : 0;
 };
 if (typeof module !== 'undefined') module.exports = T;

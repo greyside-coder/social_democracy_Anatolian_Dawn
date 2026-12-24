@@ -1,4 +1,4 @@
-/* Ekran denemesi: node test/ekran.js [klasör] [parti:hikâye] [light|dark] [telefon|genis] [yazı boyu 0-2] [kopus]. Playwright gerekir. */
+/* Ekran denemesi: node test/ekran.js [klasör] [parti:hikâye] [light|dark] [telefon|genis] [yazı boyu 0-2] [kopus|rejim]. Playwright gerekir. */
 const { chromium, devices } = require('playwright'), path = require('path');
 (async () => {
   const [, , out = '/tmp/sh', hik = 'shp:0', tema = 'light', boyut = 'telefon', boy = '0', kop = ''] = process.argv; let koptu = 0; require('fs').mkdirSync(out, { recursive: true });
@@ -19,12 +19,15 @@ const { chromium, devices } = require('playwright'), path = require('path');
   await p.click('[data-is=basla]'); await cek('04-acilis');
   const cekildi = {}, tik = async s => { const l = p.locator(s), n = await l.count(); if (n) await l.nth(Math.floor(Math.random() * n)).click(); return n; };
   for (let i = 0; i < 1500; i++) {
-    const t = await p.evaluate(() => { const m = document.querySelector('main'), h = m.textContent; return document.querySelector('.bugun') ? 'bugun' : document.querySelector('.gecebas') ? 'gece' : m.querySelector('[data-bol]') ? 'ilorgut' : m.querySelector('[data-kan]') ? 'kurultay' : m.querySelector('[data-cizgi]') ? 'kur' : m.querySelector('.sayim') ? 'sayim' : m.querySelector('.ambbuyuk') ? 'kuruldu' : m.querySelector('.kunye')?.textContent.includes('Rakip hamlesi') ? 'hamle' : m.querySelector('[data-mesaj]') ? 'gezi' : m.querySelector('[data-aday]') ? 'aday' : m.querySelector('[data-bak]') ? 'bakanlik' : /koltuk var\. Her/.test(h) ? 'kadro' : m.querySelector('[data-hm],.tr') ? 'secim' : /Hükümeti kim/.test(h) ? 'dugum' : m.querySelector('.desteler') ? 'gundem' : m.querySelector('.manset.sakin') ? 'sonuc' : 'olay'; });
+    const t = await p.evaluate(() => { const m = document.querySelector('main'), h = m.textContent; return document.querySelector('.bugun') ? 'bugun' : m.querySelector('[data-rej]') ? 'rejsec' : m.querySelector('[data-rejh]') ? 'rejproje' : m.querySelector('.kunye')?.textContent.includes('Halk oylaması') ? 'rejgun' : m.querySelector('.kunye')?.textContent.includes('Yönetim sistemi') ? 'rejmasa' : document.querySelector('.gecebas') ? 'gece' : m.querySelector('[data-bol]') ? 'ilorgut' : m.querySelector('[data-kan]') ? 'kurultay' : m.querySelector('[data-cizgi]') ? 'kur' : m.querySelector('.sayim') ? 'sayim' : m.querySelector('.ambbuyuk') ? 'kuruldu' : m.querySelector('.kunye')?.textContent.includes('Rakip hamlesi') ? 'hamle' : m.querySelector('[data-mesaj]') ? 'gezi' : m.querySelector('[data-aday]') ? 'aday' : m.querySelector('[data-bak]') ? 'bakanlik' : /koltuk var\. Her/.test(h) ? 'kadro' : m.querySelector('[data-hm],.tr') ? 'secim' : /Hükümeti kim/.test(h) ? 'dugum' : m.querySelector('.desteler') ? 'gundem' : m.querySelector('.manset.sakin') ? 'sonuc' : 'olay'; });
     if (t === 'gece') {
       const k = cekildi.gece = (cekildi.gece || 0) + 1; if (k < 3) { await p.waitForTimeout(4000); await cek('gece' + k + 'a', 1); await p.click('[data-is=gecehiz]'); await p.waitForTimeout(1800); await cek('gece' + k + 'b'); if (k === 1) await p.waitForSelector('[data-is=gecebit]', { timeout: 20000 }); }
       if (await p.locator('[data-is=gecegec]').count()) await p.click('[data-is=gecegec]'); if (k < 3) await cek('gece' + k + 'c', 1);
       if (k === 2) { await p.reload(); await p.click('[data-is=devam]'); await p.click('[data-is=gecegec]'); } await p.click('[data-is=gecebit]'); continue;
     }
+    if (t === 'rejsec') { for (const k of ['monarsi', 'sosyalizm', 'komunizm']) { await p.click(`main [data-rej=${k}]`); if (!cekildi.rejsec) await cek('rejsec-' + k, 1); } if (kop === 'rejim') { const L = ['monarsi', 'komunizm', 'sosyalizm']; await p.click(`main [data-rej=${L[+(process.env.REJ || 0)]}]`); await p.locator('main button', { hasText: 'Projeyi açıkla' }).click(); await cek('rejaciklandi', 1); continue; } }
+    if (t === 'rejproje' && await p.locator('main [data-rejh]:not([disabled])').count()) { if (!cekildi.rejproje) await p.locator('main .ac summary').first().click(); await tik('main [data-rejh]:not([disabled])'); await p.waitForTimeout(80); }
+    if (kop === 'rejim' && t === 'rejproje') { const o = p.locator('main button:not([disabled])', { hasText: 'Meclis\'te oyla' }); if (await o.count()) { await cek('rejproje-dolu', 1); await o.click(); await cek('rejmeclis', 1); } await p.locator('main button', { hasText: 'Gündeme dön' }).click(); continue; }
     if (t === 'ilorgut') await tik('[data-bol]');
     if (t === 'kurultay' && cekildi.kurultay) { await p.locator('main button', { hasText: 'Kurultayı atla' }).click(); continue; }
     if (t === 'kurultay') { if (!cekildi.kurultay) await cek('kurultay0', 1); while (await p.locator('[data-hamle]:not([disabled])').count()) { await tik('[data-kan]'); await tik('[data-hamle]:not([disabled])'); } }
@@ -34,7 +37,7 @@ const { chromium, devices } = require('playwright'), path = require('path');
     if (t === 'bakanlik') { await p.click('main [data-bak=tarim]'); await p.click('main [data-bak=calisma]'); if (!await p.locator('main [data-sec]:not([disabled])').count()) await p.click('main [data-bak=tarim]'); }
     if (t === 'kadro') for (let j = 0; j < 9 && await p.locator('main [data-sec][aria-pressed=true]').count() < 3; j++) await tik('main [data-sec][aria-pressed=false]:not([disabled])');
     const kez = cekildi[t] || 0, geç = await p.evaluate(() => +document.querySelector('.bant .t')?.textContent.slice(-4) || 0);
-    if (!kez || (t === 'secim' && kez < 4) || (/hamle|sayim/.test(t) && kez < 3) || (t === 'gundem' && kez === 1 && geç >= 1994)) {
+    if (!kez || (t === 'secim' && kez < 4) || (/hamle|sayim|rej/.test(t) && kez < 3) || (t === 'gundem' && kez === 1 && geç >= 1994)) {
       cekildi[t] = kez + 1; await cek(t + (kez + 1), t !== 'olay');
       if (t === 'secim' && await p.locator('[data-hm]').count()) { await p.locator('[data-hm]').last().click(); await p.locator('path[data-il="6"]').first().dispatchEvent("click"); await cek('secim' + (kez + 1) + '-gercek', 1); }
       if (t === 'gundem') {
@@ -49,7 +52,13 @@ const { chromium, devices } = require('playwright'), path = require('path');
       }
     }
     if (t === 'bugun') break;
-    if (kop && t === 'gundem' && !koptu && ++koptu) { await p.evaluate(() => { const k = 'turkiye1989-kayit-1', x = JSON.parse(localStorage[k]); x.s.qualities.birlik = 40; localStorage[k] = JSON.stringify(x); }); await p.reload(); await p.click('[data-is=devam]'); await p.locator('main button', { hasText: 'Partiden ayrıl' }).click(); continue; }
+    if (kop === 'rejim' && t === 'gundem' && koptu < 4 && cekildi.gundem) { // hükümetteyken projeyi aç, ikna edilmiş say, oylamaya götür
+      const r = p.locator('main button:not([disabled])', { hasText: /Yönetim sistemini değiştir|Projeyi aç|düzenin masası/ });
+      if (await r.count()) {
+        koptu++; await p.evaluate(() => { const k = 'turkiye1989-kayit-1', x = JSON.parse(localStorage[k]), q = x.s.qualities; q.ordu = 40; if (q.rej) { q.rej.ek = 45; q.rej.m = 45; for (const y in q.r) q.r[y] = 90; } localStorage[k] = JSON.stringify(x); }); await p.reload(); await p.click('[data-is=devam]'); await cek('rejgundem' + koptu, 1); await r.first().click(); continue;
+      }
+    }
+    if (kop === 'kopus' && t === 'gundem' && !koptu && ++koptu) { await p.evaluate(() => { const k = 'turkiye1989-kayit-1', x = JSON.parse(localStorage[k]); x.s.qualities.birlik = 40; localStorage[k] = JSON.stringify(x); }); await p.reload(); await p.click('[data-is=devam]'); await p.locator('main button', { hasText: 'Partiden ayrıl' }).click(); continue; }
     const S = p.locator('main [data-sec]:not([disabled]):not([aria-pressed])').filter({ hasNotText: t === 'kur' ? 'Vazgeç' : /Partiden ayrıl|Siyaseti bırak/ }), n = await S.count(); if (!n) { hata.push('çıkmaz ' + t); break; }
     await S.nth(Math.floor(Math.random() * n)).click();
   }

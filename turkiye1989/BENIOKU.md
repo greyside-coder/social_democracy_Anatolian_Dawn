@@ -8,6 +8,7 @@
 | `hikaye/00-ortak.txt` | Bütün partilerin yaşadığı tarihî olaylar |
 | `hikaye/10-shp.txt` ... | Partilerin kendi hikâyeleri ve kararları |
 | `hikaye/70-yeni.txt` | Oyuncunun kurduğu partinin olayları ve kartları |
+| `hikaye/80-rejim.txt` | Yönetim sistemi projesinin ve yeni düzenin olayları |
 | `hikaye/90-kartlar.txt` | Gündem kartları ve kulis hamleleri |
 | `hikaye/91-danisman.txt` | Danışmanlar ve önerileri |
 | `hikaye/partiler.js` | Partiler, kanatlar, başlangıç hikâyeleri |
@@ -16,6 +17,7 @@
 | `motor/harita.js` | İl sınırları, il il oy, belediyeler, il gezisi, adaylar, bakanlık pazarlığı |
 | `motor/yeni.js` | Rakip hamleleri, kurultay yarışı, partiden kopup yeni parti kurma |
 | `motor/kurucu.js` | Oyunun başında parti kurma: kurucu geçmişi, il örgütleri, seçime katılma şartı, kuruluş basamakları |
+| `motor/rejim.js` | Yönetim sistemini değiştirme: halk desteği, Meclis oylaması, halk oylaması, yeni düzenin etkileri |
 | `motor/son.js` | Partinin sonu |
 | `motor/bugun.js` | "Günümüz Türkiye" ekranı: konular, kararların izleri, gerçek veriler ve kaynakları |
 | `ekran/` | Arayüz: `ekran.js` temel ekranlar, `panel.js` paneller, harita, ayarlar |
@@ -28,6 +30,7 @@
     node turkiye1989/test/oyna.js 20  # her hikâyeyi otomatik oynar, hata arar
     node turkiye1989/test/oyna.js 10 shp,dyp kopus  # partiden ayrılıp yeni parti kurarak dener
     node turkiye1989/test/oyna.js 10 yeni            # baştan kurulan partiyi dener
+    node turkiye1989/test/oyna.js 6 shp,dyp rejim    # yönetim sistemini değiştirmeyi dener
     node turkiye1989/test/ekran.js    # telefon ekranını dener (Playwright)
 
 ## Hikâye biçimi
@@ -55,5 +58,7 @@ Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `##
 - 1989, 1994 ve 1999 il belediye sonuçları: Vikipedi
 
 Seçime katılma şartı gerçektir: 2820 sayılı Siyasi Partiler Kanunu, madde 36 (illerin yarısında örgüt ve büyük kongre altı ay önceden, ya da TBMM'de grup). Metin: https://www.qsl.net/ta2iz/KANUN/SIPARK.htm
+
+Yönetim sistemi bölümü kurgudur. Halk desteği, milletvekili oyları ve kabul eşikleri oyun kuralıdır. 1982 Anayasası'nın 4. maddesi cumhuriyetin değiştirilmesini teklif etmeyi bile yasaklar.
 
 İl il oy oranları, seçmen gruplarının büyüklükleri ve bölge dağılımları oyun varsayımıdır. Amblemler oyuna özgü çizimlerdir.

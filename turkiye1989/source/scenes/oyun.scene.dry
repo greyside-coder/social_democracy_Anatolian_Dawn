@@ -60,6 +60,7 @@ new-page: true
 - @danisman
 - @ilorgut
 - @gezi
+- @rejim
 - @ayril
 - @ilerle
 
@@ -139,6 +140,98 @@ on-arrival: {! T.ilYap(Q); !}
 [+ ilM2 +]
 
 - @gundem: Genel merkeze dön
+
+@rejim
+title: Yönetim sistemini değiştir
+subtitle: Sosyalizm, komünizm ya da monarşi. Uzun ve tehlikeli bir yol, turu harcamaz
+new-page: true
+choose-if: {! return T.rejAcik(Q); !}
+unavailable-subtitle: Hükümette olmanız gerekiyor. Yeni bir sistem denemesi için bir süre beklemek de gerekebilir
+on-arrival: {! T.rejAc(Q); !}
+
+= [? if {! return !!Q.rejim; !} : Yeni düzenin masası ?][? if {! return !Q.rejim; !} : Başka bir devlet mümkün mü? ?]
+
+[? if {! return !Q.rej && !Q.rejim; !} : Masada üç taslak var. Her biri ülkeyi başka bir yere götürür, hiçbiri bedava değil. ?]
+
+[? if {! return !!Q.rejim; !} : Artık her kâğıdın üstünde yeni mühür var. Halk desteği düşerse, sizden sonra gelecek hükümet eski anayasayı geri getirmek isteyebilir. ?]
+
+- @rejim_basla
+- @rejim_oyla
+- @rejim_dogrudan
+- @rejim_birak
+- @rejim_don
+- @gundem: Gündeme dön
+
+@rejim_basla
+title: Projeyi açıkla
+subtitle: Partide ve orduda gerginlik başlar. Sonra halkı ve Meclis'i ikna etmeniz gerekir
+view-if: {! return !Q.rej && !Q.rejim; !}
+choose-if: {! return !!Q.rejSec && Q.iktidar === 1; !}
+on-arrival: {! T.rejBasla(Q); !}
+go-to: rejim
+
+@rejim_oyla
+title: Meclis'te oyla
+subtitle: Kabul edilirse iki ay sonra halk oylaması yapılır. Reddedilirse itibar düşer
+view-if: {! return !!Q.rej && !Q.rej.gecti; !}
+choose-if: {! return T.rejOyOlur(Q); !}
+unavailable-subtitle: Metin henüz hazır değil, gelecek tur oylanabilir
+new-page: true
+on-arrival: {! T.rejOyla(Q); !}
+
+= [+ rejB +]
+
+[+ rejY +]
+
+- @gundem: Gündeme dön
+
+@rejim_dogrudan
+title: Meclis'i aş, doğrudan halka sor
+subtitle: Meclis engeli kalkar, demokrasi ve ortaklık ağır yara alır. Darbe tehlikesi çok artar
+view-if: {! return !!Q.rej && !Q.rej.gecti; !}
+choose-if: {! return T.rejHalkOlur(Q); !}
+unavailable-subtitle: Bunu yalnızca başbakan yapabilir, metin de gelecek tur hazır olur
+new-page: true
+on-arrival: {! T.rejDogrudan(Q); !}
+
+= [+ rejB +]
+
+[+ rejY +]
+
+- @gundem: Gündeme dön
+
+@rejim_birak
+title: Projeden vazgeç
+subtitle: Gerginlik düşer, destekçileriniz kırılır. Bir yıl boyunca yeniden deneyemezsiniz
+view-if: {! return !!Q.rej && !Q.rej.gecti; !}
+on-arrival: {! T.rejBirak(Q); !}
+go-to: gundem
+
+@rejim_don
+title: Eski anayasaya dön
+subtitle: Kurduğunuz düzen sona erer. İtibar ve parti birliği düşer, demokrasi toparlanır
+view-if: {! return !!Q.rejim; !}
+choose-if: {! return Q.iktidar === 1 && Q.tur > Q.rejim.tur + 2; !}
+unavailable-subtitle: Yeni düzen daha çok taze, birkaç tur geçmeli ve hükümette olmalısınız
+new-page: true
+on-arrival: {! T.rejDon(Q); !}
+
+= [+ rejB +]
+
+[+ rejY +]
+
+- @gundem: Gündeme dön
+
+@rejim_gun
+title: Halk oylaması
+new-page: true
+on-arrival: {! T.rejSandik(Q); T.adlar(Q); !}
+
+= [+ rejB +]
+
+[+ rejY +]
+
+- @tur: Devam
 
 @ayril
 title: Partiden ayrıl, kendi partini kur
@@ -403,7 +496,7 @@ go-to: tur
 @secim_dugum
 title: Hükümet pazarlığına otur
 view-if: secimTur = "secim91" or secimTur = "secim95"
-on-arrival: {! T.dugum(Q, Q.secimTur === 'secim91' ? '1991' : '1996a'); Q.dgNeden = 'Hiçbir parti tek başına çoğunlukta değil. Cumhurbaşkanı görevi vermek için bekliyor, telefonlar çalıyor.'; if (Q.koTek) Q.dgNeden = 'Meclis çoğunluğu sizde. İsterseniz kimseyle pazarlık etmeden hükümet kurabilirsiniz.'; if (!Q.mv[Q.p]) Q.dgNeden = 'Meclis\'te grubunuz yok. Hükümet pazarlığını televizyondan izleyeceksiniz.'; !}
+on-arrival: {! T.dugum(Q, Q.secimTur === 'secim91' ? '1991' : '1996a'); Q.dgNeden = 'Hiçbir parti tek başına çoğunlukta değil. Cumhurbaşkanı görevi vermek için bekliyor, telefonlar çalıyor.'; if (Q.koTek) Q.dgNeden = 'Meclis çoğunluğu sizde. İsterseniz kimseyle pazarlık etmeden hükümet kurabilirsiniz.'; if (Q.rejim) Q.dgNeden = Q.dgNeden.replace('Cumhurbaşkanı', T.devletBas(Q)); if (!Q.mv[Q.p]) Q.dgNeden = 'Meclis\'te grubunuz yok. Hükümet pazarlığını televizyondan izleyeceksiniz.'; !}
 go-to: dugum
 
 @dugum

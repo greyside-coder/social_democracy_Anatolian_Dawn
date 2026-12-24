@@ -184,6 +184,7 @@ T.sandalye = function (ulus, bolge, toplam, baraj, cevre) {
 T.TOPLAM = function (Q) { return Q.yil >= 1995 ? 550 : 450; };
 T.secim = function (Q, tur) {
   var bag = T.bagimsizMi(Q), dy = Q.d.yeni; if (bag) { Q.d.yeni = {}; each(T.G, function (g) { Q.d.yeni[g] = dy[g] - .9; }); } // bağımsız adaylar her yerde yarışamaz
+  var bs = T.rejBaski(Q), ds; if (bs) { ds = Q.d; Q.d = JSON.parse(JSON.stringify(ds)); each(T.P, function (p) { if (p !== Q.p) each(T.G, function (g) { Q.d[p][g] -= bs; }); }); } // tek partili düzende rakipler izin verilen listelerle yarışır
   T.guncelle(Q);
   var it = {};
   if (tur === 'genel' && Q.yil === 1991) {
@@ -208,7 +209,8 @@ T.secim = function (Q, tur) {
   r.sira = T.P.filter(function (p) { return p !== 'dig'; }).sort(function (a, b) { return v[b] - v[a]; });
   r.benimSira = r.sira.indexOf(Q.p) + 1;
   Q.secimler.push(r); Q.son = r;
-  if (bag) { Q.d.yeni = dy; T.guncelle(Q); }
+  if (bs) { Q.d = ds; r.baski = 1; }
+  if (bag) Q.d.yeni = dy; if (bag || bs) T.guncelle(Q);
   Q.sonOy = Math.round(v[Q.p] * 10) / 10; Q.sonMv = r.mv ? r.mv[Q.p] : 0;
   return r;
 };
@@ -310,7 +312,7 @@ T.koalisyonlar = function (Q) {
 };
 /* Bir hükümet düğümünü hazırla (seçim sonrası ya da hükümet düşünce). */
 T.dugum = function (Q, d) {
-  var h = null; each(T.HUK, function (x) { if (x.d === d) h = x; });
+  var h = null; if (!Q.rejim) each(T.HUK, function (x) { if (x.d === d) h = x; }); // yeni düzende tarihteki hükümetler kurulmaz
   Q.dugumId = d;
   Q.dugumHuk = h ? { ad: h.ad, pm: h.pm, o: h.o.map(function (p) { return T.soy(Q) === 'shp' && p === 'chp' ? 'shp' : p; }), kisi: h.kisi, tarih: 1 } : null;
   Q.ko = T.koalisyonlar(Q);
@@ -400,7 +402,7 @@ T.karar = function (Q, olay, ne, etki, th) {
   if (ek > .05) etki += ' org-' + (ek * 2.5).toFixed(1) + ' itibar-' + (ek * 2.5).toFixed(1);
   var on = iz(Q); Q.once = Q.oy[Q.p]; T.e(Q, etki); Q.fark = Q.oy[Q.p] - Q.once;
   T.log(Q, ne, th, olay); var so = iz(Q), z = {}, k, var_ = 0; for (k in so) if (Math.abs(so[k] - on[k]) >= .5) { z[k] = Math.round((so[k] - on[k]) * 10) / 10; var_ = 1; } if (var_) Q.kayit[Q.kayit.length - 1].e = z; // günümüz ekranı hangi kararın neyi değiştirdiğini buradan okur
-  if (olay && Q.p !== 'yeni') { Q.kararN++; if (th) Q.tarihN++; }
+  if (olay && Q.p !== 'yeni' && olay.indexOf('rejim_')) { Q.kararN++; if (th) Q.tarihN++; }
 };
 T.fn.istifa = function (Q) {
   if (!Q.iktidar) return;
@@ -418,7 +420,7 @@ T.yeni = function (Q, hid, zor, K) { // K: oyunun başında kurulan partinin bil
   var H = T.HIK[hid], P = T.KIM[H.p], b = H.bas.split('-');
   Q.hid = hid; Q.p = H.p; Q.zor = zor || 0; Q.yil = +b[0]; Q.ay = +b[1]; Q.tur = 0; Q.f = {}; Q.basla = 1;
   Q.d = {}; each(T.P, function (p) { Q.d[p] = {}; each(T.G, function (g) { Q.d[p][g] = 0; }); });
-  Q.eski = ''; Q.eskiL = ''; Q.yp = null; Q.kur = null; Q.kl = null; Q.kurS = null; Q.hm = null; Q.rk = null; Q.gece = null; var kan = H.p === 'yeni' ? T.kurucuYp(Q, K, H) : P.kanat; T.tamam(Q);
+  Q.eski = ''; Q.eskiL = ''; Q.yp = null; Q.kur = null; Q.kl = null; Q.kurS = null; Q.hm = null; Q.rk = null; Q.gece = null; Q.rej = Q.rejim = Q.rejO = Q.rejS = null; Q.rejSec = ''; Q.rejEski = null; var kan = H.p === 'yeni' ? T.kurucuYp(Q, K, H) : P.kanat; T.tamam(Q);
   Q.kasa = 4; Q.org = 50; Q.birlik = 55; Q.itibar = 55; Q.dem = 40; Q.ordu = 40; Q.kutup = 35; Q.baris = 30; Q.emek = 30; Q.ab = 35;
   Q.enfd = 0; Q.buyd = 0; Q.r = {}; each(T.P, function (p) { if (p !== H.p && p !== 'dig' && p !== 'yeni') Q.r[p] = YAKIN[H.p][p] || 20; });
   Q.kanat = kan.map(function (k) { return { ad: k[0], g: k[1], m: k[2] }; });
@@ -474,7 +476,7 @@ T.ilerle = function (Q) {
   Q.ordu += (40 - Q.ordu) * .03; Q.enfd *= .94; Q.buyd *= .85; Q.org += (48 - Q.org) * .02; Q.itibar += (48 - Q.itibar) * .045; Q.dem += (38 - Q.dem) * .015;
   each(T.P, function (p) { each(T.G, function (gr) { Q.d[p][gr] *= p === Q.p ? .968 : .955; }); });
   if (Q.iktidar && Q.huk.o.length > 1) Q.ortak = clamp(Q.ortak - .8, 0, 100);
-  T.e(Q, 'oy-' + [.2, .36, .5][Q.zor], 1); T.kurucuTur(Q); T.guncelle(Q); T.rakip(Q); // rakipler de çalışıyor
+  T.e(Q, 'oy-' + [.2, .36, .5][Q.zor], 1); T.kurucuTur(Q); T.rejTur(Q); T.guncelle(Q); T.rakip(Q); // rakipler de çalışıyor
   T.guncelle(Q); Q.anket.push([T.an(Q), Q.benim]); T.adlar(Q);
   if (Q.eko) Q.eko.push([T.an(Q), Q.enf, Q.buy]);
 };
@@ -486,6 +488,7 @@ T.sonraki = function (Q) {
     if (Q.f['g_' + o.id] || (o.n ? o.n < s || o.n > s + 1 : Q.f.aniT === Q.tur || !Q.tur)) return; // tarihi olmayan olay (n: 0) koşulu tutunca, tur başına en çok bir kez gelir
     if (o.p && o.p !== Q.p) return;
     if (o.k && !o.k(Q)) return;
+    if (T.rejEngel(Q, o.id)) return;
     if (o.v && o.v[Q.p] && !o.v[Q.p](Q)) return;
     L.push(o);
   });
@@ -499,6 +502,7 @@ T.sonraki = function (Q) {
     T.dugum(Q, dg.d); Q.dgNeden = { '1996a': 'Seçimden sonra pazarlık haftalarca sürdü. Masada şimdi gerçek bir formül var.', '1996b': 'Anayol dağıldı. Meclis aritmetiği herkesi yeniden masaya çağırıyor.', '1997': 'Erbakan istifa etti, hükümet boşluğu doğdu. Cumhurbaşkanı Demirel görevi kime vereceğini tartıyor.', '1999': 'Yılmaz hükümeti düştü. Ülkeyi nisandaki seçime götürecek bir hükümet aranıyor.' }[dg.d]; return 'dugum';
   }
   if (ilk) { Q.f['g_' + ilk.id] = 1; if (!ilk.n) Q.f.aniT = Q.tur; Q.olayId = ilk.id; return ilk.sahne; }
+  if (Q.rej && Q.rej.gecti && Q.tur > Q.rej.gT && Q.ordu < 76) return 'rejim_gun';
   if (Q.iktidar && Q.huk.o.length > 1 && Q.ortak <= 10) { T.dugum(Q, ''); Q.dgNeden = 'Koalisyon ortakları birbirine güvenmiyor. Son bakanlar kurulu on dakika sürdü ve hükümet dağıldı.'; return 'dugum'; }
   if (Q.birlik <= 28 && !(Q.f.b_kur > Q.tur)) { T.kurAc(Q, 1); return 'kurultay'; }
   if (Q.ordu >= 76 && Q.dem < 75) return 'son_darbe';

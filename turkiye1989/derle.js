@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const K = __dirname, oku = f => fs.readFileSync(path.join(K, f), 'utf8');
-const T = require('./motor/sim.js'); require('./hikaye/partiler.js'); require('./motor/rehber.js'); require('./motor/harita.js'); require('./motor/yeni.js'); require('./motor/kurucu.js');
+const T = require('./motor/sim.js'); require('./hikaye/partiler.js'); require('./motor/rehber.js'); require('./motor/harita.js'); require('./motor/yeni.js'); require('./motor/kurucu.js'); require('./motor/rejim.js');
 const PARTI = T.SIRA, hata = [];
 
 /* ---- 1. Metinleri oku ---- */
@@ -81,6 +81,13 @@ ACIK.concat('yeni').forEach(p => {
   ortak.forEach(o => { if (!var_[o.id]) OLAY.push(`{id:${js(o.id)},n:${tarih(o.p[1]).n},s:${o.sira},p:${js(p)},sahne:${js('ortak.h_' + o.id)}${o.k ? `,k:function(Q){return ${o.k}}` : ''}}`); });
   yaz(p, g);
 });
+DOS = 'rejim'; // yönetim sistemi olayları: bütün partiler yaşar, tarihleri yoktur
+yaz('rejim', ayikla('80-rejim.txt').map((o, i) => {
+  const id = 'rejim_' + o.id; META[id] = { b: o.p[2], ad: o.p[3], t: '+', u: o.p[4], g: o.g };
+  if (!o.s.some(s => !s.k)) hata.push(o.yer + ' her zaman seçilebilen bir seçenek yok: ' + o.id);
+  OLAY.push(`{id:${js(id)},n:0,s:${300 + i},sahne:${js('rejim.' + o.id)},k:function(Q){return ${o.k}}}`);
+  return sahne(o.id, o.p[2], o.m, o.s, { id, ad: o.p[3] }, '@oyun.tur');
+}).join(''));
 [['secim91', 1991, 10], ['secim94', 1994, 3], ['secim95', 1995, 12], ['secim99', 1999, 4]].forEach(x => OLAY.push(`{id:'${x[0]}',n:${x[1] * 12 + x[2]},s:900,sahne:'oyun.secim'}`));
 OLAY.push("{id:'aday94',n:" + (1994 * 12 + 1) + ",s:950,sahne:'oyun.adaylar',k:function(Q){return Q.p!=='hep'}}", "{id:'aday99',n:" + (1999 * 12 + 1) + ",s:950,sahne:'oyun.adaylar'}");
 kartlar.push(...ayikla('90-kartlar.txt'), ...ayikla('91-danisman.txt'));
@@ -118,7 +125,7 @@ cmd.run({ project: K, force: true }, (e) => {
   const sahneler = 'window.OYUN=' + cik(oyun) + ';';
   const motor = 'window.Dendry=(function(){var module={exports:{}},exports=module.exports;\n' + oku('motor/dendry-engine.js') + '\nreturn module.exports;})();';
   fs.mkdirSync(path.join(K, 'cikti'), { recursive: true });
-  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('motor/rehber.js'), oku('motor/harita.js'), oku('hikaye/partiler.js'), oku('motor/yeni.js'), oku('motor/kurucu.js'), oku('motor/bugun.js'), veri, sahneler].join('\n');
+  const js_ = [motor, oku('motor/sim.js'), oku('motor/son.js'), oku('motor/rehber.js'), oku('motor/harita.js'), oku('hikaye/partiler.js'), oku('motor/yeni.js'), oku('motor/kurucu.js'), oku('motor/rejim.js'), oku('motor/bugun.js'), veri, sahneler].join('\n');
   fs.writeFileSync(path.join(K, 'cikti/oyun.js'), js_);
   /* Tek dosya: stil ve kod sayfanın içinde, telefon tarayıcısında doğrudan açılır. */
   const kapa = x => x.replace(/<\/script/gi, '<\\/script');
