@@ -24,10 +24,10 @@ var BSB89 = [34, 6, 35, 1, 16, 27, 42, 38];
 /* ---------- İl il oy ---------- */
 var say01 = function (o) { var s = 0; T.P.forEach(function (p) { s += o[p]; }); T.P.forEach(function (p) { o[p] = o[p] / s * 100; }); return o; };
 T.ilOy = function (Q, bo) {
-  bo = bo || T.bolgeOy(Q); var r = {};
+  bo = bo || T.bolgeOy(Q); var r = {}, gec = T.an(Q) > 2001.7, kale = function (p) { return gec && T.KALE2[p] || T.KALE[p] || {}; };
   T.IL.forEach(function (il) {
     if (!T.ilVar(Q, il.no)) return; var v = {};
-    T.P.forEach(function (p) { v[p] = bo[il.b][p] * Math.exp((T.tohum('il' + il.no + p) - .5) * .45 + ((T.KALE[p] || {})[il.no] || 0) + (p === Q.p && Q.ilk ? Q.ilk[il.no] || 0 : 0) + (Q.rk && Q.rk.il[p] ? Q.rk.il[p][il.no] || 0 : 0) + (p === 'yeni' ? T.yeniIl(Q, il.no) : 0)); });
+    T.P.forEach(function (p) { v[p] = bo[il.b][p] * Math.exp((T.tohum('il' + il.no + p) - .5) * .45 + (kale(p)[il.no] || 0) + (p === Q.p && Q.ilk ? Q.ilk[il.no] || 0 : 0) + (Q.rk && Q.rk.il[p] ? Q.rk.il[p][il.no] || 0 : 0) + (p === 'yeni' ? T.yeniIl(Q, il.no) : 0)); });
     r[il.no] = say01(v);
   });
   return r;
@@ -75,10 +75,10 @@ T.geceAn = function (G, t) {
   var S = {}, F = {}, W = 0, A = 0, il = {}, top = 0; T.P.forEach(function (p) { S[p] = 0; F[p] = 0; });
   G.L.forEach(function (x) {
     var a = clamp((t - x.t) / .24, 0, 1), fark = x.v[x.b] - x.v[x.i], ters = fark < 5 && T.tohum('ters' + G.yil + x.no) > .45; W += x.w; A += x.w * a;
-    T.P.forEach(function (p) { F[p] += x.w * x.v[p]; S[p] += x.w * a * x.v[p]; });
+    T.P.forEach(function (p) { F[p] += x.w * (x.v[p] || 0); S[p] += x.w * a * (x.v[p] || 0); });
     if (a > 0) il[x.no] = { p: ters && a < .65 ? x.i : x.b, a: a, f: fark };
   });
-  var oy = {}; T.P.forEach(function (p) { oy[p] = A > 0 ? (F[p] > 0 ? S[p] / A * (G.oy[p] / (F[p] / W)) : G.oy[p]) : 0; top += oy[p]; }); T.P.forEach(function (p) { oy[p] = top ? oy[p] / top * 100 : 0; });
+  var oy = {}; T.P.forEach(function (p) { oy[p] = A > 0 ? (F[p] > 0 ? S[p] / A * (G.oy[p] / (F[p] / W)) : G.oy[p] || 0) : 0; top += oy[p]; }); T.P.forEach(function (p) { oy[p] = top ? oy[p] / top * 100 : 0; });
   return { ac: A / W * 100, oy: t >= 1 ? G.oy : oy, il: il };
 };
 T.belSay = function (Q, p) { var b = T.bsk(Q), n = 0, no; for (no in b) if (T.bskP(Q, no) === p) n++; return n; };

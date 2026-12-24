@@ -74,7 +74,7 @@ T.kurucuKur = function (Q, H) { // T.yeni içinden, göstergeler kurulduktan son
 T.kurucuYazi = function (Q, s) { var y = Q.yp; return y ? s.replace(/\{(\w+)\}/g, function (m, k) { return k === 'kok' ? T.KOK[y.kok].cum : k === 'ev' ? T.ILNO[y.ev].ad : k === 'il' ? T.orgSay(Q).n : k === 'yari' ? T.orgSay(Q).yari : y[k]; }) : s; };
 /* Tabanın büyümesi: örgütlü il, örgüt gücü ve itibar partiyi yavaş yavaş ülkeye tanıtır. */
 T.kurucuTur = function (Q) {
-  var y = Q.yp; if (!y) return; T.hazirBak(Q); if (y.kok) { var s = T.orgSay(Q), tavan = [12, 9, 7][Q.zor], h = tavan * clamp(.12 + .42 * s.n / s.top + .36 * Q.org / 70 + .22 * (Q.itibar - 40) / 40, .1, 1); if (h > y.taban) y.taban += (h - y.taban) * .055; else y.taban += (h - y.taban) * .015; }
+  var y = Q.yp; if (!y) return; T.hazirBak(Q); if (y.kok) { var s = T.orgSay(Q), tavan = [12, 9, 7][Q.zor] * (Q.devam ? 1.25 + Math.min(.6, (T.an(Q) - 1999) * .04) : 1), h = tavan * clamp(.12 + .42 * s.n / s.top + .36 * Q.org / 70 + .22 * (Q.itibar - 40) / 40, .1, 1); if (h > y.taban) y.taban += (h - y.taban) * .055; else y.taban += (h - y.taban) * .015; }
   T.basamakBak(Q);
 };
 

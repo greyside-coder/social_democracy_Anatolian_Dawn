@@ -52,7 +52,7 @@ go-to-ref: siradaki
 title: Gündeme dön
 new-page: true
 
-= Bu iki ayda ne yapacaksınız?
+= [+ gunB +]
 
 - #kart
 - #cek
@@ -63,6 +63,7 @@ new-page: true
 - @rejim
 - @ayril
 - @ilerle
+- @bitir
 
 @ilerle
 title: Bu turu pas geç
@@ -141,38 +142,59 @@ on-arrival: {! T.ilYap(Q); !}
 
 - @gundem: Genel merkeze dön
 
+@bitir
+title: Oyunu bitir
+subtitle: İstediğiniz zaman bırakıp günümüz Türkiye'sine geçebilirsiniz. Önce sorarız
+new-page: true
+
+= Burada bırakıyor musunuz?
+
+Çantanız masanın üstünde, ışık hâlâ açık. Bugüne kadar verdiğiniz kararlar günümüz Türkiye'sini kuracak. Bitirirseniz bu hikâyeye geri dönemezsiniz.
+
+- @bitis_erken
+- @gundem: Devam et, daha işim var
+
+@bitis_erken
+title: Bitir ve günümüze git
+new-page: true
+on-arrival: {! T.bitis(Q, 'erken'); !}
+
+= [+ sonAd +]
+
+[+ sonMetin +]
+
+- @gunumuz: Günümüz Türkiye'sine git
+
 @rejim
-title: Yönetim sistemini değiştir
-subtitle: Sosyalizm, komünizm ya da monarşi. Uzun ve tehlikeli bir yol, turu harcamaz
+title: Büyük hamle: refah, Meclis, başkanlık
+subtitle: Refahı artırın, Meclis'in baskısını artırın ya da başkanlık sistemine geçin. Turu harcamaz
 new-page: true
 choose-if: {! return T.rejAcik(Q); !}
-unavailable-subtitle: Hükümette olmanız gerekiyor. Yeni bir sistem denemesi için bir süre beklemek de gerekebilir
+unavailable-subtitle: Hükümette olmanız ya da Meclis'te 20 milletvekiliniz bulunması gerekiyor. Yeni bir deneme için bir süre beklemek de gerekebilir
 on-arrival: {! T.rejAc(Q); !}
 
-= [? if {! return !!Q.rejim; !} : Yeni düzenin masası ?][? if {! return !Q.rejim; !} : Başka bir devlet mümkün mü? ?]
+= Ülkenin gidişini değiştir
 
-[? if {! return !Q.rej && !Q.rejim; !} : Masada üç taslak var. Her biri ülkeyi başka bir yere götürür, hiçbiri bedava değil. ?]
-
-[? if {! return !!Q.rejim; !} : Artık her kâğıdın üstünde yeni mühür var. Halk desteği düşerse, sizden sonra gelecek hükümet eski anayasayı geri getirmek isteyebilir. ?]
+[? if {! return !Q.rej; !} : Masada üç dosya var. Her biri ülkeyi başka bir yere götürür, hiçbiri bedava değil. ?]
 
 - @rejim_basla
 - @rejim_oyla
 - @rejim_dogrudan
 - @rejim_birak
-- @rejim_don
 - @gundem: Gündeme dön
 
 @rejim_basla
 title: Projeyi açıkla
-subtitle: Partide ve orduda gerginlik başlar. Sonra halkı ve Meclis'i ikna etmeniz gerekir
-view-if: {! return !Q.rej && !Q.rejim; !}
-choose-if: {! return !!Q.rejSec && Q.iktidar === 1; !}
+subtitle: Sonra halkı ve Meclis'i ikna etmeniz gerekir
+view-if: {! return !Q.rej; !}
+choose-if: {! return !!Q.rejSec && !T.rejNeden(Q, Q.rejSec); !}
+unavailable-subtitle: Bu dosya şu an açılamaz, nedeni yukarıda yazıyor
 on-arrival: {! T.rejBasla(Q); !}
 go-to: rejim
 
 @rejim_oyla
 title: Meclis'te oyla
-subtitle: Kabul edilirse iki ay sonra halk oylaması yapılır. Reddedilirse itibar düşer
+subtitle: Kabul edilmezse itibar düşer, ama yeniden deneyebilirsiniz
 view-if: {! return !!Q.rej && !Q.rej.gecti; !}
 choose-if: {! return T.rejOyOlur(Q); !}
 unavailable-subtitle: Metin henüz hazır değil, gelecek tur oylanabilir
@@ -188,9 +210,9 @@ on-arrival: {! T.rejOyla(Q); !}
 @rejim_dogrudan
 title: Meclis'i aş, doğrudan halka sor
 subtitle: Meclis engeli kalkar, demokrasi ve ortaklık ağır yara alır. Darbe tehlikesi çok artar
-view-if: {! return !!Q.rej && !Q.rej.gecti; !}
+view-if: {! return !!Q.rej && !Q.rej.gecti && !T.REJ[Q.rej.k].yasa; !}
 choose-if: {! return T.rejHalkOlur(Q); !}
-unavailable-subtitle: Bunu yalnızca başbakan yapabilir, metin de gelecek tur hazır olur
+unavailable-subtitle: Bunu yalnızca hükümetin başındaki kişi yapabilir, metin de gelecek tur hazır olur
 new-page: true
 on-arrival: {! T.rejDogrudan(Q); !}
 
@@ -202,25 +224,10 @@ on-arrival: {! T.rejDogrudan(Q); !}
 
 @rejim_birak
 title: Projeden vazgeç
-subtitle: Gerginlik düşer, destekçileriniz kırılır. Bir yıl boyunca yeniden deneyemezsiniz
+subtitle: Gerginlik azalır, itibar biraz düşer
 view-if: {! return !!Q.rej && !Q.rej.gecti; !}
 on-arrival: {! T.rejBirak(Q); !}
 go-to: gundem
-
-@rejim_don
-title: Eski anayasaya dön
-subtitle: Kurduğunuz düzen sona erer. İtibar ve parti birliği düşer, demokrasi toparlanır
-view-if: {! return !!Q.rejim; !}
-choose-if: {! return Q.iktidar === 1 && Q.tur > Q.rejim.tur + 2; !}
-unavailable-subtitle: Yeni düzen daha çok taze, birkaç tur geçmeli ve hükümette olmalısınız
-new-page: true
-on-arrival: {! T.rejDon(Q); !}
-
-= [+ rejB +]
-
-[+ rejY +]
-
-- @gundem: Gündeme dön
 
 @rejim_gun
 title: Halk oylaması
@@ -255,7 +262,7 @@ new-page: true
 
 @kur_tamam
 title: Dilekçeyi ver, partiyi kur
-subtitle: Az para, zayıf örgüt ve yüzde 10 barajı sizi bekliyor
+subtitle: Az para, zayıf örgüt ve seçim barajı sizi bekliyor
 choose-if: {! return !!Q.kur && !T.kurHata(Q); !}
 unavailable-subtitle: Önce partinin adını ve genel başkanını yazın
 new-page: true
@@ -394,7 +401,7 @@ new-page: true
 - @tur: Gündeme dön
 
 @sonraki_tur
-title: İki ay sonra
+title: [+ adimS +]
 on-arrival: {! T.ilerle(Q); !}
 go-to: tur
 
@@ -480,23 +487,34 @@ Adaylar sahneye çıktı. Biri mikrofonu, biri eşini, biri de sizi unuttu. List
 @secim
 title: Seçim
 new-page: true
-on-arrival: {! var t = Q.olayId; T.secim(Q, t === 'secim94' ? 'yerel' : 'genel'); T.adlar(Q); Q.secimTur = t; T.log(Q, (t === 'secim94' ? 'Yerel seçim: ' : 'Genel seçim: ') + 'yüzde ' + T.say(Q.sonOy) + ', ' + Q.son.benimSira + '. sıra', 0); if (t === 'secim91') Q.f.dg_1991 = 1; if (t === 'secim95') Q.f.dg_1996a = 1; !}
+on-arrival: {! T.secimYap(Q); !}
 
 = Sandıklar açıldı
 
 - @secim_dugum
 - @secim_sonra
-- @bitis
+- @secim_cb
+- @secim_son
 
 @secim_sonra
 title: Belediyeleri devral, devam et
-view-if: secimTur = "secim94"
+view-if: {! return !Q.secimGenel; !}
 go-to: tur
+
+@secim_cb
+title: Cumhurbaşkanı sandığını aç
+view-if: {! return !!Q.secimGenel && !!Q.sis; !}
+go-to: cb_tur1
+
+@secim_son
+title: On yılın sonucunu gör
+view-if: {! return Q.secimTur === 'secim99' && !Q.sis; !}
+go-to: bitis
 
 @secim_dugum
 title: Hükümet pazarlığına otur
-view-if: secimTur = "secim91" or secimTur = "secim95"
-on-arrival: {! T.dugum(Q, Q.secimTur === 'secim91' ? '1991' : '1996a'); Q.dgNeden = 'Hiçbir parti tek başına çoğunlukta değil. Cumhurbaşkanı görevi vermek için bekliyor, telefonlar çalıyor.'; if (Q.koTek) Q.dgNeden = 'Meclis çoğunluğu sizde. İsterseniz kimseyle pazarlık etmeden hükümet kurabilirsiniz.'; if (Q.rejim) Q.dgNeden = Q.dgNeden.replace('Cumhurbaşkanı', T.devletBas(Q)); if (!Q.mv[Q.p]) Q.dgNeden = 'Meclis\'te grubunuz yok. Hükümet pazarlığını televizyondan izleyeceksiniz.'; !}
+view-if: {! return !!Q.secimGenel && !Q.sis && Q.secimTur !== 'secim99'; !}
+on-arrival: {! T.secimDugum(Q); !}
 go-to: dugum
 
 @dugum
@@ -560,7 +578,7 @@ title: Hükümet kuruldu
 new-page: true
 on-arrival: {! T.pazAc(Q); !}
 
-= Yeni hükümet Çankaya'dan onay aldı
+= Yeni hükümet onay aldı
 
 [+ sonuc +]
 
@@ -617,11 +635,25 @@ on-arrival: {! T.bitis(Q, 'darbe'); !}
 
 [+ sonMetin +]
 
-- @gunumuz: Peki bugün Türkiye nasıl bir yer?
+Şimdi ne olacak? Siyaset yasağı bir gün kalkacak. İsterseniz o günü bekler, partinizle yeniden yola çıkarsınız.
+
+- @darbe_don
+- @gunumuz: Bitir ve günümüze git
+
+@darbe_don
+title: Devam et, siyasete geri dön
+subtitle: Yaklaşık bir yıl geçer. Kasa ve örgüt küçülür, demokrasi yara alır, ama oyun sürer
+new-page: true
+on-arrival: {! T.darbeDevam(Q); !}
+
+= Kapıdaki mühür söküldü
+
+Aylar sonra genel merkezin kapısı yeniden açıldı. İçeride toz, eski takvimler ve hiç kimsenin silmeye kıyamadığı bir yazı tahtası var. Hükümetin başında şimdi [+ hukpm +] bulunuyor, siz muhalefettesiniz.
+
+- @tur: İşe koyul
 
 @bitis
-title: On yılın sonucu
-view-if: secimTur = "secim99"
+title: Sonuç
 new-page: true
 on-arrival: {! T.bitis(Q); !}
 
@@ -629,7 +661,139 @@ on-arrival: {! T.bitis(Q); !}
 
 [+ sonMetin +]
 
-- @gunumuz: Günümüz Türkiye'sine git
+[? if {! return !Q.devam; !} : Doksanlar bitti, siyaset bitmedi. Buradan sonrası size kalmış: Oyunu bitirebilir ya da aynı partiyle 2023'e kadar devam edebilirsiniz. ?]
+
+- @devam_et
+- @gunumuz: Bitir ve günümüz Türkiye'sine git
+
+@devam_et
+title: Devam et, 2023'e kadar
+subtitle: Deprem, kriz, Avrupa, referandumlar ve yeni partiler. Bundan sonra her tur dört ay sürer
+view-if: {! return !Q.devam; !}
+on-arrival: {! T.devamEt(Q); !}
+go-to-ref: siradaki
+
+@cb_aday
+title: Cumhurbaşkanı adayı
+new-page: true
+
+= Çankaya için kimi destekleyeceksiniz?
+
+[+ cbA1 +]
+
+Kimse ilk turda yüzde 50'yi geçemezse en çok oy alan iki aday ikinci tura kalır.
+
+- @cba1
+- @cba2
+- @cbd1
+- @cbd2
+- @cbd3
+
+@cba1
+title: Aday ol: [+ cbLid +]
+subtitle: Kasa 0,8. Partinizin tabanı tam destek verir
+choose-if: {! return Q.kasa >= .8; !}
+unavailable-subtitle: Aday kampanyası için kasada 0,8 gerekiyor
+on-arrival: {! T.cbSec(Q, 'lider'); !}
+go-to: cb_yol
+
+@cba2
+title: Partiler üstü bir aday göster
+subtitle: Kasa 0,6. Kurmaca bir anayasa profesörü: Nihal Erdemli. Öteki partilerden daha kolay oy alır, tabanınız biraz soğuk bakar
+choose-if: {! return Q.kasa >= .6; !}
+unavailable-subtitle: Aday kampanyası için kasada 0,6 gerekiyor
+on-arrival: {! T.cbSec(Q, 'uzlasi'); !}
+go-to: cb_yol
+
+@cbd1
+title: [+ cbd1 +]
+subtitle: [+ cbd1a +]
+view-if: {! return !!Q.cbd1; !}
+choose-if: cbd1o = 1
+unavailable-subtitle: Aranız bu desteğe izin vermeyecek kadar kötü
+on-arrival: {! T.cbSec(Q, 0); !}
+go-to: cb_yol
+
+@cbd2
+title: [+ cbd2 +]
+subtitle: [+ cbd2a +]
+view-if: {! return !!Q.cbd2; !}
+choose-if: cbd2o = 1
+unavailable-subtitle: Aranız bu desteğe izin vermeyecek kadar kötü
+on-arrival: {! T.cbSec(Q, 1); !}
+go-to: cb_yol
+
+@cbd3
+title: [+ cbd3 +]
+subtitle: [+ cbd3a +]
+view-if: {! return !!Q.cbd3; !}
+choose-if: cbd3o = 1
+unavailable-subtitle: Aranız bu desteğe izin vermeyecek kadar kötü
+on-arrival: {! T.cbSec(Q, 2); !}
+go-to: cb_yol
+
+@cb_yol
+title: Kampanya
+on-arrival: {! Q.siradaki = Q.cbS.bir ? 'oyun.tur' : 'oyun.cb_tur1'; !}
+go-to-ref: siradaki
+
+@cb_tur1
+title: İlk tur
+new-page: true
+on-arrival: {! T.cbTur1(Q); T.adlar(Q); !}
+
+= [+ cbB +]
+
+[+ cbY +]
+
+- @cbh1
+- @cbh2
+- @cbh3
+- @cb_bit
+
+@cbh1
+title: [+ cbh1 +]
+subtitle: [+ cbh1a +]
+view-if: {! return !!Q.cbS && !Q.cbS.bitti; !}
+on-arrival: {! T.cbTur2(Q, 0); !}
+go-to: cb_tur2
+
+@cbh2
+title: [+ cbh2 +]
+subtitle: [+ cbh2a +]
+view-if: {! return !!Q.cbS && !Q.cbS.bitti; !}
+on-arrival: {! T.cbTur2(Q, 1); !}
+go-to: cb_tur2
+
+@cbh3
+title: [+ cbh3 +]
+subtitle: [+ cbh3a +]
+view-if: {! return !!Q.cbS && !Q.cbS.bitti; !}
+on-arrival: {! T.cbTur2(Q, 2); !}
+go-to: cb_tur2
+
+@cb_tur2
+title: İkinci tur
+new-page: true
+on-arrival: {! T.adlar(Q); !}
+
+= [+ cbB +]
+
+[+ cbY +]
+
+- @cb_bit
+
+@cb_bit
+title: Devam
+view-if: {! return !!Q.cbS && !!Q.cbS.bitti; !}
+new-page: true
+on-arrival: {! T.adlar(Q); !}
+
+= Yemin günü
+
+[+ cbZ +]
+
+- @tur: Devam
 
 @gunumuz
 title: Günümüz Türkiye

@@ -56,7 +56,7 @@ T.kurYaz = function (Q, k, v) { var K = Q.kur; if (k === 'ad') { K.ad = temiz(v,
 /* Kısa ad oyundaki bir partiyle aynı olamaz. */
 T.kurHata = function (Q) {
   var K = Q.kur, ad = (K.ad || '').trim(); if (ad.length < 2) return 'Kısa ad en az iki harf olmalı.'; if ((K.uzun || '').trim().length < 4) return 'Partinin uzun adını yazın.'; if ((K.lid || '').trim().length < 3) return 'Genel başkanın adını yazın.';
-  if (['SHP', 'CHP', 'DSP', 'DYP', 'ANAP', 'RP', 'FP', 'MHP', 'MÇP', 'HEP', 'DEP', 'HADEP', 'DIĞER'].indexOf(ad) >= 0) return ad + ' adı kullanımda. Başka bir kısa ad seçin.'; return '';
+  if (['SHP', 'CHP', 'DSP', 'DYP', 'ANAP', 'RP', 'FP', 'MHP', 'MÇP', 'HEP', 'DEP', 'HADEP', 'DTP', 'BDP', 'HDP', 'İYİ', 'DP', 'SP', 'AKP', 'DIĞER'].indexOf(ad) >= 0) return ad + ' adı kullanımda. Başka bir kısa ad seçin.'; return '';
 };
 T.kopusSay = function (Q) {
   var e = Q.p, C = T.CIZGI[Q.kur.cizgi], u = Math.pow(C.uy[e], .8), G = topla(Q.kanat, function (k) { return k.g; }), K = [];
@@ -83,7 +83,7 @@ T.partiKur = function (Q) {
   T.guncelle(Q); Q.f.kurT = Q.tur + 13; Q.f.kurtur = Q.tur; Q.f.kaybetti = 0; Q.etki = []; Q.fark = 0;
   T.log(Q, 'Yeni parti kuruldu: ' + Q.yp.uzun + ' (' + Q.yp.ad + '), ' + S.mv + ' milletvekiliyle', 0); T.adlar(Q); Q.kur = null;
   Q.kurM1 = Q.yp.uzun + ' tabelası bir apartmanın ikinci katına asıldı. Kürsüde ' + Q.yp.lid + ' var. ' + (S.mv ? S.mv + ' milletvekili istifa edip yanınıza geldi.' : 'Meclis\'te hiç milletvekiliniz yok.') + ' ' + (S.mv >= 20 ? 'Yirmi sandalyeyi geçtiniz, Meclis\'te grubunuz var.' : 'Meclis\'te grup kurmak için yirmi milletvekili gerekiyor, yani kürsüye çıkmak zor olacak.');
-  Q.kurM2 = 'İlk ankette yüzde ' + T.say(Q.benim) + ' görünüyorsunuz. Kasada bir afiş baskısına yetecek para, önünüzde yüzde 10\'luk baraj var. ' + eskiAd + ' artık rakibiniz.';
+  Q.kurM2 = 'İlk ankette yüzde ' + T.say(Q.benim) + ' görünüyorsunuz. Kasada bir afiş baskısına yetecek para, önünüzde yüzde ' + T.baraj(Q) + ' barajı var. ' + eskiAd + ' artık rakibiniz.';
 };
 T.fn.grup = function (Q, a) { // yeni partiye milletvekili transferi
   var n = +a || 3, L = T.P.filter(function (p) { return p !== Q.p && p !== 'dig' && Q.mv[p] > 12; }).sort(function (x, y) { return (y === Q.eski) - (x === Q.eski) || Q.r[y] - Q.r[x]; }); if (!L.length) return;
@@ -146,13 +146,13 @@ T.kurOy = function (Q) {
   Q.fark = Q.oy[Q.p] - Q.once; T.log(Q, (K.ol ? 'Olağanüstü kurultay: ' : 'Kurultay: ') + ben + ' ' + x + ', ' + K.ad + ' ' + (1000 - x) + ' delege', 0); Q.kl = null; T.guncelle(Q);
 };
 T.kurKal = function (Q) { // kaybettikten sonra partide kal
-  Q.lider = Q.kurS.ad; Q.f.kaybetti = 0; Q.birlik = Math.max(Q.birlik, 44); Q.kanat.forEach(function (k) { k.m = clamp(k.m + (50 - k.m) * .45, 0, 100); }); Q.once = Q.oy[Q.p]; T.e(Q, 'oy-1.5 itibar-3 org-3'); Q.fark = Q.oy[Q.p] - Q.once; T.log(Q, 'Yeni genel başkanla devam: ' + Q.lider, 0); if (Q.basbakan) Q.huk.kisi = Q.lider; T.adlar(Q);
+  Q.lider = Q.kurS.ad; Q.f.kaybetti = 0; Q.birlik = Math.max(Q.birlik, 44); Q.kanat.forEach(function (k) { k.m = clamp(k.m + (50 - k.m) * .45, 0, 100); }); Q.once = Q.oy[Q.p]; T.e(Q, 'oy-1.5 itibar-3 org-3'); Q.fark = Q.oy[Q.p] - Q.once; T.log(Q, 'Yeni genel başkanla devam: ' + Q.lider, 0); if (Q.basbakan && !Q.huk.sis) Q.huk.kisi = Q.lider; T.adlar(Q);
 };
 
 /* ================= 3. RAKİPLERİN HAMLELERİ ================= */
 var TARZ = ['meydan', 'transfer', 'saldiri', 'vaat', 'masa'];
 T.TARZ = { meydan: 'Meydanlarda. Sizin kalelerinize miting koyuyor.', transfer: 'Transfer peşinde. Milletvekili ve il başkanı topluyor.', saldiri: 'Sert dilli. Zayıf yanınızı kürsüden vuruyor.', vaat: 'Vaat yarışında. Seçmen gruplarına bol söz veriyor.', masa: 'Pazarlıkçı. Önerge, gensoru ve anlaşma peşinde.' };
-var konu = function (Q) { return Q.iktidar && Q.enf >= 70 ? 'enf' : Q.itibar < 48 ? 'itibar' : Q.birlik < 48 ? 'birlik' : Q.p === 'yeni' ? 'yeni' : Q.iktidar ? 'hukumet' : 'program'; };
+var konu = function (Q) { return Q.iktidar && T.enfR(Q) >= 70 ? 'enf' : Q.itibar < 48 ? 'itibar' : Q.birlik < 48 ? 'birlik' : Q.p === 'yeni' ? 'yeni' : Q.iktidar ? 'hukumet' : 'program'; };
 var KONU = { enf: 'enflasyonu ve pazardaki fiyatları', itibar: 'partinizdeki yolsuzluk söylentilerini', birlik: 'parti içi kavganızı', yeni: 'partinizin tabelası dışında bir şeyi olmadığını', hukumet: 'hükümetin tutmadığı sözleri', program: 'programınızın parasının nereden geleceğini' };
 var oyE = function (Q, p, n) { T.G.forEach(function (g) { Q.d[p][g] += n * .025; }); };
 var haber = function (Q, p, ne, tur) { Q.rk.son.push({ t: Q.tur, p: p, ne: ne, tur: tur }); if (Q.rk.son.length > 18) Q.rk.son.shift(); };
@@ -188,7 +188,7 @@ T.hamleKur = function (Q, p, ne) {
   else if (ne === 'transfer') h.n = clamp(1 + rnd(3) + (Q.birlik < 45 ? 2 : 0), 1, Math.max(1, Math.floor(Q.mv[Q.p] / 6)));
   else if (ne === 'saldiri') h.k = konu(Q);
   else if (ne === 'vaat') h.g = enGrup(Q);
-  else { h.t = T.icinde(Q) && !T.icinde(Q, p) ? 'gensoru' : Q.r[p] >= 34 ? 'teklif' : 'kiskirt'; if (h.t === 'kiskirt') { var m = 1e9; Q.kanat.forEach(function (k, i) { if (k.m < m) { m = k.m; h.k = i; } }); } }
+  else { h.t = T.icinde(Q) && !T.icinde(Q, p) && !Q.sis ? 'gensoru' : Q.r[p] >= 34 ? 'teklif' : 'kiskirt'; if (h.t === 'kiskirt') { var m = 1e9; Q.kanat.forEach(function (k, i) { if (k.m < m) { m = k.m; h.k = i; } }); } }
   Q.hm = h;
 };
 /* Her hamlenin metni ve üç cevabı. s: [başlık, alt yazı, sonuç(Q) → [etkiler, metin], koşul] */

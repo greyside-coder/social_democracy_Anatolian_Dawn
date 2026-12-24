@@ -22,14 +22,26 @@ T.SONLAR = {
   yeni: { iktidar: ['Tabela ülkeyi yönetiyor', 'Bir apartman katında başlayan yol sandığın birinci sırasında bitti. Türkiye\'de yeni partilerin çoğu bir seçim yaşar, sizinki kalıcı oldu.'],
     ortak: ['Siz olmadan hükümet yok', 'Bir minibüsle başladınız, şimdi hükümet pazarlığının ortasındasınız. Eskiden sizi bekleten partiler telefonlarınıza hemen çıkıyor.'], mec: ['Kapıdan girdiniz', 'Küçük bir ekip, büyük bir salon. Yeni bir partinin Meclis\'e girmesi bile o yıllarda haberdi.'], dis: ['Güzel bir deneme', 'Baraj, yeni partilerin en eski rakibi. Tabela indi, ama rozetleri hâlâ çekmecelerde duruyor.'] }
 };
+/* 1999'dan sonra biten oyunlar: cb = cumhurbaşkanlığı sizde */
+T.SONLAR2 = {
+  cb: ['Cumhurbaşkanı sizin partinizden', 'Tek sandık, tek koltuk, bütün hesap. {P} ülkeyi yönetiyor. Sabah ilk iş, masadaki bütçe dosyasını açıyorsunuz.'],
+  iktidar: ['{P} iktidarda', 'Kasetli telefonlardan akıllı telefonlara kadar geldiniz ve ülkeyi siz yönetiyorsunuz. Yıllar önce verilen sözlerin listesi hâlâ çekmecede, üstü çizilenler çoğunlukta.'],
+  ortak: ['Hesaba katılan parti', '{P} hükümeti tek başına kurmuyor, ama onsuz kurulan cümleler de yarım kalıyor. Salondaki gençlerin çoğu, siz başladığınızda doğmamıştı.'],
+  mec: ['Sıralarda bir yer', 'Dönem değişti, sistem tartışıldı, komşu partilerin tabelası indi. {P} hâlâ Meclis\'te. Küçük bir grup, uzun bir hafıza.'],
+  dis: ['Kapının dışında, yolun içinde', '{P} bugün Meclis\'te değil. Genel merkezde eski afişler rulo hâlinde duruyor. Biri mutlaka çıkıp "bir daha deneyelim" diyecek.']
+};
 T.acilis = function (Q) { var H = T.HIK[Q.hid]; Q.acilis_ad = H.ad; for (var i = 0; i < 3; i++) Q['acilis_' + (i + 1)] = T.kurucuYazi(Q, H.acilis[i]); };
 T.bitis = function (Q, tur) {
   Q.bitti = 1; Q.sonTur = tur || 'secim';
   var s = Q.son, mv = s && s.mv ? s.mv[Q.p] : 0, S = T.SONLAR[Q.p], k = !mv ? 'dis' : s.benimSira === 1 ? 'iktidar' : (mv >= 75 && s.benimSira <= 4) ? 'ortak' : 'mec';
   if (tur === 'kurultay') { Q.sonAd = 'Koltuk başkasının'; Q.sonMetin = 'Kurultayda alkışlar başka birine gitti, siz de siyaseti bıraktınız. Parti yoluna sizsiz devam ediyor.'; k = 'dis'; }
   else if (tur === 'darbe') { Q.sonAd = 'Radyoda marş çalıyor'; Q.sonMetin = 'Sabahın dördünde kapı çalındı. Partiler kapatıldı, Meclis dağıtıldı. Cumhuriyet dördüncü kez aynı sabaha uyandı.'; k = 'dis'; Q.dem = Math.min(Q.dem, 10); }
-  else { Q.sonAd = S[k][0]; Q.sonMetin = S[k][1]; }
-  if (Q.rejim && tur !== 'darbe') Q.sonMetin += ' Geride ' + T.ulkeAd(Q) + ' adında bir devlet bıraktınız.';
+  else {
+    if (Q.devam || tur === 'erken') k = Q.basbakan ? 'iktidar' : Q.iktidar || (Q.mv[Q.p] || 0) >= Q.mvTop * .14 ? 'ortak' : (Q.mv[Q.p] || 0) > 0 ? 'mec' : 'dis'; // son seçime değil bugünkü konuma bakılır
+    if (Q.devam) { var x = T.SONLAR2[Q.basbakan && Q.sis ? 'cb' : k]; Q.sonAd = x[0].replace('{P}', T.ad(Q, Q.p)); Q.sonMetin = x[1].replace('{P}', T.ad(Q, Q.p)); }
+    else if (tur === 'erken') { Q.sonAd = 'Burada bıraktınız'; Q.sonMetin = T.AY[Q.ay] + ' ' + Q.yil + '. Çantanızı alıp genel merkezden çıktınız. ' + { iktidar: 'Arkanızda yönettiğiniz bir ülke, önünüzde boş bir takvim var.', ortak: 'Partiniz ' + (Q.iktidar ? 'hükümette' : 'Meclis\'te güçlü bir grupla duruyor') + ', yolun gerisini başkaları yürüyecek.', mec: 'Partinizin Meclis\'te birkaç sırası var, yolun gerisini başkaları yürüyecek.', dis: 'Partiniz Meclis\'te değil, ama tabelası yerinde.' }[k]; }
+    else { Q.sonAd = S[k][0]; Q.sonMetin = S[k][1]; }
+  }
   Q.sonK = k; Q.yakin = Q.kararN ? Math.round(Q.tarihN / Q.kararN * 100) : 0;
 };
 if (typeof module !== 'undefined') module.exports = T;

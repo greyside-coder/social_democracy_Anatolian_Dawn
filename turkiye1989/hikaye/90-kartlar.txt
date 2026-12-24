@@ -26,6 +26,7 @@ Kısa konuştunuz. Bir usta başı bildiriyi katlayıp cebine koydu.
 Kalabalık bu cümleyi iki kez alkışladı.
 
 ## kart:memur | Memurun ay sonu | Öğretmen lojmanında akşam | program | 4
+? T.an(Q) < 2010
 Öğretmen, ek iş olarak pazarda limon satıyor. Bunu gülerek anlatıyor.
 > Memura toplu sözleşme | Sendika hakkı | memur+4 emek+3 isci+1 ordu+1
 Salonda ders zili gibi bir alkış koptu.
@@ -40,6 +41,7 @@ Tarlada omuzlara alındınız. Bütçeciler hesap makinesini kapattı.
 Fotoğrafı iyi çıkmadı, ama sulama kanalının haritası muhtarın duvarında asılı kaldı.
 
 ## kart:gecekondu | Tapu ve altyapı | Yağmurda sel, yazda susuzluk | program | 4
+? T.an(Q) < 2007
 Mahallenin adı yok, numarası var. Çocuklar okula iki dolmuşla gidiyor.
 > Tapu dağıtımını savun | Herkese ev | gece+4 kent-2 itibar-1
 Muhtar liste yapmaya başladı. Listede olmayanlar da.
@@ -77,6 +79,7 @@ Zarf kalındı. İçinde not yoktu, ama bir gün olacak.
 Makbuzlar tek tek kesildi. Muhasebeci gözlüğünü taktı.
 
 ## kart:gazete | Basınla ilişkiler | Özel televizyonlar yayında | meydan | 4
+? T.an(Q) < 2005
 Artık TRT'nin yanında renkli kanallar var. Gece yarısı tartışmaları seçim kazandırıyor.
 > Canlı yayına çık | Riskli ama etkili | kent+3 gece+1 itibar+2
 Sunucu sözünüzü altı kez kesti. Yedincide siz onunkini kestiniz.
@@ -93,6 +96,7 @@ Taslağınız fotokopiyle dolaştı. İki maddesini rakipleriniz sahiplendi.
 Barolar ayağa kalktı. Bakanlık oturdu.
 
 ## kart:kurt | Bölge gezisi | Diyarbakır, Batman, Hakkâri | program | 4
+? T.an(Q) < 2005
 Yolda dört arama noktası. Her birinde aynı soru: "Ne için geldiniz?"
 > Dinle ve raporla | Boşaltılan köyler | kurt+3 dem+2 baris+4 kir-1 ordu+3
 Defterinize köy adları yazdınız. Bazı köyler artık yalnızca o defterde var.
@@ -109,6 +113,7 @@ Cümle söylendi. Yaşlı bir dede "duyduk" dedi.
 Selam verildi, selam alındı. Cümle havada kaldı.
 
 ## kart:avrupa | Brüksel dosyası | Vizeler, normlar, umutlar | ittifak | 5
+? T.an(Q) < 2006
 Avrupa parlamenterleri cezaevi raporu istiyor, tekstilciler kota.
 > İnsan hakları heyetini davet et | Kapıyı aç | ab+6 dem+3 ordu+2 kent+2
 Heyet üç şehir gezdi. Rapor sert, teşekkür içtendi.
@@ -188,6 +193,7 @@ Maddeler tek tek okundu. Dördüncü maddede gülüşmeler oldu.
 Taban bayıldı. Hükümet biraz daha eğildi.
 
 ## kart:ozel | Özelleştirme tartışması | Telekom, Tekel, çimento | program | 5
+? T.an(Q) < 2008
 Satılacaklar listesi elden ele dolaşıyor. Herkes listede kendi fabrikasını arıyor.
 > Karşı çık | Halkın malı | isci+4 emek+3 kent-1 esnaf-1
 Fabrika bacasına pankart asıldı.
@@ -204,6 +210,7 @@ Aynı kürsüde iki düşman rozet. Bir hafta boyunca kimse ölmedi.
 Gençler size daha çok bağlandı. Anneleri daha az uyudu.
 
 ## kart:anketci | Anketçi geldi | Renkli grafikler, pahalı kahve | orgut | 4
+? T.an(Q) < 2012
 Reklam ajansı "mesajınız çok uzun" diyor. Haklı olması can sıkıcı.
 > Mesajı sadeleştir | Tek cümle | oy+1 kasa-1 k3-2
 Tek cümle bulundu. Partinin ideologları yas ilan etti.
@@ -317,3 +324,85 @@ Aynı tatlının iki adı üzerine konuşuldu. Karar verilemedi, tatlı bitti.
 Valizci esnaf sizden önce varmıştı. Laleli'nin adını herkes biliyordu.
 > Kahire ve Riyad | İslam dünyası | *arap+13 gece+1 kir+1
 Ev sahibi üç kez "kardeş" dedi. Müteahhitler dördüncüyü alacak listesinde arıyordu.
+
+// 2000'lerden sonra desteye giren kartlar
+
+## kart:sosyal | Sosyal medya ekibi | Bir cümle, bir milyon izlenme | meydan | 4
+? T.an(Q) > 2010
+Yirmi iki yaşında bir danışman "mitinge gerek yok, telefonunuzu verin" diyor. Telefonunuz tuşlu.
+> Canlı yayında soru al | Filtresiz | kent+4 itibar+2 oy+.6
+İlk soru enflasyondu, ikincisi kediniz. İkincisi daha çok izlendi.
+> Bölgelere göre reklam ver | Herkese kendi cümlesi | oy+1.2 kasa-1.5 dem-1
+Aynı gün üç ayrı il sizden üç ayrı söz duydu. Üçü birbirini mesaj grubunda buldu.
+> Trol hesapları kapattır | Temiz dil | itibar+4 kutup-4 oy-.3
+Ekran bir hafta sakin kaldı. Danışmanınız "etkileşim düştü" diye rapor yazdı.
+
+## kart:donusum | Kentsel dönüşüm | Vinçler mahalleye girdi | program | 5
+? T.an(Q) > 2005
+Muhtar "ev yenilensin" diyor, "komşu kalsın" da diyor. Proje çiziminde ağaçlar yeşil, eski ağaçların yerinde otopark var.
+> Yerinde dönüşümü savun | Kimse taşınmasın | gece+4 kent+2 itibar+3 *isveren-2
+Kura gününde eski komşular yan yana daire çekti. Bir teyze kurayı ikinci kez çektirdi, olmadı.
+> Hızlı ve büyük konut projesi | Anahtar bir yılda | gece+3 esnaf+2 kent-2 buy+.3 itibar-1
+Anahtarlar vaktinde verildi. Otobüs hattı iki yıl sonra geldi.
+> Deprem dayanıklılığını şart koş | Önce kolon, sonra boya | itibar+4 kent+3 kasa-.5
+Yetkili karot aldı, müteahhit terledi.
+
+## kart:genclik2 | Sınav, atama, pasaport | Gençler masada | program | 4
+? T.an(Q) > 2006
+Bir genç mühendis kurye olarak çalışıyor. Toplantıya motoruyla geldi, kaskını masaya koydu.
+> İlk iş desteği | İşveren primi devletten | kent+3 gece+2 buy+.2 enf+1
+Kaskı masada unuttu, ertesi hafta almaya kravatla geldi.
+> Mülakatı kaldırma sözü | Sınav neyse o | memur+4 kent+3 itibar+4 birlik-2
+Sözünüzü yazılı istediler. Verdiniz, fotokopi makinesi ısındı.
+> Burs ve yurt | Barınma da eğitimdir | kent+3 gece+3 kasa-1 emek+1
+Yurdun ilk gecesinde elektrik kesildi. Kimse gitmedi, gitar vardı.
+
+## kart:emekli | Emekli kahvesi | Aylık, pazar, ilaç | meydan | 4
+? T.an(Q) > 2003
+Masada dört kişi, bir gazete, bir hesap makinesi. Hesap makinesi yalan söylemiyor.
+> Aylığı enflasyona bağla | Yasayla | isci+3 memur+3 kir+2 enf+2 emek+3
+Hesap makinesini cebe koydular. Bu iyi bir işaret.
+> Yerel ucuz lokanta aç | Belediyeyle | gece+4 kent+1 org+2 kasa-1
+Mercimek çorbası, pilav, ayran. Menünün altında "afiyet olsun" yazıyor, parti adı yok.
+
+## kart:ciftci2 | Mazot, gübre, borç | Traktör konvoyu | program | 4
+? T.an(Q) > 2003
+Traktörler ilçe meydanında. Pankartta yalnızca rakam var: mazotun fiyatı.
+> Mazot vergisini sıfırla | Tarlada, kâğıtta değil | kir+5 enf+1 kent-1
+Pompacı fişteki sıfırı kontrol etmek için gözlük taktı.
+> Kooperatiften markete kısa yol | Aracı azalsın | kir+3 kent+2 esnaf-2 emek+1 itibar+2
+Domates iki el değiştirip sofraya geldi. Eskiden altıydı.
+
+## kart:gocmen | Aynı sokakta iki dil | Sığınmacı mahallesi | program | 5
+? T.an(Q) > 2013
+Bakkal tabelasını iki dilde yazdı. Karşı bakkal bundan şikâyetçi. İki bakkalın çocukları aynı sınıfta.
+> Mahalle uyum masası | Muhtar, öğretmen, imam, dernek | kutup-5 dem+3 baris+1 gece+1
+İlk toplantının konusu çöp saatiydi. İkinci toplantıya kek geldi.
+> Kayıt dışı çalışmayı denetle | Ucuz emek herkesin ücretini düşürür | isci+4 emek+4 *isveren-3 esnaf-1
+Atölyede iki defter bulundu. İkincisi daha kalındı.
+> Geri dönüş programı iste | Güvenli bölge, ev, okul | kir+3 esnaf+3 oy+.8 kutup+3 dem-2
+Afişiniz çok konuşuldu. Karşı bakkal astı, öbürü asmadı.
+
+## kart:cevre | Derenin önündeki köylüler | Santral, maden, zeytin | meydan | 5
+? T.an(Q) > 2008
+Yaşlı bir kadın iş makinesinin önüne tabure koymuş, örgü örüyor. Operatör motoru durdurup çay istedi.
+> Köylünün yanında dur | Dere boşa akmaz | kir+4 kent+3 dem+3 *isveren-5
+Dava kazanıldı. Örgü bitti, operatöre atkı oldu.
+> Çevre şartıyla izin ver | Az santral, sıkı kural | buy+.2 kent+1 itibar+3
+Raporun eki rapordan kalındı. Eki okuyan mühendis iki maddeyi düzeltti.
+
+## kart:kadin2 | "Eşit işe eşit ücret" | Mor önlüklü grev | meydan | 5
+? T.an(Q) > 2005
+Bir market deposunda kadın işçiler kapının önünde. Pankartta erkek arkadaşlarının bordrosu var, yan yana.
+> Ücret şeffaflığı yasası öner | Bordro açık olsun | emek+5 kent+3 isci+2 *isveren-4 dem+1
+İlk şirket kendi tablosunu yayımladı. İkincisi telaşla düzeltme zammı yaptı.
+> Yarı zamanlı kreşli iş modeli | Belediye ortaklığıyla | gece+3 kent+3 org+2 kasa-1
+Kreşin duvarına çocuklar annelerini vinç üstünde çizdi.
+
+## kart:dijital | Fabrikada robot, evde kurye | İşin yeni yüzü | program | 5
+? T.an(Q) > 2017
+Bir uygulama, kuryeye "bugün performansın düşük" diye mesaj atmış. Yağmur yağıyordu.
+> Platform işçisine sigorta | Uygulama da işverendir | emek+6 gece+3 kent+2 *isveren-4
+İlk sigorta girişinde meslek hanesine ne yazılacağı tartışıldı. "Kurye" yazıldı, altı çizildi.
+> Yerli teknoloji fonu | Garajdan ihracata | buy+.5 kent+3 kasa-.5 *isveren+5
+Bir oyun şirketi satıldı. Herkes bir anda çocuğunun oyun oynamasına izin verdi.

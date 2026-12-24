@@ -1,0 +1,555 @@
+// 1999 seçiminden sonra "Devam et" diyen oyuncunun olayları, 2023'e kadar. Bütün partiler yaşar.
+// >*[shp,rp] : tarihte bu partilerin seçtiği yol (oyundaki parti kimlikleri: shp = CHP, rp = FP / AK Parti, hep = HADEP'ten HDP'ye).
+// T.icinde(Q) geçen koşullar seçeneği gizler. % satırı ve kaynak zorunludur.
+
+## deprem99 | 1999-8 | Marmara yıkıldı | 17 Ağustos depremi | https://en.wikipedia.org/wiki/1999_%C4%B0zmit_earthquake
+Saat üçü iki geçiyordu. Gölcük, Adapazarı, Yalova ve Avcılar'da binalar bir dakikadan kısa sürede çöktü. Sabah olduğunda insanlar enkazı elleriyle kaldırıyordu.
+
+{T.icinde(Q)} Telefonlar kesik, yollar çatlak. Kriz masasında herkes aynı soruyu soruyor: İlk vinç nerede?
+{!T.icinde(Q)} İl başkanlarınız arıyor. Parti binaları yatakhaneye, seçim otobüsleri ambulansa döndü.
+> Örgütü yardıma koş, siyaseti bırak | Rozetler çıkarılır, kürekler alınır | org+4 itibar+5 kutup-6 kasa-1
+Bir hafta boyunca kimse basın açıklaması yapmadı. Çadır kentte çorba dağıtan gençlere hangi partiden oldukları bile sorulmadı.
+> Yapı denetimini hemen yasalaştır | Müteahhitler, belediyeler, imza atanlar | itibar+6 dem+2 esnaf-2 kent+3 #denetim | T.icinde(Q)
+Yasa yıl bitmeden çıktı. Bir mühendis, imzasını attığı ilk binanın önünde uzun süre durdu.
+> Hesap sor: Bu binalara kim izin verdi? | Deniz kumu, eksik demir | kent+3 itibar+2 kutup+2 dem+2 #denetimsor
+Meclis'e getirdiğiniz beton parçası elde ufalandı. İçinden midye kabuğu çıktı.
+% 7,6 büyüklüğündeki depremde resmî sayıya göre 17 binden fazla insan öldü. Sivil gönüllüler enkaza çoğu yerde devletten önce ulaştı.
+
+## helsinki | 1999-12 | Avrupa kapıyı araladı | Helsinki zirvesi | https://en.wikipedia.org/wiki/Accession_of_Turkey_to_the_European_Union
+Haber gece geldi: Türkiye artık resmen aday. Listede uzun bir ödev var. İşkence, ifade özgürlüğü, Kürtçe yayın, askerin siyasetteki yeri.
+>*[dsp,anap,shp,dyp,rp] Adaylığa sahip çık | Ödeve ilk günden başla | ab+10 dem+4 kent+3 ordu+2 #odev2
+Ödev listesini Türkçeye çeviren memur, üçüncü sayfada kahvesini tazeledi.
+> Önce insan hakları maddelerini öne al | Kâğıtta değil, karakolda | dem+7 ab+6 kurt+3 ordu+4
+İlk toplantıya Avrupalılar değil, işkence davalarının avukatları çağrıldı.
+> "Onurlu üyelik" şartı koş | Kıbrıs ve Ege'de taviz yok | kir+3 esnaf+1 ab-5 kutup+2 itibar+1
+Meydan alkışladı. Dışişleri bürokratları cümlenin İngilizcesini üç kez yumuşattı.
+% 11 Aralık 1999'daki Helsinki zirvesinde Türkiye'nin Avrupa Birliği adaylığı tanındı.
+
+## sezer | 2000-5 | Çankaya'ya bir hâkim çıkıyor | Cumhurbaşkanı seçimi | https://en.wikipedia.org/wiki/History_of_the_Republic_of_Turkey
+? !Q.sis
+Demirel'in süresi doldu, uzatma teklifi Meclis'te yetmedi. Şimdi masada kimsenin yüksek sesle itiraz etmediği bir ad var: Anayasa Mahkemesi Başkanı Ahmet Necdet Sezer.
+>*[dsp,anap,rp,dyp] Ortak adayı destekle | Bir kez olsun kavga çıkmasın | kutup-4 dem+4 itibar+2 ordu-2
+Oylama uzadı ama küfür duyulmadı. Meclis stenografları bunu ayrıca not etti.
+> Kendi adayını çıkar | Kazanmasa da duyulur | birlik+3 kutup+2 itibar-1
+Adayınızın aldığı oy, grubunuzdan altı fazlaydı. Altı kişi hâlâ aranıyor.
+> Cumhurbaşkanını halk seçsin de | Kapıyı bugünden arala | kir+2 kent+1 dem+1 #halksec
+Teklifiniz tozlu bir rafa kondu. Yedi yıl sonra o rafa yeniden bakılacak.
+% Ahmet Necdet Sezer 5 Mayıs 2000'de 330 oyla cumhurbaşkanı seçildi.
+
+## kriz2001 | 2001-2 | Kara Çarşamba | Şubat 2001 krizi | https://en.wikipedia.org/wiki/2001_Turkish_economic_crisis
+Millî Güvenlik Kurulu'nda cumhurbaşkanı ile başbakan tartıştı, toplantı yarıda kaldı. İki gün içinde faiz gecelik dört haneye çıktı, dolar serbest bırakıldı.
+
+{T.icinde(Q)} Hazine'de yarın ödenecek bir maaş listesi, bugün boşalan bir kasa var. Washington'dan bir iktisatçının adı geçiyor.
+{!T.icinde(Q)} Bir esnaf, başbakanlığın önünde yazar kasasını yere fırlattı. Fotoğraf bütün gazetelerin birinci sayfasında.
+>*[dsp,anap] Kurtarma programını kabul et | Bankalar temizlenir, fatura ağır olur | enf-6 buy+.6 isci-4 memur-4 esnaf-5 itibar-3 *isveren+6 ortak-3 #banka | T.icinde(Q)
+On beş günde on beş yasa çıktı. Kâtipler maddeleri okurken nefes almayı unuttu.
+> Yükü yukarıya da böl | Batık bankaların sahipleri de ödesin | itibar+5 isci+2 esnaf+1 *isveren-7 enf-2 dem+1 #banka2
+Üç bankanın sahibi için dava açıldı. Birinin yatı limandan bir gece önce ayrılmıştı.
+>*[rp,dyp,shp,hep] "Bu düzen iflas etti" de | Kızgın esnafın önünde yürü | esnaf+4 isci+2 oy+1 kutup+2 !dsp-4 !anap-3 !mhp-2 | !T.icinde(Q)
+Yürüyüşte slogan atılmadı, anahtar sallandı. Kapanan dükkânların anahtarları.
+% Şubat 2001'de lira dalgalanmaya bırakıldı, ekonomi o yıl yüzde 5,8 küçüldü. Kemal Derviş ekonomiden sorumlu bakan oldu, IMF ile program imzalandı.
+
+## yenilik | 2001-8 | Ağabeyler ve gençler | Millî Görüş ikiye ayrılıyor | https://en.wikipedia.org/wiki/Virtue_Party
+? Q.p === 'rp'
+Anayasa Mahkemesi haziranda partinin kapısına mührü vurdu. Şimdi iki ayrı evde iki ayrı toplantı var. Birinde "çizgimiz bozulmaz" deniyor, ötekinde "çizgiyi genişletelim". Çaylar aynı semaverden geliyor.
+>* Yenilikçilerle yeni parti kur | Muhafazakâr, demokrat, Avrupa'ya açık | #akp @taban:1 k2+18 k1-22 itibar+6 ab+8 ordu-6 *abd+8 *isveren+8 kasa+2
+Ağustos ortasında kürsüye bir ampul amblemi asıldı. Salondaki en yaşlı üye "lambayı söndürmeyi de öğrenin" dedi.
+> İki kanadı tek çatı altında tut | Ağabeyler başköşede, gençler kürsüde | #akp @taban:-3 k1+8 k2+4 birlik+5 itibar-1 ordu+2
+Program üç kez yazıldı. Sonuncusunda bütün cümleler "hem" ile başlıyordu.
+> Eski yoldan ayrılma | Adı Saadet olsun, sözü aynı kalsın | #sp @taban:-9 k1+20 k2-20 birlik+4 !dyp+4 !anap+3 !mhp+3
+Yenilikçiler bir yıl bekledi, sonra çoğu merkez partilere dağıldı. Mahalle örgütü sizinle kaldı, televizyonlar gidenleri çekti.
+% Fazilet Partisi 22 Haziran 2001'de kapatıldı. Gelenekçiler Saadet Partisi'ni, Recep Tayyip Erdoğan, Abdullah Gül ve arkadaşları 14 Ağustos 2001'de AK Parti'yi kurdu.
+
+## yenilikdis | 2001-8 | Bir parti kapandı, iki parti açıldı | AK Parti kuruluyor | https://en.wikipedia.org/wiki/Virtue_Party
+? Q.p !== 'rp'
+Fazilet Partisi haziranda kapatıldı. Ağabeyler Saadet Partisi'ni, yenilikçiler AK Parti'yi kurdu. Başında eski İstanbul belediye başkanı Recep Tayyip Erdoğan var. İlk anketleri gören danışmanınız gözlüğünü silip bir daha baktı.
+> Parti kapatmaya karşı çık | Rakibin için bile | dem+6 itibar+4 ~rp+12 ordu+3 birlik-2
+Cümleniz kısa sürdü, tartışması uzun. Kendi salonunuzda da alkışlamayanlar oldu.
+> Onlardan önce merkeze yürü | Krizden bıkan seçmeni sen topla | esnaf+3 kir+2 oy+1 kasa-1
+Aynı mahalleye iki ziyaretçi geldi. Biri kitapçık bıraktı, biri telefon numarası.
+> Laiklik uyarısı yap | "Değiştiler mi, değişmediler mi?" | memur+3 alevi+3 kent+2 gece-3 kutup+5
+Televizyonda üç saat bu soru tartışıldı. Üç saatin sonunda soru hâlâ aynıydı.
+% AK Parti 14 Ağustos 2001'de kuruldu ve on beş ay sonraki seçimde tek başına iktidar oldu.
+
+## dspbol | 2002-7 | Yarım parti, tam hükümet | DSP ikiye bölünüyor | https://en.wikipedia.org/wiki/Democratic_Left_Party_(Turkey)
+? Q.p === 'dsp' && Q.yil === 2002
+Ecevit aylardır evinden çıkamıyor. Her sabah bir milletvekili daha istifa ediyor, dilekçelerin yazı tipi bile aynı. İstifa edenler yeni bir parti kuruyor.
+>* Ayakta kal, istifaları izle | Güvercin yuvasını terk etmez | @vekil:-30 birlik-6 k1+8 itibar+2 @taban:-2
+Grup odası büyüdü, çünkü içindekiler azaldı. Çaycı artık herkesi adıyla biliyor.
+> Gidenleri geri çağır, görevi devret | Yeni bir genel başkan yolu aç | birlik+7 k1-10 k4+12 itibar+3 @taban:1
+Devir töreni on dakika sürdü. Mavi gömlek duvara asıldı, altındaki koltuğa yeni bir ceket kondu.
+> Erken seçimi kendin öner | Kriz bitmeden sandığa gitme cesareti | itibar+5 dem+2 birlik-2 oy-.5
+Öneriniz kabul edildi. Kabul edenler sizden daha çok sevindi.
+% Temmuz 2002'de DSP'den toplu istifalar oldu. Parti 1999'da yüzde 22 almışken Kasım 2002'de yüzde 1,2'ye düştü.
+
+## uyum | 2002-8 | İdam cezası kalkıyor | Avrupa uyum yasaları | https://en.wikipedia.org/wiki/Accession_of_Turkey_to_the_European_Union
+Meclis yazın ortasında gece mesaisinde. Pakette idamın kaldırılması, Kürtçe yayın ve kurs izni var. Koalisyonun bir ortağı karşı, muhalefetin yarısı yanında.
+>*[dsp,anap,rp,dyp,shp,hep] Pakete evet de | Bir gecede on dört yıllık borç | dem+8 ab+9 kurt+4 ordu+2 kir-1 ~mhp-4
+Oylama sabaha karşı bitti. Bir tutanakçı saati yazdı, yanına da "aydınlık" diye not düştü.
+> İdama evet, dil maddelerine hayır de | Yarım paket | ab+3 dem+2 kir+2 kurt-4 birlik+1
+Yarım paket yarım alkış aldı. Brüksel'den gelen mektupta bir "ancak" vardı.
+> Karşı çık | "Terörün cezası olmaz mı?" | kir+4 ab-6 dem-4 kurt-5 kutup+4 ~mhp+8
+Kürsüden inerken bir elinizi sıkan, bir de sırtını dönen oldu.
+% Meclis 3 Ağustos 2002'de savaş ve yakın savaş hâli dışında idam cezasını kaldırdı, anadilde yayının önünü açtı.
+
+## kampanya02 | 2002-9 | Eski partiler, yeni cezalar | 2002 seçim kampanyası | https://en.wikipedia.org/wiki/2002_Turkish_general_election
+Kriz faturasını ödeyen seçmen sandığı bekliyor. Pazarda fiyat soran yok, isim soran var: "Bunların hangisi o zaman hükümetteydi?"
+> Temiz ve sade kampanya | Afiş az, kapı çok | org+3 itibar+4 oy+1 kasa-1
+Kapıyı açan kadın "Siz hangisiydiniz?" dedi. Cevabı sonuna kadar dinledi, bu bile iyiydi.
+> Ekonomi kadronu tanıt | Üç iktisatçı, tek tahta | kent+3 memur+2 *isveren+5 kasa-1.5 oy+.7
+Tahtaya bir eğri çizildi. Muhabirlerden biri ters çevirip çekti, eğri birden iyimserleşti.
+> Büyük vaat turuna çık | Mazot, aylık, af | kir+4 isci+2 oy+1.2 enf+3 itibar-4
+Vaat listesi üç sayfa oldu. Muhasebeciniz listeyi okuyup dışarı çıktı ve bir süre dönmedi.
+% 3 Kasım 2002'de AK Parti yüzde 34,3 ile 363, CHP yüzde 19,4 ile 178 sandalye aldı. Önceki Meclis'in bütün partileri barajın altında kaldı.
+
+## tezkere | 2003-3 | Irak kapısında bir oylama | 1 Mart tezkeresi | https://en.wikipedia.org/wiki/1_March_Memorandum
+ABD, Irak'a kuzeyden de girmek için 62 bin askerini Türkiye'den geçirmek istiyor. İskenderun limanında tırlar bekliyor, Ankara'da on binler savaşa hayır diyor.
+
+{T.icinde(Q)} Hükümet tezkereyi getirdi, ama kendi sıralarınızdan da fısıltılar geliyor.
+>*[shp,hep] Hayır oyu ver | Komşunun savaşına kapı açma | itibar+4 dem+4 *abd-14 *arap+8 kent+2 kurt+2
+Oylar sayıldı, önce geçti sanıldı, sonra geçmediği anlaşıldı. Dışarıda kalabalık haberi radyodan duydu.
+> Evet oyu ver | Masada olmak için | *abd+14 itibar-3 dem-2 *isveren+4 kutup+3
+Kredi paketinin rakamı kürsüde iki kez okundu. İkincisinde salon daha sessizdi.
+>*[rp] Grubunu serbest bırak | Herkes vicdanıyla | dem+5 birlik-3 *abd-8 itibar+2
+Milletvekilleri tek tek kürsüye yürüdü. Kimin ne attığını hâlâ herkes bildiğini sanıyor.
+% 1 Mart 2003'te tezkereye 264 evet, 250 hayır, 19 çekimser oy çıktı. Salt çoğunluk sağlanamadığı için kabul edilmemiş sayıldı.
+
+## istanbul03 | 2003-11 | İstanbul'da dört patlama | Kasım 2003 saldırıları | https://en.wikipedia.org/wiki/2003_Istanbul_bombings
+Beş gün arayla iki sinagog, İngiliz Başkonsolosluğu ve bir banka binası bombalandı. Beyoğlu'nda camlar kaldırımları kapladı. Hastanelerin önünde kan vermek için sıra var.
+> Sinagogda omuz omuza dur | Bütün partileri çağır | kutup-6 itibar+5 dem+3 kent+2
+Farklı partilerden beş kişi aynı sırada oturdu. O gün kimse kimsenin sözünü kesmedi.
+> Güvenlik önlemlerini artır | Mahalle mahalle | ordu-3 kir+2 esnaf+2 dem-3
+Meydanlara bariyer kondu. Simitçiler yeni yerlerini üç gün aradı.
+> İstihbarat eksiğini araştır | Neden önceden bilinmedi? | itibar+3 dem+4 kutup+1
+Komisyon raporunun yarısı karartılmış çıktı. Karartılmamış yarısı da rahatlatıcı değildi.
+% 15 ve 20 Kasım 2003'teki saldırılarda, dördü saldırgan 59 kişi öldü. Saldırıları El Kaide bağlantılı bir hücre düzenledi.
+
+## annan | 2004-4 | Adada iki ayrı sandık | Annan Planı oylaması | https://en.wikipedia.org/wiki/2004_Cypriot_Annan_Plan_referendums
+Kıbrıs'ın iki yanında aynı gün aynı metin oylanıyor. Lefkoşa'nın kuzeyinde gençler "evet" diye yürüyor, Ankara'da emekli diplomatlar iç çekiyor.
+>*[rp] "Bir adım önde ol" çizgisini savun | Çözümsüzlük çözüm değildir | ab+8 *yunan+12 baris+2 kir-2 ordu+3 itibar+2
+Haritanın üstündeki yeşil çizgiye bir öğrenci köprü çizdi. Resim bir süre bakanlığın girişinde durdu.
+> Plana karşı çık | Garantörlük tartışılamaz | kir+4 memur+2 ab-6 *yunan-8 kutup+3
+Miting kalabalıktı. Ada'dan gelen gençler ise karşı kaldırımda durdu.
+> Kararı Kıbrıslılara bırak | Ankara sussun | dem+4 itibar+2 ab+2
+İki cümlelik bir açıklama yaptınız. Gazeteler bunu uzun bir sessizlik olarak yazdı.
+% 24 Nisan 2004'te Kıbrıslı Türklerin yüzde 64,9'u evet, Kıbrıslı Rumların yüzde 75,8'i hayır dedi. Plan uygulanmadı.
+
+## muzakere | 2005-10 | Lüksemburg'da saatler durdu | Avrupa müzakereleri | https://en.wikipedia.org/wiki/Accession_of_Turkey_to_the_European_Union
+Gece yarısına kadar süren pazarlıkta bir ülke son anda itiraz etti, sonra geri çekti. Müzakereler bu gece başladı. Kutlama için alınan pasta iki kez kesildi.
+>*[rp,shp] Takvime sahip çık | Otuz beş başlık, her biri bir reform | ab+9 dem+4 kent+2 *isveren+5 buy+.4
+Birinci başlık bir günde açıldı ve kapandı. Herkes hepsinin böyle süreceğini sandı.
+> Çalışma ve çevre başlıklarını öne al | Avrupa yalnız ihracat değil | emek+6 isci+3 ab+4 *isveren-3
+İş güvenliği yönetmeliği on bir dilden çevrildi. Bir tersane işçisi baretini ilk kez kutusundan çıkardı.
+> "Ayrıcalıklı ortaklık" sözüne sert çık | Tam üyelik ya da hiç | kir+3 itibar+2 ab-3 kutup+1
+Cümle Brüksel'de kayda geçti. Kaydın yanına "bekleniyordu" yazılmış.
+% Türkiye ile Avrupa Birliği arasında üyelik müzakereleri 3 Ekim 2005'te başladı.
+
+## hrant | 2007-1 | Bir gazeteci kaldırımda | Hrant Dink suikastı | https://en.wikipedia.org/wiki/Assassination_of_Hrant_Dink
+Agos gazetesinin genel yayın yönetmeni Hrant Dink, gazetesinin önünde vuruldu. Kaldırımda bir çift ayakkabı görünüyor, altı delik.
+> Cenazede yürü | Kalabalığın içinde, kürsüsüz | dem+6 kent+4 kutup-4 kir-2 itibar+4
+Yüz bine yakın insan sessizce yürüdü. Ellerdeki yazılarda aynı cümle vardı. Siz o yazıyı taşıyanların yanında yürüdünüz.
+> Tehditleri kim görmezden geldi, sor | Dosyanın üst katları | dem+7 itibar+4 ordu+3 kutup+2
+Önergeniz üç bakanlığa gitti, üç ayrı cevap geldi. Üçü de ötekini gösteriyordu.
+> Yalnızca taziye yayımla | Tartışmadan uzak dur | itibar-3 kir+1
+Metin üç satırdı. Kimse eksik bir şey söylemediğinizi iddia edemedi, kimse de hatırlamadı.
+% Hrant Dink 19 Ocak 2007'de öldürüldü. 23 Ocak'taki cenazeye yaklaşık 100 bin kişi katıldı. Avrupa İnsan Hakları Mahkemesi 2010'da devletin onu korumadığına hükmetti.
+
+## emuhtira | 2007-4 | Gece yarısı bir internet sayfası | 27 Nisan bildirisi | https://en.wikipedia.org/wiki/2007_Turkish_presidential_election
+? T.icinde(Q,'rp') && !Q.sis
+Hükümet cumhurbaşkanlığına Abdullah Gül'ü aday gösterdi. Meydanlarda bayraklı mitingler var. Cuma gecesi 23.20'de Genelkurmay'ın sitesine bir açıklama kondu. Site ağır açılıyor, ülke hızlı uyanıyor.
+>*[rp] Bildiriye aynı sertlikte cevap ver | Genelkurmay başbakana bağlıdır | dem+6 ordu+8 oy+3 gece+3 kir+2 itibar+4 kutup+4 | T.icinde(Q)
+Sözcü metni iki kez okudu, sesi hiç titremedi. Ertesi gün aynı metin bir kahvenin camındaydı.
+> "Ne darbe ne dayatma" de | İkisine birden | dem+7 ordu+3 itibar+4 birlik-3 kent+1
+İki taraf da cümlenizin yalnızca yarısını duydu. Farklı yarılarını.
+>*[shp] Oylamayı Anayasa Mahkemesi'ne götür | 367 tartışması | memur+3 alevi+2 kutup+5 dem-3 ordu-2 gece-3 | !T.icinde(Q)
+Mahkeme oylamayı iptal etti. Seçim erkene alındı, iki taraf da bunu kendi zaferi saydı.
+% Bildiri 27 Nisan 2007 gecesi yayımlandı, hükümet ertesi gün cevap verdi. Anayasa Mahkemesi 1 Mayıs'ta oylamayı iptal etti, seçim 22 Temmuz'a alındı. Gül ağustosta cumhurbaşkanı seçildi.
+
+## kirat07 | 2007-5 | Kırat ile arı aynı ahırda | Merkez sağı birleştirme | https://en.wikipedia.org/wiki/Democrat_Party_(Turkey,_2007)
+? Q.p === 'dyp' || Q.p === 'anap'
+İki lider mayıs başında el sıkıştı: tek çatı, tek ad, Demokrat Parti. Tabela basıldı. Sonra aday listelerine sıra geldi ve herkes kendi sırasını saydı.
+>* Listede anlaşamayınca vazgeç | Eşit masa, eşit olmayan sıra | birlik+2 itibar-5 oy-1.5
+Fotoğraflar çekilmişti, basın onları iki ayrı haberde kullandı. Seçmen ikisini de okudu.
+> Listelerden taviz ver, birleşmeyi kurtar | Az sandalye, tek tabela | @taban:3 birlik-6 itibar+4 org+3 oy+2
+Genel merkez iki kat mobilyayla doldu. Hangi çay takımının kalacağı bir hafta tartışıldı.
+> Seçimden sonraya ertele | Dostça bekle | birlik+3 @taban:1 itibar-1
+Nişan uzadı. Aileler görüşmeye devam ediyor.
+% DYP Mayıs 2007'de adını Demokrat Parti yaptı. ANAP ile planlanan birleşme listeler yüzünden bozuldu, ANAP seçime girmedi. İki parti 31 Ekim 2009'da birleşti.
+
+## dspchp07 | 2007-5 | Güvercin ortak listede | CHP ile seçim ittifakı | https://en.wikipedia.org/wiki/2007_Turkish_general_election
+? Q.p === 'dsp'
+Ecevit geçen kasımda hayatını kaybetti, Ankara'da mavi gömlekli bir kalabalık onu uğurladı. Şimdi CHP'den telefon var: "Listelerimizde size yer açalım."
+>* Ortak listeyle gir | Baraj derdi biter, tabela küçülür | @listeye:chp ~chp+15 birlik-3
+Seçim gecesi iki ayrı salonda aynı sayı beklendi. Sizin salon daha küçük, çayı daha iyi.
+> Tek başına gir | "Daktilo tek başına da yazar" | birlik+6 itibar+4 k1+6 kasa-1
+Bir otobüsle elli iki şehir. Şoför artık konuşmayı ezbere biliyor.
+> Solun bütün küçük partilerini topla | Büyük masaya küçük bir blok | kent+3 dem+3 org+2 @taban:1 ~chp-6
+Toplantı yedi parti ve dokuz genel sekreterle başladı. İkisinin kimin sekreteri olduğu anlaşılamadı.
+% Bülent Ecevit 5 Kasım 2006'da öldü. DSP 2007 seçimine CHP listelerinden girdi ve 13 milletvekili çıkardı.
+
+## bagimsiz07 | 2007-5 | Barajın altından geçen patika | Bağımsız adaylar | https://en.wikipedia.org/wiki/Democratic_Society_Party
+? Q.p === 'hep' && Q.oy.hep < 10
+Yüzde on barajı yine önünüzde. Genç bir avukat masaya eski bir fikir koydu: Parti seçime girmesin, adaylar bağımsız olsun, Meclis'te buluşulsun.
+>* Bağımsız adaylarla gir | Baraj partiler için, kişiler için değil | org+3 kurt+3 birlik+2 dem+2
+Pusulalar bir karıştan uzun oldu. Sandık başında ip dağıtıldı: Adayın adı ipin bittiği yerdeydi.
+> Parti olarak gir | Ya aşarız ya anlatırız | @partiyle oy+1.5 birlik-2 itibar+3 kent+2
+"Ya geçemezsek?" diye soran çok oldu. Cevabı seçim gecesi verecek.
+> Sol partilerle ortak bağımsız liste | Batı'da da aday | kent+3 isci+2 alevi+2 org+2 kurt-1
+İstanbul'da iki dilde bildiri dağıtıldı. En çok ilgiyi, metnin altındaki telefon numarası gördü.
+% DTP 2007 seçimine bağımsız adaylarla girdi, yirmiden fazla milletvekili çıkarıp Meclis'te grup kurdu.
+
+## halkoyu07 | 2007-10 | Cumhurbaşkanını kim seçsin? | 2007 halk oylaması | https://en.wikipedia.org/wiki/2007_Turkish_constitutional_referendum
+? !Q.sis
+Sandıkta kısa bir soru var, sonucu uzun sürecek. Kabul edilirse cumhurbaşkanını artık halk seçecek, genel seçim dört yılda bir yapılacak.
+>*[rp] Evet de | Halk seçsin | kir+2 gece+2 oy+1 dem+1
+Kampanya sakin geçti. Oylamadan bir gün önce kahvelerde en çok hava durumu konuşuldu.
+>*[shp] Hayır de | İki başlı bir devlet doğar | memur+3 kent+2 dem+2 oy-.5
+Uyarınızı iki anayasa profesörü ve bir balıkçı alıntıladı. Balıkçı daha iyi anlatmıştı.
+> "Önce barajı konuşalım" de | Asıl engel yüzde on | dem+4 itibar+2 kurt+2
+Konu değişmedi, ama baraj ilk kez ana haber bülteninde iki dakika konuşuldu.
+% 21 Ekim 2007'de değişiklik yaklaşık yüzde 69 evetle kabul edildi. İlk halk seçimi 2014'te yapıldı.
+
+## basortusu | 2008-2 | Üniversite kapısındaki örtü | Başörtüsü yasağı | https://bianet.org/haber/constitutional-court-revokes-the-headscarf-amendment-107455
+? !Q.f.sp
+Meclis, üniversitelerdeki başörtüsü yasağını kaldırmak için anayasanın iki maddesini değiştiriyor. Aynı sınıftan iki öğrenci iki ayrı mitinge gidiyor, akşam aynı yurda dönüyor.
+>*[rp] Değişikliğe evet de | Eğitim hakkı herkesindir | gece+3 kir+3 dem+3 kutup+4 memur-2 ordu+3
+Kapıdaki görevli ertesi sabah kime ne diyeceğini bilemedi. Kimseye bir şey demedi, kapı ilk kez hızlı çalıştı.
+>*[shp] Anayasa Mahkemesi'ne götür | Laikliğin sınırı | memur+3 alevi+3 kent+2 gece-4 kutup+5 dem-2
+Mahkeme değişikliği iptal etti. Aynı öğrenciler aynı kapıda bir yıl daha bekledi.
+> Yasağı kaldır, baskıya da güvence ekle | Örtene de örtmeyene de | dem+6 kutup-5 itibar+4 birlik-3
+Ek madde tek cümleydi: "Kimse kılığı yüzünden okuldan çevrilemez." İki taraf da karşı tarafa bakıp okudu.
+% Meclis değişikliği Şubat 2008'de kabul etti, Anayasa Mahkemesi haziranda iptal etti. Bu konu, AK Parti kapatma davasının da gerekçeleri arasındaydı.
+
+## kapatma08 | 2008-3 | İktidar partisine kapatma davası | AK Parti davası | https://en.wikipedia.org/wiki/2008_Justice_and_Development_Party_closure_trial
+? T.icinde(Q,'rp') && !Q.f.sp
+Yargıtay Başsavcısı, ülkeyi yöneten partinin kapatılmasını istedi. İddianamede yetmiş bir kişi için siyaset yasağı var. Borsa aşağı, tansiyon yukarı.
+>*[rp] Hem savun hem reform yap | Davaya Avrupa cevabı | dem+5 ab+4 itibar+3 oy+2 birlik+4 ordu+3 | T.icinde(Q)
+Savunma üç yüz sayfayı geçti. Avukatlardan biri yalnızca virgülleri kontrol etti.
+> Kapatmaya karşı çık, hesabı sandıkta sor | Rakibine bile adalet | dem+7 itibar+5 ~rp+14 memur-2 birlik-3
+Kendi seçmeninizden kırgın mektuplar geldi. Bir hukuk fakültesi konuşmanızı ders notuna ekledi.
+> "Yargı konuşur" de | Yorum yapma | dem-3 itibar-1 kutup+2 memur+2
+Dört ay boyunca aynı cümleyi söylediniz. Gazeteciler sormadan önce sizden önce söylemeye başladı.
+% Anayasa Mahkemesi 30 Temmuz 2008'de 6 üyenin kapatma oyuna karşı, gereken 7 oya ulaşılmadığı için partiyi kapatmadı. Hazine yardımının yarısını kesti.
+
+## ergenekon | 2008-10 | Silivri'de kalabalık bir dava | Ergenekon davası | https://en.wikipedia.org/wiki/Ergenekon_trials
+Emekli generaller, gazeteciler, avukatlar aynı salonda sanık. İddianame iki bin sayfadan uzun. Yarısı "derin devlet sonunda yargılanıyor" diyor, yarısı "muhalifler susturuluyor".
+>*[rp] Davaya sahip çık | Darbe devri kapansın | ordu-6 kutup+5 gece+2 dem+1 memur-3
+Askerî lojmanlarda perdeler erken çekildi. Bazı akşam haberleri mahkeme tutanağı gibiydi.
+>*[shp] Davanın hukukunu sorgula | Uzun tutukluluk, belirsiz delil | memur+3 kent+2 dem+2 kutup+3 ordu-1
+Silivri yolunda otobüsleriniz sıraya girdi. Kantinci çay bardağı sayısını iki katına çıkardı.
+> Adil yargılama komisyonu iste | Suçluyu da suçsuzu da ayıran bir süzgeç | dem+7 itibar+5 kutup-2
+Komisyon öneriniz geçmedi. On yıl sonra bir makalede altı çizilmiş hâlde bulundu.
+% Dava 20 Ekim 2008'de başladı, 2013'te ağır cezalar verildi. Yargıtay Nisan 2016'da kararları, örgütün varlığı kanıtlanamadığı için bozdu.
+
+## kuresel | 2008-11 | Kriz okyanusu geçti | Küresel kriz | https://en.wikipedia.org/wiki/Economy_of_Turkey
+New York'ta bir banka battı, Bursa'da bir vardiya durdu. İhracat siparişleri iptal, fabrikalar "ücretsiz izin" yazısı asıyor.
+> Kısa çalışma ödeneğini genişlet | İşçi evine ücretle gitsin | isci+4 emek+4 enf+1 buy+.3 *turkis+5
+Bir otomobil fabrikasında üç gün çalışıldı, iki gün evde beklendi. Kimse çıkarılmadı.
+> Vergi indirimiyle satışları canlandır | Araba, beyaz eşya | esnaf+3 *isveren+6 buy+.6 enf+1 kent+1
+Buzdolabı bayisinin önünde kuyruk oldu. Eski buzdolapları kaldırımda bir süre birbirine baktı.
+> "Teğet geçmez" uyarısı yap | Hazırlık iste | itibar+3 kent+2 memur+1 | !T.icinde(Q)
+Rakamlar üç ay sonra sizi haklı çıkardı. Haklı çıkmak kimseyi sevindirmedi.
+% Türkiye ekonomisi 2009'da yüzde 4,8 küçüldü, yıllık işsizlik o dönemin verisiyle yüzde 14'e çıktı. 2010'da yüzde 8,4 büyüdü.
+
+## acilim | 2009-8 | "Açılım" ne demek? | Demokratik açılım | https://en.wikipedia.org/wiki/Democratic_Society_Party
+Hükümet Kürt meselesi için yeni bir süreçten söz ediyor. Adı üç haftada üç kez değişti. Ekimde Habur sınır kapısından gelenlerin görüntüsü Batı'da öfke, bölgede bayram gibi izlendi.
+>*[rp] Sürece destek ver | Adımları anlat, acele etme | baris+9 kurt+5 dem+3 kir-3 ordu+3
+Anneler ilk kez aynı programda konuştu. Sunucu soru sormayı bıraktı.
+>*[hep] Muhatap alınmak iste | Meclis'teki temsilciyle konuşulsun | baris+5 kurt+4 dem+3 kir-2 kutup+2
+Odada sandalye vardı, üstünde adınız yoktu. Yine de oturdunuz.
+> Karşı çık | "Kiminle pazarlık?" | kir+4 esnaf+2 baris-8 kurt-6 kutup+5
+Mitinginiz büyüktü. Dönüş yolunda otobüste kimse konuşmadı.
+% DTP 11 Aralık 2009'da Anayasa Mahkemesi kararıyla kapatıldı, milletvekilleri siyasete BDP ile devam etti.
+
+## kaset10 | 2010-5 | Genel başkan istifa etti | CHP'de görev değişimi | https://en.wikipedia.org/wiki/Republican_People%27s_Party
+? Q.p === 'shp' && !Q.lider
+Baykal mayıs başında genel başkanlığı bıraktı. On sekiz yıl boyunca salonun ortasında duran sandalye boş. Kurultaya on iki gün var ve herkes aynı ada bakıyor: Kemal Kılıçdaroğlu.
+>* Yeni adın etrafında birleş | Dosyalı, sakin, inatçı | birlik+9 itibar+6 oy+2.5 gece+3 @taban:1
+Delegeler ayakta alkışladı. Arka sıradaki bir emekli öğretmen "bu kez söz kesmeyeceğiz" dedi.
+> Çok adaylı, açık bir yarış yap | Herkes yarışsın | dem+3 birlik-2 org+4 oy+1.5 itibar+3
+Kürsüye dört kişi çıktı. Kaybedenler salonda kaldı, bu bir yenilikti.
+> Baykal'ı dönmeye ikna et | Tecrübe kolay bulunmaz | birlik-6 k2+14 oy-1.5 itibar-3
+Evin önünde üç gün nöbet tutuldu. Pencere bir kez açıldı, sonra kapandı.
+% Deniz Baykal 10 Mayıs 2010'da istifa etti. Kemal Kılıçdaroğlu 22 Mayıs'taki kurultayda genel başkan seçildi.
+
+## marmara10 | 2010-6 | Uluslararası sularda baskın | Mavi Marmara | https://en.wikipedia.org/wiki/Gaza_flotilla_raid
+Gazze'ye yardım götüren gemilere İsrail askerleri gece baskın yaptı. Dokuz kişi öldü. İstanbul'da kalabalık konsolosluğun önünde, Ankara'da büyükelçi geri çağrılıyor.
+>*[rp] En sert diplomatik cevabı ver | Özür, tazminat, abluka | *arap+14 *abd-6 gece+3 kir+2 kutup+1
+Üç şart sıralandı. Üç yıl sonra birincisi telefonla geldi.
+> Uluslararası soruşturma iste | Hukukla yürü | itibar+4 ab+3 dem+2 *arap+4
+Dosya New York'a gitti. Raporun iki tarafı da kızdırması, belki doğru yolda olduğunu gösteriyordu.
+> "Gemi neden yola çıktı?" diye sor | Hükümetin sorumluluğu | kent+2 memur+1 *abd+3 gece-3 kutup+3 | !T.icinde(Q)
+Sorunuz doğruydu, cenazeler henüz kalkmamıştı. Zamanlama da bir cevaptır.
+% 31 Mayıs 2010'daki baskında dokuz kişi öldü, bir yaralı 2014'te hayatını kaybetti. İsrail 2013'te özür diledi.
+
+## halkoyu10 | 2010-9 | 12 Eylül'de bir sandık | 2010 halk oylaması | https://en.wikipedia.org/wiki/2010_Turkish_constitutional_referendum
+Darbenin otuzuncu yılında anayasa değişikliği oylanıyor. Yirmi altı madde, tek mühür. İçinde darbecilerin yargılanması da var, yüksek yargının yeniden düzenlenmesi de.
+>*[rp] Evet | Darbe anayasasıyla hesaplaşma | dem+2 gece+2 oy+1.5 ordu-6 kutup+3
+Otuz yıl sonra ilk kez bir general ifadeye çağrıldı. Mahkeme salonunun yolunu soran bir emekli tutuklu, kapıda beklemeyi tercih etti.
+>*[shp] Hayır | Paketin içindeki yargı maddeleri için | memur+3 kent+2 alevi+2 dem+2 kutup+3
+"Tek tek sorsalardı kaçına evet derdik" diye anlattınız. Kürsüde bir pasta kestiniz, dilimlerin üstünde madde numaraları vardı.
+>*[hep] Boykot | Bizim sorumuz sandıkta yok | kurt+3 dem+1 org+2 kutup+1
+Bölgede bazı sandıklar akşama kadar açılmadı. Görevliler birlikte domino oynadı.
+> "Yetmez ama evet" | Eksik, ama ileri | dem+3 ab+3 kent+1 birlik-3
+Cümle kısa sürede fıkra oldu, uzun sürede tartışma.
+% 12 Eylül 2010'da değişiklikler yüzde 57,9 evetle kabul edildi.
+
+## uludere | 2011-12 | Karda bir kaçakçı yolu | Uludere | https://en.wikipedia.org/wiki/Roboski_airstrike
+Sınırdan mazot ve sigara taşıyan köylüler savaş uçaklarınca bombalandı. Otuz dört kişi öldü, çoğu birbirinin akrabası, çoğu yirmi yaşın altında. Köyde tabutlar katırlarla taşınıyor.
+> Köye git, dinle | Kameralar kapıda kalsın | kurt+5 baris+3 itibar+4 dem+3 ordu+2
+Bir anne size oğlunun okul defterini gösterdi. Son sayfada yarım bir matematik sorusu vardı.
+> Emri kim verdi, sor | Araştırma komisyonu iste | dem+6 itibar+3 ordu+4 kurt+3 kutup+1
+Komisyon bir yıl çalıştı. Raporun son cümlesinde özne yok.
+> Güvenlik güçlerinin yanında dur | "İstihbarat hatası olabilir" | kir+2 ordu-3 kurt-7 baris-5
+Açıklamanız kısaydı. Köyde televizyon o akşam kapalıydı.
+% 28 Aralık 2011'de Uludere'nin Roboski (Ortasu) köyünde 34 sivil hava bombardımanında öldü. Dosyada kimse yargılanmadı.
+
+## suriye | 2012-10 | Sınırda çadır, çadırda okul | Suriye'den gelenler | https://en.wikipedia.org/wiki/Syrians_in_Turkey
+Komşuda iç savaş büyüyor. Sınır illerinde nüfus bir kışta değişti. Bir çadırın önünde alfabe duvara asılmış, iki dilde.
+>*[rp] Kapıyı açık tut | Misafirlik | itibar+3 *arap+4 gece-1 enf+1 dem+1 #siginmaci
+Kampların düzeni dış basında övüldü. Kampın dışındaki kiralık evleri kimse saymadı.
+> Kayıt, okul ve çalışma izni planla | Uzun kalacaklarını kabul et | emek+3 dem+4 ab+3 itibar+3 esnaf-1 #siginmaci2
+Planınızın ilk sayfasında "geçici" kelimesi çizilmişti. O gün buna çok kızan oldu.
+> Sınırda tampon bölge ve kota iste | Önce kendi gencimiz | kir+3 isci+2 esnaf+2 kutup+3 dem-2
+Otobüs durağında aynı cümle iki ay sonra herkesin ağzındaydı.
+% Türkiye'deki kayıtlı Suriyeli sayısı 2021'de 3,7 milyonu aştı ve ülke dünyada en çok sığınmacı barındıran ülke oldu.
+
+## cozum | 2013-3 | Nevruz'da okunan mektup | Çözüm süreci | https://en.wikipedia.org/wiki/Peoples%27_Democratic_Party_(Turkey)
+Diyarbakır'da yüz binler bir mektubu dinledi: Silahlar sussun. Aylardır cenaze haberi yok. Akil insanlar yedi bölgeye dağıldı, her toplantıda aynı soru: "Sonu nereye varır?"
+>*[rp,hep] Süreci sahiplen | Riskli, ama değer | baris+14 kurt+4 dem+3 kir-3 ordu+2
+Dağdaki yollarda ilk kez yalnızca çobanlar vardı. Koyunlar bile yadırgadı.
+>*[shp] Destekle, ama Meclis'te yürüsün iste | Kapalı kapı, açık soru | baris+8 dem+5 itibar+3 kurt+1
+Komisyon önerdiniz. Hükümet "sırası değil" dedi, sıra iki yıl sonra kaçtı.
+> Karşı çık | "Pazarlık olmaz" | kir+4 esnaf+2 baris-9 kurt-6 kutup+4
+Bayraklar dağıttınız. Aynı hafta bir asker annesi "bu yaz arama bekliyorum, telgraf değil" dedi.
+% 21 Mart 2013'te ateşkes çağrısı okundu. Süreç Temmuz 2015'te çöktü ve çatışmalar yeniden başladı.
+
+## gezi | 2013-6 | Bir parktaki ağaçlar | Gezi Parkı | https://en.wikipedia.org/wiki/Gezi_Park_protests
+Taksim'de birkaç ağaç için nöbet tutan gençlerin çadırları şafakta yakıldı. Üç gün sonra elliden fazla şehirde sokaklar dolu. Penguen belgeseli yayımlayan bir kanal, istemeden bir simge yarattı.
+>* Projeyi durdur, gençleri dinle | Park park kalsın | dem+10 kent+5 kutup-6 itibar+6 birlik-3 gece-1 #gezi | T.icinde(Q) && Q.basbakan && Q.p !== 'rp'
+Çadırların önünde yere oturdunuz. İlk soru projeden değil, geçim derdinden geldi.
+>*[rp] Kamu düzenini öne al | Meydan boşaltılsın | kir+3 gece+2 kent-6 dem-9 kutup+9 ordu+1 | T.icinde(Q)
+Meydan iki haftada boşaldı. Kaldırımlardaki tencere sesi biraz daha sürdü.
+>*[shp,hep] Gençlerin yanında dur | Bayrak açmadan | kent+5 alevi+3 dem+5 org+3 kutup+3
+Parkta bir kütüphane kuruldu. Raflardan biri sizin bağışınızdı, üstünde parti adı yoktu.
+> Arabuluculuk yap | İki tarafla da konuş | kutup-4 itibar+4 dem+4 birlik-2
+Üç gün içinde sekiz toplantı yaptınız. Dördüncüsünde bir genç size gözlük ve limon uzattı.
+% 28 Mayıs 2013'te başlayan protestolar ülkeye yayıldı. Eylemlerde on bir kişi öldü, sekiz binden fazla kişi yaralandı.
+
+## aralik17 | 2013-12 | Ayakkabı kutuları | 17 Aralık soruşturması | https://en.wikipedia.org/wiki/2013_corruption_scandal_in_Turkey
+? T.icinde(Q,'rp') && !Q.f.sp
+Sabah operasyonunda üç bakanın oğlu ve bir banka müdürü gözaltına alındı. Hükümet buna yargı eliyle darbe girişimi diyor, muhalefet yolsuzluk dosyası. Savcılar ve polisler haftalar içinde değişti.
+>*[rp] "Bu bir yargı darbesi" de | Paralel yapıya karşı kampanya | itibar-6 birlik+4 dem-6 kutup+6 oy+1 | T.icinde(Q)
+Üç bakan istifa etti. Meydanlarda dosya değil, dosyayı açanlar konuşuldu.
+> Bakanları Yüce Divan'a gönder | Kendi evini temizle | itibar+9 dem+8 birlik-10 oy-1 k3+4 | T.icinde(Q)
+Oylama gizliydi, sonuçlar açık. Kendi sıralarınızdan gelen sessizlik en yüksek sesti.
+>*[shp] Dosyayı meydan meydan anlat | Rakamlar ve kutular | oy+1.5 itibar+3 kent+3 kutup+5 !rp-2 | !T.icinde(Q)
+Kürsüye bir ayakkabı kutusu koydunuz. İçi boştu, herkes içine baktı.
+> Hem yolsuzluğu hem yargıdaki kadroyu araştır | İki dosya, tek masa | dem+6 itibar+4 kutup-1
+Önergenize iki taraf da "ama" ile başlayan cevap verdi.
+% 17 Aralık 2013'te başlayan soruşturmada üç bakan istifa etti. Davalar 2014'te takipsizlikle kapandı, soruşturmayı yürüten savcı ve polislerin birçoğu görevden alındı.
+
+## soma | 2014-5 | Madenin ağzında bekleyenler | Soma | https://en.wikipedia.org/wiki/Soma_mine_disaster
+Yerin iki kilometre içinde yangın çıktı. Kapıda aileler, elinde liste olan bir görevliye bakıyor. Kurtarılan bir işçi sedyeye çıkarken soruyor: "Çizmelerimi çıkarayım mı, sedye kirlenmesin."
+> Maden denetimini kamuya al | Taşeron ve üretim baskısı bitsin | emek+9 isci+5 *isveren-6 itibar+4 dem+1
+Yönetmelik kalındı. Bir madenci eşi yalnızca bir maddesini okudu, yaşam odası maddesini.
+> Ailelerin yanında kal | Söz değil, avukat ve burs | itibar+5 isci+3 kasa-1 org+2 kutup-2
+Kürsü kurulmadı. Bir ay boyunca aynı kahvede oturan üç avukatınız vardı.
+> Sorumluları Meclis'te araştır | Geri çevrilen önergeyi hatırlat | isci+3 dem+4 kutup+3 kent+2 | !T.icinde(Q)
+Faciadan iki hafta önce reddedilen önergenin tutanağını okudunuz. Salonda sandalye sesi bile çıkmadı.
+% 13 Mayıs 2014'teki yangında 301 madenci öldü. Bu, Türkiye tarihinin en ölümcül maden faciasıdır.
+
+## kobani | 2014-10 | Sınırın öbür yanında bir kasaba | Kobani | https://en.wikipedia.org/wiki/2014_Koban%C3%AE_protests
+IŞİD, Suriye sınırındaki Kobani'yi kuşattı. Suruç'ta insanlar tepeden dumanı izliyor. İçeride protestolar bir gecede çatışmaya döndü, onlarca kişi öldü.
+> Herkesi evine çağır | Acı büyük, ateş küçük kalsın | kutup-6 baris+5 itibar+5 kurt+1 dem+2
+Çağrınız gece ikide yayımlandı. Üç dernek başkanı size bakıp kendi çağrılarını yazdı.
+>*[hep] Dayanışma koridoru iste | Kasaba düşmesin | kurt+7 baris-2 kutup+5 dem+1 kir-3
+Peşmergeler ay sonunda sınırdan geçti. Yol kenarında çiçek tutan çocuklar vardı.
+>*[rp] Kamu güvenliğini öne al | Yeni güvenlik paketi | kir+3 kurt-7 baris-6 dem-4 kutup+3
+Paket yasalaştı. Bölgede eski seçmeniniz ilk kez size kapıyı aralık açtı.
+% Ekim 2014 protestolarında onlarca kişi öldü. Türkiye ay sonunda peşmergelerin Kobani'ye geçmesine izin verdi.
+
+## baraj15 | 2015-5 | Barajın önünde bir parti | Haziran 2015 kampanyası | https://en.wikipedia.org/wiki/June_2015_Turkish_general_election
+Kürt siyaseti ilk kez bağımsız adaylarla değil, HDP adıyla seçime giriyor. Yüzde onu aşarsa Meclis'in aritmetiği değişecek. Aşamazsa sandalyeleri başkalarına gidecek.
+>*[hep] "Türkiye partisi" ol | Batı'da da kapı çal | @partiyle kent+5 gece+3 alevi+3 oy+2.5 dem+3 | Q.p === 'hep'
+Seçim şarkısı bağlama ve gitarla çalındı. İzmir'de salonun yarısı ilk kez gelmişti.
+> Meydanlarda ekonomiyi anlat | Emekliye iki ikramiye | isci+3 memur+3 gece+2 oy+1 itibar+1 kasa-1
+İkramiye sözünüz üç gün sonra iki partinin daha programındaydı.
+> Barajı yüzde beşe indirme sözü ver | Kim kazanırsa kazansın | dem+6 itibar+4 kurt+3 kent+2
+Sözünüzü noterden geçirdiniz. Noter "bu ilk" dedi.
+>*[rp] Başkanlık için 400 vekil iste | Güçlü iktidar | kir+2 oy+.8 dem-3 kutup+4 | Q.p === 'rp'
+Rakam afişlere sığdı. Sandığa sığıp sığmayacağını haziran gösterecek.
+% 7 Haziran 2015'te HDP yüzde 13,1 aldı. AK Parti 2002'den beri ilk kez Meclis çoğunluğunu kaybetti, hükümet kurulamadı ve seçim kasımda yenilendi.
+
+## gar | 2015-10 | Barış mitinginde patlama | Ankara Garı | https://en.wikipedia.org/wiki/2015_Ankara_bombings
+Ankara Garı'nın önünde halay çekilirken iki bomba patladı. Yüzden fazla insan öldü. Yerde barış yazılı pankartlar var, yaralıların üstüne örtüldüler.
+> Seçim kampanyanı durdur | Üç gün sessizlik | kutup-5 itibar+6 dem+3 baris+3
+Otobüsler durdu, hoparlörler söküldü. Gar'ın önünde karanfillerle bir yol oluştu.
+> Güvenlik ihmalini sor | Miting neden korunmadı? | dem+6 itibar+3 kent+2 kutup+2 ordu+1
+Sorunuza aylar sonra bir müfettiş raporu cevap verdi. Raporun sayfaları eksikti.
+> Bütün liderleri aynı fotoğrafa çağır | Bir kere olsun | kutup-8 itibar+4 birlik-2
+Fotoğraf çekilemedi. İki lider aynı saatte ayrı ayrı geldi, çiçekleri yan yana kaldı.
+% 10 Ekim 2015'te iki intihar bombacısının saldırısında 100'den fazla insan öldü. Saldırıyı IŞİD bağlantılı bir hücre düzenledi. Bu, ülke tarihinin en ölümcül terör saldırısıdır.
+
+## temmuz15 | 2016-7 | Köprüde tanklar | 15 Temmuz | https://en.wikipedia.org/wiki/2016_Turkish_coup_attempt
+Cuma akşamı İstanbul'da Boğaz köprüsü askerlerce kesildi. Ankara'da jetler alçak uçuyor. Meclis bombalanırken içeride farklı partilerden milletvekilleri aynı sığınakta.
+> Meclis'e koş, sığınakta kal | Kürsü boş kalmasın | dem+8 itibar+8 ordu-14 birlik+4 kutup-6
+Kapının altından toz geliyordu. Bir milletvekili tutanak tutmaya devam etti, yazısı titrekti ama okunuyor.
+> Halkı meydanlara çağır | Televizyondan, telefondan | gece+3 kir+2 oy+2 ordu-14 dem+3 kutup+1
+Sala sesleri sabaha kadar sürdü. Tankın önünde duran bir adam, sonradan hatırlamadığını söyledi.
+> Darbeye de sonrasındaki hukuksuzluğa da karşı çık | İki cümle, tek nefes | dem+9 kent+3 itibar+4 ordu-12 gece-2
+Birinci cümleniz herkesçe alkışlandı. İkincisi için birkaç yıl beklemek gerekti.
+% 15 Temmuz 2016'daki darbe girişimi sabaha karşı bastırıldı, 250'den fazla insan öldürüldü. Devlet, girişimden Gülen yapılanmasını sorumlu tutuyor. Olağanüstü hâl 20 Temmuz 2016'dan 19 Temmuz 2018'e kadar sürdü.
+
+## ohal | 2016-11 | Gece yarısı kararnameleri | Olağanüstü hâl | https://en.wikipedia.org/wiki/2016_Turkish_coup_attempt
+On binlerce kamu görevlisi listelerle işinden çıkarıldı. HDP'nin iki eş genel başkanı tutuklandı. Sabahları insanlar önce Resmî Gazete'ye, sonra hava durumuna bakıyor.
+>*[rp] Olağanüstü hâli savun | Tehlike geçmedi | dem-9 kir+3 gece+1 ordu-4 kutup+5 ab-7
+Listeler uzadı. Aynı adı taşıyan iki öğretmenden yanlış olanı da listedeydi.
+>*[shp,hep] Kararnameleri tek tek incele | Suçlu ile suçsuzu ayır | dem+7 kent+3 memur+4 itibar+3 kutup+2
+Genel merkezde bir masa kuruldu. İlk hafta dört bin dilekçe geldi, masa ikiye çıktı.
+> İtiraz komisyonu kurulmasını iste | Bir çıkış kapısı | dem+4 memur+3 itibar+2
+Komisyon kuruldu. Sıra numaraları altı haneliydi.
+% OHAL kararnameleriyle 100 binden fazla kamu görevlisi ihraç edildi. Selahattin Demirtaş ve Figen Yüksekdağ Kasım 2016'da tutuklandı.
+
+## ref17 | 2017-4 | Başbakansız bir ülke | 2017 halk oylaması | https://en.wikipedia.org/wiki/2017_Turkish_constitutional_referendum
+? !Q.sis && T.icinde(Q,'rp') && !Q.f.sp && !Q.rej
+Sandıkta tek soru var, ama uzun: Başbakanlık kalksın, hükümeti cumhurbaşkanı kursun, Meclis 600 sandalye olsun mu? Afişlerde iki kelime yarışıyor.
+>*[rp] Evet kampanyası yürüt | Koalisyonlar bitsin | @ref17:1 kasa-1 kutup+4 org+2
+Konvoylar gece yarısına kadar korna çaldı. Bir mahallede korna sesine alkış, bir sonrakinde tencere sesi karıştı.
+>*[shp,hep] Hayır kampanyası yürüt | Bir kişiye bu kadar yetki verilmez | @ref17:-1 kasa-1 kutup+2 org+3 kent+2
+Afişleriniz bazı şehirlerde bir gece dayanabildi. Gönüllüler sabahları yenisini astı, yapıştırıcı fiyatları arttı.
+> Seçmenini serbest bırak | Herkes kendi mührüyle | @ref17:0 birlik+2 itibar-3
+Tek cümlelik bir açıklama yaptınız. Gazeteciler ikinci cümleyi bekledi, gelmedi.
+% 16 Nisan 2017'de değişiklik yüzde 51,4 evetle kabul edildi. AK Parti ve MHP evet, CHP, HDP ve Saadet Partisi hayır dedi.
+
+## adalet | 2017-6 | Ankara'dan İstanbul'a yürüyen parti | Adalet Yürüyüşü | https://en.wikipedia.org/wiki/2017_March_for_Justice
+? T.icinde(Q,'rp') && Q.p !== 'rp'
+Bir muhalefet milletvekili tutuklandı. Ana muhalefet lideri elinde "Adalet" yazılı bir tabelayla Ankara'dan yola çıktı. Önünde 450 kilometre ve temmuz sıcağı var.
+>*[shp] Yürü | Parti bayrağı yok, tek kelime var | kent+5 alevi+3 dem+6 org+5 oy+2 kutup+1 itibar+4 kasa-1 | Q.p === 'shp'
+Yirmi beş günde üç çift ayakkabı eskidi. Bir köyde yaşlı bir kadın yola su döktü, sonra o da bir kilometre yürüdü.
+> Yürüyüşe bir gün katıl | Farklı tabela, aynı yol | dem+5 ~shp+10 ~chp+10 itibar+3 birlik-2
+Molada herkes ayaklarına baktı. Partiler nasır konusunda kolayca uzlaştı.
+> Uzaktan destekle, Meclis'i zorla | Yol başka, kürsü başka | dem+3 itibar+1 org+1
+Kürsüden yürüyenleri selamladınız. Yürüyenler radyodan duydu, güneş altında parazitliydi.
+% CHP lideri Kemal Kılıçdaroğlu 15 Haziran-9 Temmuz 2017 arasında Ankara'dan İstanbul'a 450 kilometre yürüdü. Maltepe'deki kapanış mitingine yüz binlerce kişi katıldı.
+
+## iyi17 | 2017-10 | Milliyetçi safta yeni bir tabela | İYİ Parti kuruluyor | https://en.wikipedia.org/wiki/Good_Party
+MHP'den ayrılan Meral Akşener ve arkadaşları yeni bir parti kurdu. Kuruluş salonunda en çok görülenler: eski milletvekilleri, genç avukatlar ve bavulunu yanında getirmiş il başkanları.
+>*[shp] Diyalog kur | Aynı masaya oturabilecek biri daha | ~iyi+16 itibar+2 kir+1 birlik-1
+İlk görüşme yarım saat sürecekti, üç saat sürdü. Çıkışta ikinizin de çantası karışmıştı.
+> Merkezdeki boşluğu sen kap | Kararsız milliyetçi seçmen | kir+3 esnaf+2 memur+2 kasa-1 !iyi-2
+Kahvelerde üç partinin takvimi yan yana asıldı. Kahveci hepsini aynı çiviye astı.
+> Yok say | Biz yolumuza | birlik+2 ~iyi-6
+Basın sordu, "kim?" dediniz. Altı ay sonra bu cevabı herkes hatırladı.
+% İYİ Parti 25 Ekim 2017'de kuruldu. Nisan 2018'de seçime girebilsin diye 15 CHP milletvekili geçici olarak bu partiye geçti.
+
+## ittifak18 | 2018-5 | Pusulada ilk kez kutu kutu ittifak | 2018 ittifakları | https://en.wikipedia.org/wiki/2018_Turkish_general_election
+Yeni yasa partilere pusulada yan yana durma izni veriyor. İttifakın toplamı barajı aşarsa içindeki herkes aşmış sayılıyor. Küçük partilerin telefonları çok çalıyor, büyüklerinki de.
+>*[rp] Cumhur İttifakı'nda ol | MHP ile yan yana | @blok:cumhur ~mhp+8 kir+2 birlik-1 | ['shp','hep'].indexOf(Q.p) < 0 && Q.r.mhp !== undefined && (Q.p === 'rp' || Q.r.rp >= 24)
+İki amblem aynı kutuya sığdı. Matbaa çizginin kalınlığını iki kez sordu.
+>*[shp,dyp] Millet İttifakı'nda ol | CHP, İYİ Parti ve ötekiler | @blok:millet ~iyi+8 ~chp+8 dem+3 birlik-1 | ['rp','hep'].indexOf(Q.p) < 0
+Aynı kürsüye ilk kez dört ayrı seçmen birlikte baktı. Alkışlar farklı cümlelere geldi, ama geldi.
+>*[hep] Tek başına gir | Kendi adınla, kendi oyunla | @blok:yok birlik+4 itibar+3
+Baraj bütün ağırlığıyla önünüzde. Genel merkezde herkes yüzdeleri iki ondalıkla konuşuyor.
+% 24 Haziran 2018'de Cumhur İttifakı'nı AK Parti ile MHP, Millet İttifakı'nı CHP, İYİ Parti ve Saadet Partisi kurdu. HDP yalnız girdi ve yüzde 11,7 ile barajı aştı.
+
+## kur18 | 2018-8 | Dolar bir gecede | Kur krizi | https://en.wikipedia.org/wiki/2018_Turkish_currency_and_debt_crisis
+Ağustos sıcağında döviz büroları tabelayı günde beş kez değiştiriyor. Bir rahibin davası, bir gümrük vergisi, yüklü bir özel sektör borcu. Telefoncu vitrindeki etiketi tamamen kaldırdı.
+> Faizi ve merkez bankasını serbest bırak | Acı ama hızlı ilaç | enf-5 itibar+3 *isveren+6 buy-.6 kent+2 | T.icinde(Q)
+Faiz bir günde yükseldi, kur bir haftada duruldu. Kredi çeken bir kafeci ikisini de not etti.
+>*[rp] "Dış güçlerin oyunu" de | Yerli para kampanyası | kir+3 gece+2 enf+4 *abd-9 itibar-3 kutup+3
+Bir berber dolar bozdurana bedava tıraş yaptı. Üç kişi geldi, ikisi zaten müşterisiydi.
+> Çiftçi ve küçük esnaf borcunu ertele | Önce en alttaki nefes alsın | kir+4 esnaf+4 enf+1 itibar+2
+Erteleme kâğıtları duvara asıldı. Üstündeki tarih gelecek yıla ait, herkes ona bakıyor.
+% Lira 2018'de değerinin önemli bölümünü kaybetti, enflasyon yıl içinde yüzde 25'e yaklaştı.
+
+## istanbul19 | 2019-6 | İstanbul bir daha oy verdi | Yenilenen seçim | https://en.wikipedia.org/wiki/2019_Turkish_local_elections
+? T.icinde(Q,'rp') && Q.p !== 'rp'
+Mart ayında İstanbul'u birkaç bin oy farkla muhalefetin adayı Ekrem İmamoğlu kazandı. Yüksek Seçim Kurulu seçimi iptal etti. Şehir haziranda yeniden sandığa gidiyor.
+>*[shp] Adayın arkasında birleş | "Her şey çok güzel olacak" | kent+4 gece+3 oy+2 dem+4 org+3 itibar+2 kutup-2 | Q.p === 'shp'
+Bir çocuğun otobüse seslendiği cümle sloganınız oldu. Reklam ajansı faturasını indirmek zorunda kaldı.
+> Oyların bölünmemesi için çekil | Aday çıkarma | dem+5 ~shp+12 ~chp+12 itibar+4 kent+2 birlik-1
+Kendi pusulanız bastırıldı ama dağıtılmadı. Depoda şimdi çok güzel not kâğıdı var.
+> Seçimin iptalini hukuk konusu yap | Sandık bir kez kurulur | dem+7 itibar+3 kutup+1
+Dilekçeniz yedi sayfaydı. Kurulun gerekçesi iki yüz elliyi geçti.
+% 23 Haziran 2019'da Ekrem İmamoğlu yüzde 54,2 ile yeniden kazandı, fark 800 bini aştı.
+
+## istanbulrp | 2019-6 | İstanbul için ikinci sandık | Yenilenen seçim | https://en.wikipedia.org/wiki/2019_Turkish_local_elections
+? Q.p === 'rp' && Q.iktidar
+Mart'taki seçimi muhalefetin adayı birkaç bin oy farkla kazandı. Partiniz sayımda usulsüzlük olduğunu söylüyor. Yüksek Seçim Kurulu'nda dosya açık, il binasında iki görüş var.
+>* Seçimin yenilenmesini iste | Hukuki hakkımız | kutup+5 dem-6 kent-4 oy-1.5 itibar-4 birlik-2
+Haziran sonunda fark birkaç binden yüz binlere çıktı. Koridorda en çok "keşke" kelimesi duyuldu.
+> Sonucu kabul et, başkanı kutla | Bir daha kazanmanın ilk adımı | dem+8 itibar+8 kutup-7 birlik-4 kent+4
+Mazbata aynı hafta teslim edildi. Eski ve yeni başkan şehrin su faturasını birlikte inceledi.
+> Yalnız şüpheli sandıkları yeniden saydır | Orta yol | dem+2 itibar+2 kutup-1
+Sayım on gün sürdü. Sonuç aynı kaldı, sayanların el yazısı bozuldu.
+% Yüksek Seçim Kurulu seçimi iptal etti. 23 Haziran 2019'da Ekrem İmamoğlu yüzde 54,2 ile kazandı.
+
+## salgin | 2020-3 | Bütün ülke evde | COVID-19 | https://en.wikipedia.org/wiki/COVID-19_pandemic_in_Turkey
+İlk vaka 11 Mart'ta açıklandı. Okullar, camiler, kahveler kapandı. Saat dokuzda balkonlarda sağlıkçılar için alkış var. Kepenk indiren bir terzi maske dikmeye başladı.
+> Kapanan işlere doğrudan gelir desteği ver | Evde kalabilmek için | isci+4 esnaf+4 gece+3 emek+5 enf+3 itibar+3
+İlk ödeme üç günde yattı. Bir garson, dekontun ekran görüntüsünü annesine gönderdi.
+>*[rp] Kredi ve erteleme paketi aç | Çark dursa da mal dönsün | esnaf+2 *isveren+6 buy+.5 enf+3 isci-1
+Kredi kuyruğu internete taşındı. Sayfa ilk gün iki kez çöktü.
+>*[shp] Belediyelerle yardım ağı kur | Askıda fatura | kent+3 gece+4 org+4 itibar+4 kasa-1
+Hiç tanışmayan insanlar birbirinin su faturasını ödedi. Makbuzda yalnız "bir komşu" yazıyordu.
+> Verilerin açıklanmasını iste | Vaka mı, hasta mı? | dem+5 kent+3 itibar+2 memur+1
+Tablodaki bir sütunun adı bir gecede değişti. Bunu ilk fark eden bir istatistik öğrencisi oldu.
+% Türkiye'de resmî verilere göre COVID-19 nedeniyle 101 binden fazla insan öldü.
+
+## sozlesme | 2021-3 | Gece yayımlanan bir sayfa | İstanbul Sözleşmesi | https://en.wikipedia.org/wiki/History_of_the_Republic_of_Turkey
+Kadına yönelik şiddete karşı sözleşme on yıl önce İstanbul'da imzalanmıştı. Bu gece bir cumhurbaşkanı kararıyla Türkiye çekiliyor. Sabaha karşı meydanlar mor.
+
+{Q.basbakan} Karar sizin masanızda. Metnin altındaki imza yeri hâlâ boş.
+> Sözleşmeyi koru | Metin değil, hayat meselesi | kent+5 dem+7 emek+3 ab+5 itibar+4 kir-1 #kadin
+Kürsüde adlar okundu. Liste uzundu, kimse yerine oturmadı.
+>*[rp] Çekilmeyi savun | "Kendi yasalarımız yeter" | kir+2 gece+1 dem-6 ab-6 kent-5 kutup+4
+Karar bir sayfaydı. Ona verilen cevaplar aylarca meydanlarda sürdü.
+> Sığınma evleri ve hızlı koruma yasası öner | İmza kadar bütçe | kent+3 gece+3 emek+3 itibar+4 kasa-.5 #kadin
+Yirmi ilde yeni kapı açıldı. Tabelası yok, adresini yalnızca arayanlar biliyor.
+% Türkiye 20 Mart 2021 tarihli kararla İstanbul Sözleşmesi'nden çekildi. Karar 1 Temmuz 2021'de yürürlüğe girdi.
+
+## kur21 | 2021-12 | Kasım kuru, aralık karı | Lira eriyor | https://en.wikipedia.org/wiki/2018_Turkish_currency_and_debt_crisis
+Faiz düştükçe dolar yükseldi. Marketlerde yağ kişi başına iki şişe. Ev sahipleriyle kiracılar aynı apartmanda merdivende karşılaşmamaya çalışıyor.
+> Merkez bankasına bağımsızlık ver | Önce güven | enf-8 itibar+5 *isveren+8 buy-.4 kent+3 | T.icinde(Q)
+Piyasa bir hafta inanmadı, ikinci hafta inandı. Döviz bürosu müdürü ilk kez öğle yemeğine çıktı.
+>*[rp] Kur korumalı mevduatı savun | "İhracatla büyüyeceğiz" | enf+7 buy+.8 *isveren+2 esnaf-3 memur-3 itibar-4
+Kur bir gecede düştü. Etiketler o geceyi duymamış gibi davrandı.
+> Kira ve gıda için tavan ve destek iste | Pazar çantası sepeti | gece+4 kent+3 isci+3 enf+1 kutup+1
+Bir emekli size geçen yılın fişini gösterdi. Aynı liste, üç kat rakam.
+>*[shp] Erken seçim çağrısı yap | Sandık en hızlı ilaç | oy+1.5 kent+2 kutup+3 birlik+2 | !T.icinde(Q)
+Çağrınız her hafta yinelendi. Takvim ise yapraklarını kendi hızında döktü.
+% Dolar 20 Aralık 2021'de 18,36 liraya çıktı, sonra geriledi. 2022'de yıllık enflasyon resmî verilere göre yüzde 72'yi buldu.
+
+## altilimasa | 2022-2 | Yuvarlak masa, altı sandalye | Muhalefetin ortak masası | https://bianet.org/haber/leaders-of-6-opposition-parties-sign-memorandum-of-understanding-258403
+? Q.sis && Q.p !== 'rp' && Q.p !== 'hep' && !Q.basbakan
+Altı muhalefet partisi yuvarlak bir masada buluştu. Hedef "güçlendirilmiş parlamenter sistem". Masada oturma düzeni alfabetik, su bardakları eşit.
+>*[shp,dyp] Masaya otur | Ortak metin, ortak aday | @blok:millet ~iyi+10 ~chp+8 dem+6 itibar+3 birlik-2
+Ortak metin iki yüz kırk sayfaydı. En çok tartışılan sayfa, ortak adayın adının yazılacağı boş sayfa oldu.
+> Dışarıdan destek ver | Uyar, ama oturma | dem+3 itibar+3 @blok:yok birlik+2
+Masanın yanına bir sandalye çektiniz. Tutanakta "gözlemci" yazıyor.
+> İktidarla köprü kur | Bakanlık konuşulur | @blok:cumhur ~rp+16 birlik-7 itibar-4 kir+2 kasa+1.5
+Telefonlarınız iki ayrı numaradan çalıyor. Danışmanınız ikisine de "toplantıda" diyor.
+% CHP, İYİ Parti, Saadet, Demokrat Parti, DEVA ve Gelecek partileri 28 Şubat 2022'de parlamenter sisteme dönüş metnini imzaladı.
+
+## deprem23 | 2023-2 | On bir ilde gece | 6 Şubat depremleri | https://en.wikipedia.org/wiki/2023_Turkey%E2%80%93Syria_earthquakes
+Pazarcık'ta saat 04.17, Elbistan'da 13.24. Dokuz saat arayla iki büyük deprem. Hatay'da, Adıyaman'da, Maraş'ta mahalleler yok. Kar yağıyor ve enkazların başında herkes susup içeriyi dinliyor.
+
+{Q.f.denetim || Q.f.denetimsor} Yirmi dört yıl önceki beton parçası hâlâ çekmecenizde duruyor.
+> Bütün partiyi bölgeye taşı | Genel merkez çadırda | org+4 itibar+6 kutup-6 kasa-2 kurt+2
+Üç ay boyunca toplantılar konteynerde yapıldı. Kimse uzun konuşmadı.
+> İmar aflarının hesabını sor | Kimin imzası, kimin kolonu? | itibar+4 kent+4 dem+4 kutup+3 | !T.icinde(Q)
+Af yasasının tutanağını okudunuz. Bazı "evet" oylarının sahipleri salonda başını kaldırmadı.
+> Bağımsız yapı kurumu kur | Bir daha olmasın diye | itibar+6 dem+4 kent+3 *isveren-3 enf+2 #denetim
+Yasanın ilk maddesi en kısasıydı: "Hiçbir bina siyasetten güçlü değildir." İkinci maddesi cezalar.
+% 6 Şubat 2023'teki depremlerde Türkiye'de 53 binden fazla insan öldü, on bir il ağır yıkım gördü.
+
+## kampanya23 | 2023-4 | Yüzüncü yıl sandığı | 2023 kampanyası | https://en.wikipedia.org/wiki/2023_Turkish_parliamentary_election
+Cumhuriyet yüz yaşına girerken ülke sandığa gidiyor. Enflasyon, deprem ve sığınmacılar her sofrada. Bir lider mutfağından video çekiyor, bir başkası yeni bir gemi açıyor.
+> Mutfaktan seslen | Soğanın fiyatı, sade bir lamba | kent+3 gece+3 memur+2 itibar+2 oy+1 kasa-1
+Video otuz milyon kez izlendi. En çok sorulan soru, tezgâhtaki bıçağın markasıydı.
+> Deprem bölgesinde kal | Kampanyanın yarısı orada | itibar+5 kurt+2 kir+3 org+2 kasa-1
+Miting yerine mahalle toplantısı yapıldı. İlk söz hep kadınlarındı.
+> Büyük projeleri sergile | Araba, gemi, gaz | kir+3 esnaf+2 gece+2 enf+2 kasa-1.5 oy+1
+Fuarın girişinde uzun kuyruklar vardı. Çıkışta herkes aynı fotoğrafı göstererek yürüyordu.
+% 14 Mayıs 2023'te Cumhur İttifakı yüzde 49,9 oyla 323 sandalye aldı. Cumhurbaşkanlığı ikinci tura kaldı, 28 Mayıs'ta Recep Tayyip Erdoğan yüzde 52,2 ile kazandı.
