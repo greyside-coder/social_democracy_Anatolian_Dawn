@@ -126,6 +126,10 @@ T.kurHamle = function (Q, m) {
   var P = T.kurPay(Q), D = T.kurDelege(Q), en = 0, eb = -1; P.forEach(function (p, j) { var v = D[j] * p * (1 - p) * (.5 + Math.random()); if (v > eb) { eb = v; en = j; } });
   K.r[en] += .4 + Math.random() * .4 + Q.zor * .06; K.tur++; K.h.push([k.ad, H.ad, Q.kanat[en].ad]);
 };
+/* Kurultayı atla: kalan görüşmeleri ekip yapar, her seferinde en çok delege kazandıracak kanada gider. */
+T.kurOto = function (Q) {
+  while (!T.kurOlur(Q)) { var K = Q.kl, P = T.kurPay(Q), D = T.kurDelege(Q), eb = -1; P.forEach(function (p, i) { var v = D[i] * p * (1 - p) / (1 + (K.say[i] || 0) * .8); if (v > eb) { eb = v; K.sec = i; } }); T.kurHamle(Q, K.tur ? 'gorus' : 'liste'); }
+};
 T.kurOlur = function (Q) { return !!Q.kl && Q.kl.tur >= Q.kl.n; };
 T.kurOy = function (Q) {
   var K = Q.kl, x = clamp(T.kurTop(Q) + Math.round((Math.random() + Math.random() - 1) * 42), 12, 988), ka = x > 500, ben = T.lider(Q, Q.p); if (x === 500) x = 499;

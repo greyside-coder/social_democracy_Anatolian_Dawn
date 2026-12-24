@@ -24,7 +24,7 @@ function oyna(hid, tarihci, zor) {
     if (e.state.sceneId === 'oyun.gezi' && Q.gezi) { for (let i = 0; i < 3; i++) T.geziSec(Q, +Object.keys(T.ilOy(Q))[Math.floor(Math.random() * 60)]); Q.gezi.m = Object.keys(T.MESAJ)[Math.floor(Math.random() * 5)]; }
     if (e.state.sceneId === 'oyun.adaylar') T.adayIl(Q).forEach(n => T.adaySec(Q, n, Object.keys(T.ADAY)[Math.floor(Math.random() * 5)]));
     if (e.state.sceneId === 'oyun.kuruldu') { T.BAKANLIK.map(b => b[0]).sort(() => Math.random() - .5).forEach(b => { T.pazSec(Q, b); if (!T.pazOlur(Q)) T.pazSec(Q, b); }); if (!T.pazOlur(Q)) throw new Error('bakanlık seçilemiyor'); }
-    if (e.state.sceneId === 'oyun.kurultay') { let n = 0; while (!T.kurOlur(Q) && n++ < 40) { Q.kl.sec = Math.floor(Math.random() * Q.kanat.length); T.kurHamle(Q, ['gorus', 'liste', 'kaynak', 'baski'][Math.floor(Math.random() * 4)]); } }
+    if (e.state.sceneId === 'oyun.kurultay' && Math.random() < .5) { let n = 0; while (!T.kurOlur(Q) && n++ < 40) { Q.kl.sec = Math.floor(Math.random() * Q.kanat.length); T.kurHamle(Q, ['gorus', 'liste', 'kaynak', 'baski'][Math.floor(Math.random() * 4)]); } }
     if (e.state.sceneId === 'oyun.ilorgut') { const L = T.ILBOLGE.map(b => b[0]).filter(b => T.ilKalan(Q, b).length); Q.yp.bol = L[Math.floor(Math.random() * L.length)]; }
     if (e.state.sceneId === 'oyun.kur') { T.kurCizgi(Q, T.CIZGISIRA[Math.floor(Math.random() * T.CIZGISIRA.length)]); T.kurYaz(Q, 'ad', 'deneme'); if (T.kurHata(Q)) throw new Error('parti kurulamıyor: ' + T.kurHata(Q)); }
     if (/gezi$|adaylar|kuruldu|kurultay$|kur$/.test(e.state.sceneId)) { ch = e.choiceCache = e._compileChoices(e.getCurrentScene()); S = ch.map((c, i) => ({ c, i })).filter(x => x.c.canChoose !== false); }

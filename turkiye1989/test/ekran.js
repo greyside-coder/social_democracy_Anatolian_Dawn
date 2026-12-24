@@ -26,6 +26,7 @@ const { chromium, devices } = require('playwright'), path = require('path');
       if (k === 2) { await p.reload(); await p.click('[data-is=devam]'); await p.click('[data-is=gecegec]'); } await p.click('[data-is=gecebit]'); continue;
     }
     if (t === 'ilorgut') await tik('[data-bol]');
+    if (t === 'kurultay' && cekildi.kurultay) { await p.locator('main button', { hasText: 'Kurultayı atla' }).click(); continue; }
     if (t === 'kurultay') { if (!cekildi.kurultay) await cek('kurultay0', 1); while (await p.locator('[data-hamle]:not([disabled])').count()) { await tik('[data-kan]'); await tik('[data-hamle]:not([disabled])'); } }
     if (t === 'kur') { await tik('[data-cizgi]'); await tik('[data-renk]'); await tik('[data-amb]'); await p.fill('[data-yaz=ad]', 'shp'); if (!await p.locator('.hata').textContent() || await p.locator('main .secenek [data-sec="0"]').isEnabled()) hata.push('ad çakışması yakalanmadı'); await p.fill('[data-yaz=ad]', 'ışık'); await p.fill('[data-yaz=uzun]', 'Uzun <b>Adlı & Sınırda Bir Parti Adı Dene'); await p.fill('[data-yaz=lid]', 'Ayşe Yılmazoğlu Karaca'); }
     if (t === 'gezi') { for (const no of [34, 21, 6]) await p.locator(`main path[data-il="${no}"]`).first().dispatchEvent("click"); await tik('main [data-mesaj]'); }

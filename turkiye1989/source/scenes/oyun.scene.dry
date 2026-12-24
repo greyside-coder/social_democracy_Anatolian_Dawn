@@ -198,7 +198,15 @@ new-page: true
 
 Karşınızda bir aday daha var. Oylamadan önce birkaç görüşme yapacak zamanınız var. Siz bir kanada giderken rakibiniz başka birine gider.
 
+- @kur_atla
 - @kur_oyla
+
+@kur_atla
+title: Kurultayı atla, sonucu gör
+subtitle: Görüşmeleri ekibiniz iyi bir planla yapar. Bir kanada listede yer sözü verilir
+view-if: {! return !T.kurOlur(Q); !}
+on-arrival: {! T.kurOto(Q); T.kurOy(Q); !}
+go-to: kur_sonuc
 
 @kur_oyla
 title: Oylamaya geç
