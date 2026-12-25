@@ -472,7 +472,7 @@ T.yeni = function (Q, hid, zor, K) { // K: oyunun başında kurulan partinin bil
   Q.kasa = 4; Q.org = 50; Q.birlik = 55; Q.itibar = 55; Q.dem = 40; Q.ordu = 40; Q.kutup = 35; Q.baris = 30; Q.emek = 30; Q.ab = 35;
   Q.enfd = 0; Q.buyd = 0; Q.r = {}; each(T.P, function (p) { if (p !== H.p && p !== 'dig' && p !== 'yeni') Q.r[p] = YAKIN[H.p][p] || 20; });
   Q.kanat = kan.map(function (k) { return { ad: k[0], g: k[1], m: k[2] }; });
-  Q.secimler = []; Q.kayit = []; Q.etki = []; Q.kararN = 0; Q.tarihN = 0; Q.anket = []; Q.lider = ''; Q.son = null; Q.kulis = 0; Q.danT = -1; Q.el = null; Q.kadro = null; Q.f.b_kadro = 6; Q.ilk = {}; Q.aday = null; Q.gezi = null; Q.paz = null; Q.bsk = null; Q.i = H.p === 'yeni' ? {} : T.iBas(H.p); Q.bitti = 0; Q.sonuc = ''; Q.bel = H.bel || 0; Q.hepmv = 0;
+  Q.kt = Math.floor(Math.random() * 1e6); Q.secimler = []; Q.kayit = []; Q.etki = []; Q.kararN = 0; Q.tarihN = 0; Q.anket = []; Q.lider = ''; Q.son = null; Q.kulis = 0; Q.danT = -1; Q.el = null; Q.kadro = null; Q.f.b_kadro = 6; Q.ilk = {}; Q.aday = null; Q.gezi = null; Q.paz = null; Q.bsk = null; Q.i = H.p === 'yeni' ? {} : T.iBas(H.p); Q.bitti = 0; Q.sonuc = ''; Q.bel = H.bel || 0; Q.hepmv = 0;
   Q.mvTop = Q.yil >= 1996 ? 550 : 450; var z = {}; each(T.P, function (p) { z[p] = 0; });
   var m = Q.yil < 1992 && T.an(Q) < 1991.8 ? { anap: 292, shp: 99, dyp: 59 } : T.an(Q) < 1995.98 ? { dyp: 178, anap: 115, shp: 88, rp: 62, dsp: 7 } : { rp: 158, dyp: 135, anap: 132, dsp: 76, chp: 49 };
   for (var k in m) z[k === 'chp' && H.p === 'shp' ? 'shp' : k] = m[k];
@@ -561,13 +561,30 @@ T.sonraki = function (Q) {
   if (Q.hm) { T.hmAc(Q); return 'hamle'; }
   T.el(Q); return 'gundem';
 };
-/* Desteler ve el: el en çok dört kart tutar, her tur iki çekiş hakkı vardır. */
-var uygun = function (Q, k) { return (!k.p || k.p.indexOf(Q.p) >= 0) && (!k.k || k.k(Q)) && !((Q.f['b_' + k.id] || 0) > Q.tur); };
+/* Kart seçenekleri: her kartın bir havuzu vardır, her gelişte üçü görünür. Daha önce az görünenler öne geçer.
+   Sonuç yalnız oyunun tohumuna ve geçmişe bağlıdır, sayfa yenilense de aynı üçü kalır. */
+T.HAVUZ = {}; var GOSTER = 3;
+T.secenekler = function (Q, id) {
+  var H = T.HAVUZ[id] || [], g = Q.f['h_' + id] || '', n = Q.f['n_' + id] || 0, L = [];
+  each(H, function (s, i) { if (!s.k || s.k(Q)) L.push({ i: i, v: +(g[i] || 0) + tohum(id + i + '.' + n + '.' + (Q.kt || 0)) * .9 - (s.k ? .25 : 0), b: s.b }); });
+  L.sort(function (a, b) { return a.v - b.v; });
+  var B = L.slice(0, GOSTER); // kasa boşken de oynanabilsin: en az biri parasız
+  if (B.length && B.every(function (s) { return s.b; })) { var u = L.filter(function (s) { return !s.b; })[0]; if (u) B[B.length - 1] = u; }
+  return B.map(function (s) { return s.i; });
+};
+T.goster = function (Q, id, i) { return T.secenekler(Q, id).indexOf(i) >= 0; };
+/* h_: seçenek başına görülme sayısı (0-9). Seçilen iki sayılır, sonra hepsi birlikte aşağı çekilir. */
+T.gosterildi = function (Q, id, i) {
+  var g = (Q.f['h_' + id] || '').split('').map(Number), B = T.secenekler(Q, id), m; each(T.HAVUZ[id], function (s, j) { g[j] = (g[j] || 0) + (j === i ? 2 : B.indexOf(j) >= 0 ? 1 : 0); });
+  m = Math.min.apply(null, g.filter(function (x, j) { var k = T.HAVUZ[id][j].k; return !k || k(Q); })); Q.f['h_' + id] = g.map(function (x) { return Math.max(0, Math.min(9, x - m)); }).join(''); Q.f['n_' + id] = (Q.f['n_' + id] || 0) + 1;
+};
+/* Desteler ve el: el en çok dört kart tutar, her tur iki çekiş hakkı vardır. Oynanan kart bir sonraki seçime (genel ya da yerel) kadar dönmez. */
+var uygun = function (Q, k) { return (!k.p || k.p.indexOf(Q.p) >= 0) && (!k.k || k.k(Q)) && !((Q.f['b_' + k.id] || 0) > Q.tur) && Q.f['s_' + k.id] !== Q.secimler.length + 1; };
 T.deste = function (Q, tur) { return T.KART.filter(function (k) { return (!tur || k.tur === tur) && uygun(Q, k) && (Q.el || []).indexOf(k.id) < 0; }); };
 T.desteAcik = function (Q, tur) { return tur !== 'iktidar' || T.icinde(Q) || Q.bel > 0; };
 T.cek = function (Q, tur) {
   var L = T.deste(Q, tur), en = null, m = 9;
-  each(L, function (k) { var v = Math.random() / ((k.p ? 2 : 1) * (k.id === Q.atilan ? .1 : 1)); if (v < m) { m = v; en = k; } });
+  each(L, function (k) { var v = Math.random() / ((k.p ? 2 : 1) * (k.id === Q.atilan ? .1 : 1) * (Q.f['s_' + k.id] ? .35 : 1)); if (v < m) { m = v; en = k; } });
   if (!en) return;
   if (Q.el.length >= 4) Q.atilan = Q.el.shift();
   Q.el.push(en.id); if (tur) Q.cekHak--;
@@ -578,7 +595,7 @@ T.el = function (Q) {
   Q.el = (Q.el || []).filter(function (id) { return T.KART.some(function (k) { return k.id === id && uygun(Q, k); }); });
   for (var n = 0; n < 9 && Q.el.length < (ilk ? 4 : 2); n++) T.cek(Q);
 };
-T.oynandi = function (Q, id) { Q.el = (Q.el || []).filter(function (x) { return x !== id; }); };
+T.oynandi = function (Q, id) { Q.f['s_' + id] = Q.secimler.length + 1; Q.el = (Q.el || []).filter(function (x) { return x !== id; }); };
 /* Danışman kadrosu: üç koltuk, her danışman bir kanada yaslanır. */
 var DANK = { iktisat: { shp: 1, dsp: 1, dyp: 2, rp: 4, anap: 1, hep: 3, yeni: 3 }, hukuk: { shp: 4, dsp: 2, dyp: 1, rp: 2, anap: 3, hep: 1, yeni: 1 }, teskilat: { shp: 2, dsp: 1, dyp: 4, rp: 3, anap: 2, hep: 4, yeni: 4 }, kampanya: { shp: 5, dsp: 4, dyp: 2, rp: 2, anap: 4, hep: 3, yeni: 3 },
   shp_sendika: 3, shp_belediye: 5, shp_delege: 2, dsp_koy: 1, dsp_sendikaci: 3, dsp_eskichp: 2, dyp_ciftci: 3, dyp_liberal: 2, dyp_emektar: 1, rp_mahalle: 3, rp_agabey: 1, rp_genc: 2, anap_dunya: 1, anap_muhafazakar: 2, anap_ozal: 4, hep_avukat: 1, hep_genc: 2, hep_bolge: 4, yeni_kurucu: 1, yeni_vekil: 2 };

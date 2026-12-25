@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const w = { console, Math, JSON }; w.window = w; vm.createContext(w);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../cikti/oyun.js'), 'utf8'), w);
-const T = w.T, N = +process.argv[2] || 30, KOP = process.argv[4] === 'kopus', REJ = process.argv[4] === 'rejim', KISA = process.argv[4] === 'kisa', RS = {}, CB = {}, OL = {}, D = w.Dendry; let BUT = 0;
+const T = w.T, N = +process.argv[2] || 30, KOP = process.argv[4] === 'kopus', REJ = process.argv[4] === 'rejim', KISA = process.argv[4] === 'kisa', RS = {}, CB = {}, OL = {}, KS = {}, OY = {}, D = w.Dendry; let BUT = 0;
 /* Büyük hamlede ne yapacağını seçer: rejim denemesinde akıllı, öteki denemelerde rastgele */
 function rejimHamle(Q, S) {
   const bul = r => S.find(x => r.test(x.c.id)), don = bul(/gundem$/), R = Q.rej, yaz = k => { const x = RS[Q.rejSec || R.k] ||= {}; x[k] = (x[k] || 0) + 1; };
@@ -17,7 +17,7 @@ function rejimHamle(Q, S) {
   if (REJ ? d && h > 54 && Q.ordu < 54 && Q.tur > R.t0 + 5 : d && Math.random() < .1) { yaz('doğrudan'); return d; } return !REJ && Math.random() < .1 && bul(/_birak$/) || don;
 }
 function oyna(hid, tarihci, zor) {
-  let ch = [], metin = 0, adim = 0; const gor = new Set(), izle = [];
+  let ch = [], metin = 0, adim = 0; const gor = new Set(), oyn = new Set(), son = {};
   const UI = function () {}; D.UserInterface.makeParentOf(UI);
   UI.prototype.displayChoices = c => { ch = c; }; UI.prototype.displayContent = p => { metin += JSON.stringify(p).length; const s = JSON.stringify(p); if (/undefined|NaN/.test(s)) throw new Error('metinde boş değer: ' + s); };
   UI.prototype.displayGameOver = () => { throw new Error('beklenmeyen oyun sonu'); };
@@ -50,6 +50,9 @@ function oyna(hid, tarihci, zor) {
     if (tarihci === 1) { const h = S.find(x => (y => /, 1\);/.test(y) || (z => z && JSON.parse(z[1].replace(/'/g, `"`)).includes(Q.p))(/, (\[[^\]]*\])\.indexOf\(Q\.p\)/.exec(y)))(String((w.OYUN.scenes[x.c.id].onArrival || [])[0]))); if (h) k = h; else if (/dugum/.test(e.state.sceneId)) k = Q.ko1th && S.find(x => /ko1$/.test(x.c.id)) || S.find(x => /muhalefet/.test(x.c.id)) || k; }
     if (REJ && k.c.id.startsWith('kart') && !/_\d$/.test(k.c.id) && Q.rejTest !== Q.tur) { const r = ch.findIndex(c => c.id === 'oyun.rejim' && c.canChoose !== false); if (r >= 0) { Q.rejTest = Q.tur; if (!Q.rej) Q.rejSec = T.REJSIRA[Math.floor(Math.random() * 3)]; k = { i: r, c: ch[r] }; } }
     if (e.state.sceneId === 'oyun.rejim') { if (!Q.rej && !REJ) Q.rejSec = T.REJSIRA[Math.floor(Math.random() * 3)]; ch = e.choiceCache = e._compileChoices(e.getCurrentScene()); k = rejimHamle(Q, ch.map((c, i) => ({ c, i })).filter(x => x.c.canChoose !== false)); ch = e.choiceCache = e._compileChoices(e.getCurrentScene()); k.i = ch.findIndex(c => c.id === k.c.id); }
+    if (e.state.sceneId === 'oyun.gundem') { const d = KS[Q.devam ? 'sonra' : 'once'] ||= { tur: 0, enAz: 99, bosEl: 0, az: 0 }, n = T.deste(Q).length + Q.el.length; d.tur++; d.enAz = Math.min(d.enAz, n); d.bosEl += !Q.el.length; d.az += n < 4; }
+    const kid = /^kartlar\.((?!aday_|dan_|ku_).+)_\d+$/.exec(k.c.id); // kart iki seçim arasında ikinci kez oynanamaz; açılan kartta üç seçenek olur
+    if (kid) { const a = kid[1] + '/' + Q.secimler.length; if (oyn.has(a)) throw new Error('kart tekrarı ' + a); oyn.add(a); const g = ch.filter(c => c.id.startsWith('kartlar.' + kid[1] + '_')).map(c => c.id).join(); if (g.split(',').length !== 3) throw new Error('seçenek sayısı ' + g); const E = OY[kid[1]] ||= { n: 0, ayni: 0 }; if (son[kid[1]]) { E.n++; E.ayni += son[kid[1]] === g; } son[kid[1]] = g; }
     e.choose(k.i); if (e.state.sceneId === 'oyun.rejim_gun') { const s = Q.rejS, n = RS[s.k] ||= {}, a = (s.yol === 2 ? 'doğrudan ' : '') + (s.v ? 'EVET' : 'hayır'); n[a] = (n[a] || 0) + 1; if (Object.values(s.il).some(v => !isFinite(v))) throw new Error('il oyu boş'); }
     if (e.state.sceneId === 'oyun.son_darbe' && Q.rej) { const n = RS[Q.rej.k] ||= {}; n['projede darbe'] = (n['projede darbe'] || 0) + 1; }
     if (/cb_tur[12]$/.test(e.state.sceneId)) { const C = Q.cbS, L = C.tur === 2 ? C.son : C.R, t = L.reduce((a, r) => a + r.oy, 0); if (Math.abs(t - 100) > .4 || L.some(r => !isFinite(r.oy))) throw new Error('cumhurbaşkanı oyları ' + t); if (C.tarihi && tarihci === 1) { const k = C.yil + '.' + C.tur; (CB[k] ||= []).push(Object.fromEntries(L.map(r => [r.p, r.oy]))); } }
@@ -71,6 +74,7 @@ for (const p of process.argv[3] ? process.argv[3].split(',') : T.ACIK.concat('ye
   console.log(hid, ['rastgele', 'tarihci ', 'yikici  '][th], [1991, 1994, 1995, 1999, 2002, 2007, 2011, 2015, 2018, 2023].map(y => (y % 100 + ':').padStart(3, '0') + sec(y)).join(' '), `| adım ${ort(r => r.adim)} yıl ${ort(r => r.Q.yil)} birlik ${ort(r => r.Q.birlik)} ordu ${ort(r => r.Q.ordu)} dem ${ort(r => r.Q.dem)} itb ${ort(r => r.Q.itibar)} yakın ${ort(r => r.Q.yakin)} puan ${ort(r => r.Q.bugun.puan)} darbe ${ort(r => r.Q.f.darbeN || 0)} borç ${ort(r => r.Q.but.b)} kd ${ort(r => r.Q.but.kd * 100)} enf ${ort(r => r.Q.enf)}`, p === 'yeni' ? `il ${ort(r => T.orgSay(r.Q).n)}` : '', JSON.stringify(son));
 }
 const gorulmeyen = Object.keys(w.OYUN.scenes).filter(s => !tum.has(s) && s.includes('.') && !/yeniden|gunumuz/.test(s) && !w.OYUN.scenes[s].goTo && !w.OYUN.scenes[s].goToRef);
+console.log('Kart havuzu', JSON.stringify(KS), 'aynı üçlüyle dönen kart', Object.values(OY).reduce((a, x) => a + x.ayni, 0) + '/' + Object.values(OY).reduce((a, x) => a + x.n, 0));
 console.log('Büyük hamleler', JSON.stringify(RS), 'bütçe değişikliği', BUT);
 for (const k of Object.keys(CB).sort()) { const o = {}; CB[k].forEach(x => { for (const p in x) (o[p] ||= []).push(x[p]); }); console.log('Cumhurbaşkanı', k, CB[k].length + ' yarış', Object.keys(o).map(p => p + ' ' + (o[p].reduce((a, b) => a + b, 0) / o[p].length).toFixed(1)).join(', ')); }
 if (!KISA) console.log('Görülmeyen 2000\'ler olayı:', T.OLAY.filter(o => /^devam/.test(o.id) && !OL[o.sahne]).map(o => o.id).join(' ') || 'yok');

@@ -11,6 +11,7 @@
 | `hikaye/80-rejim.txt` | Büyük hamlelerin (refah, güçlü Meclis, başkanlık) olayları |
 | `hikaye/85-devam.txt` | 1999 Ağustos'undan 2023'e, "Devam et" diyen oyuncunun olayları |
 | `hikaye/90-kartlar.txt` | Gündem kartları ve kulis hamleleri |
+| `hikaye/92-secenek.txt` | Kartların yedek seçenekleri: kart her gelişinde havuzundan üçünü gösterir |
 | `hikaye/91-danisman.txt` | Danışmanlar ve önerileri |
 | `hikaye/partiler.js` | Partiler, kanatlar, başlangıç hikâyeleri |
 | `motor/sim.js` | Seçmen, seçim, Meclis, ekonomi, koalisyon hesabı |
@@ -53,7 +54,7 @@
 
 Etkiler: grup (`isci+3`), gösterge (`dem+4`), parti ilişkisi (`~dyp+5`), rakip oyu (`!dsp-2`), kanat (`k1+4`), sendika, iş dünyası ya da ülke (`*turkis+6`, `*abd-4`), bayrak (`#ad`), fonksiyon (`@istifa`).
 
-Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `## dan:id | ad | alt yazı | bekleme | parti` satırıyla başlar.
+Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `## dan:id | ad | alt yazı | bekleme | parti` satırıyla başlar. Oynanan kart bir sonraki seçime (genel ya da yerel) kadar dönmez. Bir kartın seçenekleri `92-secenek.txt` içindeki `## ek:id` bloğuyla çoğalır, yeni seçenek hep sona eklenir.
 
 ## Teşekkür ve lisans
 

@@ -36,7 +36,7 @@ const ACIK = PARTI.filter(p => fs.existsSync(path.join(K, 'hikaye', dosyalar[p])
 
 /* ---- 2. Sahneleri yaz ---- */
 let DOS = 'ortak';
-const DAN = [], BEDEL = {}, META = {}, OLAY = [], kac = t => t.replace(/([*_])/g, '\\$1');
+const HAVUZ = {}, DAN = [], BEDEL = {}, META = {}, OLAY = [], kac = t => t.replace(/([*_])/g, '\\$1');
 const js = s => JSON.stringify(s);
 const tarih = t => { if (t === '+') return { n: 0 }; const [y, a] = t.split('-').map(Number); return { n: y * 12 + a, y, a }; };
 const met = (arr) => arr.map(p => { const m = /^\{(.+?)\}\s+(.*)$/.exec(p); return m ? `[? if {! return ${m[1]}; !} : ${kac(m[2])} ?]` : kac(p); }).join('\n\n');
@@ -46,15 +46,18 @@ function sahne(id, baslik, govde, sec, olay, geri, ek) {
   sec.forEach((s, i) => { o += `- @${id}_${i + 1}\n`; });
   if (ek) o += '- @oyun.gundem: Vazgeç\n';
   o += '\n';
+  if (ek) HAVUZ[id] = sec.map(s => `{${/(?:^| )kasa-/.test(s.e) ? 'b:1' : ''}${s.k ? (/(?:^| )kasa-/.test(s.e) ? ',' : '') + `k:function(Q){return ${s.k}}` : ''}}`);
   sec.forEach((s, i) => {
     const para = /(?:^| )kasa-([\d.]+)/.exec(s.e); if (para) BEDEL[DOS + '.' + id + '_' + (i + 1)] = +para[1];
     const gizli = /icinde\(/.test(s.k);
     o += `@${id}_${i + 1}\ntitle: ${kac(s.ad)}\nsubtitle: ${kac(s.alt)}\nnew-page: true\n`;
-    if (s.k && gizli) o += `view-if: {! return ${s.k}; !}\n`;
-    const ko = []; if (s.k && !gizli) ko.push('(' + s.k + ')'); if (para && !olay.id) ko.push(`Q.kasa >= ${para[1]}`);
+    if (ek) o += `view-if: {! return T.goster(Q, ${js(id)}, ${i}); !}\n`; // havuzdan bu gelişte üçü görünür
+    else if (s.k && gizli) o += `view-if: {! return ${s.k}; !}\n`;
+    const ko = []; if (s.k && !gizli && !ek) ko.push('(' + s.k + ')'); if (para && !olay.id) ko.push(`Q.kasa >= ${para[1]}`);
     if (ko.length) o += `choose-if: {! return ${ko.join(' && ')}; !}\nunavailable-subtitle: ${/girebilir/.test(s.k) ? 'Şart tamam değil: seçimden altı ay önce illerin yarısında örgüt ve büyük kongre, ya da 20 milletvekili' : s.k && !gizli ? 'Önceki kararların ya da ilişkilerin buna izin vermiyor' : 'Kasada yeterli para yok'}\n`;
     const kapa = olay.dan ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek}; Q.danT = Q.tur;` : geri === '@oyun.gundem' ? ' Q.kulis = 3;' : ek ? ` Q.f[${js('b_' + id)}] = Q.tur + ${olay.bek}; T.oynandi(Q, ${js(id)});` : '';
-    o += `on-arrival: {! T.karar(Q, ${js(olay.id || '')}, ${js(olay.ad + ': ' + s.ad)}, ${js(s.e)}, ${Array.isArray(s.th) ? js(s.th) + '.indexOf(Q.p) >= 0 ? 1 : 0' : s.th ? 1 : 0});${kapa} !}\n\n= ${kac(s.ad)}\n\n${met(s.m)}\n\n- ${ek && geri !== '@oyun.gundem' ? '@oyun.sonraki_tur' : geri}: ${ek && geri !== '@oyun.gundem' ? '[+ adimS +]' : 'Devam'}\n\n`;
+    const goz = ek ? ` T.gosterildi(Q, ${js(id)}, ${i});` : '';
+    o += `on-arrival: {!${goz} T.karar(Q, ${js(olay.id || '')}, ${js(olay.ad + ': ' + s.ad)}, ${js(s.e)}, ${Array.isArray(s.th) ? js(s.th) + '.indexOf(Q.p) >= 0 ? 1 : 0' : s.th ? 1 : 0});${kapa} !}\n\n= ${kac(s.ad)}\n\n${met(s.m)}\n\n- ${ek && geri !== '@oyun.gundem' ? '@oyun.sonraki_tur' : geri}: ${ek && geri !== '@oyun.gundem' ? '[+ adimS +]' : 'Devam'}\n\n`;
   });
   return o;
 }
@@ -102,6 +105,9 @@ T.SEC.forEach(x => OLAY.push(`{id:'${x[0]}',n:${x[2] * 12 + x[3]},s:900,sahne:'o
 OLAY.push(`{id:'cb14',n:${2014 * 12 + 8},s:910,sahne:'oyun.cb_aday',k:function(Q){return Q.devam&&!Q.sis}}`);
 OLAY.push("{id:'aday94',n:" + (1994 * 12 + 1) + ",s:950,sahne:'oyun.adaylar',k:function(Q){return Q.p!=='hep'}}", "{id:'aday99',n:" + (1999 * 12 + 1) + ",s:950,sahne:'oyun.adaylar'}");
 kartlar.push(...ayikla('90-kartlar.txt'), ...ayikla('91-danisman.txt'));
+const kartId = k => ({ kulis: 'ku_', dan: 'dan_' }[k.id.split(':')[0]] || '') + (k.parti ? k.parti[0] + '_' : '') + k.id.split(':')[1];
+ayikla('92-secenek.txt').forEach(o => { const k = kartlar.find(x => 'ek:' + kartId(x) === o.id); if (!k) hata.push(o.yer + ' böyle bir kart yok: ' + o.id); else k.s.push(...o.s); });
+kartlar.forEach(k => { if (!k.id.startsWith('dan:') && !k.s.some(s => !s.k && !/(?:^| )kasa-/.test(s.e))) hata.push(k.yer + ' koşulsuz ve parasız seçenek yok: ' + k.id); });
 DOS = 'kartlar';
 let kg = ''; const KART = [];
 kartlar.forEach(k => {
@@ -121,7 +127,7 @@ kartlar.forEach(k => {
 yaz('kartlar', kg);
 // Olaylarda en az bir seçenek her durumda açık olmalı, yoksa oyun kilitlenir (parası yetmeyen borçlanır).
 if (hata.length) { console.error('HATALAR:\n' + hata.join('\n')); process.exit(1); }
-const veri = `/* derle.js üretir */\n(function(){var T=(typeof window!=='undefined'?window:globalThis).T;\nT.ACIK=${js(ACIK)};\nT.META=${JSON.stringify(META)};\nT.BEDEL=${JSON.stringify(BEDEL)};\nT.DAN=${JSON.stringify(DAN)};\nT.OLAY=[${OLAY.join(',\n')}];\nT.KART=[${KART.join(',\n')}];\n})();\n`;
+const veri = `/* derle.js üretir */\n(function(){var T=(typeof window!=='undefined'?window:globalThis).T;\nT.ACIK=${js(ACIK)};\nT.META=${JSON.stringify(META)};\nT.BEDEL=${JSON.stringify(BEDEL)};\nT.DAN=${JSON.stringify(DAN)};\nT.HAVUZ={${Object.keys(HAVUZ).map(k => `${js(k)}:[${HAVUZ[k].join(',')}]`).join(',\n')}};\nT.OLAY=[${OLAY.join(',\n')}];\nT.KART=[${KART.join(',\n')}];\n})();\n`;
 
 /* ---- 3. Dendry ile derle ---- */
 const kok = [path.join(K, '..'), process.env.DENDRY_KOK].filter(Boolean).find(d => fs.existsSync(path.join(d, 'node_modules/dendrynexus')));

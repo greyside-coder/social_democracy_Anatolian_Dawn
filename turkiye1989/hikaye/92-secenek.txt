@@ -1,0 +1,589 @@
+// Kartların yedek seçenekleri. Bir kart her gelişinde havuzundan üç seçenek gösterir, daha az gösterilenler öne geçer.
+// ## ek:kart kimliği   (parti kartlarında parti_kimlik, kuliste ku_kimlik, danışmanda dan_kimlik)
+// Dördüncü alan koşuldur: tutmazsa seçenek havuza girmez. Yeni seçenek hep SONA eklenir, yoksa eski kayıtlar kayar.
+
+## ek:miting
+> Tek şehir, tek büyük gün | Bütün örgüt oraya | oy+1.2 org+3 kasa-2
+Kırk otobüs aynı benzinlikte mola verdi. Tost makinesi o gün emekli oldu.
+> Kürsüyü halka bırak | Siz dinleyin, onlar konuşsun | itibar+4 gece+2 isci+1 org+1
+Mikrofonu ilk alan bir ev kadınıydı. Yarım saat sonra geri verdi, siz söyleyecek yeni bir şey bulamadınız.
+> Küçük ilçelere hoparlörsüz git | Kahve kahve | kir+2 esnaf+2 itibar+1 kasa-.5
+On iki ilçe, kırk kahve, yüz altmış bardak çay. Şoför on birinci ilçede ıhlamur istedi.
+> Fabrika çıkışlarında emek mitingi | Tulumla gelen önde dursun | isci+4 emek+2 kasa-1 | Q.p==='shp'||Q.p==='dsp'
+İlk üç sırada takım elbise yoktu. Fotoğrafçı ışığı tulumlara göre ayarladı.
+> Kadınların düzenlediği miting | Salonu onlar kuruyor | gece+3 kent+1 org+4 kasa-1 | Q.p==='rp'||Q.p==='yeni'
+Program dakikası dakikasına işledi. Erkek kolları nasıl yapıldığını sormaya geldi.
+> Newroz alanında konuş | İki dilde selam | kurt+4 dem+2 ordu+2 org+2 | Q.p==='hep'
+Selamın ilk yarısını Türkçe, ikinci yarısını Kürtçe verdiniz. Çeviriye kimse ihtiyaç duymadı.
+
+## ek:esnaf
+> Büyük markete karşı küçük dükkân | Şehir içine sınır | esnaf+4 kent-1 kir+1 *isveren-2
+Bakkal sözünüzü veresiye defterinin kapağına yazdı. Demek ki takip edecek.
+> Çıraklık okulu öner | Usta ders versin | esnaf+2 gece+3 itibar+1
+Bir marangoz ilk derste konuşmadı, yalnızca zımparaladı. Çocuklar en çok o dersi sevdi.
+> Pazarcılara sabit tezgâh | Çamurdan kurtulsunlar | gece+3 esnaf+2 kasa-.5
+Tezgâhlara numara verildi. Yedi numara uğurlu çıktı, iki kişi pazarlıkla değişti.
+> Elektrik borcuna taksit | Kepenk açık kalsın | esnaf+3 enf+1 itibar+1
+Berber ışıkları yaktı, aynada ilk kendini tıraş etti.
+
+## ek:isci
+> İş güvenliği | Baret, eldiven, denetim | isci+3 emek+3 *isveren-2 itibar+1
+Eski bir dökümcü sağ elini gösterdi. Üç parmağı eksikti, başka söze gerek kalmadı.
+> Fabrikada kreş ve servis | Kadın işçiler için | isci+2 gece+3 emek+2
+Servisin saati değişti. Vardiyanın yarısı ilk kez güneş doğduktan sonra evden çıktı.
+> Patronu da kapıya çağır | Üçlü görüşme | isci+1 esnaf+2 itibar+3 *isveren+4
+Üç sandalye kapının tam eşiğine kondu. Ne içeride ne dışarıda, herkes razı oldu.
+> İşsizlik sigortası sözü | İşini kaybeden yalnız kalmasın | isci+4 emek+3 enf+1 | T.an(Q)<1999.7
+Bir işçi "çıkarılınca mı veriyorsunuz, girince mi?" diye sordu. İkisini de not aldınız.
+
+## ek:memur
+> Lojman ve kira yardımı | Şehirde yaşayabilmek | memur+4 enf+1 itibar+1
+Kapı kapı lojman gezildi. Birinde tavan akıyordu, leğen devlet malıydı.
+> Sürgün tayinlerine son | Yazılı kural | memur+3 dem+3 birlik-1
+Dört yılda altı il gezmiş bir öğretmen valizini dolabın üstüne kaldırdı.
+> Devlet dairesinde kuyruksuz gün | Vatandaş memnun olsun | memur-1 kent+3 gece+2 itibar+3
+Tabela değişti: "Yarın gel" yerine "Buyurun" yazıyordu. İlk gelen yanlış kapı sandı.
+
+## ek:tarim
+> Ürün sigortası | Dolu yağarsa devlet yanında | kir+3 itibar+2 enf+1
+Bir köylü gökyüzüne baktı, sonra size. İkisine de tam güvenmedi ama imzayı attı.
+> Köyde küçük fabrika | Salça, peynir, yağ | kir+3 isci+1 buy+.2 kasa-.5
+İlk kavanozun etiketi eğri yapıştı. Muhtar onu vitrine koydu, satmadı.
+> Topraksız köylüye arazi | Kâğıtta bekleyen reform | kir+2 kurt+3 emek+2 k4-3
+Listeye yazılanlar şapkasını çıkardı. Toprağı çok olanlar ayağa kalkmadı.
+> Çiftçi borçlarını ertele | Hasada kadar nefes | kir+5 enf+3 itibar-1
+Banka müdürü defteri kapattı, köylü gözünü açtı.
+
+## ek:gecekondu
+> Okul ve sağlık ocağı önce | Yol sonra gelir | gece+3 memur+1 itibar+2 kasa-.5
+Okulun bahçe duvarını mahalle ördü. Duvarda üç ayrı ustanın üç ayrı eğimi var.
+> Yıkıma karşı mahalleyle dur | Dozerin önünde | gece+5 dem+1 kent-2 ordu+1
+Dozerin şoförü de aynı mahallede oturuyormuş. Motoru kapatıp çay istedi.
+> Minibüs hattı için imza topla | Küçük dert, büyük kalabalık | gece+3 org+3
+Hat üç hafta sonra açıldı. İlk seferde herkes bindi, kimse inmek istemedi.
+
+## ek:uyekampanya
+> İşyerlerinde temsilci sistemi | Her atölyeye bir isim | org+6 isci+2 emek+1 kasa-.5
+Temsilcilerin çoğu çay molasında çalışıyor. Çay molası uzadı.
+> Üyeye söz hakkı ver | İlçe başkanını üye seçsin | org+4 dem+1 itibar+3 birlik-2
+İlk sandıkta eski başkan iki oyla kaybetti. İkisi de akrabasıydı.
+> Köylere üye masası | Pazar kurulan gün | org+5 kir+2 kasa-.5
+Masa domatesçiyle yumurtacının arasındaydı. Öğlene kadar form bitti, akşama kadar domates.
+> Kahvaltı sofralarında üye ol | Kadınlar kadınları çağırıyor | org+7 gece+2 kasa-.5 | Q.p==='rp'||Q.p==='yeni'||Q.p==='hep'
+Kırk ev, kırk sofra. Üye defterinde reçel lekesi var.
+
+## ek:genclik
+> Üniversitelerde kulüp kur | Afiş, dergi, münazara | org+4 kent+3 dem+1
+İlk münazaranın konusu sizin programınızdı. Karşı taraf kazandı, onları da üye yaptınız.
+> Mahalle takımına forma | Top yuvarlaktır | gece+3 org+3 kasa-.5
+Takım ligi sondan ikinci bitirdi. Formalar yine de çok yakıştı.
+> Gençlere ayrı bütçe | Hesabını da onlar versin | org+5 itibar+2 kasa-1 birlik-1
+Yıl sonunda kuruşu kuruşuna hesap geldi. Muhasebeci duygulandı.
+
+## ek:kadin
+> İl başkanlığına kadın aday | Üç ilde birden | kent+2 itibar+3 org+3 birlik-3
+Üçünden ikisi seçildi. Biri ilk iş toplantı saatini gece ondan akşam altıya aldı.
+> Evde çalışan kadına sigorta | Dantel de emektir | gece+4 emek+3 enf+1
+Bir kadın yirmi yıllık dantelini masaya serdi. Prim hesabı metreyle yapılamadı.
+> Şiddete karşı sığınma evi | Adresi gizli, kapısı açık | kent+3 dem+3 gece+1 kasa-1
+Kapı ilk gece üç kez çaldı. Üçünde de açan biri vardı.
+> Okuma yazma kursu | Defter ve kalem bizden | gece+3 kurt+2 kir+1 kasa-.5 org+2
+Altmış yaşında bir kursiyer ilk olarak kendi adını yazdı. Sonra sayfayı çerçeveletti.
+
+## ek:kasa
+> Genel merkezin üst katını kiraya ver | Yer çok, para yok | kasa+2 org-1 birlik-1
+Üst kata bir dershane taşındı. Teneffüs zili artık yönetim kurulunu da bölüyor.
+> Harcamaları kıs | Afiş yok, telefon kısa | kasa+1.5 org-2 itibar+2
+Telefonların üstüne kum saati kondu. Uzun konuşan il başkanları kısa cümleyi öğrendi.
+> Yurt dışındaki üyelerden destek | Berlin'den zarf | kasa+2.5 itibar-1
+Zarfın içinden para, bir de çikolata çıktı. Çikolata muhasebeleştirilemedi.
+
+## ek:gazete
+> Yanlış haberi mahkemeye taşı | Tekzip iste | itibar+3 dem-1 birlik+1
+Tekzip yirmi üçüncü sayfada, bulmacanın altında çıktı. Bulmacayı çözenler gördü.
+> Muhabirlere açık kapı | Randevusuz soru | itibar+4 dem+2 oy-.2
+İlk hafta herkes geldi. İkinci hafta yalnızca iyi soru soranlar kaldı.
+> Radyo programına başla | Her pazar on dakika | kent+1 gece+2 kir+2 kasa-.5
+Kamyoncular dinliyormuş. Bir benzinlikte sizi sesinizden tanıdılar.
+
+## ek:hukuk
+> Siyasi yasakları kaldıracak madde | Parti kapatmak zorlaşsın | dem+5 kurt+2 ordu+3 itibar+1
+Madde iki satırdı. Üzerine yazılan yorumlar iki cilt oldu.
+> Halkla anayasa toplantıları | Salon salon gez | dem+3 org+3 kasa-.5 gece+1
+En çok sorulan madde "herkes eşittir" oldu. Soru hep aynıydı: "Ne zaman?"
+> Metne dokunma, uygulamayı düzelt | Sakin yol | memur+2 kir+1 ordu-3 dem+1
+Hukukçular esnedi, bürokratlar rahatladı. Ama iki yönetmelik gerçekten değişti.
+
+## ek:kurt
+> Kültür festivali düzenle | Türkü, stran, halay | kurt+3 baris+4 kent+1 kasa-.5
+Halay iki dilde başladı, bir süre sonra kimin hangi dilde söylediği anlaşılmadı.
+> Muhtarlarla kapalı toplantı | Kameralar dışarıda | kurt+2 baris+3 itibar+2
+Kimse konuşmadı. Çay gelince biri başladı, akşama kadar kimse susmadı.
+> Köye dönüş planı | Ev, tarla, okul | kurt+4 baris+3 kir+1 ordu+2 enf+1
+İlk dönen aile çatıyı onarmadan önce ağacı suladı.
+
+## ek:alevi
+> Ders kitaplarına bakın | Zorunlu din dersi tartışması | alevi+4 dem+2 gece-1 kent+1
+Bir öğrenci kitaptaki resmi gösterdi. "Bizim evde böyle değil" dedi, komisyon not aldı.
+> Mahallede ortak sofra | Aşure ve iftar aynı masada | alevi+2 gece+2 kutup-4
+Tarif üzerine tartışma çıktı. Nohut konusunda uzlaşma sağlanamadı, sofra yine de bitti.
+> Kültür merkezine arsa | Belediye eliyle | alevi+3 kent+1 kasa-1 itibar+1
+Temele ilk harcı yaşlı bir zakir attı. Sazını o gün kimseye taşıtmadı.
+> Dernekleri dinle, söz verme | Dürüst ama soğuk | alevi+1 itibar+2
+Söz vermediğiniz için teşekkür eden biri çıktı. "Alışık değiliz" dedi.
+
+## ek:avrupa
+> Gurbetçilerle Brüksel'e git | Üç milyon elçi | ab+4 isci+2 gece+1 kasa-.5
+Bir döner ustası komisyon binasının kapısını sizden iyi biliyordu.
+> Kendi şartlarını koy | Eşit ortaklık | kir+2 esnaf+2 ab-3 itibar+1
+Masada bir dakika sessizlik oldu. Çevirmen cümleyi yumuşatmaya çalıştı, izin vermediniz.
+> Üniversiteler arası değişim | Öğrenci gitsin, gelsin | ab+4 kent+3 kasa-.5
+İlk öğrenci dönüşte iki bavul kitap getirdi. Gümrükte kitapları saymak iki saat sürdü.
+
+## ek:kanat
+> Her kanada bir bölge ver | Herkes işine baksın | k1+3 k2+5 k3+5 org+2 birlik+1
+Harita paylaşıldı. Kimse Ankara'yı istemedi, herkes Ankara'da kaldı.
+> Kavgayı televizyona taşıma | Konuşan görevden alınır | birlik+5 itibar+1 k2-5 k3-4
+Bir hafta boyunca parti binasından çıkan herkes "hava çok güzel" dedi.
+> Üyeye sor | Tartışmalı konuda ön oylama | dem+1 itibar+3 org+3 k1-3 birlik+1
+Sonuç iki kanadı da şaşırttı. Üye üçüncü bir şey istiyormuş.
+
+## ek:yolsuzluk
+> İhale komisyonunu halka aç | Zarflar kamera önünde | itibar+6 dem+2 k5-3 esnaf-1 | Q.bel>0||T.icinde(Q)
+Zarfı açan memurun eli titredi. Kırk yıldır ilk kez biri bakıyordu.
+> Siyasi ahlak yasası öner | Milletvekili ticaret yapmasın | itibar+5 dem+2 birlik-3 *isveren-2
+Tasarı komisyona girdi. Üyelerin üçü o gün hastalandı.
+> Partide denetim kurulu kur | Kendi defterini aç | itibar+6 kasa-.5 org-1 birlik-1
+Kurul bir ilçede olmayan bir halıya ödenmiş fatura buldu. Halı ertesi gün geldi.
+
+## ek:ittifak
+> Bütün partilere seçim güvenliği çağrısı | Sandık herkesin | dem+3 itibar+3 kutup-3
+Altı partinin temsilcisi aynı tutanağı imzaladı. Kalem tekti, sırayla dolaştı.
+> Milliyetçilerle konuş | Mesafeli ama açık | ~mhp+8 ~anap+3 kurt-2 kir+1 | Q.p!=='hep'
+İki taraf da sandalyesinin ucunda oturdu. Kahve yine de içildi.
+> Kimseyle konuşma, yalnız yürü | Kararlı görün | oy+.9 birlik+3 ~dyp-3 ~anap-3
+Garson tek kişilik masa hazırladı. Taban bu fotoğrafı sevdi.
+
+## ek:belediye
+> Yaz okulu ve çocuk şenliği | Sokaklar oyuna kalsın | gece+3 kent+2 org+2 kasa-.5
+Bir sokak üç gün arabaya kapandı. Dördüncü gün esnaf da kapalı kalsın istedi.
+> Su şebekesini yenile | Görünmez iş | gece+2 kent+2 itibar+4 kasa-1
+Boruların bir kısmı haritada yoktu. Haritanın kendisi de Osmanlıcaydı.
+> Kırsala belediye makinesi | Yol, dere, ağıl | kir+4 itibar+1 kasa-.5
+Kepçe dört köyü dolaştı. Beşinci köy kepçeyi davulla karşıladı.
+> Belediye meclisini mahalleye taşı | Her ay başka semtte | dem+3 itibar+3 org+2
+İlk oturumda gündem maddesi otuzdu, konuşulan tek konu kaldırımdı.
+
+## ek:grev
+> Halay başına geç | Kravatı çıkar | isci+4 oy+.4 itibar+1 esnaf-1
+Adımları kaçırdınız. İşçiler ayağınızı değil, orada olmanızı fotoğrafladı.
+> Meclis'e taşı | Araştırma önergesi | isci+2 emek+3 dem+2
+Önerge okunurken dinleyici locasında kırk işçi vardı. Baretlerini kapıda bırakmışlardı.
+> Grevci çocuklarına okul yardımı | Defter, ayakkabı | isci+3 gece+2 kasa-.5 itibar+1
+Ayakkabı numaraları yanlış geldi. Çadırda büyük bir takas pazarı kuruldu.
+> Karışma, uzlaşma bekle | İki tarafı da kızdırma | esnaf+2 *isveren+4 isci-2
+Grev siz olmadan bitti. Duvarda size ayrılmış bir pankart yarım kaldı.
+
+## ek:butce
+> Köye ve sulamaya | Tarlaya para | kir+5 buy+.2 enf+2
+Ödenek çıktı. Kanalın iki ucundaki köy, suyun kimden başlayacağını tartışıyor.
+> Ortağın bakanlığına pay ver | Uyum da bir yatırımdır | ortak+10 itibar-1 birlik-2
+Ortağınız ilk kez salonu gülerek terk etti. Maliye gülmedi.
+> Savunmadan sosyal yardıma aktar | Cesur satır | gece+4 emek+2 ordu+5 dem+2
+Satır üç kelimeydi. Karargâhtan gelen soru üç sayfa.
+> Her kuruşu yayımla | Vatandaş bütçesi | itibar+5 dem+2 kent+1
+Kitapçık bakkallarda bile okundu. Bir bakkal toplama hatası buldu, haklıydı.
+
+## ek:reform
+> Yerel yönetimlere yetki | Ankara biraz küçülsün | dem+4 kurt+2 kent+2 itibar+1 ortak-3
+İlk yetkiyle bir ilçe kendi durağını kendi yerine koydu. Yağmur ilk kez dışarıda kaldı.
+> Vergi reformu | Az kazanan az versin | isci+3 memur+3 enf-2 *isveren-5 ortak-3
+Tablo bir sayfaya sığdı. İtirazlar dokuz dosya tuttu.
+> Ortaklarla küçük paket | Herkesin istediği üç madde | ortak+9 dem+2 itibar+2
+Üç madde oy birliğiyle geçti. Stenograf "oy birliği" yazmayı hatırlayamadı, sözlüğe baktı.
+
+## ek:ortak
+> Ortak basın toplantısı | Yan yana iki kürsü | ortak+11 itibar+1 k1-3
+Kürsülerin boyu eşit değildi. Altına bir telefon rehberi kondu, sorun çözüldü.
+> Haftalık kahvaltı düzeni | Kavga peynirden önce bitsin | ortak+9 birlik-1 kasa-.3
+Üçüncü kahvaltıda kimse gazeteyi yanında getirmedi.
+> Sorunlu bakanı değiştir | Kendi bakanından vazgeç | ortak+14 birlik-5 k2-4 itibar+2
+Bakan çantasını toplarken takvimi duvarda bıraktı. Yeni bakan aynı takvimi kullanıyor.
+
+## ek:ozel
+> Önce borcunu sor | Hesap uzmanı gönder | itibar+4 enf-1 dem+1
+Zararın yarısı, yirmi yıldır kullanılmayan bir misafirhaneden çıktı.
+> İşçiye iş garantisiyle sat | Şartlı onay | isci+1 esnaf+1 buy+.2 *isveren+3
+Alıcı sayısı dörtten bire indi. Kalan bir, sözleşmeyi gerçekten okumuştu.
+> Yerel kooperatiflere devret | Fabrika kasabanın olsun | kir+2 emek+3 isci+2 *isveren-3
+Kasaba fabrikaya ortak oldu. Genel kurul düğün salonunda toplandı.
+
+## ek:sokak
+> Rektörleri ve aileleri topla | Masada herkes olsun | kutup-6 kent+2 memur+1 itibar+2
+Bir anne iki grubun liderine de aynı şeyi söyledi: "Yemek yediniz mi?"
+> Polisin tutumunu sorgula | Meclis'e rapor | dem+4 kent+2 ordu+2 kutup+1
+Rapordaki krokide tek bir boş alan vardı. Olay tam orada başlamıştı.
+> Kampüste konser | Taş yerine nota | kent+3 kutup-4 kasa-1 oy+.3
+Sahneye iki grubun da sevdiği bir şarkı seçildi. Nakaratta kimse kimseye bakmadı, ama söyledi.
+
+## ek:anketci
+> Kötü sonucu partiye açıkla | Uyandırma servisi | itibar+3 org+4 birlik-3
+Salonda uzun bir sessizlik oldu. Sonra ilk kez biri çözüm önerdi.
+> Rakibin zayıf ilini bul | Oraya yüklen | org+3 oy+1 kutup+1 kasa-1
+Grafikteki küçük bir çukur, üç ilçede açık bırakılmış bir kapıydı.
+> Anketi bırak, defter tut | Kapıda ne duyduysan yaz | itibar+2 gece+2 org+3
+Otuz defter doldu. En sık geçen kelime "pahalı", ikincisi "gene mi siz".
+
+## ek:icisleri
+> Köy yollarına kontrol, köylüye kolaylık | Arama noktalarını azalt | kurt+3 baris+3 dem+2 ordu+3
+Bir noktadaki bariyer kaldırıldı. Yerine karpuz tezgâhı açıldı.
+> Trafik seferberliği | Yollarda can kaybı azalsın | kent+2 kir+2 itibar+4 enf+.5
+İlk bayramda sayı düştü. Kimse kürsüden anlatmadı, istatistik kendi anlattı.
+> Gösteri izinlerini kolaylaştır | Bildirim yeter | dem+5 isci+2 kent+2 ordu+2
+İlk hafta altı yürüyüş oldu. Trafik sıkıştı, demokrasi biraz açıldı.
+
+## ek:maliye
+> Az kazanandan az vergi | Dilimleri değiştir | isci+4 memur+3 enf+2 itibar+1
+Bordrodaki fark küçüktü. Ama ilk kez artı yönündeydi.
+> Belediyelere daha çok pay | Yerelde iş | gece+2 kent+2 enf+1 itibar+1 org+2
+Bir belediye başkanı çeki çerçeveletmek istedi. Muhasebeci izin vermedi.
+> Faiz yükünü anlat | Halka açık hesap | itibar+4 enf-2 memur+1
+Tahtaya bir pasta çizildi. Büyük dilimin adı "geçen yılın borcu"ydu.
+
+## ek:calisma
+> İş kazalarına sıkı ceza | Baret yoksa üretim yok | isci+3 emek+5 *isveren-4 itibar+1
+Bir tersanede iş üç gün durdu. Dördüncü gün iskeleye korkuluk takılmıştı.
+> Çocuk işçiliğine son planı | Atölyeden okula | emek+4 gece+2 itibar+3 esnaf-2 enf+1
+Bir çocuk çekici teslim etti, yerine kalem verildi. Kalemi kulağının arkasına koydu.
+> Meslek kursları | İşsize zanaat | gece+3 isci+2 buy+.2 enf+1
+Kursun ilk mezunu elektrikçi oldu. Kursun prizini de o tamir etti.
+
+## ek:egitim
+> Bedava ders kitabı | Eylülün ilk günü sırada | gece+4 kir+3 enf+2 itibar+2
+Kitaplar okula kamyonla geldi. Bazı çocuklar ilk gün yeni kitabın kokusunu ödev gibi anlattı.
+> Meslek liselerini atölyeyle bağla | Tornadan diploma | isci+2 esnaf+3 buy+.2
+Öğrencilerin yaptığı ilk masa bakanlığa hediye edildi. Bir ayağı kısaydı, altına kâğıt kondu.
+> Köy okullarına kütüphane | Kamyonla kitap | kir+3 kurt+2 kent+1 itibar+2 enf+.5
+En çok okunan kitap bir atlas oldu. Çocuklar önce kendi köylerini aradı, bulamadılar, kalemle eklediler.
+
+## ek:saglik
+> Köylere gezici doktor | Kliniğin tekerleği var | kir+4 kurt+3 enf+1 itibar+2
+Araç çamura battı. Hastalar gelip itti, sonra sıraya girdi.
+> İlaç fiyatlarını indir | Şirketlerle sıkı pazarlık | gece+2 memur+2 isci+2 *isveren-4 itibar+1
+Eczacı eski etiketi söktü. Altından daha eski ve daha ucuz bir etiket çıktı.
+> Hemşire ve doktor açığını kapat | Yeni kadro | memur+3 gece+2 enf+2 emek+1
+Gece nöbetinde ilk kez iki hemşire vardı. Biri çay içebildi.
+
+## ek:tarimb
+> Tohum bankası kur | Yerli buğday kaybolmasın | kir+2 itibar+4 kent+1
+Bir köylü dedesinden kalma bir avuç buğdayı mendil içinde getirdi. Kayıt numarası bir.
+> Hayvancılığa yem desteği | Ahır boşalmasın | kir+4 kurt+2 enf+2
+Yem kamyonunu ilk fark edenler inekler oldu.
+> Aracıya sınır | Tarladaki fiyat etikete yazılsın | kir+3 gece+2 esnaf-3 itibar+2
+Etikette iki rakam vardı. Müşteri uzun uzun ikisine birden baktı.
+
+## ek:sendikalar
+> Üçünü aynı masaya oturt | Ortak bildiri | *turkis+5 *hakis+5 *disk+5 emek+1
+Bildiri tek cümleye indi. Altındaki imzalar cümleden uzundu.
+> Memur sendikalarını tanı | Kapıda bekleyen dördüncü grup | memur+4 emek+3 dem+1 *disk+4
+Odada sandalye yoktu, ayakta anlattılar. Çıkarken sandalyeleri kendileri getirdi.
+> Hiçbirine söz verme | Bağımsız kal | itibar+3 *isveren+3 isci-1
+Üç kapıdan da aynı yüz ifadesiyle çıktılar. Nihayet bir konuda birleşmişlerdi.
+
+## ek:isdunyasi
+> Küçük sanayici de gelsin | Masayı uzat | esnaf+4 *isveren+2 buy+.1
+Holding patronu ile tornacı yan yana düştü. Tornacı, patronun sandalyesinin neden gıcırdadığını buldu.
+> Yatırım haritası çıkar | Doğu'ya fabrika | kurt+3 buy+.3 *isveren+4 kir+1
+Harita güzeldi. Bir iş insanı iğneyi haritaya batırdı, ertesi ay temeli de attı.
+> İhracatçıya sözünü dinlet | Liman, gümrük, evrak | *isveren+7 esnaf+2 buy+.2 emek-1
+Bir gömleğin ülkeden çıkması için on dört imza gerekiyormuş. On ikisine siz de şaşırdınız.
+
+## ek:disgezi
+> Berlin ve Paris | Gurbetçiler ve Avrupa | ab+5 isci+2 kasa-.5 itibar+1
+Salonda sekiz yüz gurbetçi vardı. İlk soru gümrükteki televizyondu.
+> Gitme, elçileri Anadolu'ya davet et | Ucuz ve farklı | itibar+4 kir+2 *abd+3 *rusya+3
+Elçiler bir köy düğününde halay çekti. Protokol sırası üçüncü turda bozuldu.
+> Saraybosna ve Üsküp | Balkan selamı | *yunan+2 gece+2 itibar+2 ab+1 kasa-.5
+Kahve küçük fincanda geldi. İki taraf da "bizim kahve" dedi, kimse düzeltmedi.
+
+## ek:sosyal
+> Kısa videolar, tarlada ve atölyede | Stüdyo yok | kir+2 isci+2 kent+1 oy+.5 kasa-.5
+En çok izlenen videoda siz yoksunuz. Kadrajın köşesinde bir keçi var.
+> Yalan habere anında cevap | Gece nöbeti | itibar+3 oy+.4 org+1
+Nöbetçi gençler üç gecede yetmiş yalan buldu. On ikisi sizin partidendi.
+> Bütün bütçeyi ekrana yatır | Afiş devri bitti | kent+4 oy+1 kasa-2 kir-2
+Muhtar "bu yıl afiş gelmedi, küs müyüz?" diye aradı.
+
+## ek:donusum
+> Kiracıya da hak | Ev sahibi yalnız değil | gece+4 kent+3 emek+1 esnaf-1
+Toplantıya ilk kez kiracılar da çağrıldı. Salon yetmedi.
+> Tarihî mahalleyi koru | Yıkma, onar | kent+4 itibar+2 *isveren-3 kasa-.5
+Sıvanın altından eski bir çeşme yazısı çıktı. Suyu da bağlandı, akıyor.
+> Belediye konutu, uzun taksit | Kâr yok | gece+4 itibar+2 kasa-1 emek+1 | Q.bel>0
+İlk taksiti ödeyen çift makbuzu buzdolabına astı.
+
+## ek:genclik2
+> Festivalde stant aç | Broşür yok, kahve var | kent+3 oy+.5 kasa-.5 org+2
+Gençler kahveyi içti, broşürü sordu. Olmadığını duyunca daha çok kaldılar.
+> Vize kuyruğunu gündeme taşı | Gitmek de dönmek de hak | kent+4 ab+3 itibar+1
+Bir öğrenci dosyasını gösterdi: 43 sayfa. Kapağında "eksik evrak" yazıyordu.
+> Girişim yarışması | Fikrini getir | buy+.3 kent+2 kasa-1 *isveren+3
+Birinci, annelerin birbirine kreş arkadaşı bulduğu bir uygulama oldu.
+
+## ek:emekli
+> Banka kuyruğuna değil eve | Maaş kapıya gelsin | gece+2 kir+2 isci+2 itibar+2
+Postacı artık mahallenin en sevilen adamı. Çayı hazır bekliyor.
+> Toplu taşıma ve ilaç katkısı | İki küçük kalem | isci+3 memur+2 gece+2 enf+1
+Hesap makinesi bu kez iki kez denendi. Gerçekten azalmıştı.
+> Emekli meclisi kur | Tecrübe masaya | org+4 itibar+3 dem+1
+İlk toplantı saat altıda başladı. Sabah altıda.
+
+## ek:ciftci2
+> Güneş panelli sulama | Elektrik faturası düşsün | kir+4 buy+.2 kasa-.5 itibar+2
+Panelin gölgesini önce tavuklar keşfetti. Su da geldi.
+> Genç çiftçiye toprak ve kredi | Köyde kalana destek | kir+4 kent+1 enf+1 itibar+1
+Bilgisayar mühendisi bir genç köye döndü. İlk yıl domates, ikinci yıl damlama hattı.
+> Planlı ekim | Herkes aynı ürünü ekmesin | kir+1 itibar+4 enf-1
+Köy kahvesinde ilk kez soğan için oylama yapıldı.
+
+## ek:gocmen
+> Çocuklara ek dil sınıfı | Aynı sıraya otursunlar | dem+2 kutup-3 baris+1 enf+.5 memur+1
+Üç ay sonra öğretmen kimin hangi ülkeden geldiğini sesten ayıramadı.
+> Belediyelere ek pay | Kalabalığın suyu, çöpü | gece+3 itibar+2 enf+1 kutup-2
+Çöp kamyonu günde iki kez geçmeye başladı. Tartışmanın yarısı çöp yüzündenmiş.
+> Avrupa'dan yükü paylaşmasını iste | Masada rakamla konuş | ab-2 kir+2 esnaf+2 itibar+3
+Karşı taraf not aldı. Siz de onların aldığı notu not aldınız.
+
+## ek:cevre
+> Bilim insanlarını köye çağır | Önce ölç, sonra konuş | itibar+4 kent+2 kir+2 kasa-.5
+Ölçüm aletini köyün çocukları taşıdı. Birinin meslek seçimi o gün belli oldu.
+> İşletmeye izin, köye pay | İş ve gelir | kir+1 isci+3 buy+.3 *isveren+5 kent-3
+Köyün yarısı işe girdi, yarısı davaya. Aynı kahvede oturuyorlar, ayrı masalarda.
+> Zeytinliği yasayla koru | Tek maddelik öneri | kir+4 kent+2 dem+2 *isveren-3
+Maddenin gerekçesinde bin yaşında bir ağacın fotoğrafı vardı. Ağaç oylamayı izlemedi.
+
+## ek:kadin2
+> Yönetim kurullarına kota | Halka açık şirketlerde | kent+4 *isveren-3 dem+2 emek+1
+İlk toplantıda gündem yarım saat erken bitti. Bunu tutanağa yazdılar.
+> Şiddete karşı acil hat | Gece de açık | kent+3 gece+3 dem+2 kasa-.5
+Telefonu açan ilk gönüllü emekli bir hemşireydi. Sesi sakindi, defteri dolu.
+> Grevcilere hukuk desteği | Sessiz ama işe yarar | emek+4 isci+3 itibar+2
+Dava on bir ay sürdü. Kararı okuyan işçi önlüğünü çıkarmadan ağladı.
+
+## ek:dijital
+> Haftada dört gün denemesi | Aynı ücret, kısa hafta | kent+4 emek+4 *isveren-4 buy-.1
+Deneme yapan şirkette toplantı sayısı yarıya indi. Kimse eksikliğini hissetmedi.
+> Okula yazılım atölyesi | Her ilçede bir sınıf | kent+2 kir+2 memur+1 kasa-1 itibar+2
+İlk projede bir öğrenci köyün su saatini telefona bağladı. Muhtar gece üçte bildirim aldı.
+> Yapay zekâya kurallar | Karar veren belli olsun | dem+3 itibar+4 kent+1 *isveren-1
+Komisyonda bir vekil programa kendi adını sordu. Çıkan özgeçmiş kendisininkinden iyiydi.
+
+// Parti kartları
+
+## ek:dsp_daktilo
+> İşçi alacakları | Ödenmeyen ikramiyeler | isci+4 emek+2 k3+4
+Bildiri fabrika panosuna asıldı. Biri altına tarih attı, "bekliyoruz" diye.
+> Sade bir şiir ve selam | Politika yarına kalsın | itibar+2 kent+2 birlik+2 oy+.3
+Gazeteler şiirde gizli mesaj aradı. Yoktu. Bu da haber oldu.
+
+## ek:dsp_rahsan
+> Sendikalardan gelenleri al | Emek tabanı büyüsün | isci+2 org+4 k3+6 k1-2
+Yirmi sendikacı aynı gün yemin etti. Çay ocağında iş bölümü yapıldı.
+> Gençlere deneme üyeliği | Altı ay birlikte çalışalım | org+4 kent+2 k4+6 k1-1
+Altı ay dolmadan ikisi ilçe sekreteri oldu.
+> Dosyaları il örgütlerine bırak | Yetkiyi paylaş | org+5 itibar+2 k1-5 birlik-2
+Koliler otobüsle gitti. Bir ilin kolisi başka ile indi, iki örgüt böyle tanıştı.
+
+## ek:dyp_sapka
+> Karadeniz'in çay bahçeleri | Yağmurda miting | kir+3 isci+2 k3+4 kasa-.5
+Şapka ilk kez gerçekten işe yaradı. Yağmur mitingden uzun sürdü.
+> Güneydoğu'da baraj ve pamuk | Su geldi, söz de gelsin | kurt+3 kir+2 buy+.1 kasa-.5
+Bir çiftçi ilk sulanan tarlasını gösterdi. "Buraya eskiden bakmazdık" dedi.
+> Şehirlerde muhtar buluşması | Şapka asfaltta | kent+2 gece+3 k2+4 kasa-.5
+Apartman girişinde şapkasını çıkaran bir tek sizdiniz. Kapıcı bunu bütün binaya anlattı.
+> Şapkayı bırak, dinle | Tek kasaba, bütün gün | kir+2 itibar+3 k1+3
+Sandalyeyi kahvenin önüne çektiniz. Akşam olduğunda kasabanın bütün akrabalıklarını biliyordunuz.
+
+## ek:dyp_agirtop
+> Beyleri birbirine düşürme, sırayı yaz | Sıra defteri | k4+4 birlik+4 itibar-1
+Defterde herkes ilk sırayı istedi. Sayfa enine çevrilince sorun çözüldü.
+> Gençlerini aday yap | Babasını değil oğlunu, kızını | k4+3 k2+4 org+4 itibar+1
+Bir beyin kızı kürsüde babasından iyi konuştu. Baba ilk kez alkışlayan taraftaydı.
+> Sofrayı köy meydanına kur | Herkes duysun | kir+3 itibar+4 k4-5 k3+4
+Pazarlık açık havada kısa sürüyor. Kimse isteğini yüksek sesle söylemek istemedi.
+
+## ek:rp_kapi
+> Hasta ve cenaze evleri | Söz değil, tabak | gece+3 kutup-2 k3+4 org+2
+Tencereyi geri getiren komşu yanında iki kişi daha getirdi.
+> Öğrenci evleri | Çorba ve ders notu | kent+2 org+4 k2+5 kasa-.5
+Mutfakta tek kaşık vardı. Sırayla içtiler, uzun konuştular.
+
+## ek:rp_sermaye
+> Anadolu'ya organize sanayi | Büyük şehre göç azalsın | esnaf+3 kir+2 buy+.3 k4+5
+Tabela tarlanın ortasına dikildi. Bir yıl sonra tarla tabelayı değil, tabela tarlayı arıyordu.
+> Açık defter iste | Ortakların parası görünsün | itibar+5 k4-4 esnaf+1 k2+2
+Bir muhasebeci defteri kahvede açtı. Kahve o gün çay satamadı, herkes hesap yaptı.
+> Üniversite bursu kur | Kazanan paylaşsın | gece+3 kent+2 k2+4 k4+1 kasa-.5
+Burs alan ilk öğrenci teşekkür mektubunda iki yazım hatası yaptı. İkincisini kendisi düzeltti.
+
+## ek:anap_bogaz
+> Yeni girişimcileri de çağır | Masaya genç yüzler | kent+3 *isveren+4 k1+4 buy+.1
+Yirmi altı yaşında biri mönüyü İngilizce istedi, sonra fişi kuruşuna kadar kontrol etti.
+> Sendikacıyı da oturt | Beklenmeyen konuk | isci+3 itibar+3 *isveren-3 k2+2
+Önce kimse konuşmadı. Sonra sendikacı balığı en iyi ayıklayan kişi çıktı.
+> Davete gitme | Uzak dur | itibar+4 gece+2 k1-4 *isveren-4
+Sandalyeniz boş kaldı. Ertesi gün en çok o sandalye konuşuldu.
+
+## ek:anap_teknoloji
+> Köye telefon santrali | Her köye bir hat | kir+4 memur+1 itibar+1 k4+3 kasa-.5 | T.an(Q)<2000
+İlk aranan numara gurbetteki oğluydu. Bütün köy ahizenin başındaydı.
+> Serbest bölge ve liman | Dünyaya kapı | esnaf+3 *isveren+5 buy+.3 emek-1 k1+4
+İlk konteyner açıldı, içinden başka bir konteynerin evrakı çıktı.
+
+## ek:hep_mahkeme
+> Uluslararası gözlemci çağır | Dosya sınırı aşsın | ab+4 dem+2 kurt+2 ordu+2
+Gözlemcinin tercümanı, duruşma boyunca "erteleme" kelimesini öğrendi.
+> Avukatlara destek fonu | Yol parası, kırtasiye | org+3 itibar+2 k1+3 kasa-.5 kurt+1
+Fonun ilk faturası bir valiz tekeriydi. Dosyalar ağırdı.
+
+## ek:hep_gazete
+> Basın örgütleriyle ortak tepki | Yalnız kalma | dem+4 kent+3 itibar+2
+Açıklamaya sizi hiç sevmeyen iki gazeteci de imza attı.
+> Batı şehirlerinde satış noktası | Yeni okur | kent+3 kurt+1 baris+2 kasa-.5
+İzmir'de bir bayi en üst rafa koydu. Bir hafta sonra orta rafa indirdi, satıyordu.
+> Dağıtımcı çocuklara okul bursu | Önce onlar | gece+2 kurt+3 itibar+3 kasa-.5 k4+3
+Bir çocuk ilk ödevinde gazetenin nasıl katlandığını anlattı. On aldı.
+
+## ek:yeni_turne
+> Karadeniz'i baştan sona geç | Yağmur, viraj, horon | @ilac:dka,bka org+4 kir+3 kasa-.8
+Virajlı yolda konuşma kâğıtları karıştı. Horonda kimse fark etmedi.
+> Büyük şehirlerin çevresi | Göçle gelen mahalleler | @ilac:mar,ica org+4 gece+4 kasa-.8
+Bir apartmanın yedi katından yedi ayrı memleket çıktı. Yedisi de sizi kendi köyüne davet etti.
+> Haritayı gönüllülere bırak | Mektupla kuruluş | org+5 itibar+2 birlik+1
+Üç ilden mühürlü tutanak geldi. Birinin kenarına kurucular çiçek çizmiş.
+
+## ek:yeni_transfer
+> Belediye başkanlarına bak | Vekilden önce hizmet | org+5 gece+2 itibar+2 k4+4
+Üç başkan uğradı. Biri yanında kendi parkının fidanını getirdi.
+> Kimseyi alma | Kendi kadromuz yeter | itibar+6 k1+6 k2-5 birlik+2
+Kapıya "yer yok" değil, "sıraya üye olarak girin" yazıldı.
+
+## ek:yeni_programy
+> Kadınlar ve gençler | Yarısı onların kaleminden | kent+3 gece+3 org+3
+İlk taslak eleştirilerle geri geldi. İkinci taslak eleştirenlerin kendisinindi.
+> Tek sayfalık program | Herkes okusun | oy+1 itibar+2 k1-3
+Kurul arka sayfayı da istedi. Arka sayfa boş kaldı, not almak için.
+
+## ek:yeni_bagisy
+> Bahçe satışı | Kitap, plak, sandalye | kasa+1.4 org+3 kent+1
+En pahalıya giden parça, kurucu toplantısındaki kırık sandalyeydi.
+> Aylık küçük aidat | Çay parası kadar | kasa+1.2 itibar+3 org+3 birlik+1
+Bin kişi, bin çay parası. Kira ödendi, ev sahibi de üye oldu.
+
+## ek:yeni_eskidost
+> Telefonu nazikçe kapat | Yola devam | birlik+3 k1+5 @eskidost:-5 itibar+1
+Hat kapandıktan sonra ahizeyi bir süre elinizde tuttunuz.
+> Yerelde iş birliği öner | Büyük barış değil, küçük iş | @eskidost:8 org+2 gece+1 itibar+1
+Bir ilçede ortak park temizliği yapıldı. Süpürgeler karıştı, kimse geri istemedi.
+> Eski arkadaşlarını yayına çağır | Kapalı kapı kalmasın | oy+.8 @eskidost:-4 itibar+2
+Yayında yirmi yıllık bir anı anlatıldı. İki taraf farklı hatırlıyordu.
+
+## ek:yeni_tv
+> Yanında bir kurucu getir | Tek adam değiliz | org+4 kent+2 k1+5 itibar+2
+Kurucu ilk soruda heyecandan sizin adınızı unuttu. Salon güldü, buz eridi.
+> Bütün rakamlara hazırlan | Dosyayla git | memur+3 itibar+4 esnaf+1
+Dosyayı bir kez açtınız. Gerisinde kimse rakam söylemeye cesaret edemedi.
+
+## ek:yeni_kokbakan
+> Genç bürokratları da çağır | Devletin yarını | memur+3 kent+2 org+3 k1+2
+Eski müsteşar ile yeni uzman aynı dosyada buluştu. Biri mühürden, öbürü ekrandan bahsetti.
+> Çayı iç, mesafeyi koru | Yeni parti, yeni yüz | itibar+2 k1+5 oy+.6 memur-1
+Bardaklar boşaldı. Kapıda "yine bekleriz" yerine "yolunuz açık olsun" denildi.
+> Taşra teşkilatını onlara kurdur | Valilikten tanıdıkları var | org+6 kir+2 k2+4 itibar-1
+Üç ilde bina bir haftada bulundu. Birinin sahibi hâlâ "sayın müsteşarım" diyor.
+
+## ek:yeni_koksendika
+> Gençlere çadırda ders ver | Eski grevlerin hikâyesi | org+4 isci+2 kent+2 emek+2
+Bir stajyer not aldı. Usta "yazma, yaşa" dedi, sonra kalemini de o verdi.
+> Patronla arabuluculuk yap | İki tarafı da tanıyorsun | isci+2 *isveren+4 itibar+4
+Masaya oturduğunuzda iki taraf da size "bizim başkan" dedi.
+> Mahalleyi çadıra getir | Tencereyle, çocukla | gece+4 isci+2 org+3 kasa-.4
+O gece çadırda üç çeşit yemek vardı. Grev kilo aldırdı.
+
+## ek:yeni_kokis
+> Kârdan işçiye pay | Deneme yılı | isci+4 itibar+5 *isveren-4 kasa-.5
+Yıl sonunda bordroya bir satır eklendi. Yemekhanede uzun süre o satır okundu.
+> Tedarikçileri partiye çağır | Küçük atölyeler | esnaf+4 org+4 k2+3
+Kırk atölyenin sahibi geldi. Toplantı saat başı makine sesine alışık insanların sesiyle yapıldı.
+> Fabrikayı kardeşine devret | İş başka, siyaset başka | itibar+6 k1+3 kasa-.5 birlik+1
+Kapıdaki isim plakası söküldü. İzi duvarda kaldı.
+
+## ek:yeni_kokbaskan
+> Dernekler arası futbol turnuvası | Hemşehrilik sahada | gece+3 org+4 kutup-2 kasa-.4
+Final penaltılara kaldı. Kupayı kaybeden dernek taşıdı, kamyonet onundu.
+> Belediyecilik dersi ver | Her ilçeye bir kurs | org+5 itibar+3 kent+1
+İlk dersin konusu rögar kapağıydı. İki saat yetmedi.
+> Memlekete geri dönüş gezisi | Bir otobüs dolusu anı | kir+4 @ilac:ica org+2 kasa-.4
+Otobüs köye girerken herkes ayağa kalktı. Şoför de.
+
+## ek:yeni_kokakademi
+> Köy enstitüsü geleneğini anlat | Eli iş tutan aydın | kir+3 memur+3 k3+4
+Dersin yarısı kürsüde, yarısı bahçede geçti. Fasulyeler yaz sonunda olgunlaştı.
+> Öğrencilere araştırma yaptır | Mahalle mahalle rapor | itibar+5 org+3 gece+2 kasa-.4
+Beş yüz öğrenci, beş yüz defter. Yirmi sayfalık özet genel başkanın masasında duruyor.
+> Hocaları da davet et | Rakip görüşten bile | itibar+4 kutup-3 kent+3
+İki profesör sahnede tartıştı, yatakhanede devam etti. Gençler not vermeye başladı.
+
+// Kulis ve danışmanlar
+
+## ek:ku_yemek
+> Balık tutmaya git | Telefon çekmiyor | birlik+4 k1+2 k2+4 k3+2
+Kimse balık tutamadı. Ama kimse de kapıyı çarpıp çıkamadı, kayıktaydılar.
+> Görev dağılımını yeniden konuş | Kâğıt kalemle | birlik+3 org+2 k2+4 k4+3 k1-2
+Kâğıdın iki yüzü de doldu. İki isim karşılıklı yer değiştirdi, ikisi de memnun.
+
+## ek:ku_bagis
+> Rozet ve takvim sat | Yavaş ama neşeli | kasa+1.2 org+2
+Takvimde ağustos iki kez basılmış. En çok o satıldı.
+> Alacakları topla | Unutulan aidatlar | kasa+2 birlik-2
+Bir il başkanı üç yıllık borcunu bozuk parayla getirdi. Saymak öğleni buldu.
+
+## ek:ku_basin
+> Yerel gazeteleri ara | Küçük tiraj, sadık okur | kir+2 esnaf+1 itibar+2
+Yozgat'ta sekiz sütuna manşet oldunuz. Yanınızdaki haber kayıp bir danaydı.
+> Fotoğrafçıya zaman ayır | Bir kare bin söz | oy+.6 kent+1
+Yüz elli karenin birinde gerçekten gülüyordunuz. Onu seçtiler.
+
+## ek:ku_asker
+> Emekli generalle sohbet et | Kapı aralansın | ordu-5 itibar+1
+Eski haritalar açıldı. Asıl konu iki cümleyle, kapıda konuşuldu.
+> Meclis'te bilgi iste | Resmî ve açık | dem+4 ordu+2 kent+1
+Yanıt "gizli" kaşesiyle geldi. Kaşe bile bir yanıttı.
+
+## ek:dan_iktisat
+> Çarşı pazar endeksi çıkar | Resmî rakamın yanına | itibar+3 gece+2 enf-.5
+Endeksin içinde on iki ürün var. On üçüncüsü olan sabır ölçülemedi.
+> Yatırımcı sunumu hazırlat | Güven verici tablo | *isveren+7 buy+.1
+Sunum yirmi dakikaydı. Son slaytta yalnızca "sorular" yazıyordu, en uzun o sürdü.
+> Üretici kooperatifi modeli | Köyden rafa | kir+3 emek+2 itibar+1
+Danışman köyde üç gün kaldı. Döndüğünde grafikleri yerine peynir getirdi.
+
+## ek:dan_hukuk
+> Parti tüzüğünü elden geçir | Açık madde kalmasın | birlik+5 dem+1
+Tüzükte kendisiyle kavgalı iki madde bulundu. Barıştırıldılar.
+> Ücretsiz hukuk masası | Mahallede her cumartesi | gece+4 itibar+2 org+1 kasa-.4
+İlk cumartesi on dört kişi geldi. On ikisinin derdi kiraydı.
+> Azınlık ve inanç dosyası | Eksik hakların listesi | alevi+2 kurt+2 dem+3 kutup+1
+Liste uzundu. Danışman ilk maddeyi okudu, sonra gözlüğünü çıkarıp camını uzun uzun sildi.
+
+## ek:dan_teskilat
+> Boş ilçelere başkan bul | Harita tamamlansın | org+6 kir+1
+Bir ilçede başkanlığı eczacı kabul etti. Parti tabelası nöbetçi listesinin altında duruyor.
+> Delegelerle bölge toplantısı | Kurultay havası | birlik+3 k1+4 k2+3 org+2 kasa-.4
+Yoklama kâğıdında aynı imza iki kez çıktı. İkizlermiş.
+
+## ek:dan_kampanya
+> Köylere özel afiş | Az yazı, büyük resim | kir+3 oy+.4 kasa-.5
+Afişin birini muhtar ters astı. O köyde konuşma konusu bir hafta siz oldunuz.
+> Şarkı yaptır | Akılda kalsın | oy+.9 kasa-.7 gece+1
+Şarkıyı üç gün sonra rakip partinin şoförü de mırıldanıyordu.
