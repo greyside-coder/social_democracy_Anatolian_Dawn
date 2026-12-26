@@ -60,6 +60,7 @@ new-page: true
 - @danisman
 - @ilorgut
 - @gezi
+- @yasa
 - @rejim
 - @ayril
 - @ilerle
@@ -237,6 +238,40 @@ on-arrival: {! T.rejSandik(Q); T.adlar(Q); !}
 = [+ rejB +]
 
 [+ rejY +]
+
+- @tur: Devam
+
+@yasa
+title: Meclis'e yasa teklifi ver
+subtitle: Seçim barajı, düşünce suçu, sendika hakkı, kadın kotası ve başkaları. Yeterli oyu bulursanız tarih değişir. Turu harcamaz
+new-page: true
+choose-if: {! return T.yasaAcik(Q); !}
+unavailable-subtitle: Meclis'te en az 7 milletvekiliniz olmalı ve son teklifinizin üstünden birkaç tur geçmeli
+on-arrival: {! T.yasaAc(Q); !}
+
+= Hangi yasayı getiriyorsunuz?
+
+Bir teklif seçin, Meclis'te kaç oy alacağına bakın. Milletvekili sayınız, öteki partilerle ilişkiniz ve ortaklarınız sonucu belirler.
+
+- @yasa_ver
+- @gundem: Gündeme dön
+
+@yasa_ver
+title: Teklifi Meclis'e ver
+subtitle: Hemen oylanır. Reddedilirse itibar ve birlik biraz düşer
+choose-if: {! return T.yasaAcik(Q) && !!Q.yasaSec; !}
+unavailable-subtitle: Şu an teklif veremezsiniz
+on-arrival: {! T.yasaVer(Q); !}
+go-to: oylama
+
+@oylama
+title: Oylama
+new-page: true
+on-arrival: {! T.oyYap(Q); T.adlar(Q); !}
+
+= [+ oyB +]
+
+[+ oyY +]
 
 - @tur: Devam
 

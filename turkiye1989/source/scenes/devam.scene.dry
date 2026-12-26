@@ -13,6 +13,8 @@ Saat üçü iki geçiyordu. Gölcük, Adapazarı, Yalova ve Avcılar'da binalar 
 
 [? if {! return !T.icinde(Q); !} : İl başkanlarınız arıyor. Parti binaları yatakhaneye, seçim otobüsleri ambulansa döndü. ?]
 
+[? if {! return Q.f.denetimerken; !} : Yıllar önce çıkardığınız yapı denetimi yasasından sonra yapılan binalar ayakta. Yanlarındaki eski binalar değil. ?]
+
 - @deprem99_1
 - @deprem99_2
 - @deprem99_3
@@ -103,50 +105,65 @@ Meydan alkışladı. Dışişleri bürokratları cümlenin İngilizcesini üç k
 - @oyun.tur: Devam
 
 @sezer
-title: Çankaya'ya bir hâkim çıkıyor
+title: Çankaya'nın kapısı açık
 new-page: true
 
-= Çankaya'ya bir hâkim çıkıyor
+= Çankaya'nın kapısı açık
 
-Demirel'in süresi doldu, uzatma teklifi Meclis'te yetmedi. Şimdi masada kimsenin yüksek sesle itiraz etmediği bir ad var: Anayasa Mahkemesi Başkanı Ahmet Necdet Sezer.
+Demirel'in süresi doldu, uzatma teklifi Meclis'te yetmedi. Parti liderleri bir ortak ad arıyor: Anayasa Mahkemesi Başkanı Ahmet Necdet Sezer. İmza kâğıdı masada, ama henüz herkes imzalamadı.
+
+[? if {! return (Q.mv[Q.p]||0) >= 100; !} : Meclis'te grubunuz büyük. Siz istemezseniz bu iş uzar. ?]
 
 - @sezer_1
 - @sezer_2
 - @sezer_3
+- @sezer_4
 
 @sezer_1
 title: Ortak adayı destekle
-subtitle: Bir kez olsun kavga çıkmasın
+subtitle: Ahmet Necdet Sezer, kavgasız bir seçim
 new-page: true
-on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Ortak adayı destekle", "kutup-4 dem+4 itibar+2 ordu-2", ["dsp","anap","rp","dyp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Ortak adayı destekle", "kutup-3 dem+4 itibar+2 ordu-2 @oyla:cb00,aday", ["dsp","anap","rp","dyp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Ortak adayı destekle
 
-Oylama uzadı ama küfür duyulmadı. Meclis stenografları bunu ayrıca not etti.
+İmzayı attınız. Kalem masada elden ele dolaştı, sonunda kimde kaldığı bilinmiyor.
 
 - @oyun.tur: Devam
 
 @sezer_2
-title: Kendi adayını çıkar
-subtitle: Kazanmasa da duyulur
+title: Partinden bir aday çıkar
+subtitle: Kendi milletvekilleriniz ve ortaklarınız yeterse Çankaya sizin
 new-page: true
-on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Kendi adayını çıkar", "birlik+3 kutup+2 itibar-1", 0); !}
+on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Partinden bir aday çıkar", "birlik+3 kutup+2 @oyla:cb00,ben", 0); !}
 
-= Kendi adayını çıkar
+= Partinden bir aday çıkar
 
-Adayınızın aldığı oy, grubunuzdan altı fazlaydı. Altı kişi hâlâ aranıyor.
+Adayınız koridorda tek tek el sıktı. Bazı eller sıcaktı, bazıları cepteydi.
 
 - @oyun.tur: Devam
 
 @sezer_3
-title: Cumhurbaşkanını halk seçsin de
-subtitle: Kapıyı bugünden arala
+title: Başka bir uzlaşma adayı öner
+subtitle: Kurmaca bir anayasa profesörü: Nihal Erdemli
 new-page: true
-on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Cumhurbaşkanını halk seçsin de", "kir+2 kent+1 dem+1 #halksec", 0); !}
+on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Başka bir uzlaşma adayı öner", "itibar+2 birlik-2 kutup-1 @oyla:cb00,uzlasi", 0); !}
 
-= Cumhurbaşkanını halk seçsin de
+= Başka bir uzlaşma adayı öner
 
-Teklifiniz tozlu bir rafa kondu. Yedi yıl sonra o rafa yeniden bakılacak.
+Profesör telefonu üçüncü çalışta açtı, "sınav kâğıdı okuyorum" dedi, sonra dinledi.
+
+- @oyun.tur: Devam
+
+@sezer_4
+title: Meclis'e değil halka sor
+subtitle: Anayasa değişikliği, beşte üç gerekir. Kabul edilirse hemen sandık kurulur
+new-page: true
+on-arrival: {! T.karar(Q, "devam_sezer", "Cumhurbaşkanı seçimi: Meclis'e değil halka sor", "kir+2 kent+1 dem+1 @oyla:halk00,evet", 0); !}
+
+= Meclis'e değil halka sor
+
+Teklifiniz tek sayfaydı. Karşı çıkanların gerekçesi on bir sayfa.
 
 - @oyun.tur: Devam
 
@@ -157,6 +174,8 @@ new-page: true
 = Kara Çarşamba
 
 Millî Güvenlik Kurulu'nda cumhurbaşkanı ile başbakan tartıştı, toplantı yarıda kaldı. İki gün içinde faiz gecelik dört haneye çıktı, dolar serbest bırakıldı.
+
+[? if {! return Q.f.bagimsizmb || Q.f.banka; !} : Bankaların denetimi için yıllar önce söylediklerinizi şimdi herkes tekrarlıyor. ?]
 
 [? if {! return T.icinde(Q); !} : Hazine'de yarın ödenecek bir maaş listesi, bugün boşalan bir kasa var. Washington'dan bir iktisatçının adı geçiyor. ?]
 
@@ -349,12 +368,14 @@ on-arrival: {! T.karar(Q, "devam_dspbol", "DSP ikiye bölünüyor: Erken seçimi
 - @oyun.tur: Devam
 
 @uyum
-title: İdam cezası kalkıyor
+title: İdam cezası oylanıyor
 new-page: true
 
-= İdam cezası kalkıyor
+= İdam cezası oylanıyor
 
-Meclis yazın ortasında gece mesaisinde. Pakette idamın kaldırılması, Kürtçe yayın ve kurs izni var. Koalisyonun bir ortağı karşı, muhalefetin yarısı yanında.
+Meclis yazın ortasında gece mesaisinde. Pakette idamın kaldırılması, Kürtçe yayın ve kurs izni var. Avrupa kapısının anahtarı bu oylama. Koalisyonun bir ortağı karşı, muhalefetin yarısı yanında.
+
+[? if {! return Q.f.idam; !} : İdam cezasını siz yıllar önce kaldırmıştınız, geriye dil ve yayın maddeleri kaldı. ?]
 
 - @uyum_1
 - @uyum_2
@@ -364,23 +385,23 @@ Meclis yazın ortasında gece mesaisinde. Pakette idamın kaldırılması, Kürt
 title: Pakete evet de
 subtitle: Bir gecede on dört yıllık borç
 new-page: true
-on-arrival: {! T.karar(Q, "devam_uyum", "Avrupa uyum yasaları: Pakete evet de", "dem+8 ab+9 kurt+4 ordu+2 kir-1 ~mhp-4", ["dsp","anap","rp","dyp","shp","hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_uyum", "Avrupa uyum yasaları: Pakete evet de", "dem+2 ab+2 kurt+2 kir-1 ~mhp-4 @oyla:uyum,evet", ["dsp","anap","rp","dyp","shp","hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Pakete evet de
 
-Oylama sabaha karşı bitti. Bir tutanakçı saati yazdı, yanına da "aydınlık" diye not düştü.
+Grubunuz sıralardan kalkmadı. Kantindeki son tost ikiye bölündü, sonra dörde.
 
 - @oyun.tur: Devam
 
 @uyum_2
-title: İdama evet, dil maddelerine hayır de
-subtitle: Yarım paket
+title: Grubunu serbest bırak
+subtitle: Herkes kendi hesabını versin
 new-page: true
-on-arrival: {! T.karar(Q, "devam_uyum", "Avrupa uyum yasaları: İdama evet, dil maddelerine hayır de", "ab+3 dem+2 kir+2 kurt-4 birlik+1", 0); !}
+on-arrival: {! T.karar(Q, "devam_uyum", "Avrupa uyum yasaları: Grubunu serbest bırak", "birlik+1 itibar-2 @oyla:uyum,serbest", 0); !}
 
-= İdama evet, dil maddelerine hayır de
+= Grubunu serbest bırak
 
-Yarım paket yarım alkış aldı. Brüksel'den gelen mektupta bir "ancak" vardı.
+Bazı milletvekilleri uçak saatini öne aldı. Uçaklar da rötar yaptı.
 
 - @oyun.tur: Devam
 
@@ -388,7 +409,7 @@ Yarım paket yarım alkış aldı. Brüksel'den gelen mektupta bir "ancak" vard�
 title: Karşı çık
 subtitle: "Terörün cezası olmaz mı?"
 new-page: true
-on-arrival: {! T.karar(Q, "devam_uyum", "Avrupa uyum yasaları: Karşı çık", "kir+4 ab-6 dem-4 kurt-5 kutup+4 ~mhp+8", 0); !}
+on-arrival: {! T.karar(Q, "devam_uyum", "Avrupa uyum yasaları: Karşı çık", "kir+4 kurt-5 kutup+4 ~mhp+8 @oyla:uyum,hayir", 0); !}
 
 = Karşı çık
 
@@ -462,11 +483,11 @@ ABD, Irak'a kuzeyden de girmek için 62 bin askerini Türkiye'den geçirmek isti
 title: Hayır oyu ver
 subtitle: Komşunun savaşına kapı açma
 new-page: true
-on-arrival: {! T.karar(Q, "devam_tezkere", "1 Mart tezkeresi: Hayır oyu ver", "itibar+4 dem+4 *abd-14 *arap+8 kent+2 kurt+2", ["shp","hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_tezkere", "1 Mart tezkeresi: Hayır oyu ver", "itibar+4 dem+2 *abd-6 *arap+3 kent+2 kurt+2 @oyla:tezkere,hayir", ["shp","hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Hayır oyu ver
 
-Oylar sayıldı, önce geçti sanıldı, sonra geçmediği anlaşıldı. Dışarıda kalabalık haberi radyodan duydu.
+Bir milletvekiliniz oyunu kullanırken elini göğsüne koydu. Kameralar onu buldu.
 
 - @oyun.tur: Devam
 
@@ -474,7 +495,7 @@ Oylar sayıldı, önce geçti sanıldı, sonra geçmediği anlaşıldı. Dışar
 title: Evet oyu ver
 subtitle: Masada olmak için
 new-page: true
-on-arrival: {! T.karar(Q, "devam_tezkere", "1 Mart tezkeresi: Evet oyu ver", "*abd+14 itibar-3 dem-2 *isveren+4 kutup+3", 0); !}
+on-arrival: {! T.karar(Q, "devam_tezkere", "1 Mart tezkeresi: Evet oyu ver", "*abd+5 itibar-3 dem-2 *isveren+2 kutup+3 @oyla:tezkere,evet", 0); !}
 
 = Evet oyu ver
 
@@ -486,7 +507,7 @@ Kredi paketinin rakamı kürsüde iki kez okundu. İkincisinde salon daha sessiz
 title: Grubunu serbest bırak
 subtitle: Herkes vicdanıyla
 new-page: true
-on-arrival: {! T.karar(Q, "devam_tezkere", "1 Mart tezkeresi: Grubunu serbest bırak", "dem+5 birlik-3 *abd-8 itibar+2", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_tezkere", "1 Mart tezkeresi: Grubunu serbest bırak", "dem+4 birlik-3 itibar+2 @oyla:tezkere,serbest", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Grubunu serbest bırak
 
@@ -548,7 +569,7 @@ new-page: true
 
 = Adada iki ayrı sandık
 
-Kıbrıs'ın iki yanında aynı gün aynı metin oylanıyor. Lefkoşa'nın kuzeyinde gençler "evet" diye yürüyor, Ankara'da emekli diplomatlar iç çekiyor.
+Kıbrıs'ın iki yanında aynı gün aynı metin oylanıyor. Lefkoşa'nın kuzeyinde gençler "evet" diye yürüyor, Ankara'da emekli diplomatlar iç çekiyor. Güneyde sonucu, Atina'yla ve Avrupa'yla aranızın ne kadar iyi olduğu da etkileyecek.
 
 - @annan_1
 - @annan_2
@@ -558,7 +579,7 @@ Kıbrıs'ın iki yanında aynı gün aynı metin oylanıyor. Lefkoşa'nın kuzey
 title: "Bir adım önde ol" çizgisini savun
 subtitle: Çözümsüzlük çözüm değildir
 new-page: true
-on-arrival: {! T.karar(Q, "devam_annan", "Annan Planı oylaması: \"Bir adım önde ol\" çizgisini savun", "ab+8 *yunan+12 baris+2 kir-2 ordu+3 itibar+2", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_annan", "Annan Planı oylaması: \"Bir adım önde ol\" çizgisini savun", "ab+8 *yunan+12 baris+2 kir-2 ordu+3 itibar+2 @kibris:4", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = "Bir adım önde ol" çizgisini savun
 
@@ -570,7 +591,7 @@ Haritanın üstündeki yeşil çizgiye bir öğrenci köprü çizdi. Resim bir s
 title: Plana karşı çık
 subtitle: Garantörlük tartışılamaz
 new-page: true
-on-arrival: {! T.karar(Q, "devam_annan", "Annan Planı oylaması: Plana karşı çık", "kir+4 memur+2 ab-6 *yunan-8 kutup+3", 0); !}
+on-arrival: {! T.karar(Q, "devam_annan", "Annan Planı oylaması: Plana karşı çık", "kir+4 memur+2 ab-6 *yunan-8 kutup+3 @kibris:-10", 0); !}
 
 = Plana karşı çık
 
@@ -582,7 +603,7 @@ Miting kalabalıktı. Ada'dan gelen gençler ise karşı kaldırımda durdu.
 title: Kararı Kıbrıslılara bırak
 subtitle: Ankara sussun
 new-page: true
-on-arrival: {! T.karar(Q, "devam_annan", "Annan Planı oylaması: Kararı Kıbrıslılara bırak", "dem+4 itibar+2 ab+2", 0); !}
+on-arrival: {! T.karar(Q, "devam_annan", "Annan Planı oylaması: Kararı Kıbrıslılara bırak", "dem+4 itibar+2 ab+2 @kibris:0", 0); !}
 
 = Kararı Kıbrıslılara bırak
 
@@ -606,7 +627,7 @@ Gece yarısına kadar süren pazarlıkta bir ülke son anda itiraz etti, sonra g
 title: Takvime sahip çık
 subtitle: Otuz beş başlık, her biri bir reform
 new-page: true
-on-arrival: {! T.karar(Q, "devam_muzakere", "Avrupa müzakereleri: Takvime sahip çık", "ab+9 dem+4 kent+2 *isveren+5 buy+.4", ["rp","shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_muzakere", "Avrupa müzakereleri: Takvime sahip çık", "ab+9 dem+4 kent+2 *isveren+5 buy+.4 @fasil:1", ["rp","shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Takvime sahip çık
 
@@ -618,7 +639,7 @@ Birinci başlık bir günde açıldı ve kapandı. Herkes hepsinin böyle sürec
 title: Çalışma ve çevre başlıklarını öne al
 subtitle: Avrupa yalnız ihracat değil
 new-page: true
-on-arrival: {! T.karar(Q, "devam_muzakere", "Avrupa müzakereleri: Çalışma ve çevre başlıklarını öne al", "emek+6 isci+3 ab+4 *isveren-3", 0); !}
+on-arrival: {! T.karar(Q, "devam_muzakere", "Avrupa müzakereleri: Çalışma ve çevre başlıklarını öne al", "emek+6 isci+3 ab+4 *isveren-3 @fasil:2", 0); !}
 
 = Çalışma ve çevre başlıklarını öne al
 
@@ -635,6 +656,54 @@ on-arrival: {! T.karar(Q, "devam_muzakere", "Avrupa müzakereleri: \"Ayrıcalık
 = "Ayrıcalıklı ortaklık" sözüne sert çık
 
 Cümle Brüksel'de kayda geçti. Kaydın yanına "bekleniyordu" yazılmış.
+
+- @oyun.tur: Devam
+
+@liman06
+title: Bir liman, sekiz fasıl
+new-page: true
+
+= Bir liman, sekiz fasıl
+
+Avrupa Birliği, Türk limanlarının Kıbrıs Rum gemilerine açılmasını istiyor. Açılmazsa otuz beş fasıldan sekizi dondurulacak. Mersin'de bir liman işçisi "gemi gemidir, halatı aynı" diyor.
+
+- @liman06_1
+- @liman06_2
+- @liman06_3
+
+@liman06_1
+title: Önce kuzeye ambargo kalksın de
+subtitle: Karşılıksız adım yok, sekiz fasıl donar
+new-page: true
+on-arrival: {! T.karar(Q, "devam_liman06", "Avrupa'da Kıbrıs düğümü: Önce kuzeye ambargo kalksın de", "kir+3 itibar+2 ab-4 *yunan-3", ["rp","shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+
+= Önce kuzeye ambargo kalksın de
+
+Sekiz dosya aynı gün aynı dolaba kaldırıldı. Dolabın anahtarı iki ayrı başkentte.
+
+- @oyun.tur: Devam
+
+@liman06_2
+title: Limanları aç
+subtitle: Fasıllar açık kalır, içeride tepki büyük
+new-page: true
+on-arrival: {! T.karar(Q, "devam_liman06", "Avrupa'da Kıbrıs düğümü: Limanları aç", "ab+8 *yunan+9 kir-5 birlik-5 kutup+3 ordu+4 oy-1 #liman @fasil:2", 0); !}
+
+= Limanları aç
+
+İlk gemi sabah altıda yanaştı, portakal getirmişti. Akşam haberlerinde portakalı kimin yiyeceği tartışıldı.
+
+- @oyun.tur: Devam
+
+@liman06_3
+title: Bir liman aç, karşılığında Magosa'yı iste
+subtitle: Küçük adım, uzun pazarlık
+new-page: true
+on-arrival: {! T.karar(Q, "devam_liman06", "Avrupa'da Kıbrıs düğümü: Bir liman aç, karşılığında Magosa'yı iste", "ab+4 *yunan+4 dem+1 kir-2 itibar+2 @fasil:1", 0); !}
+
+= Bir liman aç, karşılığında Magosa'yı iste
+
+Teklifiniz altı ay komisyonda kaldı. Komisyon başkanı değişince baştan okundu.
 
 - @oyun.tur: Devam
 
@@ -880,6 +949,69 @@ on-arrival: {! T.karar(Q, "devam_bagimsiz07", "Bağımsız adaylar: Sol partiler
 
 - @oyun.tur: Devam
 
+@cumhur07
+title: Çankaya için son tur
+new-page: true
+
+= Çankaya için son tur
+
+Yeni Meclis'in ilk büyük işi cumhurbaşkanını seçmek. Hükümetin adayı [+ hukaday +]. Son turda salt çoğunluk yetiyor, yani herkes sandalye sayıyor.
+
+- @cumhur07_1
+- @cumhur07_2
+- @cumhur07_3
+- @cumhur07_4
+
+@cumhur07_1
+title: Hükümetin adayına oy ver
+subtitle: Sayı yeterse iş bir günde biter
+new-page: true
+on-arrival: {! T.karar(Q, "devam_cumhur07", "2007 cumhurbaşkanı seçimi: Hükümetin adayına oy ver", "birlik+2 @oyla:cb07,aday", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+
+= Hükümetin adayına oy ver
+
+Grubunuz oy pusulasını katlarken kimse konuşmadı. Katlama biçimi bile aynıydı.
+
+- @oyun.tur: Devam
+
+@cumhur07_2
+title: Partinden bir aday çıkar
+subtitle: Hükümetin çoğunluğu yoksa şansınız var
+new-page: true
+view-if: {! return !Q.basbakan || !T.icinde(Q); !}
+on-arrival: {! T.karar(Q, "devam_cumhur07", "2007 cumhurbaşkanı seçimi: Partinden bir aday çıkar", "birlik+3 kutup+1 @oyla:cb07,ben", 0); !}
+
+= Partinden bir aday çıkar
+
+Adayınız bütün grupları dolaştı. Üçünde aynı bisküvi ikram edildi.
+
+- @oyun.tur: Devam
+
+@cumhur07_3
+title: Partiler üstü bir ad öner
+subtitle: Kurmaca bir anayasa profesörü: Nihal Erdemli
+new-page: true
+on-arrival: {! T.karar(Q, "devam_cumhur07", "2007 cumhurbaşkanı seçimi: Partiler üstü bir ad öner", "itibar+2 kutup-3 birlik-2 @oyla:cb07,uzlasi", 0); !}
+
+= Partiler üstü bir ad öner
+
+Adı duyan muhabirler önce kitaplarına, sonra fakülteye koştu.
+
+- @oyun.tur: Devam
+
+@cumhur07_4
+title: Oylamaya katılma
+subtitle: Boş sıralar da bir cevaptır
+new-page: true
+view-if: {! return !Q.basbakan || !T.icinde(Q); !}
+on-arrival: {! T.karar(Q, "devam_cumhur07", "2007 cumhurbaşkanı seçimi: Oylamaya katılma", "memur+2 kent+1 kutup+3 itibar-1 @oyla:cb07,hayir", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+
+= Oylamaya katılma
+
+Kulisteki televizyondan izlediniz. Çaycı iki tepsi fazla çay yaptı.
+
+- @oyun.tur: Devam
+
 @halkoyu07
 title: Cumhurbaşkanını kim seçsin?
 new-page: true
@@ -896,7 +1028,7 @@ Sandıkta kısa bir soru var, sonucu uzun sürecek. Kabul edilirse cumhurbaşkan
 title: Evet de
 subtitle: Halk seçsin
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu07", "2007 halk oylaması: Evet de", "kir+2 gece+2 oy+1 dem+1", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu07", "2007 halk oylaması: Evet de", "kir+2 gece+2 oy+.5 kasa-.5 @sandik:h07,evet", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Evet de
 
@@ -908,7 +1040,7 @@ Kampanya sakin geçti. Oylamadan bir gün önce kahvelerde en çok hava durumu k
 title: Hayır de
 subtitle: İki başlı bir devlet doğar
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu07", "2007 halk oylaması: Hayır de", "memur+3 kent+2 dem+2 oy-.5", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu07", "2007 halk oylaması: Hayır de", "memur+3 kent+2 dem+1 kasa-.5 @sandik:h07,hayir", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Hayır de
 
@@ -920,7 +1052,7 @@ Uyarınızı iki anayasa profesörü ve bir balıkçı alıntıladı. Balıkçı
 title: "Önce barajı konuşalım" de
 subtitle: Asıl engel yüzde on
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu07", "2007 halk oylaması: \"Önce barajı konuşalım\" de", "dem+4 itibar+2 kurt+2", 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu07", "2007 halk oylaması: \"Önce barajı konuşalım\" de", "dem+4 itibar+2 kurt+2 @sandik:h07,serbest", 0); !}
 
 = "Önce barajı konuşalım" de
 
@@ -944,11 +1076,11 @@ Meclis, üniversitelerdeki başörtüsü yasağını kaldırmak için anayasanı
 title: Değişikliğe evet de
 subtitle: Eğitim hakkı herkesindir
 new-page: true
-on-arrival: {! T.karar(Q, "devam_basortusu", "Başörtüsü yasağı: Değişikliğe evet de", "gece+3 kir+3 dem+3 kutup+4 memur-2 ordu+3", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_basortusu", "Başörtüsü yasağı: Değişikliğe evet de", "gece+3 kir+3 dem+3 kutup+4 memur-2 ordu+2 @oyla:ortu,evet", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Değişikliğe evet de
 
-Kapıdaki görevli ertesi sabah kime ne diyeceğini bilemedi. Kimseye bir şey demedi, kapı ilk kez hızlı çalıştı.
+Kapıdaki görevli ertesi sabah kime ne diyeceğini bilemedi. Önce sonucu bekleyeceğini söyledi.
 
 - @oyun.tur: Devam
 
@@ -956,19 +1088,19 @@ Kapıdaki görevli ertesi sabah kime ne diyeceğini bilemedi. Kimseye bir şey d
 title: Anayasa Mahkemesi'ne götür
 subtitle: Laikliğin sınırı
 new-page: true
-on-arrival: {! T.karar(Q, "devam_basortusu", "Başörtüsü yasağı: Anayasa Mahkemesi'ne götür", "memur+3 alevi+3 kent+2 gece-4 kutup+5 dem-2", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_basortusu", "Başörtüsü yasağı: Anayasa Mahkemesi'ne götür", "memur+3 alevi+3 kent+2 gece-4 kutup+4 dem-2 @oyla:ortu,hayir", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Anayasa Mahkemesi'ne götür
 
-Mahkeme değişikliği iptal etti. Aynı öğrenciler aynı kapıda bir yıl daha bekledi.
+Dilekçe bir valizle taşındı. İmza listesinin altına bir sayfa daha eklendi, belki lazım olur diye.
 
 - @oyun.tur: Devam
 
 @basortusu_3
 title: Yasağı kaldır, baskıya da güvence ekle
-subtitle: Örtene de örtmeyene de
+subtitle: Karşı çıkanlar 110 imza bulamazsa mahkeme yolu kapanır
 new-page: true
-on-arrival: {! T.karar(Q, "devam_basortusu", "Başörtüsü yasağı: Yasağı kaldır, baskıya da güvence ekle", "dem+6 kutup-5 itibar+4 birlik-3", 0); !}
+on-arrival: {! T.karar(Q, "devam_basortusu", "Başörtüsü yasağı: Yasağı kaldır, baskıya da güvence ekle", "dem+4 kutup-4 itibar+4 birlik-3 ~chp+8 @oyla:ortu,guvence", 0); !}
 
 = Yasağı kaldır, baskıya da güvence ekle
 
@@ -1284,11 +1416,11 @@ Darbenin otuzuncu yılında anayasa değişikliği oylanıyor. Yirmi altı madde
 title: Evet
 subtitle: Darbe anayasasıyla hesaplaşma
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Evet", "dem+2 gece+2 oy+1.5 ordu-6 kutup+3", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Evet", "dem+2 gece+2 oy+1 kutup+3 kasa-.5 @sandik:h10,evet", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Evet
 
-Otuz yıl sonra ilk kez bir general ifadeye çağrıldı. Mahkeme salonunun yolunu soran bir emekli tutuklu, kapıda beklemeyi tercih etti.
+Darbede tutuklanmış bir emekli kürsüye çıktı. Konuşması üç cümleydi, alkışı üç dakika.
 
 - @oyun.tur: Devam
 
@@ -1296,7 +1428,7 @@ Otuz yıl sonra ilk kez bir general ifadeye çağrıldı. Mahkeme salonunun yolu
 title: Hayır
 subtitle: Paketin içindeki yargı maddeleri için
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Hayır", "memur+3 kent+2 alevi+2 dem+2 kutup+3", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Hayır", "memur+3 kent+2 alevi+2 dem+1 kutup+3 kasa-.5 @sandik:h10,hayir", ["shp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Hayır
 
@@ -1308,7 +1440,7 @@ on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Hayır", "mem
 title: Boykot
 subtitle: Bizim sorumuz sandıkta yok
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Boykot", "kurt+3 dem+1 org+2 kutup+1", ["hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: Boykot", "kurt+3 dem+1 org+2 kutup+1 @sandik:h10,serbest", ["hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
 = Boykot
 
@@ -1320,7 +1452,7 @@ Bölgede bazı sandıklar akşama kadar açılmadı. Görevliler birlikte domino
 title: "Yetmez ama evet"
 subtitle: Eksik, ama ileri
 new-page: true
-on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: \"Yetmez ama evet\"", "dem+3 ab+3 kent+1 birlik-3", 0); !}
+on-arrival: {! T.karar(Q, "devam_halkoyu10", "2010 halk oylaması: \"Yetmez ama evet\"", "dem+3 ab+3 kent+1 birlik-3 @sandik:h10,evet", 0); !}
 
 = "Yetmez ama evet"
 
@@ -1421,6 +1553,54 @@ on-arrival: {! T.karar(Q, "devam_suriye", "Suriye'den gelenler: Sınırda tampon
 = Sınırda tampon bölge ve kota iste
 
 Otobüs durağında aynı cümle iki ay sonra herkesin ağzındaydı.
+
+- @oyun.tur: Devam
+
+@gundem12
+title: Tozlu dosyaya yeni kapak
+new-page: true
+
+= Tozlu dosyaya yeni kapak
+
+Brüksel ile Ankara "pozitif gündem" adıyla sekiz çalışma grubu kuruyor. Müzakere yavaşladı, ama masa hâlâ yerinde. Bir uzman, "dosyalar bizden yaşlı" diyor.
+
+- @gundem12_1
+- @gundem12_2
+- @gundem12_3
+
+@gundem12_1
+title: Teknik işleri sürdür
+subtitle: Şirketler hukuku, tüketici, gıda
+new-page: true
+on-arrival: {! T.karar(Q, "devam_gundem12", "Avrupa ile pozitif gündem: Teknik işleri sürdür", "ab+3 *isveren+3 @fasil:1", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+
+= Teknik işleri sürdür
+
+Peynir etiketleri değişti. Peynir aynı kaldı.
+
+- @oyun.tur: Devam
+
+@gundem12_2
+title: Yargı ve temel haklar fasıllarını öne al
+subtitle: En zoru en başa
+new-page: true
+on-arrival: {! T.karar(Q, "devam_gundem12", "Avrupa ile pozitif gündem: Yargı ve temel haklar fasıllarını öne al", "dem+6 ab+6 ordu+1 kutup+1 #abhiz @fasil:3", 0); !}
+
+= Yargı ve temel haklar fasıllarını öne al
+
+Hâkim güvencesi için yazılan madde tek satırdı. Üstünde dört ay konuşuldu.
+
+- @oyun.tur: Devam
+
+@gundem12_3
+title: "Avrupa'ya mecbur değiliz" de
+subtitle: Başka pazarlar var
+new-page: true
+on-arrival: {! T.karar(Q, "devam_gundem12", "Avrupa ile pozitif gündem: \"Avrupa'ya mecbur değiliz\" de", "kir+2 ab-8 *arap+5 *rusya+4 *isveren-4", 0); !}
+
+= "Avrupa'ya mecbur değiliz" de
+
+Salon alkışladı. İhracatçılar birliği başkanı alkışlarken saatine baktı.
 
 - @oyun.tur: Devam
 
@@ -1566,7 +1746,7 @@ title: Bakanları Yüce Divan'a gönder
 subtitle: Kendi evini temizle
 new-page: true
 view-if: {! return T.icinde(Q); !}
-on-arrival: {! T.karar(Q, "devam_aralik17", "17 Aralık soruşturması: Bakanları Yüce Divan'a gönder", "itibar+9 dem+8 birlik-10 oy-1 k3+4", 0); !}
+on-arrival: {! T.karar(Q, "devam_aralik17", "17 Aralık soruşturması: Bakanları Yüce Divan'a gönder", "itibar+5 dem+3 birlik-8 oy-1 k3+4 @oyla:divan,evet", 0); !}
 
 = Bakanları Yüce Divan'a gönder
 
@@ -1588,14 +1768,14 @@ Kürsüye bir ayakkabı kutusu koydunuz. İçi boştu, herkes içine baktı.
 - @oyun.tur: Devam
 
 @aralik17_4
-title: Hem yolsuzluğu hem yargıdaki kadroyu araştır
-subtitle: İki dosya, tek masa
+title: Bakanlar için Yüce Divan oylaması iste
+subtitle: Hem yolsuzluk hem yargıdaki kadro araştırılsın
 new-page: true
-on-arrival: {! T.karar(Q, "devam_aralik17", "17 Aralık soruşturması: Hem yolsuzluğu hem yargıdaki kadroyu araştır", "dem+6 itibar+4 kutup-1", 0); !}
+on-arrival: {! T.karar(Q, "devam_aralik17", "17 Aralık soruşturması: Bakanlar için Yüce Divan oylaması iste", "dem+3 itibar+3 kutup+1 @oyla:divan,evet", 0); !}
 
-= Hem yolsuzluğu hem yargıdaki kadroyu araştır
+= Bakanlar için Yüce Divan oylaması iste
 
-Önergenize iki taraf da "ama" ile başlayan cevap verdi.
+Önergenize iki taraf da "ama" ile başlayan cevap verdi. Sıra sayımda.
 
 - @oyun.tur: Devam
 
@@ -1613,13 +1793,13 @@ Yerin iki kilometre içinde yangın çıktı. Kapıda aileler, elinde liste olan
 
 @soma_1
 title: Maden denetimini kamuya al
-subtitle: Taşeron ve üretim baskısı bitsin
+subtitle: Taşeron ve üretim baskısı bitsin, Meclis oylasın
 new-page: true
-on-arrival: {! T.karar(Q, "devam_soma", "Soma: Maden denetimini kamuya al", "emek+9 isci+5 *isveren-6 itibar+4 dem+1", 0); !}
+on-arrival: {! T.karar(Q, "devam_soma", "Soma: Maden denetimini kamuya al", "emek+3 isci+3 *isveren-3 itibar+2 @oyla:maden,evet", 0); !}
 
 = Maden denetimini kamuya al
 
-Yönetmelik kalındı. Bir madenci eşi yalnızca bir maddesini okudu, yaşam odası maddesini.
+Teklifinizin gerekçesinde üç yüz bir ad vardı. Kürsüde hepsi okundu.
 
 - @oyun.tur: Devam
 
@@ -1693,6 +1873,130 @@ on-arrival: {! T.karar(Q, "devam_kobani", "Kobani: Kamu güvenliğini öne al", 
 = Kamu güvenliğini öne al
 
 Paket yasalaştı. Bölgede eski seçmeniniz ilk kez size kapıyı aralık açtı.
+
+- @oyun.tur: Devam
+
+@cumhur14
+title: Çankaya yine Meclis'te
+new-page: true
+
+= Çankaya yine Meclis'te
+
+2007'de halk "Meclis seçsin" demişti. Yedi yıl doldu ve sandalyeler yeniden sayılıyor. Hükümetin adayı [+ hukaday +].
+
+- @cumhur14_1
+- @cumhur14_2
+- @cumhur14_3
+- @cumhur14_4
+
+@cumhur14_1
+title: Hükümetin adayına oy ver
+subtitle: Sayı yeterse iş bir günde biter
+new-page: true
+on-arrival: {! T.karar(Q, "devam_cumhur14", "2014 cumhurbaşkanı seçimi: Hükümetin adayına oy ver", "birlik+1 kutup+1 @oyla:cb14,aday", 0); !}
+
+= Hükümetin adayına oy ver
+
+Oy pusulası bu kez bilgisayarla basıldı. Yazıcı ilk denemede kâğıt sıkıştırdı.
+
+- @oyun.tur: Devam
+
+@cumhur14_2
+title: Partinden bir aday çıkar
+subtitle: Hükümetin çoğunluğu yoksa şansınız var
+new-page: true
+view-if: {! return !Q.basbakan || !T.icinde(Q); !}
+on-arrival: {! T.karar(Q, "devam_cumhur14", "2014 cumhurbaşkanı seçimi: Partinden bir aday çıkar", "birlik+3 kutup+1 @oyla:cb14,ben", 0); !}
+
+= Partinden bir aday çıkar
+
+Adayınız gençliğinde aynı salonda çay dağıtmıştı. Bunu üç kez anlattı, dördüncüsünde soruldu.
+
+- @oyun.tur: Devam
+
+@cumhur14_3
+title: Partiler üstü bir ad öner
+subtitle: Kurmaca bir anayasa profesörü: Nihal Erdemli
+new-page: true
+on-arrival: {! T.karar(Q, "devam_cumhur14", "2014 cumhurbaşkanı seçimi: Partiler üstü bir ad öner", "itibar+2 kutup-3 birlik-2 @oyla:cb14,uzlasi", 0); !}
+
+= Partiler üstü bir ad öner
+
+Adı telaffuz etmek kolaydı, bu bile bir artıydı.
+
+- @oyun.tur: Devam
+
+@cumhur14_4
+title: Oylamaya katılma
+subtitle: Boş sıralar da bir cevaptır
+new-page: true
+view-if: {! return !Q.basbakan || !T.icinde(Q); !}
+on-arrival: {! T.karar(Q, "devam_cumhur14", "2014 cumhurbaşkanı seçimi: Oylamaya katılma", "kutup+3 itibar-1 org+1 @oyla:cb14,hayir", 0); !}
+
+= Oylamaya katılma
+
+Boş sıraların fotoğrafı güzel çıktı. Sayım onsuz sürdü.
+
+- @oyun.tur: Devam
+
+@dolmabahce
+title: On maddelik bir kâğıt
+new-page: true
+
+= On maddelik bir kâğıt
+
+Dolmabahçe'de hükümet ile HDP yan yana oturup on madde okudu. Silah bırakma çağrısı ilk kez aynı kameraya söylendi. Şimdi soru şu: Bu kâğıt yasa olacak mı, yoksa çekmeceye mi girecek?
+
+- @dolmabahce_1
+- @dolmabahce_2
+- @dolmabahce_3
+- @dolmabahce_4
+
+@dolmabahce_1
+title: Maddeleri hemen yasalaştır
+subtitle: Barışın adresi Meclis olsun
+new-page: true
+on-arrival: {! T.karar(Q, "devam_dolmabahce", "Dolmabahçe açıklaması: Maddeleri hemen yasalaştır", "kurt+3 dem+2 kir-2 @oyla:dolmabahce,evet", 0); !}
+
+= Maddeleri hemen yasalaştır
+
+Taslağı iki eski düşman birlikte daktilo etti. Hatalar için aynı silgi kullanıldı.
+
+- @oyun.tur: Devam
+
+@dolmabahce_2
+title: Seçimden sonraya bırak
+subtitle: Meydanda başka, masada başka
+new-page: true
+on-arrival: {! T.karar(Q, "devam_dolmabahce", "Dolmabahçe açıklaması: Seçimden sonraya bırak", "kir+2 baris-10 kurt-4 birlik+2", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+
+= Seçimden sonraya bırak
+
+Kâğıt çekmeceye kondu. Çekmecenin anahtarı temmuzda kayboldu.
+
+- @oyun.tur: Devam
+
+@dolmabahce_3
+title: Muhalefetle ortak komisyon kur, sonra oyla
+subtitle: Yavaş, ama geniş
+new-page: true
+on-arrival: {! T.karar(Q, "devam_dolmabahce", "Dolmabahçe açıklaması: Muhalefetle ortak komisyon kur, sonra oyla", "baris+3 itibar+3 kutup-3 ~chp+12 ~shp+12 ~rp+6 ~hep+6 @oyla:dolmabahce,evet", 0); !}
+
+= Muhalefetle ortak komisyon kur, sonra oyla
+
+Komisyon yirmi üç gün çalıştı. Son gün herkes kendi kalemini masada unuttu.
+
+- @oyun.tur: Devam
+
+@dolmabahce_4
+title: Karşı çık
+subtitle: "Bu pazarlığı tanımıyoruz"
+new-page: true
+on-arrival: {! T.karar(Q, "devam_dolmabahce", "Dolmabahçe açıklaması: Karşı çık", "kir+3 esnaf+1 baris-6 kurt-5 kutup+4 @oyla:dolmabahce,hayir", 0); !}
+
+= Karşı çık
+
+Kâğıdı kürsüde ikiye böldünüz. Yarısını saklayan bir muhabir vardı.
 
 - @oyun.tur: Devam
 
@@ -1857,6 +2161,54 @@ Birinci cümleniz herkesçe alkışlandı. İkincisi için birkaç yıl beklemek
 
 - @oyun.tur: Devam
 
+@sakintemmuz
+title: Köprüde yalnızca trafik var
+new-page: true
+
+= Köprüde yalnızca trafik var
+
+Temmuz ortasında bir cuma gecesi. Bazı kışlalarda planlar yapıldığı haberi iki gün önce savcılığa ulaştı. Sivil denetim güçlü, komutanlar telefonlarını açtı, yirmi subay sabaha karşı evinden alındı. İstanbul köprüsünde her zamanki trafik var.
+
+- @sakintemmuz_1
+- @sakintemmuz_2
+- @sakintemmuz_3
+
+@sakintemmuz_1
+title: Meclis'te kapalı oturum iste
+subtitle: Her şey tutanağa geçsin
+new-page: true
+on-arrival: {! T.karar(Q, "devam_sakintemmuz", "Sakin bir temmuz gecesi: Meclis'te kapalı oturum iste", "dem+4 itibar+4 ordu-3 @degisti:15_Temmuz_darbe_girişimi_başlamadan_önlendi", 0); !}
+
+= Meclis'te kapalı oturum iste
+
+Tutanak otuz yıl gizli kalacak. Kapıdaki görevli şimdiden özetini biliyor.
+
+- @oyun.tur: Devam
+
+@sakintemmuz_2
+title: Yargılama açık ve hızlı olsun de
+subtitle: Suçlu ile suçsuz aynı listeye girmesin
+new-page: true
+on-arrival: {! T.karar(Q, "devam_sakintemmuz", "Sakin bir temmuz gecesi: Yargılama açık ve hızlı olsun de", "dem+5 kent+2 itibar+3 @degisti:15_Temmuz_darbe_girişimi_başlamadan_önlendi", 0); !}
+
+= Yargılama açık ve hızlı olsun de
+
+Dava sekiz ay sürdü. İki sanık beraat etti, gazeteler ikisini de yazdı.
+
+- @oyun.tur: Devam
+
+@sakintemmuz_3
+title: Teşekkür et, işine dön
+subtitle: Sakinlik de bir haberdir
+new-page: true
+on-arrival: {! T.karar(Q, "devam_sakintemmuz", "Sakin bir temmuz gecesi: Teşekkür et, işine dön", "ordu-4 kutup-3 oy+.5 @degisti:15_Temmuz_darbe_girişimi_başlamadan_önlendi", 0); !}
+
+= Teşekkür et, işine dön
+
+Ertesi gün manşet sıcak havaydı. Hava gerçekten sıcaktı.
+
+- @oyun.tur: Devam
+
 @ohal
 title: Gece yarısı kararnameleri
 new-page: true
@@ -1905,39 +2257,87 @@ Komisyon kuruldu. Sıra numaraları altı haneliydi.
 
 - @oyun.tur: Devam
 
-@ref17
-title: Başbakansız bir ülke
+@abdondu
+title: Strazburg'da kalkan eller
 new-page: true
 
-= Başbakansız bir ülke
+= Strazburg'da kalkan eller
 
-Sandıkta tek soru var, ama uzun: Başbakanlık kalksın, hükümeti cumhurbaşkanı kursun, Meclis 600 sandalye olsun mu? Afişlerde iki kelime yarışıyor.
+Avrupa Parlamentosu üyelik müzakerelerinin askıya alınmasını istedi. Fasıl sayacı duvarda duruyor, pili çoktan bitmiş.
+
+- @abdondu_1
+- @abdondu_2
+- @abdondu_3
+
+@abdondu_1
+title: Reform takvimi açıkla
+subtitle: Yargı, basın, seçim
+new-page: true
+on-arrival: {! T.karar(Q, "devam_abdondu", "Avrupa ile müzakere duruyor: Reform takvimi açıkla", "dem+7 ab+8 ordu+1 birlik-2 kir-1 #abhiz @fasil:2", 0); !}
+
+= Reform takvimi açıkla
+
+Takvimde her ayın altına bir yasa adı yazıldı. Şubatın altı boş kaldı, kimse nedenini sormadı.
+
+- @oyun.tur: Devam
+
+@abdondu_2
+title: "Halka sorarız" de
+subtitle: Belki bir referandum da Avrupa için
+new-page: true
+on-arrival: {! T.karar(Q, "devam_abdondu", "Avrupa ile müzakere duruyor: \"Halka sorarız\" de", "kir+3 ab-6 kutup+3 @fasil:-1", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+
+= "Halka sorarız" de
+
+Cümle manşet oldu. Sandık kurulmadı.
+
+- @oyun.tur: Devam
+
+@abdondu_3
+title: Müzakereyi sen bitir
+subtitle: Onurlu bir vedaya hazırlan
+new-page: true
+on-arrival: {! T.karar(Q, "devam_abdondu", "Avrupa ile müzakere duruyor: Müzakereyi sen bitir", "kir+3 ab-14 *isveren-7 *rusya+6 kent-4 #abdur", 0); !}
+
+= Müzakereyi sen bitir
+
+Mektup iki paragraftı. Brüksel'deki sekreter onu "gelen" değil "giden" klasörüne koydu.
+
+- @oyun.tur: Devam
+
+@ref17
+title: Başbakansız bir ülke mi?
+new-page: true
+
+= Başbakansız bir ülke mi?
+
+Önce Meclis'te beşte üç, sonra sandıkta tek soru: Başbakanlık kalksın, hükümeti cumhurbaşkanı kursun, Meclis 600 sandalye olsun mu? Afişlerde iki kelime yarışıyor.
 
 - @ref17_1
 - @ref17_2
 - @ref17_3
 
 @ref17_1
-title: Evet kampanyası yürüt
-subtitle: Koalisyonlar bitsin
+title: Değişikliğe evet de
+subtitle: Meclis kabul ederse evet kampanyası yürütürsünüz
 new-page: true
-on-arrival: {! T.karar(Q, "devam_ref17", "2017 halk oylaması: Evet kampanyası yürüt", "@ref17:1 kasa-1 kutup+4 org+2", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_ref17", "2017 halk oylaması: Değişikliğe evet de", "@oyla:sis17,evet kasa-1 kutup+4 org+2", ["rp"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
-= Evet kampanyası yürüt
+= Değişikliğe evet de
 
-Konvoylar gece yarısına kadar korna çaldı. Bir mahallede korna sesine alkış, bir sonrakinde tencere sesi karıştı.
+Kampanya şarkısı oylamadan önce hazırdı. Nakaratı tek heceydi.
 
 - @oyun.tur: Devam
 
 @ref17_2
-title: Hayır kampanyası yürüt
-subtitle: Bir kişiye bu kadar yetki verilmez
+title: Değişikliğe hayır de
+subtitle: Beşte üç bulunamazsa sandık hiç kurulmaz
 new-page: true
-on-arrival: {! T.karar(Q, "devam_ref17", "2017 halk oylaması: Hayır kampanyası yürüt", "@ref17:-1 kasa-1 kutup+2 org+3 kent+2", ["shp","hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
+on-arrival: {! T.karar(Q, "devam_ref17", "2017 halk oylaması: Değişikliğe hayır de", "@oyla:sis17,hayir kasa-1 kutup+2 org+3 kent+2", ["shp","hep"].indexOf(Q.p) >= 0 ? 1 : 0); !}
 
-= Hayır kampanyası yürüt
+= Değişikliğe hayır de
 
-Afişleriniz bazı şehirlerde bir gece dayanabildi. Gönüllüler sabahları yenisini astı, yapıştırıcı fiyatları arttı.
+Milletvekilleriniz üç gece Genel Kurul'dan çıkmadı. Kantinde yastık satılsa alan olurdu.
 
 - @oyun.tur: Devam
 
@@ -1945,7 +2345,7 @@ Afişleriniz bazı şehirlerde bir gece dayanabildi. Gönüllüler sabahları ye
 title: Seçmenini serbest bırak
 subtitle: Herkes kendi mührüyle
 new-page: true
-on-arrival: {! T.karar(Q, "devam_ref17", "2017 halk oylaması: Seçmenini serbest bırak", "@ref17:0 birlik+2 itibar-3", 0); !}
+on-arrival: {! T.karar(Q, "devam_ref17", "2017 halk oylaması: Seçmenini serbest bırak", "@oyla:sis17,serbest birlik+2 itibar-3", 0); !}
 
 = Seçmenini serbest bırak
 
@@ -2326,14 +2726,14 @@ Kadına yönelik şiddete karşı sözleşme on yıl önce İstanbul'da imzalanm
 - @sozlesme_3
 
 @sozlesme_1
-title: Sözleşmeyi koru
+title: Sözleşmeyi koru, kararı Meclis'e taşı
 subtitle: Metin değil, hayat meselesi
 new-page: true
-on-arrival: {! T.karar(Q, "devam_sozlesme", "İstanbul Sözleşmesi: Sözleşmeyi koru", "kent+5 dem+7 emek+3 ab+5 itibar+4 kir-1 #kadin", 0); !}
+on-arrival: {! T.karar(Q, "devam_sozlesme", "İstanbul Sözleşmesi: Sözleşmeyi koru, kararı Meclis'e taşı", "kent+3 dem+2 emek+2 itibar+2 kir-1 @oyla:ist,evet", 0); !}
 
-= Sözleşmeyi koru
+= Sözleşmeyi koru, kararı Meclis'e taşı
 
-Kürsüde adlar okundu. Liste uzundu, kimse yerine oturmadı.
+Teklifi altı partiden kadın milletvekilleri birlikte taşıdı. Kapı dar geldi.
 
 - @oyun.tur: Devam
 
@@ -2568,6 +2968,185 @@ on-arrival: {! T.karar(Q, "devam_kampanya23", "2023 kampanyası: Büyük projele
 = Büyük projeleri sergile
 
 Fuarın girişinde uzun kuyruklar vardı. Çıkışta herkes aynı fotoğrafı göstererek yürüyordu.
+
+- @oyun.tur: Devam
+
+@muzakeregec
+title: Geç gelen davetiye
+new-page: true
+
+= Geç gelen davetiye
+
+Uyum paketi sonunda yasalaştı. Brüksel davetiyeyi postaya verdi, zarfın üstündeki tarih elle düzeltilmiş. Müzakereler başlıyor.
+
+- @muzakeregec_1
+- @muzakeregec_2
+
+@muzakeregec_1
+title: Kaybedilen yılları kapat
+subtitle: Fasılları hızla aç
+new-page: true
+on-arrival: {! T.karar(Q, "devam_muzakeregec", "Avrupa müzakereleri: Kaybedilen yılları kapat", "ab+6 dem+3 *isveren+4 #abhiz @fasil:1", 0); !}
+
+= Kaybedilen yılları kapat
+
+Çevirmenler iki vardiya çalıştı. Gece vardiyası daha çok kelime oyunu yaptı.
+
+- @oyun.tur: Devam
+
+@muzakeregec_2
+title: Acele etme
+subtitle: Her fasıl sindirilsin
+new-page: true
+on-arrival: {! T.karar(Q, "devam_muzakeregec", "Avrupa müzakereleri: Acele etme", "ab+3 itibar+2 @fasil:1", 0); !}
+
+= Acele etme
+
+İlk toplantıda yalnızca toplantı takvimi konuşuldu. Takvim oy birliğiyle kabul edildi.
+
+- @oyun.tur: Devam
+
+@limansonra
+title: Sekiz dosya, tek anahtar
+new-page: true
+
+= Sekiz dosya, tek anahtar
+
+Yirmi yedi fasıl kapandı. Geriye Kıbrıs yüzünden donmuş sekiz dosya kaldı. Avrupa'dan gelen heyet ilk kez saate değil, haritaya bakıyor.
+
+- @limansonra_1
+- @limansonra_2
+- @limansonra_3
+
+@limansonra_1
+title: Limanları aç
+subtitle: Son engeli kaldır
+new-page: true
+on-arrival: {! T.karar(Q, "devam_limansonra", "Kıbrıs düğümü yeniden: Limanları aç", "ab+6 *yunan+8 kir-4 birlik-4 kutup+3 oy-.8 #liman", 0); !}
+
+= Limanları aç
+
+İlk geminin adını kimse hatırlamıyor. Getirdiği saksı bitkisi liman müdürünün odasında hâlâ yaşıyor.
+
+- @oyun.tur: Devam
+
+@limansonra_2
+title: İki taraflı anlaşma pazarlığı yap
+subtitle: Ambargo kalkarsa limanlar açılır
+new-page: true
+on-arrival: {! T.karar(Q, "devam_limansonra", "Kıbrıs düğümü yeniden: İki taraflı anlaşma pazarlığı yap", "ab+3 *yunan+5 itibar+3 kasa-1 ordu+1 #liman", 0); !}
+
+= İki taraflı anlaşma pazarlığı yap
+
+Pazarlık on dört ay sürdü. Son gece herkes aynı otelin aynı asansöründe kaldı ve anlaşma orada bağlandı.
+
+- @oyun.tur: Devam
+
+@limansonra_3
+title: Vazgeç, böyle kalsın
+subtitle: Üyeliğe değil bağa bak
+new-page: true
+on-arrival: {! T.karar(Q, "devam_limansonra", "Kıbrıs düğümü yeniden: Vazgeç, böyle kalsın", "ab-6 kir+3 birlik+2", 0); !}
+
+= Vazgeç, böyle kalsın
+
+Yirmi yedi klasör cam dolaba dizildi. Ziyaretçiler fotoğraf çektiriyor.
+
+- @oyun.tur: Devam
+
+@uyelik
+title: Otuz beşinci dosya da kapandı
+new-page: true
+
+= Otuz beşinci dosya da kapandı
+
+Son fasıl dün gece kapandı. Üye ülkeler sırayla onay verdi, en son onay iki saatlik bir tartışmadan sonra geldi. Edirne'de gümrük memurları mesai defterinin son sayfasına bakıyor. Son söz Türkiye'de.
+
+- @uyelik_1
+- @uyelik_2
+- @uyelik_3
+
+@uyelik_1
+title: Halka sor: Evet kampanyası
+subtitle: Kazanırsanız Türkiye üye olur
+new-page: true
+on-arrival: {! T.karar(Q, "devam_uyelik", "Avrupa Birliği üyeliği: Halka sor: Evet kampanyası", "kasa-1 kent+2 @sandik:ab,evet", 0); !}
+
+= Halka sor: Evet kampanyası
+
+Kampanya otobüsü Kars'tan yola çıktı, Edirne'ye varınca şoför kilometreyi fotoğrafladı.
+
+- @oyun.tur: Devam
+
+@uyelik_2
+title: Halka sor, ama taraf tutma
+subtitle: Karar milletin
+new-page: true
+on-arrival: {! T.karar(Q, "devam_uyelik", "Avrupa Birliği üyeliği: Halka sor, ama taraf tutma", "dem+3 itibar+2 @sandik:ab,serbest", 0); !}
+
+= Halka sor, ama taraf tutma
+
+İki yarım sayfa ilan verildi: biri evet, biri hayır. Yazı boyutları cetvelle ölçüldü.
+
+- @oyun.tur: Devam
+
+@uyelik_3
+title: Üyelik yerine özel ortaklık iste
+subtitle: Kapı açık, imza yok
+new-page: true
+on-arrival: {! T.karar(Q, "devam_uyelik", "Avrupa Birliği üyeliği: Üyelik yerine özel ortaklık iste", "kir+3 ab-6 itibar-2 *isveren-4 #abdur", 0); !}
+
+= Üyelik yerine özel ortaklık iste
+
+Komiser "bunu yıllar önce biz teklif etmiştik" dedi ve uzun süre güldü.
+
+- @oyun.tur: Devam
+
+@irak04
+title: Dönmeyen konvoy
+new-page: true
+
+= Dönmeyen konvoy
+
+Tezkere geçtiği için Türk askeri de Kuzey Irak'ta. Haritada kırk kilometrelik bir şerit var. İlk emir üç ay diyordu, on ay oldu. Bir annenin mektubunda tek soru var: "Ne zaman?"
+
+- @irak04_1
+- @irak04_2
+- @irak04_3
+
+@irak04_1
+title: Askeri geri çek
+subtitle: Görev bitti de
+new-page: true
+on-arrival: {! T.karar(Q, "devam_irak04", "Irak'taki asker: Askeri geri çek", "itibar+3 baris+5 *arap+6 *abd-6 dem+2 ordu+2", 0); !}
+
+= Askeri geri çek
+
+Son araç Habur'dan akşamüstü geçti. Sınırdaki simitçi bütün tablayı dağıttı.
+
+- @oyun.tur: Devam
+
+@irak04_2
+title: Kal, masada yerini koru
+subtitle: Komşunun geleceği konuşulurken
+new-page: true
+on-arrival: {! T.karar(Q, "devam_irak04", "Irak'taki asker: Kal, masada yerini koru", "*abd+5 kir+2 *arap-8 baris-7 enf+1 kurt-4", 0); !}
+
+= Kal, masada yerini koru
+
+Şerit altı kilometre uzadı. Mektupların cevabı bir bildiri oldu.
+
+- @oyun.tur: Devam
+
+@irak04_3
+title: Komutayı Birleşmiş Milletler'e devret
+subtitle: Uzun yol, temiz çıkış
+new-page: true
+on-arrival: {! T.karar(Q, "devam_irak04", "Irak'taki asker: Komutayı Birleşmiş Milletler'e devret", "itibar+4 ab+3 *arap+3 dem+1", 0); !}
+
+= Komutayı Birleşmiş Milletler'e devret
+
+Miğferler maviye boyandı. Boya iki günde kurumadı, yağmur vardı.
 
 - @oyun.tur: Devam
 

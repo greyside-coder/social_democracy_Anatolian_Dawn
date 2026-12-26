@@ -825,11 +825,11 @@ Zorunlu eğitimi beş yıldan sekiz yıla çıkaran tasarı oylanıyor. İmam ha
 title: Yasayı geçir
 subtitle: Söz verildi
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Yasayı geçir", "memur+3 kent+4 k2-12 gece-3 ordu-5 kutup+4 emek+1", 1); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Yasayı geçir", "memur+3 kent+4 k2-12 gece-3 ordu-5 kutup+4 emek+1 @oyla:egitim8,evet", 1); !}
 
 = Yasayı geçir
 
-Yasa geçti. Bazı milletvekilleri oy verirken tavana baktı.
+Bazı milletvekilleri oy verirken tavana baktı.
 
 - @oyun.tur: Devam
 
@@ -837,7 +837,7 @@ Yasa geçti. Bazı milletvekilleri oy verirken tavana baktı.
 title: Kademeli geçiş
 subtitle: Üç yıla yay
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kademeli geçiş", "k2+4 kutup-5 kent-1 ordu+4 kir+3 itibar+2 ~dsp-4", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kademeli geçiş", "k2+4 kutup-5 kent-1 ordu+4 kir+3 itibar+2 ~dsp-4 @oyla:egitim8,serbest", 0); !}
 
 = Kademeli geçiş
 
@@ -849,7 +849,7 @@ Takvim uzadı. Her iki taraf takvimden bir yaprak kopardı.
 title: Okul yapımı seferberliği ile birlikte
 subtitle: Derslik, öğretmen, bilgisayar
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Okul yapımı seferberliği ile birlikte", "kent+4 kir+3 memur+4 kasa-1 enf+1 itibar+5 k2-5 buy+.2", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Okul yapımı seferberliği ile birlikte", "kent+4 kir+3 memur+4 kasa-1 enf+1 itibar+5 k2-5 buy+.2 @oyla:egitim8,evet", 0); !}
 
 = Okul yapımı seferberliği ile birlikte
 
@@ -959,7 +959,7 @@ new-page: true
 
 = Türkbank kasetleri hükümeti sallıyor
 
-Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi. Seçim tarihi konuşuluyor: 18 Nisan 1999.
+Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi, birkaç oy hükümeti düşürebilir de kurtarabilir de. Seçim tarihi konuşuluyor: 18 Nisan 1999.
 
 [? if {! return T.icinde(Q); !} : Kasetlerde sizin hükümetinizin ihalesi konuşuluyor. Muhalefet gensoru verdi. ?]
 
@@ -973,11 +973,11 @@ Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları 
 title: İhaleyi iptal et, görevde kal
 subtitle: Meclis karar versin
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: İhaleyi iptal et, görevde kal", "itibar-7 kent-3 k1-4 birlik-2 ~dsp-3 oy-.5", 1); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: İhaleyi iptal et, görevde kal", "itibar-7 kent-3 k1-4 birlik-2 ~dsp-3 oy-.5 @oyla:gensoru,hayir", 1); !}
 
 = İhaleyi iptal et, görevde kal
 
-Gece uzundu. Sayım kısa sürdü.
+İhale iptal edildi. İptal yazısı ihale ilanından daha uzundu.
 
 - @oyun.tur: Devam
 
@@ -985,7 +985,7 @@ Gece uzundu. Sayım kısa sürdü.
 title: Kendi isteğinle soruşturma iste
 subtitle: Dosyaları aç
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Kendi isteğinle soruşturma iste", "itibar+6 dem+5 kent+2 k1+3 k3-4 birlik-3", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Kendi isteğinle soruşturma iste", "itibar+6 dem+5 kent+2 k1+3 k3-4 birlik-3 ~chp+18 ~dyp+6 @oyla:gensoru,hayir", 0); !}
 
 = Kendi isteğinle soruşturma iste
 
@@ -997,7 +997,7 @@ on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Kendi isteğinle sor
 title: Kasetçileri suçla
 subtitle: Komplo var
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Kasetçileri suçla", "itibar-11 k3+5 kent-5 memur-3 kutup+3", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Kasetçileri suçla", "itibar-11 k3+5 kent-5 memur-3 kutup+3 @oyla:gensoru,hayir", 0); !}
 
 = Kasetçileri suçla
 

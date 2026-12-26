@@ -157,11 +157,11 @@ Alkış geldi. Alkışlayanların bir kısmı üniformalıydı.
 ## egitim8
 {T.icinde(Q)} Yasa bu kez sizin hükümetinizin. Millî Eğitim koltuğunda partinizden bir bakan oturuyor olabilir.
 Köy okullarında sekizinci sınıf için derslik yok, öğretmen yok, servis yok.
->* Yasayı hızla çıkar | Sonra okul yaparız | memur+3 kent+3 alevi+2 gece-2 kutup+4 emek+1 itibar+2
-Kampanya hesaplarına bağış yağdı. Kız çocuklarının okulda kaldığı yıllar uzadı, protesto da bir süre uzun sürdü.
-> Taşımalı eğitim ve yurt bütçesiyle çıkar | Köylünün çocuğunu düşün | kir+4 gece+1 memur+2 enf+2 kutup+1 itibar+3
-Sabah yedide köyden kalkan minibüsler yasanın gerçek hâli oldu.
-> Meslek liseleri için ara formül öner | Uzlaşma ara | gece+3 esnaf+2 kutup-5 kent-2 k2-4 ~rp+7
+>* Yasayı hızla çıkar | Sonra okul yaparız | memur+3 kent+3 alevi+2 gece-2 kutup+4 emek+1 itibar+2 @oyla:egitim8,evet
+Tasarı bir haftada Genel Kurul'a indi. Kampanya hesaplarına bağış yağıyor.
+> Taşımalı eğitim ve yurt bütçesiyle çıkar | Köylünün çocuğunu düşün | kir+4 gece+1 memur+2 enf+2 kutup+1 itibar+3 @oyla:egitim8,evet
+Tasarının ekine minibüs tarifesi kondu. En çok o sayfa okundu.
+> Meslek liseleri için ara formül öner | Uzlaşma ara | gece+3 esnaf+2 kutup-5 kent-2 k2-4 ~rp+7 @oyla:egitim8,serbest
 İki taraf da az sevdi. Bu ülkede uzlaşmanın tanımı budur.
 
 ## sosyal98 | 1998-6 | Vergi reformu masada | 1998 vergi reformu | https://en.wikipedia.org/wiki/55th_government_of_Turkey
@@ -178,11 +178,11 @@ SSK kuyruğu bir saat kısaldı. Kuyruktakiler farkı fark etti.
 ## turkbank
 {T.icinde(Q)} Hükümetin içindesiniz ve kasetler ortağınızı vuruyor. Ecevit'in adı hiçbir kasette geçmiyor.
 {!T.icinde(Q)} Hükümetin içinde değilsiniz. Kasetler sizi değil, onları vuruyor.
->* Temiz kal, yeni hükümet için hazır ol | Sakince bekle | itibar+4 oy+1 k1+4
+>* Temiz kal, yeni hükümet için hazır ol | Sakince bekle | itibar+4 oy+1 k1+4 @oyla:gensoru,hayir
 Partiler birbirini yerken Çankaya'nın aradığı isim yavaş yavaş belli oldu.
-> Ortağını savun | Vefa | ortak+8 ~anap+10 itibar-6 k4-6 memur-2 | T.icinde(Q)
+> Ortağını savun | Vefa | ortak+8 ~anap+10 itibar-6 k4-6 memur-2 @oyla:gensoru,hayir | T.icinde(Q)
 Nezaketiniz takdir edildi. Seçmen nezaketi sandığa taşımıyor.
-> Banka satışlarını araştıracak komisyon iste | Bütün defterler | itibar+6 dem+3 kent+2 ~anap-10 ortak-10 enf-1
+> Banka satışlarını araştıracak komisyon iste | Bütün defterler | itibar+6 dem+3 kent+2 ~anap-10 ortak-10 enf-1 @oyla:gensoru,evet
 Komisyon yirmi bankanın defterini istedi. On ikisi "yangında kayboldu" dedi.
 
 ## ocalan

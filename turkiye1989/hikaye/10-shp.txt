@@ -213,12 +213,12 @@ Parti ilk kurucularından birine döndü. Sendikalar sevindi, Çiller'in danış
 
 ## dep
 Oylama Çiller'in seçim hamlesi. Raporunuz raflarda duruyor, eski listelerinizden gelen vekiller şimdi sanık. Grubunuz serbest oy istiyor.
->* Grubu serbest bırak | Kimse memnun olmaz | kurt-7 dem-6 k4-14 k3-7 baris-8 itibar-3 ~hep-14
-Oylar çıktı. Bazı vekilleriniz evet dedi. Kapıdaki polis kimseye rapor sormadı.
-> Hayır de, kürsüde sabaha kadar konuş | Meclis kendi üyesini vermez | kurt+7 dem+9 kent+2 kir-3 esnaf-3 k3+12 k4+16 ordu+6 baris+6 ortak-16 ~hep+20
-Kaybettiniz. Ama tutanakta adınız doğru sütunda. Yirmi yıl sonra o sütunu çok kişi okuyacak.
-> Oylamaya karşılık erken seçim iste | Pazarlık yap | itibar-5 k1-4 ortak-7 kurt-4 dem-2
-Pazarlık basına sızdı. İki taraf da sizi pazarlıkçı saydı.
+>* Grubu serbest bırak | Kimse memnun olmaz | kurt-7 dem-6 k4-14 k3-7 itibar-3 ~hep-14 @oyla:dep,serbest
+Grup odasının kapısı açıldı, herkes tek başına çıktı. Kapıdaki polis kimseye rapor sormadı.
+> Hayır de, kürsüde sabaha kadar konuş | Meclis kendi üyesini vermez | kurt+7 dem+5 kent+2 kir-3 esnaf-3 k3+12 k4+16 ordu+5 ortak-16 ~hep+20 @oyla:dep,hayir
+Son konuşmacı gün ağarırken indi. Tutanakta adınız doğru sütunda. Yirmi yıl sonra o sütunu çok kişi okuyacak.
+> Bütün grupları tek tek dolaş | Hayır oylarını topla, bedelini sonra öde | itibar-3 k1-4 ortak-9 kurt+2 ~anap-4 ~dyp-6 @oyla:dep,ikna
+Üç gün boyunca otuz kapı çaldınız. Yirmi birinde çay, dördünde söz verildi.
 
 ## kampanya94 | 1994-3 | Büyükşehirler elden gidiyor mu? | 1994 yerel seçimi | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
 İstanbul'da sol üç ayrı adayla sandığa gidiyor. Refah'ın genç il başkanı her gece başka bir gecekondu mahallesinde. Sizin afişler hâlâ matbaada.
@@ -334,11 +334,13 @@ Arka sıraya oturdunuz. Fotoğrafta varsınız.
 Zarfın üstüne tek cümle yazdınız. Ertesi gün bütün gazeteler o cümleyi tartıştı.
 
 ## egitim8
-Programınızda yirmi yıldır duran bir madde. Tasarı oylarınız olmadan geçmez.
->* Koşulsuz destek ver | Kız çocukları için | memur+3 kent+3 alevi+2 kutup+3 gece-1 dem+1 itibar+2
-Yasa geçti. Köyde altıncı sınıfa başlayan bir kız, kimin oyuyla başladığını bilmeyecek. Siz bileceksiniz.
-> Destekle, ama yurt ve burs şartı koy | Yoksul çocuk da okusun | memur+3 gece+4 isci+2 kent+1 itibar+4 buy+.2 kutup+1
+Programınızda yirmi yıldır duran bir madde. Hükümetin oyu tek başına yetmiyor, sizin sıralarınıza bakıyorlar.
+>* Koşulsuz destek ver | Kız çocukları için | memur+3 kent+3 alevi+2 kutup+3 gece-1 dem+1 itibar+2 @oyla:egitim8,evet
+Grubunuz tam kadro geldi. Hasta bir milletvekili serumuyla oturdu.
+> Destekle, ama yurt ve burs şartı koy | Yoksul çocuk da okusun | memur+3 gece+4 isci+2 kent+1 itibar+4 buy+.2 kutup+1 @oyla:egitim8,evet
 Taşımalı eğitim ve burs maddeleri sizin önergenizle girdi. İtiraz edenlerin elindeki en iyi kozu aldınız.
+> Hayır de, aileye sorulsun | Tabanınız şaşırır | gece+3 kir+2 memur-4 kent-4 alevi-3 birlik-6 k3-4 @oyla:egitim8,hayir
+Kürsüden inerken kendi sıralarınız sessizdi. Karşı sıralar da alkışlamadı, yalnızca not aldı.
 
 ## rpkapat
 Rakibiniz kapandı. 1981'de sizin partiniz de böyle kapanmıştı.
@@ -350,12 +352,12 @@ Teklifiniz reddedildi. Refahlılar şaşırdı, kendi tabanınız homurdandı. �
 ## turkbank
 ? Q.huk.tarih
 {!T.icinde(Q)} Hükümeti dışarıdan siz ayakta tutuyorsunuz. Kasetler çalıyor, seçmen size bakıyor: "Bu çark dönerken fişi neden çekmiyorsunuz?"
->* Desteği çek, gensoru ver | Hükümeti düşür | itibar+4 oy-1 k2+5 ~anap-10 ~dsp-9 dem+1
-Hükümet düştü. Boşluğu Ecevit'in azınlık hükümeti doldurdu. Seçim öncesi başbakanlık koltuğunu solda başka birine hediye ettiniz.
-> Bakanlar gitsin, hükümet kalsın | Temizlik şartı | itibar+5 dem+3 kent+2 ~dsp+6 k2-4 #temiz98
-İki bakan istifa etti, ihale iptal oldu. Kimse sizi krizci ilan edemedi.
-> Düşür ve geçici hükümette yer iste | Ecevit'le ortak vitrin | ~dsp+8 oy+2 memur+2 k2-6 k1+4 itibar+1 | Q.r.dsp >= 36
-Seçim hükümetinde üç bakanlık aldınız. Öcalan'ın uçağı indiğinde siz de o hükümetin içindeydiniz.
+>* Desteği çek, gensoru ver | Hükümeti düşür | itibar+4 oy-1 k2+5 ~anap-10 ~dsp-9 dem+1 @oyla:gensoru,evet
+İmzayı attınız. Seçim öncesi başbakanlık koltuğunu solda başka birine hediye etme ihtimaliniz yüksek.
+> Bakanlar gitsin, hükümet kalsın | Temizlik şartı | itibar+5 dem+3 kent+2 ~dsp+6 k2-4 #temiz98 @oyla:gensoru,hayir
+İki bakan istifa etti, ihale iptal oldu. Oylarınız hükümetin arkasında kaldı, kimse sizi krizci ilan edemedi.
+> Düşür ve geçici hükümette yer iste | Ecevit'le ortak vitrin | ~dsp+8 oy+2 memur+2 k2-6 k1+4 itibar+1 @oyla:gensoru,evet | Q.r.dsp >= 36
+Ecevit telefonda üç bakanlık adı saydı. Hepsinin başında "eğer" vardı.
 
 ## ocalan
 Meydanlarda bayrak var, partinizde sessizlik. Ne derseniz deyin, birileri "nereden çıktı" diyecek.

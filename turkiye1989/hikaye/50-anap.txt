@@ -157,11 +157,11 @@ Koltuk yaklaştı. Gölgesi de.
 
 ## egitim8
 {T.icinde(Q)} Tasarı sizin hükümetinizin. Muhafazakâr kanat grup toplantısını terk etti.
->* Yasayı geçir | Söz verildi | memur+3 kent+4 k2-12 gece-3 ordu-5 kutup+4 emek+1
-Yasa geçti. Bazı milletvekilleri oy verirken tavana baktı.
-> Kademeli geçiş | Üç yıla yay | k2+4 kutup-5 kent-1 ordu+4 kir+3 itibar+2 ~dsp-4
+>* Yasayı geçir | Söz verildi | memur+3 kent+4 k2-12 gece-3 ordu-5 kutup+4 emek+1 @oyla:egitim8,evet
+Bazı milletvekilleri oy verirken tavana baktı.
+> Kademeli geçiş | Üç yıla yay | k2+4 kutup-5 kent-1 ordu+4 kir+3 itibar+2 ~dsp-4 @oyla:egitim8,serbest
 Takvim uzadı. Her iki taraf takvimden bir yaprak kopardı.
-> Okul yapımı seferberliği ile birlikte | Derslik, öğretmen, bilgisayar | kent+4 kir+3 memur+4 kasa-1 enf+1 itibar+5 k2-5 buy+.2
+> Okul yapımı seferberliği ile birlikte | Derslik, öğretmen, bilgisayar | kent+4 kir+3 memur+4 kasa-1 enf+1 itibar+5 k2-5 buy+.2 @oyla:egitim8,evet
 Bağış makbuzları defter doldurdu. Okullardan bazıları bağışçının annesinin adını taşıyor.
 
 ## avrupa97 | 1997-12 | Lüksemburg'dan soğuk haber | Lüksemburg Zirvesi | https://en.wikipedia.org/wiki/Accession_of_Turkey_to_the_European_Union
@@ -190,11 +190,11 @@ Herkes biraz sevindi. Etiketçiler çok sevindi.
 {T.icinde(Q)} Kasetlerde sizin hükümetinizin ihalesi konuşuluyor. Muhalefet gensoru verdi.
 {!T.icinde(Q)} İhalenin faturası bu kez başkasının.
 % Gensoru 25 Kasım 1998'de kabul edildi, hükümet düştü. Yılmaz 2000'lerde Yüce Divan'da yargılandı, dava ertelemeyle sonuçlandı.
->* İhaleyi iptal et, görevde kal | Meclis karar versin | itibar-7 kent-3 k1-4 birlik-2 ~dsp-3 oy-.5
-Gece uzundu. Sayım kısa sürdü.
-> Kendi isteğinle soruşturma iste | Dosyaları aç | itibar+6 dem+5 kent+2 k1+3 k3-4 birlik-3
+>* İhaleyi iptal et, görevde kal | Meclis karar versin | itibar-7 kent-3 k1-4 birlik-2 ~dsp-3 oy-.5 @oyla:gensoru,hayir
+İhale iptal edildi. İptal yazısı ihale ilanından daha uzundu.
+> Kendi isteğinle soruşturma iste | Dosyaları aç | itibar+6 dem+5 kent+2 k1+3 k3-4 birlik-3 ~chp+18 ~dyp+6 @oyla:gensoru,hayir
 Üç klasörle kürsüye çıktınız. İkincisini açarken salon sustu.
-> Kasetçileri suçla | Komplo var | itibar-11 k3+5 kent-5 memur-3 kutup+3
+> Kasetçileri suçla | Komplo var | itibar-11 k3+5 kent-5 memur-3 kutup+3 @oyla:gensoru,hayir
 Kaset sayısı arttı. Komplo varsa üretim kapasitesi yüksekti.
 
 ## kampanya99 | 1999-4 | Merkez eriyor | 1999 seçim kampanyası | https://en.wikipedia.org/wiki/1999_Turkish_general_election

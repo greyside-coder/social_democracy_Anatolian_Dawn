@@ -534,6 +534,7 @@ T.ilerle = function (Q) {
 /* ---------- Olay sırası, el ve kulis (T.OLAY, T.KART: derleyici üretir) ---------- */
 T.OLAY = []; T.KART = []; T.KULIS = [];
 T.sonraki = function (Q) {
+  var oy = T.oySira && T.oySira(Q); if (oy) return oy; // kararın ardından gelen oylama
   var s = Q.yil * 12 + Q.ay, L = [];
   each(T.OLAY, function (o) {
     if (Q.f['g_' + o.id] || (o.n ? o.n < s || o.n > s + T.adimAy(Q) - 1 : Q.f.aniT === Q.tur || !Q.tur)) return; // tarihi olmayan olay (n: 0) koşulu tutunca, tur başına en çok bir kez gelir
@@ -552,7 +553,7 @@ T.sonraki = function (Q) {
     T.dugum(Q, dg.d); Q.dgNeden = { '1996a': 'Seçimden sonra pazarlık haftalarca sürdü. Masada şimdi gerçek bir formül var.', '1996b': 'Anayol dağıldı. Meclis aritmetiği herkesi yeniden masaya çağırıyor.', '1997': 'Erbakan istifa etti, hükümet boşluğu doğdu. Cumhurbaşkanı Demirel görevi kime vereceğini tartıyor.', '1999': 'Yılmaz hükümeti düştü. Ülkeyi nisandaki seçime götürecek bir hükümet aranıyor.' }[dg.d]; return 'dugum';
   }
   var ozel = T.devamSira(Q, ilk); if (ozel) return ozel;
-  if (ilk) { Q.f['g_' + ilk.id] = 1; if (!ilk.n) Q.f.aniT = Q.tur; Q.olayId = ilk.id; return ilk.sahne; }
+  if (ilk) { Q.f['g_' + ilk.id] = 1; if (!ilk.n) Q.f.aniT = Q.tur; Q.olayId = ilk.id; if (T.oyOto) T.oyOto(Q, ilk); return ilk.sahne; }
   if (Q.iktidar && Q.huk.o.length > 1 && Q.ortak <= 10) { T.dugum(Q, ''); Q.dgNeden = 'Koalisyon ortakları birbirine güvenmiyor. Son bakanlar kurulu on dakika sürdü ve hükümet dağıldı.'; return 'dugum'; }
   if (Q.birlik <= 28 && !(Q.f.b_kur > Q.tur)) { T.kurAc(Q, 1); return 'kurultay'; }
   if (Q.ordu >= 76 && Q.dem < 75) return 'son_darbe';

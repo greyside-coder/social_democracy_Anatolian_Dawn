@@ -481,14 +481,14 @@ Cümleniz doğruydu, yeri yanlıştı.
 - @oyun.tur: Devam
 
 @dep
-title: Meclis kapısında gözaltı
+title: Kapıda polis, içeride oylama
 new-page: true
 
-= Meclis kapısında gözaltı
+= Kapıda polis, içeride oylama
 
-2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını oylayacak. Kapının önünde polis arabaları bekliyor, içeride kimse camdan bakmıyormuş gibi yapıyor. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
 
-Meclis kapısındaki görüntü bütün dünyada yayımlandı. Oylamada yeriniz ayrılmış.
+Bütün dünya basını Meclis kapısında. Oylamada yeriniz ayrılmış.
 
 - @dep_1
 - @dep_2
@@ -498,23 +498,23 @@ Meclis kapısındaki görüntü bütün dünyada yayımlandı. Oylamada yeriniz 
 title: Hayır oyu ver
 subtitle: Seçilmişi sandık götürür
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Hayır oyu ver", "dem+7 kurt+6 baris+4 itibar+4 kir-2 ordu+4 #aihm", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Hayır oyu ver", "dem+5 kurt+6 itibar+4 kir-2 ordu+3 #aihm @oyla:dep,hayir", 0); !}
 
 = Hayır oyu ver
 
-Hayır diyenler azdı. Koridorda size selam verenler de.
+Koridorda size selam verenler azdı. Selam verenler ise durup elinizi sıktı.
 
 - @oyun.tur: Devam
 
 @dep_2
-title: Oylamaya katılma
-subtitle: Ne yanında ne karşısında
+title: Öteki grupları ikna etmeye çalış
+subtitle: Oy oy, kapı kapı
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Oylamaya katılma", "itibar-3 birlik+2", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Öteki grupları ikna etmeye çalış", "dem+3 itibar+3 birlik-3 kurt+4 @oyla:dep,ikna", 0); !}
 
-= Oylamaya katılma
+= Öteki grupları ikna etmeye çalış
 
-Boş koltuklar da fotoğrafta çıkıyor.
+Küçük bir partinin genel başkanı büyük koridorlarda çok yürür. Akşama ayakkabınızın topuğu gitti.
 
 - @oyun.tur: Devam
 
@@ -522,7 +522,7 @@ Boş koltuklar da fotoğrafta çıkıyor.
 title: Evet oyu ver
 subtitle: Devlet refleksi
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Evet oyu ver", "kir+3 esnaf+2 kurt-8 dem-5 baris-5 ordu-3", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Evet oyu ver", "kir+3 esnaf+2 kurt-8 dem-3 @oyla:dep,evet", 0); !}
 
 = Evet oyu ver
 
@@ -865,7 +865,7 @@ Bir sınıfa sığmayan çocuklar üç yıl daha okuyacak. Kimin parasıyla, han
 title: Destekle, okul binası iste
 subtitle: Yasa bina yapmaz
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Destekle, okul binası iste", "memur+3 kent+3 gece+1 itibar+3 dem+1 #okul", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Destekle, okul binası iste", "memur+3 kent+3 gece+1 itibar+3 dem+1 #okul @oyla:egitim8,evet", 0); !}
 
 = Destekle, okul binası iste
 
@@ -877,11 +877,11 @@ Kürsüde bir köy okulunun fotoğrafını gösterdiniz. Damı yoktu.
 title: Kız çocukları için burs şartı koş
 subtitle: Eşit başlangıç
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kız çocukları için burs şartı koş", "kent+3 gece+3 kurt+2 itibar+4 #okul #kadin", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kız çocukları için burs şartı koş", "kent+3 gece+3 kurt+2 itibar+4 #okul #kadin @oyla:egitim8,evet", 0); !}
 
 = Kız çocukları için burs şartı koş
 
-Şartınız yasaya girmedi, üç belediyede uygulandı.
+Şartınız metne girmedi, ama üç belediye kendiliğinden uygulamaya başladı.
 
 - @oyun.tur: Devam
 
@@ -889,7 +889,7 @@ on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kız ç
 title: Zorlamaya karşı çık
 subtitle: Aile karar versin
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Zorlamaya karşı çık", "gece+3 kir+3 memur-3 kutup+2", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Zorlamaya karşı çık", "gece+3 kir+3 memur-3 kutup+2 @oyla:egitim8,hayir", 0); !}
 
 = Zorlamaya karşı çık
 
@@ -953,7 +953,7 @@ new-page: true
 
 = Türkbank kasetleri hükümeti sallıyor
 
-Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi. Seçim tarihi konuşuluyor: 18 Nisan 1999.
+Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi, birkaç oy hükümeti düşürebilir de kurtarabilir de. Seçim tarihi konuşuluyor: 18 Nisan 1999.
 
 Bir banka, birkaç kaset, çok sayıda tanıdık ses. Sizin sesiniz kasetlerde yok.
 
@@ -964,7 +964,7 @@ Bir banka, birkaç kaset, çok sayıda tanıdık ses. Sizin sesiniz kasetlerde y
 title: Banka denetimi yasası öner
 subtitle: Kapıyı kilitle
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Banka denetimi yasası öner", "itibar+6 kent+3 enf-3 *isveren-2 #banka", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Banka denetimi yasası öner", "itibar+6 kent+3 enf-3 *isveren-2 #banka @oyla:gensoru,hayir", 0); !}
 
 = Banka denetimi yasası öner
 
@@ -976,11 +976,11 @@ Yasa teklifiniz komisyonda bekledi. 2001'de herkes onu aradı.
 title: Gensoruya destek ver
 subtitle: Hükümet düşsün
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Gensoruya destek ver", "oy+1 itibar+3 ~anap-10 dem+2", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Gensoruya destek ver", "oy+1 itibar+3 ~anap-10 dem+2 @oyla:gensoru,evet", 0); !}
 
 = Gensoruya destek ver
 
-Üç parmak eksikti. Üçü sizindi.
+Sayım listesinde adınızın yanına bir artı kondu. Kalem sizden istendi.
 
 - @oyun.tur: Devam
 

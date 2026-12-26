@@ -121,11 +121,11 @@ Yeni başkan ilk gün sizin telefonunuzu açmadı. Yasanın amacı da buydu.
 ## dep
 {T.icinde(Q)} Yerel seçime yirmi beş gün var. Danışmanlar dokunulmazlıkların kaldırılmasının Batı'da en az iki puan getireceğini söylüyor.
 {!T.icinde(Q)} Kararı hükümet getirdi, ama oylar sizden de istenecek.
->* Dokunulmazlıkları kaldır | Sandık hesabı | kir+4 esnaf+4 kurt-9 baris-12 dem-9 ordu-3 ab-7 ortak-5 ~hep-20
-Görüntüler akşam haberlerinde döndü. Avrupa başkentlerinde de döndü.
-> Dosyayı yargının takvimine bırak | Meclis'te gösteri yapma | dem+2 kurt-2 ab+2 kir-1 itibar+2 baris-2
-Kimse kapıda gözaltına alınmadı. Bu manşet olmaz, ama tarih olur.
-> Oylamayı reddet | Seçilmişi Meclis korur | dem+9 kurt+8 baris+8 ab+6 kir-6 esnaf-5 ordu+9 k4-12 k1-3 k2+4 ~hep+18
+>* Dokunulmazlıkları kaldır | Sandık hesabı | kir+4 esnaf+4 kurt-9 dem-7 ab-4 ortak-5 ~hep-20 @oyla:dep,evet
+Danışman hesap makinesini masaya koydu ve sonucu iki kez gösterdi. İkisinde de iki puandı.
+> Grubunu serbest bırak | Baskı yok, imza yok | dem+2 kurt-1 itibar+1 birlik-3 @oyla:dep,serbest
+Koridorda herkes birbirine ne yapacağını sordu. Kimse kendi cevabını söylemedi.
+> Oylamayı reddet | Seçilmişi Meclis korur | dem+6 kurt+7 kir-6 esnaf-5 ordu+6 k4-12 k1-3 k2+4 ~hep+18 @oyla:dep,hayir
 Kendi grubunuzdan ıslık geldi. Diyarbakır'da bir berber, aynasına fotoğrafınızı koydu.
 
 ## kampanya94 | 1994-3 | Belediyeler için son iki hafta | 1994 yerel seçimi | https://en.wikipedia.org/wiki/1994_Turkish_local_elections

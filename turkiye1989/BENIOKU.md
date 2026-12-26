@@ -23,6 +23,7 @@
 | `motor/butce.js` | Devlet bütçesi: gelir, gider, borç, harcama yetkisi, kişi başına gelir |
 | `motor/devam.js` | Seçim takvimi, bitir ya da devam et, baraj ve ittifaklar, darbeden sonra dönüş |
 | `motor/baskan.js` | İki turlu cumhurbaşkanı seçimi |
+| `motor/oylama.js` | Tarihi değiştirebilen oylamalar: Meclis, Meclis'te cumhurbaşkanı seçimi, halk oylaması, Avrupa yolu, yasa teklifleri |
 | `motor/son.js` | Partinin sonu |
 | `motor/bugun.js` | "Günümüz Türkiye" ekranı: konular, kararların izleri, gerçek veriler ve kaynakları |
 | `ekran/` | Arayüz: `ekran.js` temel ekranlar, `panel.js` paneller, harita, ayarlar |
@@ -53,6 +54,8 @@
 `hikaye/70-yeni.txt` oyuncunun kurduğu partinin metinleridir. Orada tarih yerine `+` yazılan olay, koşulu tutunca bir kez gelir.
 
 Etkiler: grup (`isci+3`), gösterge (`dem+4`), parti ilişkisi (`~dyp+5`), rakip oyu (`!dsp-2`), kanat (`k1+4`), sendika, iş dünyası ya da ülke (`*turkis+6`, `*abd-4`), bayrak (`#ad`), fonksiyon (`@istifa`).
+
+Oylama: `@oyla:uyum,evet` (tavır: evet, hayir, serbest; cumhurbaşkanı için aday, ben, uzlasi, hayir), `@sandik:h07,hayir`, `@kibris:4`, `@fasil:2`. Sonucu `motor/oylama.js` hesaplar, bu yüzden seçeneğin metni sonucu önceden söylememelidir. Tarihteki Meclis ve tavırla oynanınca tarihteki sonuç çıkacak biçimde ayarlandı.
 
 Kartlar `## kart:id | başlık | alt yazı | deste | bekleme`, danışmanlar `## dan:id | ad | alt yazı | bekleme | parti` satırıyla başlar. Oynanan kart bir sonraki seçime (genel ya da yerel) kadar dönmez. Bir kartın seçenekleri `92-secenek.txt` içindeki `## ek:id` bloğuyla çoğalır, yeni seçenek hep sona eklenir.
 

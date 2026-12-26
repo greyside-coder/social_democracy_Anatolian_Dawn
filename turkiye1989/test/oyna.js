@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const w = { console, Math, JSON }; w.window = w; vm.createContext(w);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../cikti/oyun.js'), 'utf8'), w);
-const T = w.T, N = +process.argv[2] || 30, KOP = process.argv[4] === 'kopus', REJ = process.argv[4] === 'rejim', KISA = process.argv[4] === 'kisa', RS = {}, CB = {}, OL = {}, KS = {}, OY = {}, D = w.Dendry; let BUT = 0;
+const T = w.T, N = +process.argv[2] || 30, KOP = process.argv[4] === 'kopus', REJ = process.argv[4] === 'rejim', KISA = process.argv[4] === 'kisa', RS = {}, CB = {}, OL = {}, KS = {}, OY = {}, VOT = {}, AB = { oyun: 0, muz: 0, fasil: 0, uye: 0 }, D = w.Dendry; let BUT = 0;
 /* Büyük hamlede ne yapacağını seçer: rejim denemesinde akıllı, öteki denemelerde rastgele */
 function rejimHamle(Q, S) {
   const bul = r => S.find(x => r.test(x.c.id)), don = bul(/gundem$/), R = Q.rej, yaz = k => { const x = RS[Q.rejSec || R.k] ||= {}; x[k] = (x[k] || 0) + 1; };
@@ -44,7 +44,7 @@ function oyna(hid, tarihci, zor) {
     if (e.state.sceneId === 'oyun.bitir') S = S.filter(x => /gundem/.test(x.c.id) || Math.random() < .3);
     if (e.state.sceneId.startsWith('oyun.gundem')) { S = S.filter(x => x.c.id !== 'oyun.bitir' || Math.random() < .003); if (Math.random() < .3) { const L = Object.keys(T.BUTCE).flatMap(x => [[x, 1], [x, -1]]).filter(z => T.butOlur(Q, z[0], z[1])); if (L.length) { const z = L[Math.floor(Math.random() * L.length)]; T.butDegis(Q, z[0], z[1]); BUT++; } } }
     if (!KOP) S = S.filter(x => !/ayril|birak/.test(x.c.id)); else { const a = S.find(x => /ayril|kur_tamam/.test(x.c.id)); if (a) S = [a]; }
-    if (e.state.sceneId.startsWith('oyun.gundem') || e.state.sceneId === 'oyun.rejim_birak') S = S.filter(x => x.c.id !== 'oyun.rejim' || Math.random() < .2);
+    if (e.state.sceneId.startsWith('oyun.gundem') || e.state.sceneId === 'oyun.rejim_birak') S = S.filter(x => !/^oyun\.(rejim|yasa)$/.test(x.c.id) || Math.random() < .2);
     let k = S[Math.floor(Math.random() * S.length)];
     if (tarihci === 2 && Math.random() < .85 && !/kadro$/.test(e.state.sceneId)) { const kod = x => String((w.OYUN.scenes[x.c.id].onArrival || [])[0]), pu = x => (kod(x).match(/(birlik-|k\d-|ordu\+|kutup\+)([\d.]+)/g) || []).reduce((a, m) => a + parseFloat(m.split(/[-+]/)[1]) * (/birlik/.test(m) ? 2 : /ordu/.test(m) ? 3 : 1), 0); k = S.slice().sort((a, b) => pu(b) - pu(a))[0]; }
     if (tarihci === 1) { const h = S.find(x => (y => /, 1\);/.test(y) || (z => z && JSON.parse(z[1].replace(/'/g, `"`)).includes(Q.p))(/, (\[[^\]]*\])\.indexOf\(Q\.p\)/.exec(y)))(String((w.OYUN.scenes[x.c.id].onArrival || [])[0]))); if (h) k = h; else if (/dugum/.test(e.state.sceneId)) k = Q.ko1th && S.find(x => /ko1$/.test(x.c.id)) || S.find(x => /muhalefet/.test(x.c.id)) || k; }
@@ -54,6 +54,12 @@ function oyna(hid, tarihci, zor) {
     const kid = /^kartlar\.((?!aday_|dan_|ku_).+)_\d+$/.exec(k.c.id); // kart iki seçim arasında ikinci kez oynanamaz; açılan kartta üç seçenek olur
     if (kid) { const a = kid[1] + '/' + Q.secimler.length; if (oyn.has(a)) throw new Error('kart tekrarı ' + a); oyn.add(a); const g = ch.filter(c => c.id.startsWith('kartlar.' + kid[1] + '_')).map(c => c.id).join(); if (g.split(',').length !== 3) throw new Error('seçenek sayısı ' + g); const E = OY[kid[1]] ||= { n: 0, ayni: 0 }; if (son[kid[1]]) { E.n++; E.ayni += son[kid[1]] === g; } son[kid[1]] = g; }
     e.choose(k.i); if (e.state.sceneId === 'oyun.rejim_gun') { const s = Q.rejS, n = RS[s.k] ||= {}, a = (s.yol === 2 ? 'doğrudan ' : '') + (s.v ? 'EVET' : 'hayır'); n[a] = (n[a] || 0) + 1; if (Object.values(s.il).some(v => !isFinite(v))) throw new Error('il oyu boş'); }
+    if (e.state.sceneId === 'oyun.oylama') { // oylama: sayılar tutmalı, sonuç eşikle uyuşmalı
+      const S = Q.oyS, a = (S.yasa ? 'y_' : '') + S.ad.replace(/^.* için oylar$/, 'Çankaya'), z = (VOT[tarihci] ||= {})[Q.yil + ' ' + a] ||= { n: 0, evet: 0, oy: 0, degis: 0 };
+      if (S.tip === 'meclis' && (S.L.some(x => x.e < 0 || x.e > x.n) || S.L.reduce((t, x) => t + x.e, 0) !== S.evet && S.evet !== S.gerek || !isFinite(S.evet))) throw new Error('oylama sayısı ' + S.ad);
+      if (S.tip === 'halk' && (!isFinite(S.evet) || Object.values(S.il).some(v => !isFinite(v)))) throw new Error('sandık boş ' + S.ad); if (Q.oyla) throw new Error('oylama tekrarı');
+      z.n++; z.evet += S.v; z.oy += S.tip === 'kibris' ? S.bar[1][1] : S.evet; z.degis += S.deg; }
+    if (e.state.sceneId === 'oyun.yasa') { const L = T.yasaListe(Q); T.yasaSec(Q, L[Math.floor(Math.random() * L.length)]); if (Math.random() < .5) T.yasaKulis(Q); ch = e.choiceCache = e._compileChoices(e.getCurrentScene()); }
     if (e.state.sceneId === 'oyun.son_darbe' && Q.rej) { const n = RS[Q.rej.k] ||= {}; n['projede darbe'] = (n['projede darbe'] || 0) + 1; }
     if (/cb_tur[12]$/.test(e.state.sceneId)) { const C = Q.cbS, L = C.tur === 2 ? C.son : C.R, t = L.reduce((a, r) => a + r.oy, 0); if (Math.abs(t - 100) > .4 || L.some(r => !isFinite(r.oy))) throw new Error('cumhurbaşkanı oyları ' + t); if (C.tarihi && tarihci === 1) { const k = C.yil + '.' + C.tur; (CB[k] ||= []).push(Object.fromEntries(L.map(r => [r.p, r.oy]))); } }
     if (Q.mv) { const t = T.P.reduce((a, p) => a + (Q.mv[p] || 0), 0); if (Q.secimler.length && t !== Q.mvTop) throw new Error('sandalye toplamı ' + t + '/' + Q.mvTop + ' ' + e.state.sceneId); if (T.P.some(p => Q.mv[p] < 0)) throw new Error('eksi sandalye'); }
@@ -63,6 +69,7 @@ function oyna(hid, tarihci, zor) {
     if (Q.gece) { const a = T.geceAn(Q.gece, 1), s = Q.son; for (const n in a.il) if (a.il[n].p !== (s.tur === 'genel' ? s.il : s.yer)[n][0]) throw new Error('seçim gecesi il ' + n + ' sonuçla uyuşmuyor'); if (T.P.some(p => Math.abs(T.geceAn(Q.gece, .9999).oy[p] - s.oy[p]) > .3)) throw new Error('seçim gecesi toplamı uyuşmuyor'); }
     for (const g of T.G) for (const p of T.P) if (!isFinite(Q.d[p][g])) throw new Error('NaN sapma ' + e.state.sceneId);
   }
+  if (Q.devam) { AB.oyun++; AB.muz += Q.f.g_devam_muzakere || Q.f.g_devam_muzakeregec ? 1 : 0; AB.fasil += Q.f.abF || 0; AB.ab = (AB.ab || 0) + Q.ab; AB.dem = (AB.dem || 0) + Q.dem; if (Q.f.abUye) (AB.yil ||= []).push(Q.f.abUye); AB.uye += Q.f.abUye ? 1 : 0; }
   return { Q, adim, gor, metin };
 }
 const tum = new Set(), hata = {};
@@ -75,6 +82,8 @@ for (const p of process.argv[3] ? process.argv[3].split(',') : T.ACIK.concat('ye
 }
 const gorulmeyen = Object.keys(w.OYUN.scenes).filter(s => !tum.has(s) && s.includes('.') && !/yeniden|gunumuz/.test(s) && !w.OYUN.scenes[s].goTo && !w.OYUN.scenes[s].goToRef);
 console.log('Kart havuzu', JSON.stringify(KS), 'aynı üçlüyle dönen kart', Object.values(OY).reduce((a, x) => a + x.ayni, 0) + '/' + Object.values(OY).reduce((a, x) => a + x.n, 0));
+for (const t in VOT) { console.log('Oylamalar,', ['rastgele', 'tarihe sadık', 'yıkıcı'][t]); for (const k of Object.keys(VOT[t]).filter(k => !/ y_/.test(k)).sort()) { const z = VOT[t][k]; console.log('  ', k, z.n + ' kez, ortalama evet ' + (z.oy / z.n).toFixed(1) + ', kabul ' + Math.round(z.evet / z.n * 100) + '%, tarih değişti ' + Math.round(z.degis / z.n * 100) + '%'); } const Y = Object.keys(VOT[t]).filter(k => / y_/.test(k)).map(k => VOT[t][k]); console.log('   yasa teklifi', Y.reduce((a, x) => a + x.n, 0), 'kabul', Y.reduce((a, x) => a + x.evet, 0)); const y = {}; for (const k of Object.keys(VOT[t]).filter(k => / y_/.test(k))) { const a = y[k.slice(7)] ||= [0, 0]; a[0] += VOT[t][k].evet; a[1] += VOT[t][k].n; } console.log('     ', Object.keys(y).map(k => k + ' ' + y[k].join('/')).join(', ')); }
+console.log('Avrupa yolu', JSON.stringify(AB));
 console.log('Büyük hamleler', JSON.stringify(RS), 'bütçe değişikliği', BUT);
 for (const k of Object.keys(CB).sort()) { const o = {}; CB[k].forEach(x => { for (const p in x) (o[p] ||= []).push(x[p]); }); console.log('Cumhurbaşkanı', k, CB[k].length + ' yarış', Object.keys(o).map(p => p + ' ' + (o[p].reduce((a, b) => a + b, 0) / o[p].length).toFixed(1)).join(', ')); }
 if (!KISA) console.log('Görülmeyen 2000\'ler olayı:', T.OLAY.filter(o => /^devam/.test(o.id) && !OL[o.sahne]).map(o => o.id).join(' ') || 'yok');

@@ -1061,12 +1061,12 @@ on-arrival: {! T.karar(Q, "shp_lider93", "SHP'nin 1993 kurultayı: İnönü'yü 
 - @oyun.tur: Devam
 
 @dep
-title: Meclis kapısında gözaltı
+title: Kapıda polis, içeride oylama
 new-page: true
 
-= Meclis kapısında gözaltı
+= Kapıda polis, içeride oylama
 
-2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını oylayacak. Kapının önünde polis arabaları bekliyor, içeride kimse camdan bakmıyormuş gibi yapıyor. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
 
 Oylama Çiller'in seçim hamlesi. Raporunuz raflarda duruyor, eski listelerinizden gelen vekiller şimdi sanık. Grubunuz serbest oy istiyor.
 
@@ -1078,11 +1078,11 @@ Oylama Çiller'in seçim hamlesi. Raporunuz raflarda duruyor, eski listelerinizd
 title: Grubu serbest bırak
 subtitle: Kimse memnun olmaz
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Grubu serbest bırak", "kurt-7 dem-6 k4-14 k3-7 baris-8 itibar-3 ~hep-14", 1); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Grubu serbest bırak", "kurt-7 dem-6 k4-14 k3-7 itibar-3 ~hep-14 @oyla:dep,serbest", 1); !}
 
 = Grubu serbest bırak
 
-Oylar çıktı. Bazı vekilleriniz evet dedi. Kapıdaki polis kimseye rapor sormadı.
+Grup odasının kapısı açıldı, herkes tek başına çıktı. Kapıdaki polis kimseye rapor sormadı.
 
 - @oyun.tur: Devam
 
@@ -1090,23 +1090,23 @@ Oylar çıktı. Bazı vekilleriniz evet dedi. Kapıdaki polis kimseye rapor sorm
 title: Hayır de, kürsüde sabaha kadar konuş
 subtitle: Meclis kendi üyesini vermez
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Hayır de, kürsüde sabaha kadar konuş", "kurt+7 dem+9 kent+2 kir-3 esnaf-3 k3+12 k4+16 ordu+6 baris+6 ortak-16 ~hep+20", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Hayır de, kürsüde sabaha kadar konuş", "kurt+7 dem+5 kent+2 kir-3 esnaf-3 k3+12 k4+16 ordu+5 ortak-16 ~hep+20 @oyla:dep,hayir", 0); !}
 
 = Hayır de, kürsüde sabaha kadar konuş
 
-Kaybettiniz. Ama tutanakta adınız doğru sütunda. Yirmi yıl sonra o sütunu çok kişi okuyacak.
+Son konuşmacı gün ağarırken indi. Tutanakta adınız doğru sütunda. Yirmi yıl sonra o sütunu çok kişi okuyacak.
 
 - @oyun.tur: Devam
 
 @dep_3
-title: Oylamaya karşılık erken seçim iste
-subtitle: Pazarlık yap
+title: Bütün grupları tek tek dolaş
+subtitle: Hayır oylarını topla, bedelini sonra öde
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Oylamaya karşılık erken seçim iste", "itibar-5 k1-4 ortak-7 kurt-4 dem-2", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Bütün grupları tek tek dolaş", "itibar-3 k1-4 ortak-9 kurt+2 ~anap-4 ~dyp-6 @oyla:dep,ikna", 0); !}
 
-= Oylamaya karşılık erken seçim iste
+= Bütün grupları tek tek dolaş
 
-Pazarlık basına sızdı. İki taraf da sizi pazarlıkçı saydı.
+Üç gün boyunca otuz kapı çaldınız. Yirmi birinde çay, dördünde söz verildi.
 
 - @oyun.tur: Devam
 
@@ -1707,20 +1707,21 @@ new-page: true
 
 Zorunlu eğitimi beş yıldan sekiz yıla çıkaran tasarı oylanıyor. İmam hatiplerin orta kısmı kapanacak. Bir yanda daha uzun okuyacak kız çocukları, öbür yanda cuma çıkışı protestoları var.
 
-Programınızda yirmi yıldır duran bir madde. Tasarı oylarınız olmadan geçmez.
+Programınızda yirmi yıldır duran bir madde. Hükümetin oyu tek başına yetmiyor, sizin sıralarınıza bakıyorlar.
 
 - @egitim8_1
 - @egitim8_2
+- @egitim8_3
 
 @egitim8_1
 title: Koşulsuz destek ver
 subtitle: Kız çocukları için
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Koşulsuz destek ver", "memur+3 kent+3 alevi+2 kutup+3 gece-1 dem+1 itibar+2", 1); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Koşulsuz destek ver", "memur+3 kent+3 alevi+2 kutup+3 gece-1 dem+1 itibar+2 @oyla:egitim8,evet", 1); !}
 
 = Koşulsuz destek ver
 
-Yasa geçti. Köyde altıncı sınıfa başlayan bir kız, kimin oyuyla başladığını bilmeyecek. Siz bileceksiniz.
+Grubunuz tam kadro geldi. Hasta bir milletvekili serumuyla oturdu.
 
 - @oyun.tur: Devam
 
@@ -1728,11 +1729,23 @@ Yasa geçti. Köyde altıncı sınıfa başlayan bir kız, kimin oyuyla başlad�
 title: Destekle, ama yurt ve burs şartı koy
 subtitle: Yoksul çocuk da okusun
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Destekle, ama yurt ve burs şartı koy", "memur+3 gece+4 isci+2 kent+1 itibar+4 buy+.2 kutup+1", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Destekle, ama yurt ve burs şartı koy", "memur+3 gece+4 isci+2 kent+1 itibar+4 buy+.2 kutup+1 @oyla:egitim8,evet", 0); !}
 
 = Destekle, ama yurt ve burs şartı koy
 
 Taşımalı eğitim ve burs maddeleri sizin önergenizle girdi. İtiraz edenlerin elindeki en iyi kozu aldınız.
+
+- @oyun.tur: Devam
+
+@egitim8_3
+title: Hayır de, aileye sorulsun
+subtitle: Tabanınız şaşırır
+new-page: true
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Hayır de, aileye sorulsun", "gece+3 kir+2 memur-4 kent-4 alevi-3 birlik-6 k3-4 @oyla:egitim8,hayir", 0); !}
+
+= Hayır de, aileye sorulsun
+
+Kürsüden inerken kendi sıralarınız sessizdi. Karşı sıralar da alkışlamadı, yalnızca not aldı.
 
 - @oyun.tur: Devam
 
@@ -1779,7 +1792,7 @@ new-page: true
 
 = Türkbank kasetleri hükümeti sallıyor
 
-Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi. Seçim tarihi konuşuluyor: 18 Nisan 1999.
+Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi, birkaç oy hükümeti düşürebilir de kurtarabilir de. Seçim tarihi konuşuluyor: 18 Nisan 1999.
 
 [? if {! return !T.icinde(Q); !} : Hükümeti dışarıdan siz ayakta tutuyorsunuz. Kasetler çalıyor, seçmen size bakıyor: "Bu çark dönerken fişi neden çekmiyorsunuz?" ?]
 
@@ -1791,11 +1804,11 @@ Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları 
 title: Desteği çek, gensoru ver
 subtitle: Hükümeti düşür
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Desteği çek, gensoru ver", "itibar+4 oy-1 k2+5 ~anap-10 ~dsp-9 dem+1", 1); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Desteği çek, gensoru ver", "itibar+4 oy-1 k2+5 ~anap-10 ~dsp-9 dem+1 @oyla:gensoru,evet", 1); !}
 
 = Desteği çek, gensoru ver
 
-Hükümet düştü. Boşluğu Ecevit'in azınlık hükümeti doldurdu. Seçim öncesi başbakanlık koltuğunu solda başka birine hediye ettiniz.
+İmzayı attınız. Seçim öncesi başbakanlık koltuğunu solda başka birine hediye etme ihtimaliniz yüksek.
 
 - @oyun.tur: Devam
 
@@ -1803,11 +1816,11 @@ Hükümet düştü. Boşluğu Ecevit'in azınlık hükümeti doldurdu. Seçim ö
 title: Bakanlar gitsin, hükümet kalsın
 subtitle: Temizlik şartı
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Bakanlar gitsin, hükümet kalsın", "itibar+5 dem+3 kent+2 ~dsp+6 k2-4 #temiz98", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Bakanlar gitsin, hükümet kalsın", "itibar+5 dem+3 kent+2 ~dsp+6 k2-4 #temiz98 @oyla:gensoru,hayir", 0); !}
 
 = Bakanlar gitsin, hükümet kalsın
 
-İki bakan istifa etti, ihale iptal oldu. Kimse sizi krizci ilan edemedi.
+İki bakan istifa etti, ihale iptal oldu. Oylarınız hükümetin arkasında kaldı, kimse sizi krizci ilan edemedi.
 
 - @oyun.tur: Devam
 
@@ -1817,11 +1830,11 @@ subtitle: Ecevit'le ortak vitrin
 new-page: true
 choose-if: {! return (Q.r.dsp >= 36); !}
 unavailable-subtitle: Önceki kararların ya da ilişkilerin buna izin vermiyor
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Düşür ve geçici hükümette yer iste", "~dsp+8 oy+2 memur+2 k2-6 k1+4 itibar+1", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Düşür ve geçici hükümette yer iste", "~dsp+8 oy+2 memur+2 k2-6 k1+4 itibar+1 @oyla:gensoru,evet", 0); !}
 
 = Düşür ve geçici hükümette yer iste
 
-Seçim hükümetinde üç bakanlık aldınız. Öcalan'ın uçağı indiğinde siz de o hükümetin içindeydiniz.
+Ecevit telefonda üç bakanlık adı saydı. Hepsinin başında "eğer" vardı.
 
 - @oyun.tur: Devam
 

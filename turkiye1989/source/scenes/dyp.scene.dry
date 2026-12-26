@@ -604,12 +604,12 @@ Yeni başkan ilk gün sizin telefonunuzu açmadı. Yasanın amacı da buydu.
 - @oyun.tur: Devam
 
 @dep
-title: Meclis kapısında gözaltı
+title: Kapıda polis, içeride oylama
 new-page: true
 
-= Meclis kapısında gözaltı
+= Kapıda polis, içeride oylama
 
-2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını oylayacak. Kapının önünde polis arabaları bekliyor, içeride kimse camdan bakmıyormuş gibi yapıyor. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
 
 [? if {! return T.icinde(Q); !} : Yerel seçime yirmi beş gün var. Danışmanlar dokunulmazlıkların kaldırılmasının Batı'da en az iki puan getireceğini söylüyor. ?]
 
@@ -623,23 +623,23 @@ new-page: true
 title: Dokunulmazlıkları kaldır
 subtitle: Sandık hesabı
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Dokunulmazlıkları kaldır", "kir+4 esnaf+4 kurt-9 baris-12 dem-9 ordu-3 ab-7 ortak-5 ~hep-20", 1); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Dokunulmazlıkları kaldır", "kir+4 esnaf+4 kurt-9 dem-7 ab-4 ortak-5 ~hep-20 @oyla:dep,evet", 1); !}
 
 = Dokunulmazlıkları kaldır
 
-Görüntüler akşam haberlerinde döndü. Avrupa başkentlerinde de döndü.
+Danışman hesap makinesini masaya koydu ve sonucu iki kez gösterdi. İkisinde de iki puandı.
 
 - @oyun.tur: Devam
 
 @dep_2
-title: Dosyayı yargının takvimine bırak
-subtitle: Meclis'te gösteri yapma
+title: Grubunu serbest bırak
+subtitle: Baskı yok, imza yok
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Dosyayı yargının takvimine bırak", "dem+2 kurt-2 ab+2 kir-1 itibar+2 baris-2", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Grubunu serbest bırak", "dem+2 kurt-1 itibar+1 birlik-3 @oyla:dep,serbest", 0); !}
 
-= Dosyayı yargının takvimine bırak
+= Grubunu serbest bırak
 
-Kimse kapıda gözaltına alınmadı. Bu manşet olmaz, ama tarih olur.
+Koridorda herkes birbirine ne yapacağını sordu. Kimse kendi cevabını söylemedi.
 
 - @oyun.tur: Devam
 
@@ -647,7 +647,7 @@ Kimse kapıda gözaltına alınmadı. Bu manşet olmaz, ama tarih olur.
 title: Oylamayı reddet
 subtitle: Seçilmişi Meclis korur
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Oylamayı reddet", "dem+9 kurt+8 baris+8 ab+6 kir-6 esnaf-5 ordu+9 k4-12 k1-3 k2+4 ~hep+18", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Oylamayı reddet", "dem+6 kurt+7 kir-6 esnaf-5 ordu+6 k4-12 k1-3 k2+4 ~hep+18 @oyla:dep,hayir", 0); !}
 
 = Oylamayı reddet
 

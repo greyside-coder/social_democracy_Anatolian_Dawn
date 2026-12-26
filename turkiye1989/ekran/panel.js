@@ -228,6 +228,29 @@ var rejKutu = function (q) {
     sec.map(function (c, i) { return c.id === 'oyun.rejim' && c.canChoose !== false ? '<button class="ikinci" data-sec="' + i + '" style="margin-bottom:10px">' + (P.hT === q.tur ? 'Projeyi aç' : 'Projeyi aç, bu turun hamlesi hazır') + '</button>' : ''; }).join('') + '</section>';
 };
 
+/* ---- Oylamalar, yasa teklifi, Avrupa yolu ---- */
+var oyIc = function (q, M, renk_, ac) {
+  return cizgili(M.evet / M.top * 100, M.gerek / M.top * 100, renk_) + '<p><strong>' + M.evet + ' evet.</strong> Kabul için ' + M.gerek + ' gerekiyor' + (M.evet >= M.gerek ? '.' : ', ' + (M.gerek - M.evet) + ' eksik.') + '</p><details class="ac"' + (ac ? ' open' : '') + '><summary>Parti parti oylar</summary>' + M.L.map(function (x) { return olcu(T.ad(q, x.p), x.e / x.n * 100, x.e + ' / ' + x.n, renk(x.p)); }).join('') + '</details>';
+};
+var oylamaEkrani = function (q) {
+  var S = q.oyS, M = S.o && T.META[S.o], r = S.v ? '#2f7d4f' : '#b3261e', h = '<article class="gazete"><div class="kunye"><span>' + (M && M.t !== '+' ? tarih(M.t) : q.tarih) + '</span><span>' + esc(S.ad) + '</span></div><h1 class="manset">' + bas + '</h1><div class="metin">' + (S.deg ? '<span class="degis">Tarih değişti</span>' : '') + paralar() + cipler(q) + '</div></article>';
+  if (S.tip === 'meclis') h += bolum(S.cb ? esc(S.ad) : 'Meclis\'te sayım', oyIc(q, S, S.evet >= S.gerek ? '#2f7d4f' : '#b3261e', 1));
+  if (S.tip === 'kibris') h += bolum('İki sandık', S.bar.map(function (x) { return olcu(x[0], x[1], '%' + say(x[1]), x[1] > 50 ? '#2f7d4f' : '#b3261e'); }).join('') + '<p class="not">İki taraf da yüzde 50\'yi geçerse plan uygulanır.</p>');
+  if (S.tip === 'halk') { var e_ = 0, n = 0, no; for (no in S.il) { n++; if (S.il[no] > 50) e_++; }
+    h += bolum('Sandık', '<div class="sayim yz"><div><strong>%' + say(S.evet) + '</strong><span>evet</span></div><div><strong>%' + say(100 - S.evet) + '</strong><span>hayır</span></div></div>' + cizgili(S.evet, 50, r)) +
+      bolum('İl il', ulkeSvg(function (no) { var v = S.il[ilBagli(q, no)]; return [v > 50 ? '#2f7d4f' : '#5d6b7a', koyuluk(Math.abs(v - 50) * 1.4)]; }, []) + '<div class="lejant"><span><i style="--r:#2f7d4f"></i>Evet ' + e_ + ' il</span><span><i style="--r:#5d6b7a"></i>Hayır ' + (n - e_) + ' il</span></div><p class="not">İl il oranlar oyunun tahminidir.</p>'); }
+  return h + secenekler() + (S.r ? '<aside class="gercek"><b>Gerçekte</b>' + esc(S.r) + (M && M.u ? '<br><a href="' + esc(M.u) + '" target="_blank" rel="noopener">Olayın kaynağını aç</a>' : '') + '<br>Oy dağılımı ve eşikler oyunun hesabıdır.</aside>' : S.yasa ? '<p class="not">Bu teklif ve oylama kurgudur.</p>' : '');
+};
+var yasaEkrani = function (q) {
+  var L = T.yasaListe(q), k = L.indexOf(q.yasaSec) < 0 ? L[0] : q.yasaSec; if (!k) return giris('Yasa teklifi') + secenekler(); var u = T.yasaUyum(q, k), M = T.oyTahmin(q, 'y_' + k, 'evet', q.yasaM);
+  return giris('Yasa teklifi') + bolum(esc(T.YASA[k].ad), oyIc(q, M, 'var(--parti)') + olcu('Partinizin çizgisine uygunluğu', u, der(u, BES)) + (u < 45 ? '<p class="not">Kendi grubunuzun bir kısmı karşı çıkar, yasa geçerse birlik biraz düşer.</p>' : '') +
+      '<button class="ikinci" style="margin-top:12px" data-ykulis="1"' + (T.yasaKulisOlur(q) ? '' : ' disabled') + '>' + (q.yasaM ? 'Öteki gruplar ziyaret edildi' : 'Öteki grupları ziyaret et, kasa −0,4') + '</button>') + secenekler() +
+    bolum('Teklifler', '<div class="bak tek">' + L.map(function (x) { var m = T.oyTahmin(q, 'y_' + x, 'evet', x === k ? q.yasaM : 0); return '<button data-yasa="' + x + '" aria-pressed="' + (x === k) + '"><b>' + esc(T.YASA[x].ad) + '</b><span>' + esc(T.YASA[x].alt) + '</span><em>Tahmin: ' + m.evet + ' evet, ' + m.gerek + ' gerekiyor</em></button>'; }).join('') + '</div><p class="not" style="margin-top:8px">Oylar oyunun tahminidir.</p>');
+};
+var abKutu = function (q) {
+  return bolum('Avrupa yolu', '<ol class="abyol">' + T.abYol(q).map(function (x) { return '<li' + (x[1] ? ' class="t"' : '') + '><i aria-hidden="true">' + (x[1] ? '✓' : '○') + '</i><b>' + x[0] + '</b><span>' + esc(x[2]) + '</span></li>'; }).join('') + '</ol>' + (T.abMuz(q) ? olcu('Kapanan fasıl', (q.f.abF || 0) / 35 * 100, Math.floor(q.f.abF || 0) + ' / 35', '#1b4f9c') : '') + '<p class="not">Fasıllar oyunun hesabıdır. Gerçekte 16 fasıl açıldı, biri kapandı.</p>');
+};
+
 /* ---- Devlet bütçesi: gelir, gider, borç, harcama yetkisi, kişi başına gelir ---- */
 var bin = function (x) { return String(Math.round(x)).replace(/(\d)(?=(\d{3})+$)/g, '$1.'); };
 var milyar = function (q, y) { var d = T.butHesap(q).dolar * y / 100; return (d < 100 ? say(Math.round(d * 10) / 10) : bin(d)) + ' milyar $'; };
@@ -335,7 +358,7 @@ var PAN = {
       bolum('Hükümet', '<p><strong>' + esc(q.huk.ad) + '</strong><br>' + (q.huk.sis ? '' : 'Başbakan ' + esc(q.huk.kisi) + '<br>') + g.cba + ': ' + esc(g.cb) + '<br>' + T.sistemAd(q) + '</p>' + (q.iktidar && q.huk.o.length > 1 ? olcu('Koalisyon uyumu', q.ortak, der(q.ortak, BES)) : '')) +
       (s ? bolum('Sıradaki seçim', '<p><strong>' + esc(s.ad) + '</strong><br>' + (s.ay ? s.ay + ' ay kaldı.' : 'Bu tur yapılıyor.') + ' ' + (s.genel ? 'Baraj yüzde ' + T.baraj(q) + '.' : 'Baraj yok, her belediye ayrı yarış.') + '</p>') : '') +
       bolum('Ekonomi', '<div class="ikili">' + kutu('%' + q.enf, 'yıllık enflasyon') + kutu((q.buy < 0 ? '−' : '') + '%' + say(Math.abs(q.buy)), 'büyüme') + kutu('%' + say(T.issizlik(q)), 'işsizlik') + kutu(T.dolarYazi(q), 'lira, bir dolar') + kutu(bin(T.kisi(q)) + ' $', 'kişi başına yıllık gelir') + kutu('%' + Math.round(q.but.b), 'devlet borcu, milli gelire oranı') + '</div>' + (q.eko && q.eko.length > 2 ? enfEgri(q) : '')) +
-      bolum('Ülkenin havası', olcu('Demokrasi', q.dem, der(q.dem, BES)) + olcu('Kutuplaşma', q.kutup, der(q.kutup, BES), '#a87414') + olcu('Emek hakları', q.emek, der(q.emek, BES)) + olcu('Avrupa\'ya yakınlık', q.ab, der(q.ab, BES)));
+      bolum('Ülkenin havası', olcu('Demokrasi', q.dem, der(q.dem, BES)) + olcu('Kutuplaşma', q.kutup, der(q.kutup, BES), '#a87414') + olcu('Emek hakları', q.emek, der(q.emek, BES)) + olcu('Avrupa\'ya yakınlık', q.ab, der(q.ab, BES))) + abKutu(q);
   },
   siyaset: function (q) {
     return bolum('Diğer partiler', Object.keys(q.r).filter(function (p) { return q.oy[p] > .5; }).map(function (p) { return olcu('', q.r[p], der(q.r[p], YK), renk(p), ptd(p, T.ad(q, p) + ', ' + T.lider(q, p))); }).join('')) +
@@ -363,7 +386,7 @@ var PAN = {
     return bolum('Size kim oy veriyor?', T.G.map(function (g) { var v = q.g[g][q.p] * 100; return olcu(T.GRUP[g].ad, v, '%' + Math.round(v), 'var(--parti)'); }).join('') + '<p class="not">Grup büyüklükleri oyunun tahminidir, resmî istatistik değildir.</p>') +
       bolum('Grupların birinci partisi', '<table><tr><th>Seçmen</th><th>Birinci</th><th>Oyu</th></tr>' + T.G.map(function (g) { var o = q.g[g], p = T.sirala(o)[0]; return '<tr><td>' + T.GRUP[g].ad + '</td><td>' + esc(T.ad(q, p)) + '</td><td>%' + Math.round(o[p] * 100) + '</td></tr>'; }).join('') + '</table>');
   },
-  arsiv: function (q) { return bolum('Kararlarınız', (q.kararN ? '<p class="not" style="margin-bottom:8px">' + q.kararN + ' büyük kararın ' + q.tarihN + ' tanesinde tarihtekiyle aynı yolu seçtiniz.</p>' : '') + (q.kayit.length ? '<ul class="arsiv">' + q.kayit.slice().reverse().map(function (k) { return '<li><time>' + T.olayTarih(k) + '</time><span>' + esc(k.n) + (k.t ? '<em>Tarihte de böyle oldu</em>' : '') + '</span></li>'; }).join('') + '</ul>' : '<p>Henüz bir karar almadınız.</p>')); },
+  arsiv: function (q) { var D = q.kayit.filter(function (k) { return /^(Tarih değişti|Yasa çıktı)/.test(k.n); }); return (D.length ? bolum('Değiştirdiğiniz tarih', '<ul class="arsiv">' + D.map(function (k) { return '<li><time>' + T.olayTarih(k) + '</time><span>' + esc(k.n.replace(/^Tarih değişti: /, '')) + (k.g ? '<em>Gerçekte: ' + esc(k.g) + '</em>' : '') + '</span></li>'; }).join('') + '</ul>') : '') + bolum('Kararlarınız', (q.kararN ? '<p class="not" style="margin-bottom:8px">' + q.kararN + ' büyük kararın ' + q.tarihN + ' tanesinde tarihtekiyle aynı yolu seçtiniz.</p>' : '') + (q.kayit.length ? '<ul class="arsiv">' + q.kayit.slice().reverse().map(function (k) { return '<li><time>' + T.olayTarih(k) + '</time><span>' + esc(k.n) + (k.t ? '<em>Tarihte de böyle oldu</em>' : '') + '</span></li>'; }).join('') + '</ul>' : '<p>Henüz bir karar almadınız.</p>')); },
   harita: function (q) { return haritaKutu(q, 'Türkiye haritası', kipler(q)) + bolum('Bugün seçim olsa', oyListe(q.oy, function (p) { return T.ad(q, p); }) + '<p class="not" style="margin-top:6px">Türkiye geneli. Genel seçimde baraj yüzde ' + T.baraj(q) + '. Parti adına dokununca kısa tanıtımı açılır.</p>'); },
   gazete: function (q) {
     var G = T.gazete(q); return '<article class="gazete posta"><div class="logo">' + G.ad + '</div><div class="kunye"><span>' + q.tarih + '</span><span>Sayı ' + G.sayi + '</span></div><h1 class="manset">' + esc(G.manset) + '</h1><div class="metin"><p class="spot">' + esc(G.alt) + '</p><div class="sutun">' + G.b.map(function (b) { return '<section><h3>' + esc(b[0]) + '</h3><p>' + esc(b[1]) + '</p></section>'; }).join('') + '</div></div></article><p class="not" style="margin-top:10px">Memleket Postası kurmaca bir gazetedir. Haberler oyununuzun o anki durumundan yazılır. "Gündelik hayat" köşesi dönemin gerçek olaylarıdır.</p>';
@@ -428,7 +451,7 @@ var bildir = function (q) {
 /* ---- Ana çizim ---- */
 var genis = window.matchMedia('(min-width:1100px)');
 var IK = { oyun: '<path d="M4 6h11v14H4ZM8 6V3h12v14h-5M7 11h5M7 15h3"/>', harita: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14"/>', ulke: '<path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 9l9-5 9 5Z"/>', parti: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>', gazete: '<path d="M4 4h12v16H6a2 2 0 0 1-2-2ZM16 9h4v9a2 2 0 0 1-2 2M7 8h6M7 12h6M7 16h4"/>' };
-var OZEL = { 'oyun.gundem': gundemEkrani, 'oyun.secim': secimEkrani, 'oyun.gezi': geziEkrani, 'oyun.adaylar': adayEkrani, 'oyun.kuruldu': pazEkrani, 'oyun.kadro': kadroEkrani, 'oyun.kurultay': kurultayEkrani, 'oyun.kur_sonuc': kurSonucEkrani, 'oyun.kur': kurEkrani, 'oyun.ilorgut': ilorgutEkrani, 'oyun.kur_tamam': kurSonEkrani, 'oyun.rejim': rejEkrani, 'oyun.rejim_oyla': rejOyEkrani, 'oyun.rejim_dogrudan': rejOyEkrani, 'oyun.cb_aday': cbAdayEkrani, 'oyun.cb_tur1': cbTurEkrani, 'oyun.cb_tur2': cbTurEkrani, 'oyun.cb_bit': cbBitEkrani, 'oyun.rejim_gun': rejGunEkrani, 'oyun.hamle': hamleEkrani, 'oyun.hamle_son': hamleSonEkrani };
+var OZEL = { 'oyun.oylama': oylamaEkrani, 'oyun.yasa': yasaEkrani, 'oyun.gundem': gundemEkrani, 'oyun.secim': secimEkrani, 'oyun.gezi': geziEkrani, 'oyun.adaylar': adayEkrani, 'oyun.kuruldu': pazEkrani, 'oyun.kadro': kadroEkrani, 'oyun.kurultay': kurultayEkrani, 'oyun.kur_sonuc': kurSonucEkrani, 'oyun.kur': kurEkrani, 'oyun.ilorgut': ilorgutEkrani, 'oyun.kur_tamam': kurSonEkrani, 'oyun.rejim': rejEkrani, 'oyun.rejim_oyla': rejOyEkrani, 'oyun.rejim_dogrudan': rejOyEkrani, 'oyun.cb_aday': cbAdayEkrani, 'oyun.cb_tur1': cbTurEkrani, 'oyun.cb_tur2': cbTurEkrani, 'oyun.cb_bit': cbBitEkrani, 'oyun.rejim_gun': rejGunEkrani, 'oyun.hamle': hamleEkrani, 'oyun.hamle_son': hamleSonEkrani };
 var ikon = function (d, k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + k + '" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + d + '</svg>'; };
 var cizOyun = function () {
   var q = Q(), id = e.state.sceneId, ic = OZEL[id] || olayEkrani; document.documentElement.style.setProperty('--parti', renk(q.p));
@@ -480,6 +503,8 @@ kok.addEventListener('click', function (o) {
   else if (d.kan) { Q().kl.sec = +d.kan; tazele(); }
   else if (d.hamle) { ses(); T.kurHamle(Q(), d.hamle); tazele(); }
   else if (d.rej) { Q().rejSec = d.rej; tazele(); }
+  else if (d.yasa) { T.yasaSec(Q(), d.yasa); tazele(); window.scrollTo(0, 0); }
+  else if (d.ykulis) { ses(); T.yasaKulis(Q()); tazele(); }
   else if (d.rejh) { ses(); T.rejHamle(Q(), d.rejh); tazele(); }
   else if (d.but) { x = d.but.split(':'); ses(); T.butDegis(Q(), x[0], +x[1]); tazele(); }
   else if (d.git) { if (genis.matches) altS.sol = d.git; else { sekme = 'ulke'; altS.ulke = d.git; } ciz(!genis.matches); }

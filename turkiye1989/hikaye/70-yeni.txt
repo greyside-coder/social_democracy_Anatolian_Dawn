@@ -86,12 +86,12 @@ Suç duyurusunun altında partinizin adı vardı. Dosya yıllarca açık kaldı.
 Cümleniz doğruydu, yeri yanlıştı.
 
 ## dep
-Meclis kapısındaki görüntü bütün dünyada yayımlandı. Oylamada yeriniz ayrılmış.
-> Hayır oyu ver | Seçilmişi sandık götürür | dem+7 kurt+6 baris+4 itibar+4 kir-2 ordu+4 #aihm
-Hayır diyenler azdı. Koridorda size selam verenler de.
-> Oylamaya katılma | Ne yanında ne karşısında | itibar-3 birlik+2
-Boş koltuklar da fotoğrafta çıkıyor.
-> Evet oyu ver | Devlet refleksi | kir+3 esnaf+2 kurt-8 dem-5 baris-5 ordu-3
+Bütün dünya basını Meclis kapısında. Oylamada yeriniz ayrılmış.
+> Hayır oyu ver | Seçilmişi sandık götürür | dem+5 kurt+6 itibar+4 kir-2 ordu+3 #aihm @oyla:dep,hayir
+Koridorda size selam verenler azdı. Selam verenler ise durup elinizi sıktı.
+> Öteki grupları ikna etmeye çalış | Oy oy, kapı kapı | dem+3 itibar+3 birlik-3 kurt+4 @oyla:dep,ikna
+Küçük bir partinin genel başkanı büyük koridorlarda çok yürür. Akşama ayakkabınızın topuğu gitti.
+> Evet oyu ver | Devlet refleksi | kir+3 esnaf+2 kurt-8 dem-3 @oyla:dep,evet
 Alkış aldınız. Alkışlayanlar bir sonraki seçimde kendi partilerine döndü.
 
 ## kriz
@@ -153,11 +153,11 @@ Boş koltuğunuz ertesi gün iki köşe yazısının konusu oldu.
 
 ## egitim8
 Bir sınıfa sığmayan çocuklar üç yıl daha okuyacak. Kimin parasıyla, hangi binada?
-> Destekle, okul binası iste | Yasa bina yapmaz | memur+3 kent+3 gece+1 itibar+3 dem+1 #okul
+> Destekle, okul binası iste | Yasa bina yapmaz | memur+3 kent+3 gece+1 itibar+3 dem+1 #okul @oyla:egitim8,evet
 Kürsüde bir köy okulunun fotoğrafını gösterdiniz. Damı yoktu.
-> Kız çocukları için burs şartı koş | Eşit başlangıç | kent+3 gece+3 kurt+2 itibar+4 #okul #kadin
-Şartınız yasaya girmedi, üç belediyede uygulandı.
-> Zorlamaya karşı çık | Aile karar versin | gece+3 kir+3 memur-3 kutup+2
+> Kız çocukları için burs şartı koş | Eşit başlangıç | kent+3 gece+3 kurt+2 itibar+4 #okul #kadin @oyla:egitim8,evet
+Şartınız metne girmedi, ama üç belediye kendiliğinden uygulamaya başladı.
+> Zorlamaya karşı çık | Aile karar versin | gece+3 kir+3 memur-3 kutup+2 @oyla:egitim8,hayir
 Cuma çıkışı kalabalığı sizi alkışladı. Pazartesi öğretmenler odası konuşmadı.
 
 ## rpkapat
@@ -171,10 +171,10 @@ Mahkeme salonunun önünde kısa konuştunuz. Kısa olması iyi oldu.
 
 ## turkbank
 Bir banka, birkaç kaset, çok sayıda tanıdık ses. Sizin sesiniz kasetlerde yok.
-> Banka denetimi yasası öner | Kapıyı kilitle | itibar+6 kent+3 enf-3 *isveren-2 #banka
+> Banka denetimi yasası öner | Kapıyı kilitle | itibar+6 kent+3 enf-3 *isveren-2 #banka @oyla:gensoru,hayir
 Yasa teklifiniz komisyonda bekledi. 2001'de herkes onu aradı.
-> Gensoruya destek ver | Hükümet düşsün | oy+1 itibar+3 ~anap-10 dem+2
-Üç parmak eksikti. Üçü sizindi.
+> Gensoruya destek ver | Hükümet düşsün | oy+1 itibar+3 ~anap-10 dem+2 @oyla:gensoru,evet
+Sayım listesinde adınızın yanına bir artı kondu. Kalem sizden istendi.
 
 ## ocalan
 Meydanlarda tek bir duygu var. Seçime iki ay kala başka bir şey söylemek cesaret ister.

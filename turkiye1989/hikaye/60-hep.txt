@@ -108,12 +108,12 @@ Dilekçe kabul edildi, numara verildi. Numara hâlâ duruyor.
 
 ## dep
 Yarın oylama var. Bazı milletvekilleriniz Meclis'te kalıp teslim olmamayı düşünüyor, bazıları yurt dışına çıkmayı.
->* Meclis'te kal | Seçilmiş, kürsüyü bırakmaz | kurt+10 k2+8 k1+3 dem-4 itibar+6 ordu+5 baris-10 org-4
-Gece binada geçirildi. Sabah kapıda sivil arabalar vardı. Fotoğraf dünyayı dolaştı.
-> Avrupa'da sürgün parlamentosu tartışması | Dışarıdan konuş | kurt+4 k2+6 ab+4 k1-7 baris-7 itibar-2 dem-3
+>* Meclis'te kal | Seçilmiş, kürsüyü bırakmaz | kurt+10 k2+8 k1+3 itibar+6 ordu+4 org-4 @oyla:dep,hayir
+Gece binada geçirildi. Nöbetçi memur battaniye getirdi, kayıt defterine "eşya" diye yazdı.
+> Avrupa'da sürgün parlamentosu tartışması | Dışarıdan konuş | kurt+4 k2+6 ab+4 k1-7 itibar-2 @oyla:dep,serbest
 Brüksel'de kapılar açıldı. Diyarbakır'dan ses artık telefonla geliyor.
-> Son gece bütün gruplarla görüş | Yargılama tutuksuz olsun | dem+4 k1+9 itibar+7 kurt+3 ~shp+8 ~anap+5 baris-3
-Dört milletvekili yerine ikisi tutuklandı. İki kişilik bir zafer, zafer sayılır mı?
+> Son gece bütün gruplarla görüş | Hayır oylarını tek tek topla | dem+3 k1+9 itibar+7 kurt+3 ~shp+12 ~anap+10 ~rp+8 @oyla:dep,ikna
+Sabaha kadar dört grup odası gezildi. Birinde kapı açılmadı, ötekilerde en az çay vardı.
 
 ## boykot94 | 1994-3 | Sandığa girelim mi? | 1994 yerel seçim boykotu | https://en.wikipedia.org/wiki/1994_Turkish_local_elections
 Adaylarınız tehdit ediliyor, bürolar bombalanıyor. Genç kanat boykot istiyor. Bölge ileri gelenleri belediyeleri Refah'a hediye etmek istemiyor.

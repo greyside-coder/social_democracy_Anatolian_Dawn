@@ -61,9 +61,9 @@ Bir ölüm, bütün partilerin satranç tahtasını devirdi.
 Ülke, canlı yayında izlenmiş bir katliamın sabahına uyandı.
 % Şenlikçilerden 33 kişi, iki otel çalışanı ve saldırgan gruptan iki kişi öldü. Kamu görevlileri yargılanmadı.
 
-## dep | 1994-3 | Meclis kapısında gözaltı | DEP'lilerin dokunulmazlığı | https://en.wikipedia.org/wiki/Democracy_Party_(Turkey)
-2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
-% Dokunulmazlıklar kaldırıldı. Parti 16 Haziran'da kapatıldı, dört milletvekili Aralık 1994'te 15'er yıl hapis cezası aldı.
+## dep | 1994-3 | Kapıda polis, içeride oylama | DEP'lilerin dokunulmazlığı | https://en.wikipedia.org/wiki/Democracy_Party_(Turkey)
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını oylayacak. Kapının önünde polis arabaları bekliyor, içeride kimse camdan bakmıyormuş gibi yapıyor. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+% Dokunulmazlıklar 2 Mart 1994'te kaldırıldı, Hatip Dicle ve Orhan Doğan Meclis'ten çıkarken gözaltına alındı. Parti 16 Haziran'da kapatıldı, dört milletvekili Aralık 1994'te 15'er yıl hapis cezası aldı.
 
 ## kriz | 1994-4 | 5 Nisan: Zam yağmuru | 1994 ekonomik krizi | https://dergipark.org.tr/en/download/article-file/289265
 Dolar birkaç ayda ikiye katlandı, bankalar batıyor, gecelik faiz akıl almaz yerlere çıktı. Hükümet 5 Nisan'da paketi açıkladı: KİT ürünlerine ağır zamlar, ücretlere fren, kapatılacak fabrikalar.
@@ -110,7 +110,7 @@ Anayasa Mahkemesi, Meclis'in en büyük partisini laikliğe aykırı eylemlerin 
 % Karar 16 Ocak 1998'de açıklandı. Fazilet Partisi de 2001'de kapatıldı.
 
 ## turkbank | 1998-11 | Türkbank kasetleri hükümeti sallıyor | Türkbank skandalı | https://en.wikipedia.org/wiki/55th_government_of_Turkey
-Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi. Seçim tarihi konuşuluyor: 18 Nisan 1999.
+Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi, birkaç oy hükümeti düşürebilir de kurtarabilir de. Seçim tarihi konuşuluyor: 18 Nisan 1999.
 % Yılmaz hükümeti 25 Kasım 1998'de gensoruyla düştü. Ecevit ocakta azınlık hükümeti kurdu ve ülkeyi seçime götürdü.
 
 ## ocalan | 1999-2 | Öcalan yakalandı | Öcalan'ın yakalanması | https://en.wikipedia.org/wiki/1999_in_Turkey

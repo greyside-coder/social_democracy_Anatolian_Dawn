@@ -825,11 +825,11 @@ Köy okullarında sekizinci sınıf için derslik yok, öğretmen yok, servis yo
 title: Yasayı hızla çıkar
 subtitle: Sonra okul yaparız
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Yasayı hızla çıkar", "memur+3 kent+3 alevi+2 gece-2 kutup+4 emek+1 itibar+2", 1); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Yasayı hızla çıkar", "memur+3 kent+3 alevi+2 gece-2 kutup+4 emek+1 itibar+2 @oyla:egitim8,evet", 1); !}
 
 = Yasayı hızla çıkar
 
-Kampanya hesaplarına bağış yağdı. Kız çocuklarının okulda kaldığı yıllar uzadı, protesto da bir süre uzun sürdü.
+Tasarı bir haftada Genel Kurul'a indi. Kampanya hesaplarına bağış yağıyor.
 
 - @oyun.tur: Devam
 
@@ -837,11 +837,11 @@ Kampanya hesaplarına bağış yağdı. Kız çocuklarının okulda kaldığı y
 title: Taşımalı eğitim ve yurt bütçesiyle çıkar
 subtitle: Köylünün çocuğunu düşün
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Taşımalı eğitim ve yurt bütçesiyle çıkar", "kir+4 gece+1 memur+2 enf+2 kutup+1 itibar+3", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Taşımalı eğitim ve yurt bütçesiyle çıkar", "kir+4 gece+1 memur+2 enf+2 kutup+1 itibar+3 @oyla:egitim8,evet", 0); !}
 
 = Taşımalı eğitim ve yurt bütçesiyle çıkar
 
-Sabah yedide köyden kalkan minibüsler yasanın gerçek hâli oldu.
+Tasarının ekine minibüs tarifesi kondu. En çok o sayfa okundu.
 
 - @oyun.tur: Devam
 
@@ -849,7 +849,7 @@ Sabah yedide köyden kalkan minibüsler yasanın gerçek hâli oldu.
 title: Meslek liseleri için ara formül öner
 subtitle: Uzlaşma ara
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Meslek liseleri için ara formül öner", "gece+3 esnaf+2 kutup-5 kent-2 k2-4 ~rp+7", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Meslek liseleri için ara formül öner", "gece+3 esnaf+2 kutup-5 kent-2 k2-4 ~rp+7 @oyla:egitim8,serbest", 0); !}
 
 = Meslek liseleri için ara formül öner
 
@@ -911,7 +911,7 @@ new-page: true
 
 = Türkbank kasetleri hükümeti sallıyor
 
-Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi. Seçim tarihi konuşuluyor: 18 Nisan 1999.
+Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları gazetelerde. Meclis'e gensoru önergeleri verildi, birkaç oy hükümeti düşürebilir de kurtarabilir de. Seçim tarihi konuşuluyor: 18 Nisan 1999.
 
 [? if {! return T.icinde(Q); !} : Hükümetin içindesiniz ve kasetler ortağınızı vuruyor. Ecevit'in adı hiçbir kasette geçmiyor. ?]
 
@@ -925,7 +925,7 @@ Türkbank'ın satışına mafyanın karıştığını gösteren ses kayıtları 
 title: Temiz kal, yeni hükümet için hazır ol
 subtitle: Sakince bekle
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Temiz kal, yeni hükümet için hazır ol", "itibar+4 oy+1 k1+4", 1); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Temiz kal, yeni hükümet için hazır ol", "itibar+4 oy+1 k1+4 @oyla:gensoru,hayir", 1); !}
 
 = Temiz kal, yeni hükümet için hazır ol
 
@@ -938,7 +938,7 @@ title: Ortağını savun
 subtitle: Vefa
 new-page: true
 view-if: {! return T.icinde(Q); !}
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Ortağını savun", "ortak+8 ~anap+10 itibar-6 k4-6 memur-2", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Ortağını savun", "ortak+8 ~anap+10 itibar-6 k4-6 memur-2 @oyla:gensoru,hayir", 0); !}
 
 = Ortağını savun
 
@@ -950,7 +950,7 @@ Nezaketiniz takdir edildi. Seçmen nezaketi sandığa taşımıyor.
 title: Banka satışlarını araştıracak komisyon iste
 subtitle: Bütün defterler
 new-page: true
-on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Banka satışlarını araştıracak komisyon iste", "itibar+6 dem+3 kent+2 ~anap-10 ortak-10 enf-1", 0); !}
+on-arrival: {! T.karar(Q, "turkbank", "Türkbank skandalı: Banka satışlarını araştıracak komisyon iste", "itibar+6 dem+3 kent+2 ~anap-10 ortak-10 enf-1 @oyla:gensoru,evet", 0); !}
 
 = Banka satışlarını araştıracak komisyon iste
 

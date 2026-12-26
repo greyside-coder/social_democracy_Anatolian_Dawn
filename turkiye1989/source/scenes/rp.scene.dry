@@ -498,14 +498,14 @@ Dört kişi ihraç edildi. Dört kişinin otuz akrabası da kapıyı çarptı.
 - @oyun.tur: Devam
 
 @dep
-title: Meclis kapısında gözaltı
+title: Kapıda polis, içeride oylama
 new-page: true
 
-= Meclis kapısında gözaltı
+= Kapıda polis, içeride oylama
 
-2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını oylayacak. Kapının önünde polis arabaları bekliyor, içeride kimse camdan bakmıyormuş gibi yapıyor. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
 
-Kürt milletvekilleri Meclis kapısında. Bölgede en büyük rakibiniz onlar. Seçime de girmezlerse oylar size kalabilir.
+Kürt milletvekillerinin dokunulmazlığı oylanıyor. Bölgede en büyük rakibiniz onlar. Seçime de girmezlerse oylar size kalabilir.
 
 - @dep_1
 - @dep_2
@@ -515,11 +515,11 @@ Kürt milletvekilleri Meclis kapısında. Bölgede en büyük rakibiniz onlar. S
 title: Hayır oyu ver, sonra oylarını topla
 subtitle: İlke ve hesap
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Hayır oyu ver, sonra oylarını topla", "kurt+7 dem+2 k2+4 ~hep+4 kir-1", 1); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Hayır oyu ver, sonra oylarını topla", "kurt+7 dem+2 k2+4 ~hep+4 kir-1 @oyla:dep,hayir", 1); !}
 
 = Hayır oyu ver, sonra oylarını topla
 
-Bölgede birçok belediye size geçti. Kazanan başkanlar, kapanan binaların önünden sessizce geçti.
+Bölge teşkilatları aynı gece haritayı masaya serdi. Bir ilçe başkanı sessizce ışığı söndürdü.
 
 - @oyun.tur: Devam
 
@@ -527,7 +527,7 @@ Bölgede birçok belediye size geçti. Kazanan başkanlar, kapanan binaların ö
 title: Meclis'te sert konuş
 subtitle: "Yarın sıra bize gelir"
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Meclis'te sert konuş", "dem+7 kurt+7 ordu+5 baris+5 ~hep+14 kir-2 k2+6", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Meclis'te sert konuş", "dem+5 kurt+7 ordu+4 ~hep+14 kir-2 k2+6 @oyla:dep,ikna", 0); !}
 
 = Meclis'te sert konuş
 
@@ -539,7 +539,7 @@ Kehanet gibi bir konuşmaydı. Dört yıl sonra tutanağı kendi avukatlarınız
 title: Dokunulmazlığın kalkmasına evet de
 subtitle: Devletle uyum
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Dokunulmazlığın kalkmasına evet de", "kir+3 esnaf+2 kurt-10 dem-6 ordu-5 k2-7 ~hep-14", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Dokunulmazlığın kalkmasına evet de", "kir+3 esnaf+2 kurt-10 dem-4 ordu-4 k2-7 ~hep-14 @oyla:dep,evet", 0); !}
 
 = Dokunulmazlığın kalkmasına evet de
 
@@ -907,7 +907,7 @@ new-page: true
 
 Zorunlu eğitimi beş yıldan sekiz yıla çıkaran tasarı oylanıyor. İmam hatiplerin orta kısmı kapanacak. Bir yanda daha uzun okuyacak kız çocukları, öbür yanda cuma çıkışı protestoları var.
 
-İmam hatiplerin orta kısmı kapanıyor. Bu okullar sizin kadronuzun ve seçmeninizin okulu.
+Tasarı geçerse imam hatiplerin orta kısmı kapanacak. Bu okullar sizin kadronuzun ve seçmeninizin okulu.
 
 - @egitim8_1
 - @egitim8_2
@@ -917,7 +917,7 @@ Zorunlu eğitimi beş yıldan sekiz yıla çıkaran tasarı oylanıyor. İmam ha
 title: Direnişi destekle
 subtitle: Cuma çıkışları
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Direnişi destekle", "gece+4 k1+7 k3+7 kutup+6 ordu+4 memur-2 org+4", 1); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Direnişi destekle", "gece+4 k1+7 k3+7 kutup+6 ordu+4 memur-2 org+4 @oyla:egitim8,hayir", 1); !}
 
 = Direnişi destekle
 
@@ -929,11 +929,11 @@ Her cuma aynı saatte aynı kalabalık. Polis simitçiyi tanır oldu.
 title: Kız çocuklarının okuması için pazarlık
 subtitle: Yasa kalsın, seçmeli ders olsun
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kız çocuklarının okuması için pazarlık", "kent+3 gece+3 dem+3 kutup-6 k2+7 k1-6 itibar+5 #ilimli", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Kız çocuklarının okuması için pazarlık", "kent+3 gece+3 dem+3 kutup-6 k2+7 k1-6 itibar+5 #ilimli @oyla:egitim8,serbest", 0); !}
 
 = Kız çocuklarının okuması için pazarlık
 
-Bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
+Pazarlıkta bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
 
 - @oyun.tur: Devam
 
@@ -941,7 +941,7 @@ Bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
 title: Özel kurs ve yurt ağı kur
 subtitle: Devlet kapatırsa mahalle açar
 new-page: true
-on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Özel kurs ve yurt ağı kur", "k3+9 k4+5 org+7 kasa-2 gece+3 ordu+3", 0); !}
+on-arrival: {! T.karar(Q, "egitim8", "Sekiz yıllık kesintisiz eğitim: Özel kurs ve yurt ağı kur", "k3+9 k4+5 org+7 kasa-2 gece+3 ordu+3 @oyla:egitim8,hayir", 0); !}
 
 = Özel kurs ve yurt ağı kur
 

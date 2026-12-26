@@ -550,12 +550,12 @@ Dilekçe kabul edildi, numara verildi. Numara hâlâ duruyor.
 - @oyun.tur: Devam
 
 @dep
-title: Meclis kapısında gözaltı
+title: Kapıda polis, içeride oylama
 new-page: true
 
-= Meclis kapısında gözaltı
+= Kapıda polis, içeride oylama
 
-2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını kaldırmak için toplandı. Hatip Dicle ve Orhan Doğan, Meclis'ten çıkarken polis tarafından götürüldü. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
+2 Mart. Meclis, DEP milletvekillerinin dokunulmazlığını oylayacak. Kapının önünde polis arabaları bekliyor, içeride kimse camdan bakmıyormuş gibi yapıyor. Yerel seçime yirmi beş gün var ve herkes sandığın nereye bakacağını hesaplıyor.
 
 Yarın oylama var. Bazı milletvekilleriniz Meclis'te kalıp teslim olmamayı düşünüyor, bazıları yurt dışına çıkmayı.
 
@@ -567,11 +567,11 @@ Yarın oylama var. Bazı milletvekilleriniz Meclis'te kalıp teslim olmamayı d�
 title: Meclis'te kal
 subtitle: Seçilmiş, kürsüyü bırakmaz
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Meclis'te kal", "kurt+10 k2+8 k1+3 dem-4 itibar+6 ordu+5 baris-10 org-4", 1); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Meclis'te kal", "kurt+10 k2+8 k1+3 itibar+6 ordu+4 org-4 @oyla:dep,hayir", 1); !}
 
 = Meclis'te kal
 
-Gece binada geçirildi. Sabah kapıda sivil arabalar vardı. Fotoğraf dünyayı dolaştı.
+Gece binada geçirildi. Nöbetçi memur battaniye getirdi, kayıt defterine "eşya" diye yazdı.
 
 - @oyun.tur: Devam
 
@@ -579,7 +579,7 @@ Gece binada geçirildi. Sabah kapıda sivil arabalar vardı. Fotoğraf dünyayı
 title: Avrupa'da sürgün parlamentosu tartışması
 subtitle: Dışarıdan konuş
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Avrupa'da sürgün parlamentosu tartışması", "kurt+4 k2+6 ab+4 k1-7 baris-7 itibar-2 dem-3", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Avrupa'da sürgün parlamentosu tartışması", "kurt+4 k2+6 ab+4 k1-7 itibar-2 @oyla:dep,serbest", 0); !}
 
 = Avrupa'da sürgün parlamentosu tartışması
 
@@ -589,13 +589,13 @@ Brüksel'de kapılar açıldı. Diyarbakır'dan ses artık telefonla geliyor.
 
 @dep_3
 title: Son gece bütün gruplarla görüş
-subtitle: Yargılama tutuksuz olsun
+subtitle: Hayır oylarını tek tek topla
 new-page: true
-on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Son gece bütün gruplarla görüş", "dem+4 k1+9 itibar+7 kurt+3 ~shp+8 ~anap+5 baris-3", 0); !}
+on-arrival: {! T.karar(Q, "dep", "DEP'lilerin dokunulmazlığı: Son gece bütün gruplarla görüş", "dem+3 k1+9 itibar+7 kurt+3 ~shp+12 ~anap+10 ~rp+8 @oyla:dep,ikna", 0); !}
 
 = Son gece bütün gruplarla görüş
 
-Dört milletvekili yerine ikisi tutuklandı. İki kişilik bir zafer, zafer sayılır mı?
+Sabaha kadar dört grup odası gezildi. Birinde kapı açılmadı, ötekilerde en az çay vardı.
 
 - @oyun.tur: Devam
 

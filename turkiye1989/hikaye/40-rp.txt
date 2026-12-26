@@ -98,12 +98,12 @@ Bazı ağabeyler telefonla aradı. Bir gazete ilk kez başlığını büyük har
 Dört kişi ihraç edildi. Dört kişinin otuz akrabası da kapıyı çarptı.
 
 ## dep
-Kürt milletvekilleri Meclis kapısında. Bölgede en büyük rakibiniz onlar. Seçime de girmezlerse oylar size kalabilir.
->* Hayır oyu ver, sonra oylarını topla | İlke ve hesap | kurt+7 dem+2 k2+4 ~hep+4 kir-1
-Bölgede birçok belediye size geçti. Kazanan başkanlar, kapanan binaların önünden sessizce geçti.
-> Meclis'te sert konuş | "Yarın sıra bize gelir" | dem+7 kurt+7 ordu+5 baris+5 ~hep+14 kir-2 k2+6
+Kürt milletvekillerinin dokunulmazlığı oylanıyor. Bölgede en büyük rakibiniz onlar. Seçime de girmezlerse oylar size kalabilir.
+>* Hayır oyu ver, sonra oylarını topla | İlke ve hesap | kurt+7 dem+2 k2+4 ~hep+4 kir-1 @oyla:dep,hayir
+Bölge teşkilatları aynı gece haritayı masaya serdi. Bir ilçe başkanı sessizce ışığı söndürdü.
+> Meclis'te sert konuş | "Yarın sıra bize gelir" | dem+5 kurt+7 ordu+4 ~hep+14 kir-2 k2+6 @oyla:dep,ikna
 Kehanet gibi bir konuşmaydı. Dört yıl sonra tutanağı kendi avukatlarınız isteyecek.
-> Dokunulmazlığın kalkmasına evet de | Devletle uyum | kir+3 esnaf+2 kurt-10 dem-6 ordu-5 k2-7 ~hep-14
+> Dokunulmazlığın kalkmasına evet de | Devletle uyum | kir+3 esnaf+2 kurt-10 dem-4 ordu-4 k2-7 ~hep-14 @oyla:dep,evet
 Ankara'da üç kapı birden açıldı. Güneydoğu'da on kapı kapandı.
 
 ## kriz
@@ -178,12 +178,12 @@ Savunma dört yüz sayfaydı. Fransızcası daha çok okundu.
 Yüz binler geldi. Dosyaya bir ek klasör daha kondu.
 
 ## egitim8
-İmam hatiplerin orta kısmı kapanıyor. Bu okullar sizin kadronuzun ve seçmeninizin okulu.
->* Direnişi destekle | Cuma çıkışları | gece+4 k1+7 k3+7 kutup+6 ordu+4 memur-2 org+4
+Tasarı geçerse imam hatiplerin orta kısmı kapanacak. Bu okullar sizin kadronuzun ve seçmeninizin okulu.
+>* Direnişi destekle | Cuma çıkışları | gece+4 k1+7 k3+7 kutup+6 ordu+4 memur-2 org+4 @oyla:egitim8,hayir
 Her cuma aynı saatte aynı kalabalık. Polis simitçiyi tanır oldu.
-> Kız çocuklarının okuması için pazarlık | Yasa kalsın, seçmeli ders olsun | kent+3 gece+3 dem+3 kutup-6 k2+7 k1-6 itibar+5 #ilimli
-Bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
-> Özel kurs ve yurt ağı kur | Devlet kapatırsa mahalle açar | k3+9 k4+5 org+7 kasa-2 gece+3 ordu+3
+> Kız çocuklarının okuması için pazarlık | Yasa kalsın, seçmeli ders olsun | kent+3 gece+3 dem+3 kutup-6 k2+7 k1-6 itibar+5 #ilimli @oyla:egitim8,serbest
+Pazarlıkta bir madde değişti. O maddeyi yıllar sonra iki taraf da kendi eseri sayacak.
+> Özel kurs ve yurt ağı kur | Devlet kapatırsa mahalle açar | k3+9 k4+5 org+7 kasa-2 gece+3 ordu+3 @oyla:egitim8,hayir
 Her semtte bir daire kiralandı. Kira sözleşmeleri şahıs adına yapıldı.
 
 ## rpkapat

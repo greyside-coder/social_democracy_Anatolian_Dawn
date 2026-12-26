@@ -24,7 +24,7 @@ T.cbAc = function (Q, birlikte) {
   var L = R.slice().sort(function (a, b) { return (Q.r[b.p] || 0) - (Q.r[a.p] || 0); }).slice(0, 3); // destek verilebilecek adaylar
   for (var i = 0; i < 3; i++) { Q['cbd' + (i + 1)] = L[i] ? L[i].ad + ' için destek açıkla' : ''; Q['cbd' + (i + 1) + 'a'] = L[i] ? (L[i].p === 'dig' ? 'Bağımsız çevrelerin adayı' : T.ad(Q, L[i].p) + ' adayı. Aranız: ' + ['düşman', 'soğuk', 'mesafeli', 'yakın', 'çok yakın'][Math.min(4, Math.floor((Q.r[L[i].p] || 0) / 20))]) + (Q.sis && L[i].p !== 'dig' ? '. Kazanırsa yönetimde yer alırsınız' : '') : ''; Q['cbd' + (i + 1) + 'o'] = L[i] && ((Q.r[L[i].p] || 25) >= 24 || L[i].p === 'dig') ? 1 : 0; }
   Q.cbS.D = L.map(function (l) { return l.p; }); Q.cbLid = T.lider(Q, Q.p);
-  Q.cbA1 = Q.sis ? 'Bu sistemde hükümeti cumhurbaşkanı kuruyor. Kazanan her şeyi alır, kaybeden bir sonraki sandığa kadar bekler.' : 'Cumhurbaşkanını ilk kez halk seçiyor. Kazanan Çankaya\'ya çıkar, hükümet yine Meclis\'ten çıkar.';
+  Q.cbA1 = Q.sis ? 'Bu sistemde hükümeti cumhurbaşkanı kuruyor. Kazanan her şeyi alır, kaybeden bir sonraki sandığa kadar bekler.' : (Q.f.cbHalkN ? 'Cumhurbaşkanı için yeniden sandık kuruluyor.' : 'Cumhurbaşkanını ilk kez halk seçiyor.') + ' Kazanan Çankaya\'ya çıkar, hükümet yine Meclis\'ten çıkar.';
 };
 /* Adayı belirle: tur 'lider' | 'uzlasi' | destek sırası (0-2) */
 T.cbSec = function (Q, k) {
@@ -73,7 +73,7 @@ T.cbTur2 = function (Q, i) {
 };
 /* Kazanan göreve başlar */
 T.cbKazan = function (Q, r) {
-  var C = Q.cbS, et = Q.etki; Q.cb = { ad: r.ad, p: r.p, yil: Q.yil }; C.kaz = r.p;
+  var C = Q.cbS, et = Q.etki; Q.cb = { ad: r.ad, p: r.p, yil: Q.yil }; C.kaz = r.p; Q.f.cbHalkN = (Q.f.cbHalkN || 0) + 1;
   if (r.p === Q.p) { T.e(Q, 'itibar+7 birlik+6 oy+2', 1); Q.f.cbKaz = (Q.f.cbKaz || 0) + 1; } else if (C.ben !== 'destek') T.e(Q, 'birlik-4 itibar-2', 1); Q.etki = et;
   if (!Q.sis) { Q.cbZ = r.p === Q.p ? 'Çankaya artık sizde. Hükümeti yine Meclis kuruyor, ama her yasa önce sizin adayınızın masasına gelecek.' : 'Yeni cumhurbaşkanı yemin etti. Hükümet yerinde duruyor.'; return; }
   var ort = r.p !== Q.p && C.ben === 'destek' && C.kime === r.p && r.p !== 'dig' && (Q.mv[Q.p] || 0) > 0 || (r.p !== Q.p && C.des2 === r.p && r.p !== 'dig' && (Q.mv[Q.p] || 0) >= 20), o = [r.p === 'dig' ? T.P.filter(function (p) { return p !== Q.p && p !== 'dig'; }).sort(function (a, b) { return Q.mv[b] - Q.mv[a]; })[0] : r.p];

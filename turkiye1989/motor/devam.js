@@ -72,7 +72,7 @@ T.devamSira = function (Q, ilk) {
   if (Q.dugBekle) { Q.dugBekle = 0; T.dugum(Q, ''); Q.dugumHuk = null; Q.dgNeden = 'Başbakanlık geri geldi. Meclis\'in güveneceği yeni bir hükümet kurulacak.'; return 'dugum'; }
   x = ilk && T.secBul(ilk.id);
   if (Q.sis && (Q.cbBekle || (x && x[4])) && Q.cbT !== Q.tur) { Q.cbBekle = 0; T.cbAc(Q, x && x[4] ? 1 : 0); return 'cb_aday'; }
-  if (ilk && ilk.id === 'cb14') { Q.f.g_cb14 = 1; T.cbAc(Q, 0); return 'cb_aday'; }
+  if (ilk && /^cb\d\d$/.test(ilk.id)) { Q.f['g_' + ilk.id] = 1; T.cbAc(Q, 0); return 'cb_aday'; }
   if (!ilk && Q.rej && Q.rej.gecti && (Q.tur > Q.rej.gT || Q.rej.dis) && Q.ordu < 76) return 'rejim_gun';
   return '';
 };
